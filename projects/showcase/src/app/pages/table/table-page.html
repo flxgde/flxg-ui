@@ -1,7 +1,7 @@
 <sc-page title="Table" importPath="@flxg/ui/table" symbols="FxTable, FxTableCell, FxTableColumn">
   <span intro>
     Data table on top of the CDK table. This is config mode: pass <code>[value]</code> and
-    <code>[columns]</code>. Filters, selection and template mode follow in the next steps.
+    <code>[columns]</code>. Selection and template mode follow in the next steps.
   </span>
 
   <sc-demo title="Basic" description="Fields can be dotted paths." [code]="code.basic">
@@ -53,6 +53,60 @@
         label="Users"
       />
       <code class="text-xs text-fx-fg-muted">rows: {{ pageRows() }}, {{ pageState() | json }}</code>
+    </div>
+  </sc-demo>
+
+  <sc-demo
+    title="Filters"
+    description="filter adds a funnel button with a popover to the header: text (contains, case-insensitive), boolean (yes / no / neither) and custom. A custom filter is an ng-template[fxFilter] that receives the current value and a filter(value) callback; matching uses matchMode (contains, equals, in) or filterFn. The team column uses in with a list of teams, the date column a native date input and a filterFn until the DatePicker exists. Sorting and filtering start over on the first page. The global filter searches globalFilterFields (default: all columns); call filterGlobal(text) from your own input."
+    [code]="code.filter"
+  >
+    <div class="flex w-full flex-col gap-2">
+      <input
+        fxInput
+        #search
+        placeholder="Search all columns"
+        aria-label="Search all columns"
+        (input)="dt.filterGlobal(search.value)"
+      />
+      <fx-table
+        #dt
+        [value]="members"
+        [columns]="filterColumns"
+        [(state)]="filterState"
+        [rows]="4"
+        label="Members"
+      >
+        <ng-template fxFilter="team" let-selected let-filter="filter">
+          <div class="flex flex-col gap-1">
+            @for (team of teams; track team) {
+              <label class="flex items-center gap-2 text-sm">
+                <input
+                  type="checkbox"
+                  [checked]="isTeamSelected(team, selected)"
+                  (change)="toggleTeam(team, selected, filter)"
+                />
+                {{ team }}
+              </label>
+            }
+          </div>
+        </ng-template>
+        <ng-template fxFilter="joined" let-value let-filter="filter">
+          <input
+            fxInput
+            type="date"
+            aria-label="Joined since"
+            [value]="value ?? ''"
+            (input)="filter($any($event.target).value)"
+          />
+        </ng-template>
+        <ng-template fxCell="active" let-row>
+          <fx-tag [severity]="row.active ? 'success' : 'secondary'">{{
+            row.active ? 'Yes' : 'No'
+          }}</fx-tag>
+        </ng-template>
+      </fx-table>
+      <code class="text-xs text-fx-fg-muted">{{ filterState() | json }}</code>
     </div>
   </sc-demo>
 

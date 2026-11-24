@@ -1,6 +1,7 @@
 import { Directive, booleanAttribute, computed, input, model } from '@angular/core';
 import { injectFxConfig } from '@flxg/ui';
 import { FxTableColumn } from './column';
+import { isFilterActive, filterRows } from './table-filter';
 import { FxPageEvent } from './table-paginator';
 import { clampFirst } from './table-page';
 import { FxTableCustomSort, nextSortMeta, sortRows } from './table-sort';
@@ -33,6 +34,8 @@ export abstract class FxTableData<T> {
   readonly rows = model<number>();
   /** Choices of the rows-per-page select; without it the select is hidden. */
   readonly rowsPerPageOptions = input<readonly number[]>();
+  /** Fields searched by the global filter (`state.globalFilter`); default: all columns. */
+  readonly globalFilterFields = input<readonly string[]>();
   /** Text of the paginator, e.g. `Showing {first} to {last} of {totalRecords}`; hidden when not set. */
   readonly reportTemplate = input<string>();
 
@@ -43,9 +46,21 @@ export abstract class FxTableData<T> {
   });
   protected readonly sortMeta = computed(() => sortMetaOf(this.state(), this.sortMode()));
   private readonly collator = computed(() => new Intl.Collator(this.config.locale));
+  private readonly filtered = computed(() => {
+    const { filters, globalFilter } = this.state() ?? {};
+    const fields = this.globalFilterFields();
+    return filterRows(
+      this.value(),
+      this.columns(),
+      filters,
+      globalFilter,
+      fields,
+      this.config.locale,
+    );
+  });
   private readonly sorted = computed<readonly T[]>(() => {
     const sort = this.sortMeta();
-    const rows = this.value();
+    const rows = this.filtered();
     if (!sort.length) return rows;
     return (
       this.customSort()?.(rows, sort) ?? sortRows(rows, sort, this.collator(), this.emptyLast())
@@ -70,6 +85,23 @@ export abstract class FxTableData<T> {
       removable: this.removableSort(),
     });
     this.state.update((state) => this.toFirstPage(withSortMeta(state, next, mode)));
+  }
+
+  /** Sets the filter of a column; an empty value removes it. Starts over on the first page. */
+  protected setFilter(field: string, value: unknown): void {
+    this.state.update((state) => {
+      const filters = { ...state?.filters };
+      if (isFilterActive(value)) filters[field] = value;
+      else delete filters[field];
+      return this.toFirstPage({ ...state, filters });
+    });
+  }
+
+  /** Sets the text of the global filter (like PrimeNG's `filterGlobal`), e.g. from your own search input. */
+  filterGlobal(text: string | null): void {
+    this.state.update((state) =>
+      this.toFirstPage({ ...state, globalFilter: text?.trim() || undefined }),
+    );
   }
 
   protected setPage(page: FxPageEvent): void {

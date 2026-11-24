@@ -53,7 +53,9 @@ describe('FxTable paging', () => {
     const t = await mount();
     expect(t.names()).toEqual(['g', 'f', 'e']);
     expect(t.report()).toBe('1-3 of 7');
-    expect(t.root.querySelector('[role=navigation]')!.getAttribute('aria-label')).toBe('Pagination');
+    expect(t.root.querySelector('[role=navigation]')!.getAttribute('aria-label')).toBe(
+      'Pagination',
+    );
     expect(t.button('Page 1').getAttribute('aria-current')).toBe('page');
     expect(t.button('First page').disabled).toBe(true);
     expect(t.button('Previous page').disabled).toBe(true);

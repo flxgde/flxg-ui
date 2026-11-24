@@ -21,21 +21,31 @@
           [style.width]="column.width"
           [attr.aria-sort]="ariaSort(column)"
         >
-          @if (column.sortable) {
-            <button
-              type="button"
-              [class]="styles.sortButton + ' ' + styles.justify[column.align ?? 'start']"
-              (click)="toggleSort(column, $event)"
-            >
+          <div [class]="styles.headerInner + ' ' + styles.justify[column.align ?? 'start']">
+            @if (column.sortable) {
+              <button
+                type="button"
+                [class]="styles.sortButton + ' ' + styles.justify[column.align ?? 'start']"
+                (click)="toggleSort(column, $event)"
+              >
+                {{ column.header ?? column.field }}
+                <fx-table-sort-icon [order]="orderOf(column)" />
+                @if (sortIndex(column); as index) {
+                  <span [class]="styles.sortIndex" aria-hidden="true">{{ index }}</span>
+                }
+              </button>
+            } @else {
               {{ column.header ?? column.field }}
-              <fx-table-sort-icon [order]="orderOf(column)" />
-              @if (sortIndex(column); as index) {
-                <span [class]="styles.sortIndex" aria-hidden="true">{{ index }}</span>
-              }
-            </button>
-          } @else {
-            {{ column.header ?? column.field }}
-          }
+            }
+            @if (column.filter) {
+              <fx-table-column-filter
+                [column]="column"
+                [value]="state()?.filters?.[column.field]"
+                [template]="filterTemplateOf(column)"
+                (valueChange)="setFilter(column.field, $event)"
+              />
+            }
+          </div>
         </th>
         <td
           cdk-cell

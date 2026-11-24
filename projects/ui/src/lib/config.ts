@@ -40,6 +40,10 @@ export interface FxLabels {
   pageN: string;
   /** `aria-label` of the rows-per-page select. */
   rowsPerPage: string;
+  /** Table column filter button and input, `{0}` = column header. */
+  filterColumn: string;
+  yes: string;
+  no: string;
 }
 
 export interface FxToastConfig {
@@ -81,6 +85,9 @@ export const FX_DEFAULT_CONFIG: FxConfig = {
     lastPage: 'Last page',
     pageN: 'Page {0}',
     rowsPerPage: 'Rows per page',
+    filterColumn: 'Filter {0}',
+    yes: 'Yes',
+    no: 'No',
   },
   toast: { position: 'top-right', life: 4000 },
 };

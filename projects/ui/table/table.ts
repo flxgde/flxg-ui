@@ -25,6 +25,8 @@ import {
 import { FxSkeleton } from '@flxg/ui/skeleton';
 import { FxTableColumn } from './column';
 import { FxTableCell, FxTableCellContext } from './table-cell';
+import { FxTableColumnFilter } from './table-column-filter';
+import { FxTableFilterContext, FxTableFilterTemplate } from './table-filter-template';
 import { resolveField } from './table-field';
 import { FxTableData } from './table-data';
 import { FxTablePaginator } from './table-paginator';
@@ -37,6 +39,7 @@ import {
   TABLE_CELL,
   TABLE_EMPTY,
   TABLE_HEADER_CELL,
+  TABLE_HEADER_INNER,
   TABLE_HOST,
   TABLE_ROOT,
   TABLE_SCROLL,
@@ -74,6 +77,7 @@ import {
     FxSkeleton,
     FxTableSortIcon,
     FxTablePaginator,
+    FxTableColumnFilter,
   ],
   host: { class: TABLE_HOST },
   templateUrl: './table.html',
@@ -82,6 +86,7 @@ export class FxTable<T = unknown> extends FxTableData<T> {
   protected readonly styles = {
     root: TABLE_ROOT,
     header: TABLE_HEADER_CELL,
+    headerInner: TABLE_HEADER_INNER,
     cell: TABLE_CELL,
     empty: TABLE_EMPTY,
     align: TABLE_ALIGN,
@@ -102,6 +107,7 @@ export class FxTable<T = unknown> extends FxTableData<T> {
   readonly label = input<string>();
 
   private readonly cells = contentChildren(FxTableCell);
+  private readonly filterTemplates = contentChildren(FxTableFilterTemplate);
 
   protected readonly skeleton = computed(() => this.loading() && this.value().length === 0);
   protected readonly displayRows = computed<readonly unknown[]>(() =>
@@ -116,6 +122,12 @@ export class FxTable<T = unknown> extends FxTableData<T> {
 
   protected templateOf(column: FxTableColumn<T>): TemplateRef<FxTableCellContext> | undefined {
     return this.templates().get(column.field);
+  }
+
+  protected filterTemplateOf(
+    column: FxTableColumn<T>,
+  ): TemplateRef<FxTableFilterContext> | undefined {
+    return this.filterTemplates().find((tpl) => tpl.field() === column.field)?.template;
   }
 
   protected cellValue(row: unknown, column: FxTableColumn<T>): unknown {

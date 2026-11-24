@@ -1,0 +1,51 @@
+<button
+  type="button"
+  [class]="active() ? styles.button + ' ' + styles.active : styles.button"
+  [fxPopoverTrigger]="popover"
+  [attr.aria-label]="label()"
+>
+  <svg class="size-4" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+    <path
+      d="M2.5 3h11L9.5 8v4.5l-3 1.5V8z"
+      stroke="currentColor"
+      stroke-width="1.4"
+      stroke-linejoin="round"
+      [attr.fill]="active() ? 'currentColor' : 'none'"
+    />
+  </svg>
+</button>
+<fx-popover #popover [aria-label]="label()">
+  <div [class]="styles.body">
+    @switch (column().filter) {
+      @case ('text') {
+        <input
+          fxInput
+          fluid
+          fxSize="sm"
+          [value]="value() ?? ''"
+          [attr.aria-label]="label()"
+          (input)="onText($event)"
+        />
+      }
+      @case ('boolean') {
+        <fx-select-button
+          [options]="booleanOptions()"
+          [value]="value() ?? null"
+          [aria-label]="label()"
+          size="sm"
+          (valueChange)="valueChange.emit($event)"
+        />
+      }
+      @default {
+        @if (template(); as tpl) {
+          <ng-container *ngTemplateOutlet="tpl; context: context()" />
+        }
+      }
+    }
+    <div class="flex justify-end">
+      <button fxButton variant="text" size="sm" [disabled]="!active()" (click)="clear()">
+        {{ labels.clear }}
+      </button>
+    </div>
+  </div>
+</fx-popover>

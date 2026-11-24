@@ -61,6 +61,29 @@ protected readonly state = signal<FxTableState | undefined>(undefined);
 
 // Report placeholders: {first} {last} {totalRecords} {currentPage} {totalPages} {rows}`,
   },
+  filter: {
+    html: `<input fxInput #search placeholder="Search" (input)="dt.filterGlobal(search.value)" />
+<fx-table #dt [value]="members" [columns]="columns" [(state)]="state" [rows]="4">
+  <!-- custom filter: $implicit is the current filter value, filter() sets it, close() closes the popover -->
+  <ng-template fxFilter="team" let-selected let-filter="filter">
+    <!-- e.g. a multiselect: [value]="selected" (valueChange)="filter($event)" -->
+  </ng-template>
+</fx-table>`,
+    ts: `protected readonly columns: FxTableColumn<Member>[] = [
+  { field: 'name', header: 'Name', filter: 'text' },                       // contains, case-insensitive
+  { field: 'active', header: 'Active', filter: 'boolean' },                 // equals; yes / no / neither
+  { field: 'team', header: 'Team', filter: 'custom', matchMode: 'in' },     // filter value is an array
+  {
+    field: 'joined',
+    header: 'Joined since',
+    filter: 'custom',
+    filterFn: (value: string, filter: string) => value >= filter,         // replaces matchMode
+  },
+];
+// Filters are part of the state: { filters: { name: 'ad', active: true }, globalFilter: 'core' }.
+// equals / in compare deeply; for object cells set dataKey on the column to compare by id.
+protected readonly state = signal<FxTableState | undefined>(undefined);`,
+  },
   cell: {
     html: `<fx-table [value]="users" [columns]="columns">
   <ng-template fxCell="role" let-user>

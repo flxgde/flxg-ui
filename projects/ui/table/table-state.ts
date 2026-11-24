@@ -1,7 +1,7 @@
 import { FxSortMeta, FxSortOrder } from './table-sort';
 
 /**
- * State of the table, two-way bound with `[(state)]`. Later steps add filters and the global filter.
+ * State of the table, two-way bound with `[(state)]`.
  * Sorting is stored in `sortField` + `sortOrder` (`sortMode="single"`) or `multiSort` (`sortMode="multiple"`).
  */
 export interface FxTableState {
@@ -9,6 +9,10 @@ export interface FxTableState {
   first?: number;
   /** Page size; wins over the `rows` input. */
   rows?: number;
+  /** Active column filters by column `field`; empty values are removed. */
+  filters?: Record<string, unknown>;
+  /** Text of the global filter, see `FxTable.globalFilterFields`. */
+  globalFilter?: string;
   sortField?: string;
   sortOrder?: FxSortOrder;
   /** Sort columns in priority order (`multiSortMeta` in PrimeNG). */

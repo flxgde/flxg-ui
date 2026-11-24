@@ -1,8 +1,15 @@
 import { JsonPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { FxButton } from '@flxg/ui/button';
+import { FxInput } from '@flxg/ui/input';
 import { FxTag } from '@flxg/ui/tag';
-import { FxTable, FxTableCell, FxTableColumn, FxTableState } from '@flxg/ui/table';
+import {
+  FxTable,
+  FxTableCell,
+  FxTableColumn,
+  FxTableFilterTemplate,
+  FxTableState,
+} from '@flxg/ui/table';
 import { SC_DOC } from '../../shared';
 import { TABLE_API } from './table-page.api';
 import { TABLE_CODE } from './table-page.examples';
@@ -15,9 +22,25 @@ interface User {
   age?: number | null;
 }
 
+interface Member {
+  name: string;
+  team: string;
+  active: boolean;
+  joined: string;
+}
+
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [JsonPipe, SC_DOC, FxTable, FxTableCell, FxTag, FxButton],
+  imports: [
+    JsonPipe,
+    SC_DOC,
+    FxTable,
+    FxTableCell,
+    FxTableFilterTemplate,
+    FxTag,
+    FxButton,
+    FxInput,
+  ],
   templateUrl: './table-page.html',
 })
 export default class TablePage {
@@ -71,10 +94,40 @@ export default class TablePage {
     address: { city: ['London', 'Berlin', 'Paris', 'Rome'][i % 4] },
     age: 20 + ((i * 7) % 40),
   }));
+  protected readonly members: Member[] = [
+    { name: 'Ada Lovelace', team: 'Core', active: true, joined: '2024-02-01' },
+    { name: 'Alan Turing', team: 'Core', active: false, joined: '2023-06-15' },
+    { name: 'Grace Hopper', team: 'Compilers', active: true, joined: '2024-09-30' },
+    { name: 'Linus Torvalds', team: 'Kernel', active: true, joined: '2022-11-20' },
+    { name: 'Margaret Hamilton', team: 'Compilers', active: false, joined: '2025-01-08' },
+    { name: 'Dennis Ritchie', team: 'Kernel', active: true, joined: '2023-03-03' },
+  ];
+  protected readonly teams = ['Core', 'Compilers', 'Kernel'];
+  protected readonly filterColumns: FxTableColumn<Member>[] = [
+    { field: 'name', header: 'Name', sortable: true, filter: 'text' },
+    { field: 'team', header: 'Team', filter: 'custom', matchMode: 'in' },
+    { field: 'active', header: 'Active', filter: 'boolean' },
+    {
+      field: 'joined',
+      header: 'Joined since',
+      filter: 'custom',
+      filterFn: (value: string, filter: string) => value >= filter,
+    },
+  ];
+  protected readonly filterState = signal<FxTableState | undefined>(undefined);
   protected readonly pageState = signal<FxTableState | undefined>(undefined);
   protected readonly pageRows = signal<number | undefined>(5);
   protected readonly loading = signal(true);
   protected readonly loaded = signal<User[]>([]);
+
+  protected toggleTeam(team: string, selected: unknown, filter: (value: unknown) => void): void {
+    const current = Array.isArray(selected) ? (selected as string[]) : [];
+    filter(current.includes(team) ? current.filter((t) => t !== team) : [...current, team]);
+  }
+
+  protected isTeamSelected(team: string, selected: unknown): boolean {
+    return Array.isArray(selected) && selected.includes(team);
+  }
 
   protected toggleLoading(): void {
     this.loading.update((value) => !value);

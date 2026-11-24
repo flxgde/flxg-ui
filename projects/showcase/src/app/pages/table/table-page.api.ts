@@ -80,6 +80,45 @@ export const TABLE_API: ApiRow[] = [
       'Index of the first row of the page (after filter and sort) and the page size. Sorting starts over on the first page; a too-large `first` is clamped to the last page.',
   },
   {
+    name: 'column.filter',
+    type: "'text' | 'boolean' | 'custom'",
+    description:
+      'Adds a filter popover to the header. `custom` needs an `ng-template[fxFilter="field"]`. The value is stored in `state.filters[field]`; empty values (`null`, `\'\'`, `[]`) remove the filter, `false` is a filter.',
+  },
+  {
+    name: 'column.matchMode',
+    type: "'contains' | 'equals' | 'in'",
+    description:
+      'Default `contains` for `text`, otherwise `equals` (deep equality). `in`: the cell value equals one entry of an array filter value.',
+  },
+  {
+    name: 'column.filterFn',
+    type: '(value, filter) => boolean',
+    description: 'Replaces the match mode.',
+  },
+  {
+    name: 'column.dataKey',
+    type: 'string',
+    description: 'Identifying property of object cell values for `equals` and `in`.',
+  },
+  {
+    name: 'globalFilterFields',
+    type: 'string[]',
+    description: 'Fields searched by `state.globalFilter` (contains); default: all columns.',
+  },
+  {
+    name: 'filterGlobal(text)',
+    type: 'method',
+    description:
+      'Sets `state.globalFilter`, e.g. from your own search input (PrimeNG `filterGlobal`).',
+  },
+  {
+    name: 'ng-template[fxFilter]',
+    type: 'FxTableFilterTemplate',
+    description:
+      'Filter control of a `custom` column. Context: `$implicit` = current filter value, `filter(value)`, `close()`, `column`.',
+  },
+  {
     name: 'ng-template[fxCell]',
     type: 'FxTableCell',
     description:

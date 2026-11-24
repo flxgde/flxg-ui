@@ -17,7 +17,7 @@ export const TABLE_ALIGN = {
 
 /** Fills the whole header cell (the cell has no padding then), so the entire cell is the click target. */
 export const TABLE_SORT_BUTTON =
-  `${TABLE_CELL_PADDING} flex w-full cursor-pointer items-center gap-1 border-0 bg-transparent font-[inherit] text-inherit ` +
+  `${TABLE_CELL_PADDING} flex min-w-0 flex-1 cursor-pointer items-center gap-1 border-0 bg-transparent font-[inherit] text-inherit ` +
   'transition-colors hover:bg-[color-mix(in_oklab,currentColor_7%,transparent)] focus-visible:outline-2 focus-visible:-outline-offset-2 ' +
   'focus-visible:outline-(--fx-ring-color)';
 
@@ -27,3 +27,4 @@ export const TABLE_SORT_JUSTIFY = {
   end: 'justify-end',
 } as const;
 export const TABLE_SORT_INDEX = 'ms-1 text-[0.7em] font-normal tabular-nums text-fx-fg-muted';
+export const TABLE_HEADER_INNER = 'flex items-center gap-1';
