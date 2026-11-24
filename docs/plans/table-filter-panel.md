@@ -1,6 +1,6 @@
 # Table filter panel (overlay on the left edge of the table): plan
 
-Status: planned (2026-11-24), waiting for the owner's answers to the open questions at the end.
+Status: planned (2026-11-24), the owner answered the open questions (see "Decisions from the owner" at the end).
 Written for an implementing agent. Read `CLAUDE.md`, `docs/CONVENTIONS.md`, `docs/TESTING.md`,
 `docs/ARCHITECTURE.md` and `docs/plans/M5.md` first (how the table, its filters and the FX_TABLE injection work).
 
@@ -68,14 +68,21 @@ roadmap item, it is not needed here.)
    ROADMAP tick, then a browser check with `showcase-reviewer` (panel position over the left edge, short and tall
    tables, horizontal scroll, narrow window, dark and light, keyboard).
 
-## Open questions for the owner
+## Decisions from the owner (2026-11-24)
 
-1. **Close on outside click?** Proposed: no (the table stays usable while the panel is open). With "yes" a click on
-   the table rows would close the panel first.
-2. **How much does the panel cover?** Proposed: the table area (caption, header, rows), the paginator stays free.
-   Alternative: the whole table box including the paginator.
-3. **Option lists:** Amazon-style facets are checkbox lists. Today those are `custom` templates with
-   `matchMode="in"`. Add a built-in `filter: 'options'` (checkbox list from `filterOptions`, matchMode `in`) so the
-   panel is useful without writing templates? Recommended, but it is new scope.
-4. **Active filter chips** above the table (removable chips of the applied filters): now, later or never?
-5. **Live or "Apply"?** Proposed: live (matches the current popover). An "Apply" mode needs staged state.
+1. Outside click does **not** close the panel (the table stays usable while it is open).
+2. The panel covers the table area (caption, header, rows); the paginator stays free.
+3. A built-in `filter: 'options'` is wanted, but as its own later step (3b below), not together with steps 1-2.
+4. Active filter chips above the table: later, not now (ROADMAP TODO).
+5. Live filtering, no Apply mode.
+
+## Step 3b: options filter (later, own step)
+
+Built-in `filter: 'options'` on a column: a checkbox list built from `FxTableColumn.filterOptions` (the option helpers
+of `@flxg/ui/listbox` / `lib/option.ts`), `matchMode` defaults to `in`, the value is an array. Works in the popover and
+in the panel through `fx-table-filter-field`; also available as `type="options"` on `fx-table-filter`. Replaces the
+hand-written `custom` + `in` checkbox templates in the showcase. Not part of steps 1 and 2.
+
+## Later (not planned now)
+
+- Active filter chips above the table (removable chips of the applied filters), see ROADMAP TODO.
