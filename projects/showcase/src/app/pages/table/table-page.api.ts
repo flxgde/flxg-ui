@@ -1,4 +1,5 @@
 import { ApiRow } from '../../shared';
+import { TABLE_PANEL_API } from './table-page-panel.api';
 import { TABLE_SELECTION_API } from './table-page-selection.api';
 import { TABLE_TEMPLATE_API } from './table-page-template.api';
 
@@ -127,6 +128,7 @@ export const TABLE_API: ApiRow[] = [
     description:
       'Filter control of a `custom` column. Context: `$implicit` = current filter value, `filter(value)`, `close()`, `column`.',
   },
+  ...TABLE_PANEL_API,
   ...TABLE_SELECTION_API,
   ...TABLE_TEMPLATE_API,
   {

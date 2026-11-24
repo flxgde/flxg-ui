@@ -49,3 +49,4 @@ export const TABLE_SORTABLE_CELL =
   'focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-(--fx-ring-color)';
 
 export const TABLE_CAPTION = 'pb-3';
+export const TABLE_TOOLBAR = 'flex items-center gap-3';

@@ -151,6 +151,11 @@ complex cases (M4).
 - Menus reuse `cdk/menu` (keyboard, typeahead, ARIA) instead of reimplementing it.
 - Placements (`FxPlacement`) map to CDK positions with the opposite side as fallback (`fxConnectedPositions`).
 - Enter animations use Tailwind's `starting:` variant (`@starting-style`), no animation package.
+- The table filter panel (`filterDisplay="panel"`) is deliberately **not** an overlay: no CDK overlay, no viewport
+  positioning. `fx-table` wraps the scroll container and the panel in a `relative` box, the panel is
+  `absolute inset-y-0 start-0` inside it (so the horizontal scroll container cannot clip it and the paginator stays
+  free); the toggle and caption stay above the box and visible. Not modal: no backdrop, no focus trap, outside click
+  keeps it open. Controls are shared with the header popover through `fx-table-filter-field`.
 
 ## Bundle size
 

@@ -28,6 +28,8 @@ import { FxSkeleton } from '@flxg/ui/skeleton';
 import { FxTableColumn } from './column';
 import { FxTableCell, FxTableCellContext } from './table-cell';
 import { FxTableColumnFilter } from './table-column-filter';
+import { FxTableFilterPanel } from './table-filter-panel';
+import { FxTableFilterToggle } from './table-filter-toggle';
 import { FxTableFilterContext } from './table-filter-template';
 import { resolveField } from './table-field';
 import { FxTableExpandToggle } from './table-expand-toggle';
@@ -48,6 +50,7 @@ import {
   TABLE_HOST,
   TABLE_ROOT,
   TABLE_CAPTION,
+  TABLE_TOOLBAR,
   TABLE_TEMPLATE_ROOT,
   TABLE_SCROLL,
   TABLE_SORT_BUTTON,
@@ -87,6 +90,8 @@ import {
     FxTableSortIcon,
     FxTablePaginator,
     FxTableColumnFilter,
+    FxTableFilterPanel,
+    FxTableFilterToggle,
     FxCheckbox,
     FxTableExpandToggle,
   ],
@@ -110,6 +115,7 @@ export class FxTable<T = unknown> extends FxTableTemplate<T> {
     caption: TABLE_CAPTION,
     template: TABLE_TEMPLATE_ROOT,
     scroll: TABLE_SCROLL,
+    toolbar: TABLE_TOOLBAR,
   };
 
   /** Shows skeleton rows while there are no rows yet, otherwise dims the rows; sets `aria-busy`. */

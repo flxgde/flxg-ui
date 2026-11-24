@@ -23,6 +23,8 @@ import {
 import { TABLE_API } from './table-page.api';
 import { TABLE_CODE } from './table-page.examples';
 import { TABLE_TEMPLATE_CODE } from './table-page-template.examples';
+import { TABLE_PANEL_CODE } from './table-page-panel.examples';
+import { TableFilterPanelDemo } from './table-filter-panel-demo';
 import { TableTemplateDemo } from './table-template-demo';
 
 interface User {
@@ -46,6 +48,7 @@ interface User {
     FxButton,
     FxInput,
     FxToggle,
+    TableFilterPanelDemo,
     TableTemplateDemo,
   ],
   templateUrl: './table-page.html',
@@ -53,6 +56,7 @@ interface User {
 export default class TablePage {
   protected readonly code = TABLE_CODE;
   protected readonly templateCode = TABLE_TEMPLATE_CODE;
+  protected readonly panelCode = TABLE_PANEL_CODE;
   protected readonly api = TABLE_API;
 
   protected readonly users: User[] = [

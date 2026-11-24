@@ -58,7 +58,8 @@ export abstract class FxTableData<T> {
   private readonly collator = computed(() => new Intl.Collator(this.config.locale));
   /** Columns registered by `fx-table-filter` (template mode); they only carry the filter definition. */
   private readonly filterColumns = signal<readonly FxTableColumn<T>[]>([]);
-  private readonly filterable = computed(() => {
+  /** Columns with a filter: `columns` plus the ones registered by `fx-table-filter`. */
+  protected readonly filterable = computed(() => {
     const own = this.columns();
     return [...own, ...this.filterColumns().filter((c) => !own.some((o) => o.field === c.field))];
   });

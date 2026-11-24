@@ -54,6 +54,12 @@ export interface FxLabels {
   filterColumn: string;
   yes: string;
   no: string;
+  /** Table filter panel: title, "clear all" button, footer button (`{0}` = number of results). */
+  filters: string;
+  clearAll: string;
+  showResults: string;
+  /** Screen reader text of the badge on the filters button, `{0}` = number of active filters. */
+  activeFilters: string;
 }
 
 export interface FxToastConfig {
@@ -104,6 +110,10 @@ export const FX_DEFAULT_CONFIG: FxConfig = {
     filterColumn: 'Filter {0}',
     yes: 'Yes',
     no: 'No',
+    filters: 'Filters',
+    clearAll: 'Clear all',
+    showResults: 'Show {0} results',
+    activeFilters: '{0} active filters',
   },
   toast: { position: 'top-right', life: 4000 },
 };

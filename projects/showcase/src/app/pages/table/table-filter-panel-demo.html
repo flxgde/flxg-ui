@@ -1,0 +1,29 @@
+<fx-table
+  [value]="members"
+  [columns]="columns"
+  [(state)]="state"
+  [(filterPanelOpen)]="open"
+  filterDisplay="panel"
+  [rows]="4"
+  label="Members"
+>
+  <ng-template fxFilter="team" let-selected let-filter="filter">
+    <div class="flex flex-col gap-1">
+      @for (team of teams; track team) {
+        <label class="flex items-center gap-2 text-sm">
+          <input
+            type="checkbox"
+            [checked]="isTeamSelected(team, selected)"
+            (change)="toggleTeam(team, selected, filter)"
+          />
+          {{ team }}
+        </label>
+      }
+    </div>
+  </ng-template>
+  <ng-template fxCell="active" let-row>
+    <fx-tag [severity]="row.active ? 'success' : 'secondary'">{{
+      row.active ? 'Yes' : 'No'
+    }}</fx-tag>
+  </ng-template>
+</fx-table>

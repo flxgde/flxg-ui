@@ -1,193 +1,209 @@
-@if (captionTemplate(); as caption) {
+@if (panelMode()) {
+  <div [class]="styles.caption + ' ' + styles.toolbar">
+    <fx-table-filter-toggle />
+    @if (captionTemplate(); as caption) {
+      <ng-container *ngTemplateOutlet="caption" />
+    }
+  </div>
+} @else if (captionTemplate(); as caption) {
   <div [class]="styles.caption"><ng-container *ngTemplateOutlet="caption" /></div>
 }
-<div [class]="styles.scroll">
-  @if (templateMode()) {
-    <table
-      [class]="styles.root + ' ' + styles.template"
-      [attr.aria-label]="label()"
-      [attr.aria-busy]="loading()"
-    >
-      <ng-container *ngTemplateOutlet="colgroupTemplate() ?? null" />
-      <thead #head>
-        <ng-container
-          *ngTemplateOutlet="headerTemplate() ?? null; context: { $implicit: columns() }"
-        />
-      </thead>
-      <tbody [class.opacity-60]="loading() && !skeleton()">
-        @if (skeleton()) {
-          @for (item of displayRows(); track $index) {
-            <tr>
-              <td [attr.colspan]="spanCount()"><fx-skeleton height="1rem" /></td>
-            </tr>
-          }
-        } @else {
-          @for (item of displayRows(); track item) {
-            @if (isDetail(0, item)) {
-              <tr [id]="detailId(detailRow(item))">
-                <td [attr.colspan]="spanCount()" [class]="styles.detail">
-                  <ng-container
-                    *ngTemplateOutlet="
-                      expansionTemplate() ?? null;
-                      context: { $implicit: detailRow(item) }
-                    "
-                  />
+<div [class]="panelHostClass()">
+  <div [class]="styles.scroll">
+    @if (templateMode()) {
+      <table
+        [class]="styles.root + ' ' + styles.template"
+        [attr.aria-label]="label()"
+        [attr.aria-busy]="loading()"
+      >
+        <ng-container *ngTemplateOutlet="colgroupTemplate() ?? null" />
+        <thead #head>
+          <ng-container
+            *ngTemplateOutlet="headerTemplate() ?? null; context: { $implicit: columns() }"
+          />
+        </thead>
+        <tbody [class.opacity-60]="loading() && !skeleton()">
+          @if (skeleton()) {
+            @for (item of displayRows(); track $index) {
+              <tr>
+                <td [attr.colspan]="spanCount()"><fx-skeleton height="1rem" /></td>
+              </tr>
+            }
+          } @else {
+            @for (item of displayRows(); track item) {
+              @if (isDetail(0, item)) {
+                <tr [id]="detailId(detailRow(item))">
+                  <td [attr.colspan]="spanCount()" [class]="styles.detail">
+                    <ng-container
+                      *ngTemplateOutlet="
+                        expansionTemplate() ?? null;
+                        context: { $implicit: detailRow(item) }
+                      "
+                    />
+                  </td>
+                </tr>
+              } @else {
+                <ng-container
+                  *ngTemplateOutlet="rowTemplate() ?? null; context: rowContext(item)"
+                />
+              }
+            } @empty {
+              <tr>
+                <td [attr.colspan]="spanCount()" [class]="styles.empty">
+                  @if (emptyTemplate(); as template) {
+                    <ng-container *ngTemplateOutlet="template" />
+                  } @else {
+                    {{ emptyMessage() ?? config.labels.noRecords }}
+                  }
                 </td>
               </tr>
-            } @else {
-              <ng-container *ngTemplateOutlet="rowTemplate() ?? null; context: rowContext(item)" />
             }
-          } @empty {
-            <tr>
-              <td [attr.colspan]="spanCount()" [class]="styles.empty">
-                @if (emptyTemplate(); as template) {
-                  <ng-container *ngTemplateOutlet="template" />
-                } @else {
-                  {{ emptyMessage() ?? config.labels.noRecords }}
-                }
-              </td>
-            </tr>
           }
-        }
-      </tbody>
-    </table>
-  } @else {
-    <table
-      cdk-table
-      [class]="styles.root"
-      [dataSource]="displayRows()"
-      [attr.aria-label]="label()"
-      [attr.aria-busy]="loading()"
-    >
-      @for (column of columns(); track column.field) {
-        <ng-container [cdkColumnDef]="column.field">
-          <th
-            cdk-header-cell
-            *cdkHeaderCellDef
-            scope="col"
-            [class]="
-              styles.header +
-              ' ' +
-              styles.align[column.align ?? 'start'] +
-              (column.sortable ? '' : ' ' + styles.padding)
-            "
-            [style.width]="column.width ?? (column.type ? '3rem' : null)"
-            [attr.aria-sort]="ariaSort(column)"
-          >
-            <div [class]="styles.headerInner + ' ' + styles.justify[column.align ?? 'start']">
-              @if (column.type === 'selection') {
-                @if (selectionMode() === 'multiple') {
-                  <fx-checkbox
-                    [aria-label]="config.labels.selectAll"
-                    [value]="allState().checked"
-                    [indeterminate]="allState().indeterminate"
-                    [disabled]="allState().empty"
-                    (valueChange)="toggleAll()"
-                  />
-                } @else {
-                  <span class="sr-only">{{ column.header ?? config.labels.selectColumn }}</span>
-                }
-              } @else if (column.type === 'expansion') {
-                <span class="sr-only">{{ column.header ?? config.labels.expansionColumn }}</span>
-              } @else if (column.sortable) {
-                <button
-                  type="button"
-                  [class]="styles.sortButton + ' ' + styles.justify[column.align ?? 'start']"
-                  (click)="toggleSort(column.field, $event)"
-                >
-                  {{ column.header ?? column.field }}
-                  <fx-table-sort-icon [order]="orderOf(column)" />
-                  @if (sortIndex(column); as index) {
-                    <span [class]="styles.sortIndex" aria-hidden="true">{{ index }}</span>
+        </tbody>
+      </table>
+    } @else {
+      <table
+        cdk-table
+        [class]="styles.root"
+        [dataSource]="displayRows()"
+        [attr.aria-label]="label()"
+        [attr.aria-busy]="loading()"
+      >
+        @for (column of columns(); track column.field) {
+          <ng-container [cdkColumnDef]="column.field">
+            <th
+              cdk-header-cell
+              *cdkHeaderCellDef
+              scope="col"
+              [class]="
+                styles.header +
+                ' ' +
+                styles.align[column.align ?? 'start'] +
+                (column.sortable ? '' : ' ' + styles.padding)
+              "
+              [style.width]="column.width ?? (column.type ? '3rem' : null)"
+              [attr.aria-sort]="ariaSort(column)"
+            >
+              <div [class]="styles.headerInner + ' ' + styles.justify[column.align ?? 'start']">
+                @if (column.type === 'selection') {
+                  @if (selectionMode() === 'multiple') {
+                    <fx-checkbox
+                      [aria-label]="config.labels.selectAll"
+                      [value]="allState().checked"
+                      [indeterminate]="allState().indeterminate"
+                      [disabled]="allState().empty"
+                      (valueChange)="toggleAll()"
+                    />
+                  } @else {
+                    <span class="sr-only">{{ column.header ?? config.labels.selectColumn }}</span>
                   }
-                </button>
-              } @else {
-                {{ column.header ?? column.field }}
-              }
-              @if (column.filter) {
-                <fx-table-column-filter
-                  [column]="column"
-                  [value]="state()?.filters?.[column.field]"
-                  [template]="filterTemplateOf(column)"
-                  (valueChange)="setFilter(column.field, $event)"
+                } @else if (column.type === 'expansion') {
+                  <span class="sr-only">{{ column.header ?? config.labels.expansionColumn }}</span>
+                } @else if (column.sortable) {
+                  <button
+                    type="button"
+                    [class]="styles.sortButton + ' ' + styles.justify[column.align ?? 'start']"
+                    (click)="toggleSort(column.field, $event)"
+                  >
+                    {{ column.header ?? column.field }}
+                    <fx-table-sort-icon [order]="orderOf(column)" />
+                    @if (sortIndex(column); as index) {
+                      <span [class]="styles.sortIndex" aria-hidden="true">{{ index }}</span>
+                    }
+                  </button>
+                } @else {
+                  {{ column.header ?? column.field }}
+                }
+                @if (column.filter && !panelMode()) {
+                  <fx-table-column-filter
+                    [column]="column"
+                    [value]="state()?.filters?.[column.field]"
+                    [template]="filterTemplateOf(column)"
+                    (valueChange)="setFilter(column.field, $event)"
+                  />
+                }
+              </div>
+            </th>
+            <td
+              cdk-cell
+              *cdkCellDef="let row"
+              [class]="styles.cell + ' ' + styles.align[column.align ?? 'start']"
+              [class.opacity-60]="loading() && !skeleton()"
+            >
+              @if (skeleton()) {
+                <fx-skeleton height="1rem" />
+              } @else if (column.type === 'selection') {
+                <fx-checkbox
+                  [aria-label]="config.labels.selectRow"
+                  [value]="isRowSelected(row)"
+                  (valueChange)="toggleRow(row)"
                 />
+              } @else if (column.type === 'expansion') {
+                @if (rowKey(row) !== undefined) {
+                  <fx-table-expand-toggle
+                    [expanded]="isExpanded(row)"
+                    [controls]="detailId(row)"
+                    [label]="isExpanded(row) ? config.labels.collapseRow : config.labels.expandRow"
+                    (toggled)="toggleExpanded(row)"
+                  />
+                }
+              } @else if (templateOf(column); as template) {
+                <ng-container *ngTemplateOutlet="template; context: context(row, column)" />
+              } @else {
+                {{ cellValue(row, column) }}
               }
-            </div>
-          </th>
+            </td>
+          </ng-container>
+        }
+
+        <ng-container cdkColumnDef="__fx-detail">
           <td
             cdk-cell
-            *cdkCellDef="let row"
-            [class]="styles.cell + ' ' + styles.align[column.align ?? 'start']"
-            [class.opacity-60]="loading() && !skeleton()"
+            *cdkCellDef="let detail"
+            [attr.colspan]="columnNames().length"
+            [class]="styles.detail"
           >
-            @if (skeleton()) {
-              <fx-skeleton height="1rem" />
-            } @else if (column.type === 'selection') {
-              <fx-checkbox
-                [aria-label]="config.labels.selectRow"
-                [value]="isRowSelected(row)"
-                (valueChange)="toggleRow(row)"
+            @if (expansionTemplate(); as template) {
+              <ng-container
+                *ngTemplateOutlet="template; context: { $implicit: detailRow(detail) }"
               />
-            } @else if (column.type === 'expansion') {
-              @if (rowKey(row) !== undefined) {
-                <fx-table-expand-toggle
-                  [expanded]="isExpanded(row)"
-                  [controls]="detailId(row)"
-                  [label]="isExpanded(row) ? config.labels.collapseRow : config.labels.expandRow"
-                  (toggled)="toggleExpanded(row)"
-                />
-              }
-            } @else if (templateOf(column); as template) {
-              <ng-container *ngTemplateOutlet="template; context: context(row, column)" />
-            } @else {
-              {{ cellValue(row, column) }}
             }
           </td>
         </ng-container>
-      }
 
-      <ng-container cdkColumnDef="__fx-detail">
-        <td
-          cdk-cell
-          *cdkCellDef="let detail"
-          [attr.colspan]="columnNames().length"
-          [class]="styles.detail"
-        >
-          @if (expansionTemplate(); as template) {
-            <ng-container *ngTemplateOutlet="template; context: { $implicit: detailRow(detail) }" />
-          }
-        </td>
-      </ng-container>
+        <tr cdk-header-row *cdkHeaderRowDef="columnNames()"></tr>
+        <tr
+          cdk-row
+          *cdkRowDef="let row; columns: columnNames()"
+          [class]="skeleton() ? '' : rowStateClass(row)"
+          [attr.aria-selected]="selectionMode() && !skeleton() ? isRowSelected(row) : null"
+          [attr.tabindex]="rowFocusable() && !skeleton() ? 0 : null"
+          (click)="!skeleton() && onRowClick($event, row)"
+          (keydown)="!skeleton() && onRowKey($event, row)"
+        ></tr>
 
-      <tr cdk-header-row *cdkHeaderRowDef="columnNames()"></tr>
-      <tr
-        cdk-row
-        *cdkRowDef="let row; columns: columnNames()"
-        [class]="skeleton() ? '' : rowStateClass(row)"
-        [attr.aria-selected]="selectionMode() && !skeleton() ? isRowSelected(row) : null"
-        [attr.tabindex]="rowFocusable() && !skeleton() ? 0 : null"
-        (click)="!skeleton() && onRowClick($event, row)"
-        (keydown)="!skeleton() && onRowKey($event, row)"
-      ></tr>
+        <tr
+          cdk-row
+          *cdkRowDef="let detail; columns: ['__fx-detail']; when: isDetail"
+          [id]="detailId(detailRow(detail))"
+        ></tr>
 
-      <tr
-        cdk-row
-        *cdkRowDef="let detail; columns: ['__fx-detail']; when: isDetail"
-        [id]="detailId(detailRow(detail))"
-      ></tr>
-
-      <ng-template cdkNoDataRow>
-        <tr>
-          <td [attr.colspan]="columns().length || 1" [class]="styles.empty">
-            @if (emptyTemplate(); as template) {
-              <ng-container *ngTemplateOutlet="template" />
-            } @else {
-              {{ emptyMessage() ?? config.labels.noRecords }}
-            }
-          </td>
-        </tr>
-      </ng-template>
-    </table>
+        <ng-template cdkNoDataRow>
+          <tr>
+            <td [attr.colspan]="columns().length || 1" [class]="styles.empty">
+              @if (emptyTemplate(); as template) {
+                <ng-container *ngTemplateOutlet="template" />
+              } @else {
+                {{ emptyMessage() ?? config.labels.noRecords }}
+              }
+            </td>
+          </tr>
+        </ng-template>
+      </table>
+    }
+  </div>
+  @if (filterPanelOpen()) {
+    <fx-table-filter-panel />
   }
 </div>
 @if (pageSize(); as size) {

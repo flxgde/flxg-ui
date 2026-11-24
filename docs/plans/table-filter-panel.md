@@ -1,6 +1,6 @@
 # Table filter panel (overlay on the left edge of the table): plan
 
-Status: planned (2026-11-24), the owner answered the open questions (see "Decisions from the owner" at the end).
+Status: steps 1 and 2 implemented (2026-11-24), step 3 reduced to a minimal showcase demo and docs, 3b open; the owner answered the open questions (see "Decisions from the owner" at the end).
 Written for an implementing agent. Read `CLAUDE.md`, `docs/CONVENTIONS.md`, `docs/TESTING.md`,
 `docs/ARCHITECTURE.md` and `docs/plans/M5.md` first (how the table, its filters and the FX_TABLE injection work).
 
@@ -86,3 +86,8 @@ hand-written `custom` + `in` checkbox templates in the showcase. Not part of ste
 ## Later (not planned now)
 
 - Active filter chips above the table (removable chips of the applied filters), see ROADMAP TODO.
+
+## Deviations while implementing
+
+- In `'panel'` mode the toggle and the caption stay in a toolbar row **above** the positioned box, so they are not
+  covered by the panel (the toggle must stay reachable). The panel covers header and rows, the paginator stays free.

@@ -25,6 +25,21 @@ export interface FxTableApi {
   /** Registers the definition of a filter button; returns the function that unregisters it. */
   registerFilterColumn(column: FxTableColumn): () => void;
   filterTemplate(field: string): TemplateRef<FxTableFilterContext> | undefined;
+  /** `filterDisplay="panel"`: the per-column funnels are hidden. */
+  filterPanel(): boolean;
+  filterPanelOpen(): boolean;
+  filterPanelId(): string;
+  toggleFilters(): void;
+  closeFilters(): void;
+  /** Filterable columns (config columns and registered `fx-table-filter` blocks). */
+  filterColumns(): readonly FxTableColumn[];
+  activeFilterCount(): number;
+  /** Number of rows after filtering (all pages). */
+  resultCount(): number;
+  clearFilters(): void;
+  /** Registers the button that opens the panel (focus returns there); returns the function that unregisters it. */
+  registerFilterToggle(element: HTMLElement): () => void;
+  focusFilterToggle(): void;
   selectionMode(): FxSelectionMode | undefined;
   rowClickable(): boolean;
   rowClass(row: unknown): string;

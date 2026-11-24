@@ -206,6 +206,14 @@
     <sc-table-template-demo />
   </sc-demo>
 
+  <sc-demo
+    title="Filter panel"
+    description='filterDisplay="panel" replaces the funnels with one Filters button and one panel over the left edge of the table, like the filter column of a web shop. Filters apply live, the badge counts the active ones and the button at the bottom shows the number of results. The panel is not modal: the table and its paginator stay usable, only Escape, the close button and the bottom button close it.'
+    [code]="panelCode.panel"
+  >
+    <sc-table-filter-panel-demo />
+  </sc-demo>
+
   <sc-demo title="Custom cells" [code]="code.cell">
     <fx-table class="w-full" [value]="users" [columns]="columns">
       <ng-template fxCell="role" let-user>

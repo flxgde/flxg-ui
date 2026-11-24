@@ -26,3 +26,6 @@ export * from './table-selectable-row';
 export * from './table-checkbox';
 export * from './table-header-checkbox';
 export * from './table-row-toggler';
+export * from './table-filter-display';
+export * from './table-filter-panel';
+export * from './table-filter-toggle';

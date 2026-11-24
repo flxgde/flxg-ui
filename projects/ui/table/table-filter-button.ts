@@ -11,6 +11,8 @@ import { FxFilterMatchMode, FxFilterType } from './table-filter';
  * ```html
  * <th>Name <fx-table-filter field="name" /></th>
  * ```
+ *
+ * With `filterDisplay="panel"` on the table it renders nothing and only registers its column for the filter panel.
  */
 @Component({
   selector: 'fx-table-filter',
@@ -18,12 +20,14 @@ import { FxFilterMatchMode, FxFilterType } from './table-filter';
   imports: [FxTableColumnFilter],
   host: { class: 'inline-flex align-middle' },
   template: `
-    <fx-table-column-filter
-      [column]="column()"
-      [value]="table.filterValue(field())"
-      [template]="table.filterTemplate(field())"
-      (valueChange)="table.setFilter(field(), $event)"
-    />
+    @if (!table.filterPanel()) {
+      <fx-table-column-filter
+        [column]="column()"
+        [value]="table.filterValue(field())"
+        [template]="table.filterTemplate(field())"
+        (valueChange)="table.setFilter(field(), $event)"
+      />
+    }
   `,
 })
 export class FxTableFilter {

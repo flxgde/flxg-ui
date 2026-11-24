@@ -1,6 +1,6 @@
 import { Directive, booleanAttribute, computed, input, model } from '@angular/core';
 import { fxEquals, isSelected, toggleValue } from '@flxg/ui';
-import { FxTableData } from './table-data';
+import { FxTableFilterDisplay } from './table-filter-display';
 import { fromInteractive, hasTextSelectionIn } from './table-interactive';
 import { TABLE_ROW_SELECTABLE, TABLE_ROW_SELECTED } from './table.styles';
 
@@ -9,7 +9,7 @@ export type FxSelectionMode = 'single' | 'multiple';
 
 /** Row selection of `FxTable`, derived from the `selection` value (no extra state). */
 @Directive()
-export abstract class FxTableSelection<T> extends FxTableData<T> {
+export abstract class FxTableSelection<T> extends FxTableFilterDisplay<T> {
   /** Enables selection; without it clicks do nothing and no `aria-selected` is set. */
   readonly selectionMode = input<FxSelectionMode>();
   /**
