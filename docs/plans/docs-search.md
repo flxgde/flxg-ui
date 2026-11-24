@@ -64,3 +64,21 @@ deep-link to sections or cannot be styled to match the theme (use `gmItem` / `gm
 - A or B after the spike?
 - Is the generated index committed or built every time?
 - Should API members be searchable on their own (many entries) or only page and section titles?
+
+## Spike findings (Step 1, 2026-11-24)
+
+Setup: `@flxgde/gigamenu@0.7.0` as devDependency; `<gm-gigamenu>` in `app.ts`, NAV registered via `registerPage`.
+
+- **Import path:** `@flxgde/gigamenu` (README's `gigamenu` is wrong). Exports `GigamenuComponent`, `GigamenuService`; also `./styles.css`.
+- **Router:** must call `gigamenu.setRouter(inject(Router))` (otherwise throws on navigation). Works.
+- **Shortcuts:** `Ctrl+K` and `/` open it, typing filters, Enter navigates, Esc closes. Verified in Chrome.
+- **Dark mode:** follows the `dark` class on `<html>` (our `.dark`); light and dark verified visually.
+- **Tailwind:** NOT styled without `@source '../../../node_modules/@flxgde/gigamenu';` in showcase `styles.css` (panel rendered unstyled in the top-left). With it, OK (+8 kB CSS raw).
+- **Styling vs our tokens:** hard-coded `neutral-*` / `blue-*` / `purple-*` classes, not `--fx-*` tokens; looks close in dark, neutral-grey instead of our theme in light; the primary color presets do not apply. Item/panel template overrides (`gmItem`, `gmPanel`) could fix it. Default items show a "P"/"C" badge and "page" tag, footer says "gigamenu" and "Tab params" (misleading for us; `gmFooter`/`gmItem` can replace).
+- **Deep links:** `registerPage({ path: '/select#virtual-scroll' })` does NOT work: it calls `router.navigate([path])`, the `#` is not parsed as a fragment, the unknown URL redirected to `getting-started`. Workaround works: `registerItem({ category: 'page', action: () => router.navigateByUrl('/select#virtual-scroll') })` jumped and scrolled to the section.
+- **Anchor scrolling:** already enabled (`withInMemoryScrolling({ anchorScrolling: 'enabled' })`); `ScDemo` sets `id = slugify(title)` with `scroll-mt-6`; `ScToc` already uses fragments. Nothing to add.
+- **Frecency:** persisted in localStorage and re-ranks results (a previously chosen item jumped to the top for an empty query); harmless for docs, cannot be easily disabled (not checked).
+- **Bundle (showcase build, initial):** main 8.5 -> 37.0 kB raw (2.6 -> 10.3 kB transfer); styles 49.3 -> 57.7 kB raw (8.1 -> 9.3 kB); initial total 386.5 -> 423.4 kB raw (98.6 -> 107.5 kB transfer). Library unaffected (`projects/ui` does not import it). Built with Angular 22.1.5 partial compilation, works on our Angular 21.
+- **Not checked:** touch/mobile layout, frecency opt-out, screen reader behavior, keyboard focus trap.
+
+Recommendation: A (use gigamenu). Everything needed works; deep links need the `registerItem` + `navigateByUrl` workaround (fine, we generate the index anyway), and a `gmItem`/`gmPanel` override is optional polish for theme tokens.
