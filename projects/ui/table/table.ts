@@ -95,7 +95,7 @@ export class FxTable<T = unknown> {
 
   protected readonly skeleton = computed(() => this.loading() && this.value().length === 0);
   protected readonly rows = computed<readonly unknown[]>(() =>
-    this.skeleton() ? Array.from({ length: this.loadingRows() }, () => ({})) : this.value(),
+    this.skeleton() ? Array.from({ length: Math.max(1, this.loadingRows()) || 1 }, () => ({})) : this.value(),
   );
   protected readonly columnNames = computed(() => this.columns().map((column) => column.field));
   private readonly templates = computed(

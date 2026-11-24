@@ -47,6 +47,8 @@ export default class TablePage {
 
   protected toggleLoading(): void {
     this.loading.update((value) => !value);
-    this.loaded.set(this.loading() ? [] : this.users);
+    if (!this.loading()) {
+      this.loaded.set(this.users);
+    }
   }
 }
