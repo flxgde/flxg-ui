@@ -4,16 +4,17 @@
     fxButton
     variant="text"
     severity="secondary"
-    size="sm"
+    size="md"
     iconOnly
+    class="text-fx-fg!"
     [attr.aria-label]="labels.close"
-    (click)="table.closeFilters()"
+    (click)="table.closeFilters({ restoreFocus: true })"
   >
-    <svg class="size-4" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+    <svg class="size-5" viewBox="0 0 16 16" fill="none" aria-hidden="true">
       <path
         d="M3.5 3.5l9 9m0-9l-9 9"
         stroke="currentColor"
-        stroke-width="1.5"
+        stroke-width="1.75"
         stroke-linecap="round"
       />
     </svg>
@@ -43,12 +44,8 @@
   >
     {{ labels.clearAll }}
   </button>
-  <button
-    fxButton
-    size="sm"
-    aria-live="polite"
-    (click)="table.closeFilters(); table.focusFilterToggle()"
-  >
-    {{ labels.showResults.replace('{0}', '' + table.resultCount()) }}
+  <button fxButton size="sm" (click)="table.closeFilters({ restoreFocus: true })">
+    {{ resultsText() }}
   </button>
+  <span class="sr-only" role="status" aria-live="polite">{{ status() }}</span>
 </div>

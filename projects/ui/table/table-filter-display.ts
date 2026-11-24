@@ -30,23 +30,37 @@ export abstract class FxTableFilterDisplay<T> extends FxTableData<T> {
     const filters = this.state()?.filters;
     return this.panelColumns().filter((column) => isFilterActive(filters?.[column.field])).length;
   });
+  /** The panel exists only in panel mode (a leftover `filterPanelOpen` is ignored in menu mode). */
+  protected readonly panelVisible = computed(() => this.panelMode() && this.filterPanelOpen());
   protected readonly panelHostClass = computed(() =>
-    this.filterPanelOpen() ? FILTER_PANEL_HOST_OPEN : FILTER_PANEL_HOST,
+    this.panelVisible() ? FILTER_PANEL_HOST_OPEN : FILTER_PANEL_HOST,
   );
   private toggle?: HTMLElement;
+  /** Set by the user-action paths so only they move focus into the panel. */
+  private focusPanelOnOpen = false;
 
-  /** Opens the filter panel. */
+  /** Opens the filter panel and moves focus into it. */
   openFilters(): void {
+    this.focusPanelOnOpen = this.panelMode() && !this.filterPanelOpen();
     this.filterPanelOpen.set(true);
   }
 
-  /** Closes the filter panel. */
-  closeFilters(): void {
+  /** Closes the filter panel; `restoreFocus` moves focus back to the "Filters" button. */
+  closeFilters(options?: { restoreFocus?: boolean }): void {
     this.filterPanelOpen.set(false);
+    if (options?.restoreFocus) this.toggle?.focus();
   }
 
   protected toggleFilters(): void {
-    this.filterPanelOpen.update((open) => !open);
+    if (this.filterPanelOpen()) this.closeFilters();
+    else this.openFilters();
+  }
+
+  /** True once after the panel was opened by a user action; consumed by the panel to focus its first control. */
+  protected takeFilterFocusRequest(): boolean {
+    const requested = this.focusPanelOnOpen;
+    this.focusPanelOnOpen = false;
+    return requested;
   }
 
   /** Removes every column filter (the global filter stays). */
@@ -59,9 +73,5 @@ export abstract class FxTableFilterDisplay<T> extends FxTableData<T> {
     return () => {
       if (this.toggle === element) this.toggle = undefined;
     };
-  }
-
-  protected focusFilterToggle(): void {
-    this.toggle?.focus();
   }
 }

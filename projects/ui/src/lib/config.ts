@@ -57,9 +57,14 @@ export interface FxLabels {
   /** Table filter panel: title, "clear all" button, footer button (`{0}` = number of results). */
   filters: string;
   clearAll: string;
+  /** Footer button of the filter panel, `{0}` = number of results (not 1). */
   showResults: string;
+  /** Footer button for exactly one result. */
+  showResultsOne: string;
   /** Screen reader text of the badge on the filters button, `{0}` = number of active filters. */
   activeFilters: string;
+  /** Same for exactly one active filter. */
+  activeFiltersOne: string;
 }
 
 export interface FxToastConfig {
@@ -113,7 +118,9 @@ export const FX_DEFAULT_CONFIG: FxConfig = {
     filters: 'Filters',
     clearAll: 'Clear all',
     showResults: 'Show {0} results',
+    showResultsOne: 'Show 1 result',
     activeFilters: '{0} active filters',
+    activeFiltersOne: '1 active filter',
   },
   toast: { position: 'top-right', life: 4000 },
 };

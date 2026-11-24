@@ -1,12 +1,13 @@
 import { FX_OVERLAY_PANEL } from '@flxg/ui';
 
 /** Positioning context of the panel: the scroll container and the panel are siblings in it. */
-export const FILTER_PANEL_HOST = 'relative';
+export const FILTER_PANEL_HOST = 'relative @container';
 /** While open, short tables still leave room for several filters. */
-export const FILTER_PANEL_HOST_OPEN = 'relative min-h-[var(--fx-filter-panel-min-height,22rem)]';
+export const FILTER_PANEL_HOST_OPEN =
+  'relative @container min-h-[var(--fx-filter-panel-min-height,22rem)]';
 
 export const FILTER_PANEL =
-  `${FX_OVERLAY_PANEL} absolute inset-y-0 start-0 z-10 flex w-[min(var(--fx-filter-panel-width,20rem),100%)] flex-col overflow-hidden ` +
+  `${FX_OVERLAY_PANEL} absolute inset-y-0 start-0 z-10 flex w-[min(var(--fx-filter-panel-width,20rem),100%)] flex-col @max-md:w-full overflow-hidden ` +
   'transition-[opacity,translate] duration-150 starting:-translate-x-2 starting:opacity-0';
 export const FILTER_PANEL_HEADER =
   'flex items-center justify-between gap-2 border-b border-fx-border px-4 py-2';

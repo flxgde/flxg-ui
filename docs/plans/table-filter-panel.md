@@ -47,7 +47,8 @@ roadmap item, it is not needed here.)
   page (existing rule). No pending/apply mode in this milestone.
 - **State:** nothing new in `FxTableState`; the open flag is UI only.
 - **Labels (config.ts, translatable):** `filters` ("Filters"), `clearAll` ("Clear all"), `showResults`
-  ("Show {0} results"), `activeFilters` (aria text of the badge, "{0} active filters"), reuse `close`.
+  ("Show {0} results"), `activeFilters` (aria text of the badge, "{0} active filters"), singular `showResultsOne` ("Show 1 result") and
+  `activeFiltersOne` ("1 active filter"), reuse `close`.
 - **Files:** one class per file, max 150 lines (lint), signals only, OnPush, Tailwind classes in `*.styles.ts`.
   English texts only. No new runtime dependencies. `table.ts` must not grow: put the panel state into a small base
   class in the existing `FxTableData` / `FxTableTemplate` chain or into the panel component itself.
@@ -91,3 +92,11 @@ hand-written `custom` + `in` checkbox templates in the showcase. Not part of ste
 
 - In `'panel'` mode the toggle and the caption stay in a toolbar row **above** the positioned box, so they are not
   covered by the panel (the toggle must stay reachable). The panel covers header and rows, the paginator stays free.
+- Narrow tables: the table wrapper is a CSS container (`@container`); below 28rem (`@max-md:w-full`) the panel is full
+  width, above it `min(var(--fx-filter-panel-width, 20rem), 100%)`.
+- Review fixes: focus moves into the panel only when a user action opened it (toggle, `openFilters()`), not for an
+  initial / programmatic `filterPanelOpen`; Escape is ignored when `defaultPrevented` or while a control inside the
+  panel has an open overlay (`aria-expanded="true"`: select, popover); one close path
+  `closeFilters({ restoreFocus: true })` (header ×, footer button, Escape); the panel exists only in panel mode;
+  result count announced in a separate `role="status"` region after 500 ms without change; the toggle's count is part
+  of its `aria-label` ("Filters, 2 active filters").

@@ -30,7 +30,9 @@ export interface FxTableApi {
   filterPanelOpen(): boolean;
   filterPanelId(): string;
   toggleFilters(): void;
-  closeFilters(): void;
+  closeFilters(options?: { restoreFocus?: boolean }): void;
+  /** True once after a user action opened the panel (programmatic `filterPanelOpen` must not steal focus). */
+  takeFilterFocusRequest(): boolean;
   /** Filterable columns (config columns and registered `fx-table-filter` blocks). */
   filterColumns(): readonly FxTableColumn[];
   activeFilterCount(): number;
@@ -39,7 +41,6 @@ export interface FxTableApi {
   clearFilters(): void;
   /** Registers the button that opens the panel (focus returns there); returns the function that unregisters it. */
   registerFilterToggle(element: HTMLElement): () => void;
-  focusFilterToggle(): void;
   selectionMode(): FxSelectionMode | undefined;
   rowClickable(): boolean;
   rowClass(row: unknown): string;

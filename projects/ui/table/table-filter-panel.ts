@@ -3,12 +3,18 @@ import {
   Component,
   ElementRef,
   afterNextRender,
+  computed,
+  effect,
+  inject,
+  signal,
+  untracked,
   viewChild,
 } from '@angular/core';
 import { injectFxConfig } from '@flxg/ui';
 import { FxButton } from '@flxg/ui/button';
 import { injectTable } from './table-api';
 import { FxTableFilterField } from './table-filter-field';
+import { countLabel } from './table-filter-label';
 import {
   FILTER_PANEL,
   FILTER_PANEL_BODY,
@@ -18,10 +24,15 @@ import {
   FILTER_PANEL_TITLE,
 } from './table-filter-panel.styles';
 
+/** Screen readers hear the result count only after it stopped changing for this long (typing in a filter). */
+const ANNOUNCE_DELAY_MS = 500;
+
 /**
  * All filters of the table in one panel over the left edge of the table (not a viewport overlay, not modal):
  * a section per filterable column, "Clear all" and a footer button with the live number of results.
- * `fx-table` renders it while `filterPanelOpen` is true; Escape closes it and focus returns to the toggle button.
+ * `fx-table` renders it while `filterPanelOpen` is true (panel mode); Escape closes it and focus returns to the
+ * toggle button, unless an overlay inside the panel (select, popover) is open: that one consumes Escape first.
+ * Focus moves into the panel only when a user action opened it.
  *
  * CSS variables: `--fx-filter-panel-width` (default `20rem`), `--fx-filter-panel-min-height` (default `22rem`).
  */
@@ -50,18 +61,37 @@ export class FxTableFilterPanel {
     footer: FILTER_PANEL_FOOTER,
   };
   private readonly body = viewChild.required<ElementRef<HTMLElement>>('body');
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+
+  protected readonly resultsText = computed(() =>
+    countLabel(this.table.resultCount(), this.labels.showResultsOne, this.labels.showResults),
+  );
+  /** The text of the polite status region: follows `resultsText` after a pause. */
+  protected readonly status = signal(this.resultsText());
 
   constructor() {
-    afterNextRender(() =>
+    afterNextRender(() => {
+      if (!this.table.takeFilterFocusRequest()) return;
       this.body()
         .nativeElement.querySelector<HTMLElement>('input, button, select, textarea, [tabindex="0"]')
-        ?.focus(),
-    );
+        ?.focus();
+    });
+    effect((onCleanup) => {
+      const text = this.resultsText();
+      if (text === untracked(this.status)) return;
+      const timer = setTimeout(() => this.status.set(text), ANNOUNCE_DELAY_MS);
+      onCleanup(() => clearTimeout(timer));
+    });
   }
 
   protected escape(event: Event): void {
+    if (event.defaultPrevented || this.overlayOpen()) return;
     event.stopPropagation();
-    this.table.closeFilters();
-    this.table.focusFilterToggle();
+    this.table.closeFilters({ restoreFocus: true });
+  }
+
+  /** A control of the panel with an open overlay (select list, popover, ...): the overlay consumes Escape first. */
+  private overlayOpen(): boolean {
+    return !!this.host.nativeElement.querySelector('[aria-expanded="true"]');
   }
 }

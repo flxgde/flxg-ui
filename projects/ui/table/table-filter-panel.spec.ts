@@ -1,5 +1,6 @@
 import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
+import { By } from '@angular/platform-browser';
 import { FxTable } from './table';
 import { FxTableColumn } from './column';
 import { FxTableFilterTemplate } from './table-filter-template';
@@ -44,9 +45,10 @@ class Host {
   readonly display = signal<'menu' | 'panel'>('panel');
 }
 
-async function mount(display: 'menu' | 'panel' = 'panel') {
+async function mount(display: 'menu' | 'panel' = 'panel', open = false) {
   const fixture = TestBed.createComponent(Host);
   fixture.componentInstance.display.set(display);
+  fixture.componentInstance.open.set(open);
   const root: HTMLElement = fixture.nativeElement;
   const stable = async () => {
     await fixture.whenStable();
@@ -66,7 +68,18 @@ async function mount(display: 'menu' | 'panel' = 'panel') {
     el.dispatchEvent(new MouseEvent('click', { bubbles: true }));
     await stable();
   };
-  return { host: fixture.componentInstance, root, q, names, toggle, panel, button, click, stable };
+  return {
+    host: fixture.componentInstance,
+    fixture,
+    root,
+    q,
+    names,
+    toggle,
+    panel,
+    button,
+    click,
+    stable,
+  };
 }
 
 describe('FxTable filter panel', () => {
@@ -76,10 +89,10 @@ describe('FxTable filter panel', () => {
     await t.click(t.toggle());
     expect(t.host.open()).toBe(true);
     expect(t.panel()!.getAttribute('role')).toBe('region');
-    const sections = Array.from(t.panel()!.querySelectorAll('span.font-medium')).map((s) =>
-      s.textContent!.trim(),
-    );
-    expect(sections).toEqual(['Name', 'Team', 'Active']);
+    const text = t.panel()!.textContent!;
+    for (const label of ['Name', 'Team', 'Active']) expect(text).toContain(label);
+    expect(text.indexOf('Name')).toBeLessThan(text.indexOf('Team'));
+    expect(text.indexOf('Team')).toBeLessThan(text.indexOf('Active'));
     expect(t.button('Show').textContent).toContain('Show 4 results');
     expect(t.button('Clear all').disabled).toBe(true);
 
@@ -90,7 +103,7 @@ describe('FxTable filter panel', () => {
     expect(t.names()).toEqual(['Alan', 'Anna']);
     expect(t.button('Show').textContent).toContain('Show 2 results');
     expect(t.toggle().textContent).toContain('1');
-    expect(t.toggle().textContent).toContain('1 active filters');
+    expect(t.toggle().getAttribute('aria-label')).toBe('Filters, 1 active filter');
 
     await t.click(t.panel()!.querySelector('#pick')!);
     expect(t.host.state()?.filters).toEqual({ name: 'an', team: 'x' });
@@ -123,5 +136,46 @@ describe('FxTable filter panel', () => {
     expect(t.panel()).toBeNull();
     expect(t.toggle().getAttribute('aria-expanded')).toBe('false');
     expect(document.activeElement).toBe(t.toggle());
+  });
+
+  it('does not steal focus when filterPanelOpen is initially true, but focuses on a user open', async () => {
+    const t = await mount('panel', true);
+    expect(t.panel()).not.toBeNull();
+    expect(t.panel()!.contains(document.activeElement)).toBe(false);
+    await t.click(t.toggle());
+    expect(t.panel()).toBeNull();
+    await t.click(t.toggle());
+    expect(t.panel()!.contains(document.activeElement)).toBe(true);
+  });
+
+  it('close button and footer button return focus to the toggle', async () => {
+    const t = await mount();
+    await t.click(t.toggle());
+    await t.click(t.panel()!.querySelector('button[aria-label="Close"]')!);
+    expect(t.panel()).toBeNull();
+    expect(document.activeElement).toBe(t.toggle());
+
+    await t.click(t.toggle());
+    await t.click(t.button('Show'));
+    expect(t.panel()).toBeNull();
+    expect(document.activeElement).toBe(t.toggle());
+  });
+
+  it('openFilters() and closeFilters() drive the panel', async () => {
+    const t = await mount();
+    const table = t.fixture.debugElement.query(By.directive(FxTable))
+      .componentInstance as FxTable<Row>;
+    table.openFilters();
+    await t.stable();
+    expect(t.panel()).not.toBeNull();
+    expect(t.host.open()).toBe(true);
+    table.closeFilters();
+    await t.stable();
+    expect(t.panel()).toBeNull();
+  });
+
+  it('renders no panel in menu mode even when filterPanelOpen is true', async () => {
+    const t = await mount('menu', true);
+    expect(t.panel()).toBeNull();
   });
 });

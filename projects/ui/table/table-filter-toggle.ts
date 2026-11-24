@@ -1,5 +1,6 @@
 import {
   ChangeDetectionStrategy,
+  computed,
   Component,
   DestroyRef,
   ElementRef,
@@ -10,6 +11,7 @@ import {
 import { injectFxConfig } from '@flxg/ui';
 import { FxButton } from '@flxg/ui/button';
 import { injectTable } from './table-api';
+import { countLabel } from './table-filter-label';
 import { FILTER_TOGGLE_BADGE } from './table-filter-panel.styles';
 
 /**
@@ -32,6 +34,7 @@ import { FILTER_TOGGLE_BADGE } from './table-filter-panel.styles';
       variant="outlined"
       severity="secondary"
       size="sm"
+      [attr.aria-label]="accessibleName()"
       [attr.aria-expanded]="table.filterPanelOpen()"
       [attr.aria-controls]="table.filterPanelOpen() ? table.filterPanelId() : null"
       (click)="table.toggleFilters()"
@@ -47,7 +50,6 @@ import { FILTER_TOGGLE_BADGE } from './table-filter-panel.styles';
       {{ labels.filters }}
       @if (table.activeFilterCount(); as count) {
         <span [class]="badge" aria-hidden="true">{{ count }}</span>
-        <span class="sr-only">{{ labels.activeFilters.replace('{0}', '' + count) }}</span>
       }
     </button>
   `,
@@ -56,6 +58,13 @@ export class FxTableFilterToggle {
   protected readonly table = injectTable();
   protected readonly labels = injectFxConfig().labels;
   protected readonly badge = FILTER_TOGGLE_BADGE;
+  /** "Filters, 2 active filters": the count is part of the button's own name, the visual badge is hidden. */
+  protected readonly accessibleName = computed(() => {
+    const count = this.table.activeFilterCount();
+    if (!count) return null;
+    const active = countLabel(count, this.labels.activeFiltersOne, this.labels.activeFilters);
+    return `${this.labels.filters}, ${active}`;
+  });
   private readonly button = viewChild.required('button', { read: ElementRef });
 
   constructor() {
@@ -66,8 +75,8 @@ export class FxTableFilterToggle {
   }
 
   protected close(event: Event): void {
-    if (!this.table.filterPanelOpen()) return;
+    if (event.defaultPrevented || !this.table.filterPanelOpen()) return;
     event.stopPropagation();
-    this.table.closeFilters();
+    this.table.closeFilters({ restoreFocus: true });
   }
 }
