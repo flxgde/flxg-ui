@@ -1,8 +1,8 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import { GigamenuComponent, GigamenuService } from '@flxgde/gigamenu';
+import { GigamenuComponent } from '@flxgde/gigamenu';
 import { RouterOutlet } from '@angular/router';
 import { Sidebar } from './layout/sidebar';
-import { NAV } from './navigation';
+import { SearchRegistry } from './search/search-registry';
 
 @Component({
   selector: 'sc-root',
@@ -21,14 +21,6 @@ import { NAV } from './navigation';
 })
 export class App {
   constructor() {
-    const gigamenu = inject(GigamenuService);
-    for (const item of NAV) {
-      gigamenu.registerPage({
-        id: `page:${item.path}`,
-        label: item.label,
-        path: `/${item.path}`,
-        description: item.group,
-      });
-    }
+    void inject(SearchRegistry).load();
   }
 }

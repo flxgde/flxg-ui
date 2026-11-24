@@ -1,6 +1,6 @@
 # Docs search: plan
 
-Status: planned (2026-11-24), waiting for owner decision (use `@flxgde/gigamenu` or build our own).
+Status: decided A (gigamenu 0.8.0), generated git-ignored index, API members searchable. Steps 1-3 done (2026-11-24), Step 4 next.
 Written for an implementing agent. Read `CLAUDE.md`, `docs/CONVENTIONS.md`, `docs/TESTING.md` first.
 
 Goal: a global search in the showcase (`Ctrl/Cmd+K`, `/`, and a button in the sidebar) that finds components,
@@ -82,3 +82,16 @@ Setup: `@flxgde/gigamenu@0.7.0` as devDependency; `<gm-gigamenu>` in `app.ts`, N
 - **Not checked:** touch/mobile layout, frecency opt-out, screen reader behavior, keyboard focus trap.
 
 Recommendation: A (use gigamenu). Everything needed works; deep links need the `registerItem` + `navigateByUrl` workaround (fine, we generate the index anyway), and a `gmItem`/`gmPanel` override is optional polish for theme tokens.
+
+## Decisions and results (Steps 2 and 3, 2026-11-24)
+
+- Owner: option A; index generated on every `npm start` / `npm run build` (git-ignored); API members are searchable.
+- Gigamenu 0.8.0 handles fragments in `registerPage`, `setRouter` removed. `registerPage` with `/select#api` works.
+- `scripts/build-search-index.mjs` (+ `scripts/search-index-parse.mjs`) writes `projects/showcase/public/search-index.json`
+  (423 entries: 30 pages, 140 sections, 253 API members). Wired as `prestart` / `prebuild`; `npm test` does not need it.
+  The app fetches it at startup (`search/search-registry.ts`); a missing index silently means no search entries.
+- PrimeNG keywords come from the first `fx` token of each docs/MIGRATION.md row, matched to the page with the longest key
+  (path or label word) that prefixes that token. Rows without a page (floatlabel, iconfield, ...) are not searchable.
+- API members link to the section of their `sc-api` (fragment `api`, or the slug of its title); the label is `Page › name`.
+- Verified in Chrome: Ctrl+K, "virtual", "p-table" (finds Table), "matchMode", Enter on an API entry navigates to `/select#api`.
+- `ng serve` run directly (not via `npm start`) does not regenerate the index; use `npm run search-index`.

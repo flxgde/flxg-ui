@@ -3,7 +3,10 @@
   "version": "0.0.0",
   "scripts": {
     "ng": "ng",
+    "search-index": "node scripts/build-search-index.mjs",
+    "prestart": "npm run search-index",
     "start": "ng serve showcase",
+    "prebuild": "npm run search-index",
     "build": "ng build ui && ng build showcase",
     "build:ui": "ng build ui",
     "watch:ui": "ng build ui --watch --configuration development",
