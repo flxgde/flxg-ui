@@ -142,6 +142,29 @@
     </div>
   </sc-demo>
 
+  <sc-demo
+    title="Row expansion"
+    description="An ng-template[fxRowExpansion] defines the content of an expanded row, rendered in an extra full-width row below it. A column with type expansion adds the toggle button (aria-expanded, aria-controls). Expanded rows live in [(expandedRowKeys)] as { [dataKey value]: true } like PrimeNG, so they follow sorting, filtering and paging and survive re-fetched data. dataKey is required. Clicks inside the expanded content do not select the row above."
+    [code]="code.expansion"
+  >
+    <div class="flex w-full flex-col gap-2">
+      <fx-table
+        [value]="members"
+        [columns]="expansionColumns"
+        [(expandedRowKeys)]="expandedKeys"
+        dataKey="id"
+        label="Members with details"
+      >
+        <ng-template fxRowExpansion let-member>
+          <p class="m-0 text-sm">
+            {{ member.name }} joined the {{ member.team }} team on {{ member.joined }}.
+          </p>
+        </ng-template>
+      </fx-table>
+      <code class="text-xs text-fx-fg-muted">{{ expandedKeys() | json }}</code>
+    </div>
+  </sc-demo>
+
   <sc-demo title="Custom cells" [code]="code.cell">
     <fx-table class="w-full" [value]="users" [columns]="columns">
       <ng-template fxCell="role" let-user>

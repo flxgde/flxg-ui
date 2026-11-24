@@ -32,6 +32,8 @@
                   (valueChange)="toggleAll()"
                 />
               }
+            } @else if (column.type === 'expansion') {
+              <span class="sr-only">{{ column.header ?? config.labels.expandRow }}</span>
             } @else if (column.sortable) {
               <button
                 type="button"
@@ -71,6 +73,15 @@
               [value]="isRowSelected(row)"
               (valueChange)="toggleRow(row)"
             />
+          } @else if (column.type === 'expansion') {
+            @if (rowKey(row) !== undefined) {
+              <fx-table-expand-toggle
+                [expanded]="isExpanded(row)"
+                [controls]="detailId(row)"
+                [label]="isExpanded(row) ? config.labels.collapseRow : config.labels.expandRow"
+                (toggled)="toggleExpanded(row)"
+              />
+            }
           } @else if (templateOf(column); as template) {
             <ng-container *ngTemplateOutlet="template; context: context(row, column)" />
           } @else {
@@ -79,6 +90,19 @@
         </td>
       </ng-container>
     }
+
+    <ng-container cdkColumnDef="__fx-detail">
+      <td
+        cdk-cell
+        *cdkCellDef="let detail"
+        [attr.colspan]="columnNames().length"
+        [class]="styles.detail"
+      >
+        @if (expansionTemplate(); as template) {
+          <ng-container *ngTemplateOutlet="template; context: { $implicit: detailRow(detail) }" />
+        }
+      </td>
+    </ng-container>
 
     <tr cdk-header-row *cdkHeaderRowDef="columnNames()"></tr>
     <tr
@@ -89,6 +113,12 @@
       [attr.tabindex]="rowClickable() && !skeleton() ? 0 : null"
       (click)="!skeleton() && onRowClick($event, row)"
       (keydown)="!skeleton() && onRowKey($event, row)"
+    ></tr>
+
+    <tr
+      cdk-row
+      *cdkRowDef="let detail; columns: ['__fx-detail']; when: isDetail"
+      [id]="detailId(detailRow(detail))"
     ></tr>
 
     <ng-template cdkNoDataRow>

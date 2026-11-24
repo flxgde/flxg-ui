@@ -10,3 +10,5 @@ export * from './table-paginator';
 export * from './table-sort';
 export * from './table-state';
 export * from './table-selection';
+export * from './table-expansion';
+export * from './table-row-expansion';

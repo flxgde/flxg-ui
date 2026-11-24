@@ -5,12 +5,14 @@ import { FxInput } from '@flxg/ui/input';
 import { FxTag } from '@flxg/ui/tag';
 import {
   FxTable,
+  FxRowExpansion,
   FxTableCell,
   FxTableColumn,
   FxTableFilterTemplate,
   FxTableState,
 } from '@flxg/ui/table';
 import { SC_DOC } from '../../shared';
+import { EXPANSION_COLUMNS, MEMBER_COLUMNS, Member, SELECTION_COLUMNS } from './table-page.columns';
 import { TABLE_API } from './table-page.api';
 import { TABLE_CODE } from './table-page.examples';
 
@@ -22,14 +24,6 @@ interface User {
   age?: number | null;
 }
 
-interface Member {
-  id: number;
-  name: string;
-  team: string;
-  active: boolean;
-  joined: string;
-}
-
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
@@ -37,6 +31,7 @@ interface Member {
     SC_DOC,
     FxTable,
     FxTableCell,
+    FxRowExpansion,
     FxTableFilterTemplate,
     FxTag,
     FxButton,
@@ -103,18 +98,14 @@ export default class TablePage {
     { id: 5, name: 'Margaret Hamilton', team: 'Compilers', active: false, joined: '2025-01-08' },
     { id: 6, name: 'Dennis Ritchie', team: 'Kernel', active: true, joined: '2023-03-03' },
   ];
-  protected readonly selectionColumns: FxTableColumn<Member>[] = [
-    { field: 'pick', type: 'selection' },
-    { field: 'name', header: 'Name', sortable: true, filter: 'text' },
-    { field: 'team', header: 'Team', sortable: true },
-  ];
-  protected readonly memberColumns: FxTableColumn<Member>[] = [
-    { field: 'name', header: 'Name' },
-    { field: 'team', header: 'Team' },
-  ];
+  protected readonly selectionColumns = SELECTION_COLUMNS;
+  protected readonly memberColumns = MEMBER_COLUMNS;
   protected readonly multiSelection = signal<Member[]>([]);
   protected readonly singleSelection = signal<Member | null>(null);
   protected readonly selectionState = signal<FxTableState | undefined>(undefined);
+
+  protected readonly expansionColumns = EXPANSION_COLUMNS;
+  protected readonly expandedKeys = signal<Record<string, boolean>>({ '2': true });
 
   protected readonly teams = ['Core', 'Compilers', 'Kernel'];
   protected readonly filterColumns: FxTableColumn<Member>[] = [

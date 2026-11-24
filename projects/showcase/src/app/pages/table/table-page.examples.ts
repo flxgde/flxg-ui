@@ -106,6 +106,21 @@ protected readonly selected = signal<Member | null>(null);
 // Select-all covers the whole filtered result on all pages; unchecking it removes just those rows.
 // Add selectOnRowClick="false" for checkbox-only selection.`,
   },
+  expansion: {
+    html: `<fx-table [value]="members" [columns]="columns" [(expandedRowKeys)]="expanded" dataKey="id">
+  <ng-template fxRowExpansion let-member>
+    {{ member.name }} joined the {{ member.team }} team.
+  </ng-template>
+</fx-table>`,
+    ts: `// The column renders the toggle button; \`field\` is only its unique key.
+protected readonly columns: FxTableColumn<Member>[] = [
+  { field: 'toggle', type: 'expansion' },
+  { field: 'name', header: 'Name', sortable: true },
+];
+// Keyed by the dataKey value, e.g. { '2': true } expands the member with id 2. Expand rows from code by
+// setting the signal; the keys survive sorting, filtering, paging and re-fetched data.
+protected readonly expanded = signal<Record<string, boolean>>({});`,
+  },
   cell: {
     html: `<fx-table [value]="users" [columns]="columns">
   <ng-template fxCell="role" let-user>

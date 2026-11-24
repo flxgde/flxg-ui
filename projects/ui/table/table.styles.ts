@@ -33,3 +33,4 @@ export const TABLE_ROW_SELECTABLE =
   'cursor-pointer hover:bg-fx-bg-muted focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-(--fx-ring-color)';
 export const TABLE_ROW_SELECTED =
   'bg-fx-primary-subtle focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-(--fx-ring-color)';
+export const TABLE_DETAIL = `${TABLE_CELL_PADDING} border-b border-fx-border bg-fx-bg-muted/40`;

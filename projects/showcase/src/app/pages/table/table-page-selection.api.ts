@@ -32,4 +32,23 @@ export const TABLE_SELECTION_API: ApiRow[] = [
     description:
       'A checkbox column (`field` is just its unique key, default width 3rem). In `multiple` mode the header checkbox selects every row of the filtered result on all pages; it is indeterminate when only some are selected.',
   },
+  {
+    name: 'expandedRowKeys',
+    type: 'Record<string, boolean>',
+    default: '{}',
+    description:
+      'Two-way: expanded rows as `{ [dataKey value]: true }` (PrimeNG `expandedRowKeys`). Needs `dataKey`; rows without a key value cannot expand. Follows sorting, filtering and paging.',
+  },
+  {
+    name: "column.type: 'expansion'",
+    type: 'FxTableColumn',
+    description:
+      'A column with the expand / collapse button (`aria-expanded`, `aria-controls` while expanded; `field` is just its unique key, default width 3rem).',
+  },
+  {
+    name: 'ng-template[fxRowExpansion]',
+    type: 'FxRowExpansion',
+    description:
+      'Content of an expanded row, rendered in an extra full-width row below it. Context: `$implicit` = row.',
+  },
 ];
