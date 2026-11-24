@@ -1,7 +1,7 @@
-import { ChangeDetectionStrategy, Component, inject, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { injectFxConfig } from '@flxg/ui';
 import { FxCheckbox } from '@flxg/ui/checkbox';
-import { FX_TABLE } from './table-api';
+import { injectTable } from './table-api';
 
 /** Selection checkbox of a row in a custom row (PrimeNG: `<p-tableCheckbox [value]="row">`). */
 @Component({
@@ -18,7 +18,7 @@ import { FX_TABLE } from './table-api';
   `,
 })
 export class FxTableCheckbox {
-  protected readonly table = inject(FX_TABLE);
+  protected readonly table = injectTable();
   protected readonly labels = injectFxConfig().labels;
 
   /** The row this checkbox selects. */

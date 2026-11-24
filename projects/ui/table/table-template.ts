@@ -1,4 +1,13 @@
-import { Directive, computed, contentChild, contentChildren } from '@angular/core';
+import {
+  Directive,
+  ElementRef,
+  afterRenderEffect,
+  computed,
+  contentChild,
+  contentChildren,
+  signal,
+  viewChild,
+} from '@angular/core';
 import { FxTableApi } from './table-api';
 import { FxTableCaption } from './table-caption';
 import { FxTableColgroup } from './table-colgroup';
@@ -29,10 +38,24 @@ export abstract class FxTableTemplate<T> extends FxTableExpansion<T> {
     () => new Map<unknown, number>(this.pageRows().map((row, index) => [row, index])),
   );
 
+  private readonly head = viewChild<ElementRef<HTMLElement>>('head');
+  private readonly headerColumns = signal(0);
+  /** Width in columns of full-width rows (skeleton, detail, empty): `columns`, else measured from the header. */
+  protected readonly spanCount = computed(() => this.columns().length || this.headerColumns() || 1);
+
+  constructor() {
+    super();
+    afterRenderEffect(() => {
+      this.headerTemplate();
+      this.columns();
+      const cells = this.head()?.nativeElement.querySelector('tr')?.cells;
+      this.headerColumns.set(cells ? Array.from(cells).reduce((n, c) => n + c.colSpan, 0) : 0);
+    });
+  }
+
   /**
    * What `fxSortable`, `fx-table-checkbox`, `fxSelectableRow` and the other building blocks use (provided as
-   * `FX_TABLE`).
-   * @internal
+   * `FX_TABLE`). Public only so the provider can reach it; not part of the stable API and may change.
    */
   readonly api: FxTableApi = {
     sortOrder: (field) => this.sortMeta().find((meta) => meta.field === field)?.order,

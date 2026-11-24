@@ -49,7 +49,6 @@ import {
   TABLE_ROOT,
   TABLE_CAPTION,
   TABLE_TEMPLATE_ROOT,
-  TABLE_TEMPLATE_COLSPAN,
   TABLE_SCROLL,
   TABLE_SORT_BUTTON,
   TABLE_SORT_INDEX,
@@ -110,7 +109,6 @@ export class FxTable<T = unknown> extends FxTableTemplate<T> {
     sortIndex: TABLE_SORT_INDEX,
     caption: TABLE_CAPTION,
     template: TABLE_TEMPLATE_ROOT,
-    colspan: TABLE_TEMPLATE_COLSPAN,
     scroll: TABLE_SCROLL,
   };
 

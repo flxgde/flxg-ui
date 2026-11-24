@@ -47,7 +47,7 @@ export function defaultGlobalFields(columns: readonly FxTableColumn[]): string[]
   return fields.length ? fields : undefined;
 }
 
-/** Objects never match the global filter (they would be searched as `[object Object]`). */
+/** Without columns and `globalFilterFields`, objects are skipped (they would be searched as `[object Object]`). */
 const searchable = (value: unknown) =>
   value !== null && typeof value !== 'object' && typeof value !== 'function';
 
@@ -57,9 +57,11 @@ function matchesGlobal(
   needle: string,
   locale?: string,
 ): boolean {
+  if (fields) {
+    return fields.some((field) => contains(resolveField(row, field), needle, locale));
+  }
   const own = typeof row === 'object' && row !== null ? Object.values(row) : [row];
-  const values = fields ? fields.map((field) => resolveField(row, field)) : own;
-  return values.some((value) => searchable(value) && contains(value, needle, locale));
+  return own.some((value) => searchable(value) && contains(value, needle, locale));
 }
 
 /**

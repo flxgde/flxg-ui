@@ -49,5 +49,3 @@ export const TABLE_SORTABLE_CELL =
   'focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-(--fx-ring-color)';
 
 export const TABLE_CAPTION = 'pb-3';
-/** Colspan of full-width rows in template mode, where the number of columns is unknown (browsers cap it at 1000). */
-export const TABLE_TEMPLATE_COLSPAN = 1000;

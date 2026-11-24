@@ -9,7 +9,7 @@
       [attr.aria-busy]="loading()"
     >
       <ng-container *ngTemplateOutlet="colgroupTemplate() ?? null" />
-      <thead>
+      <thead #head>
         <ng-container
           *ngTemplateOutlet="headerTemplate() ?? null; context: { $implicit: columns() }"
         />
@@ -18,14 +18,14 @@
         @if (skeleton()) {
           @for (item of displayRows(); track $index) {
             <tr>
-              <td [attr.colspan]="styles.colspan"><fx-skeleton height="1rem" /></td>
+              <td [attr.colspan]="spanCount()"><fx-skeleton height="1rem" /></td>
             </tr>
           }
         } @else {
           @for (item of displayRows(); track item) {
             @if (isDetail(0, item)) {
               <tr [id]="detailId(detailRow(item))">
-                <td [attr.colspan]="styles.colspan" [class]="styles.detail">
+                <td [attr.colspan]="spanCount()" [class]="styles.detail">
                   <ng-container
                     *ngTemplateOutlet="
                       expansionTemplate() ?? null;
@@ -39,7 +39,7 @@
             }
           } @empty {
             <tr>
-              <td [attr.colspan]="styles.colspan" [class]="styles.empty">
+              <td [attr.colspan]="spanCount()" [class]="styles.empty">
                 @if (emptyTemplate(); as template) {
                   <ng-container *ngTemplateOutlet="template" />
                 } @else {

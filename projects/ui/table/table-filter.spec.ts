@@ -1,4 +1,4 @@
-import { filterRows, isFilterActive, matchesFilter } from './table-filter';
+import { defaultGlobalFields, filterRows, isFilterActive, matchesFilter } from './table-filter';
 
 describe('table filter matching', () => {
   it('treats only empty values as no filter (false and 0 are filters)', () => {
@@ -55,5 +55,18 @@ describe('table filter matching', () => {
     expect(names(filterRows(rows, columns, undefined, 'WIL', undefined))).toEqual(['Alan']);
     expect(names(filterRows(rows, columns, undefined, 'wil', ['name']))).toEqual([]);
     expect(filterRows(rows, columns, {}, '  ', undefined)).toBe(rows);
+  });
+
+  it('matches object values (Dates) through columns or globalFilterFields, skips them without both', () => {
+    const rows = [
+      { name: 'Ada', joined: new Date(2019, 5, 1) },
+      { name: 'Alan', joined: new Date(2023, 5, 1) },
+    ];
+    const columns = [{ field: 'name' }, { field: 'joined' }];
+    const defaults = defaultGlobalFields(columns);
+
+    expect(filterRows(rows, columns, undefined, '2023', defaults)).toEqual([rows[1]]);
+    expect(filterRows(rows, [], undefined, '2019', ['joined'])).toEqual([rows[0]]);
+    expect(filterRows(rows, [], undefined, '2019', undefined)).toEqual([]);
   });
 });

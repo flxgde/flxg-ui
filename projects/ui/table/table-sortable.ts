@@ -1,5 +1,5 @@
-import { Directive, computed, inject, input } from '@angular/core';
-import { FX_TABLE } from './table-api';
+import { Directive, computed, input } from '@angular/core';
+import { injectTable } from './table-api';
 import { fromInteractive } from './table-interactive';
 import { TABLE_SORTABLE_CELL } from './table.styles';
 
@@ -23,7 +23,7 @@ import { TABLE_SORTABLE_CELL } from './table.styles';
   },
 })
 export class FxSortable {
-  private readonly table = inject(FX_TABLE);
+  private readonly table = injectTable();
   protected readonly styles = TABLE_SORTABLE_CELL;
 
   /** The `field` to sort by. */

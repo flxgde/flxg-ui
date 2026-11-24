@@ -1,7 +1,7 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { injectFxConfig } from '@flxg/ui';
 import { FxCheckbox } from '@flxg/ui/checkbox';
-import { FX_TABLE } from './table-api';
+import { injectTable } from './table-api';
 
 /**
  * Select-all checkbox for a custom header (PrimeNG: `<p-tableHeaderCheckbox>`): selects the whole filtered result,
@@ -25,6 +25,6 @@ import { FX_TABLE } from './table-api';
   `,
 })
 export class FxTableHeaderCheckbox {
-  protected readonly table = inject(FX_TABLE);
+  protected readonly table = injectTable();
   protected readonly labels = injectFxConfig().labels;
 }

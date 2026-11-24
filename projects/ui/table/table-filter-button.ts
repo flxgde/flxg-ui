@@ -1,6 +1,6 @@
-import { ChangeDetectionStrategy, Component, computed, effect, inject, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, effect, input } from '@angular/core';
 import { FxTableColumn } from './column';
-import { FX_TABLE } from './table-api';
+import { injectTable } from './table-api';
 import { FxTableColumnFilter } from './table-column-filter';
 import { FxFilterMatchMode, FxFilterType } from './table-filter';
 
@@ -27,7 +27,7 @@ import { FxFilterMatchMode, FxFilterType } from './table-filter';
   `,
 })
 export class FxTableFilter {
-  protected readonly table = inject(FX_TABLE);
+  protected readonly table = injectTable();
 
   /** Row property the filter applies to (dotted path); also the key in `state.filters`. */
   readonly field = input.required<string>();

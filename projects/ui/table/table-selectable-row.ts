@@ -1,5 +1,5 @@
-import { Directive, computed, contentChildren, inject, input } from '@angular/core';
-import { FX_TABLE } from './table-api';
+import { Directive, computed, contentChildren, input } from '@angular/core';
+import { injectTable } from './table-api';
 import { FxTableCheckbox } from './table-checkbox';
 
 /**
@@ -23,7 +23,7 @@ import { FxTableCheckbox } from './table-checkbox';
   },
 })
 export class FxSelectableRow {
-  protected readonly table = inject(FX_TABLE);
+  protected readonly table = injectTable();
   private readonly checkboxes = contentChildren(FxTableCheckbox, { descendants: true });
 
   /** The row of this `tr`. */

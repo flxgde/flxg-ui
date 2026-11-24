@@ -45,5 +45,9 @@ export const FX_TABLE = new InjectionToken<FxTableApi>('FX_TABLE');
 
 /** The parent table of a building block; fails with a clear error outside an `fx-table`. */
 export function injectTable(): FxTableApi {
-  return inject(FX_TABLE);
+  const table = inject(FX_TABLE, { optional: true });
+  if (!table) {
+    throw new Error('@flxg/ui: this building block must be used inside an <fx-table> template.');
+  }
+  return table;
 }

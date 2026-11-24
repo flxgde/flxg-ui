@@ -1,5 +1,5 @@
-import { Directive, inject, input } from '@angular/core';
-import { FX_TABLE } from './table-api';
+import { Directive, input } from '@angular/core';
+import { injectTable } from './table-api';
 
 /**
  * Turns a button of a custom row into the expand / collapse toggle of `row` (PrimeNG: `pRowToggler`): click
@@ -20,7 +20,7 @@ import { FX_TABLE } from './table-api';
   },
 })
 export class FxRowToggler {
-  protected readonly table = inject(FX_TABLE);
+  protected readonly table = injectTable();
 
   /** The row to expand. */
   readonly row = input.required<unknown>({ alias: 'fxRowToggler' });

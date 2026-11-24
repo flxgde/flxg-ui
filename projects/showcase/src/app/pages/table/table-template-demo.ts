@@ -42,6 +42,7 @@ import { MEMBERS } from './table-page.columns';
     FxTableHeaderCheckbox,
     FxRowToggler,
   ],
+  host: { class: 'block w-full' },
   templateUrl: './table-template-demo.html',
 })
 export class TableTemplateDemo {
