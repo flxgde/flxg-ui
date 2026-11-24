@@ -28,3 +28,8 @@ export const TABLE_SORT_JUSTIFY = {
 } as const;
 export const TABLE_SORT_INDEX = 'ms-1 text-[0.7em] font-normal tabular-nums text-fx-fg-muted';
 export const TABLE_HEADER_INNER = 'flex items-center gap-1';
+
+export const TABLE_ROW_SELECTABLE =
+  'cursor-pointer hover:bg-fx-bg-muted focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-(--fx-ring-color)';
+export const TABLE_ROW_SELECTED =
+  'bg-fx-primary-subtle focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-(--fx-ring-color)';

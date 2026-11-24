@@ -1,4 +1,5 @@
 import { ApiRow } from '../../shared';
+import { TABLE_SELECTION_API } from './table-page-selection.api';
 
 export const TABLE_API: ApiRow[] = [
   { name: 'value', type: 'readonly T[]', default: '[]', description: 'The rows.' },
@@ -124,6 +125,7 @@ export const TABLE_API: ApiRow[] = [
     description:
       'Filter control of a `custom` column. Context: `$implicit` = current filter value, `filter(value)`, `close()`, `column`.',
   },
+  ...TABLE_SELECTION_API,
   {
     name: 'ng-template[fxCell]',
     type: 'FxTableCell',

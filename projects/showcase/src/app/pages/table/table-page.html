@@ -1,7 +1,7 @@
 <sc-page title="Table" importPath="@flxg/ui/table" symbols="FxTable, FxTableCell, FxTableColumn">
   <span intro>
     Data table on top of the CDK table. This is config mode: pass <code>[value]</code> and
-    <code>[columns]</code>. Selection and template mode follow in the next steps.
+    <code>[columns]</code>. Template mode follows in the next steps.
   </span>
 
   <sc-demo title="Basic" description="Fields can be dotted paths." [code]="code.basic">
@@ -106,6 +106,39 @@
         </ng-template>
       </fx-table>
       <code class="text-xs text-fx-fg-muted">{{ filterState() | json }}</code>
+    </div>
+  </sc-demo>
+
+  <sc-demo
+    title="Selection"
+    description="selectionMode turns on selection; [(selection)] holds the row (single) or an array (multiple). A click toggles a row (Enter / Space on the focused row too); controls inside a row such as buttons, links and inputs never toggle it. A column with type selection adds row checkboxes and, in multiple mode, a select-all checkbox: it covers the whole filtered result on all pages and shows an indeterminate state. dataKey compares rows by id, so re-fetched objects stay selected; the selection persists across pages, sorting and filters. selectOnRowClick off leaves the checkboxes as the only way to select."
+    [code]="code.selection"
+  >
+    <div class="flex w-full flex-col gap-4">
+      <div class="flex flex-col gap-2">
+        <fx-table
+          [value]="members"
+          [columns]="selectionColumns"
+          [(selection)]="multiSelection"
+          [(state)]="selectionState"
+          [rows]="4"
+          selectionMode="multiple"
+          dataKey="id"
+          label="Members (multiple selection)"
+        />
+        <code class="text-xs text-fx-fg-muted">{{ multiSelection().length }} selected</code>
+      </div>
+      <div class="flex flex-col gap-2">
+        <fx-table
+          [value]="members"
+          [columns]="memberColumns"
+          [(selection)]="singleSelection"
+          selectionMode="single"
+          dataKey="id"
+          label="Members (single selection)"
+        />
+        <code class="text-xs text-fx-fg-muted">{{ singleSelection()?.name ?? 'none' }}</code>
+      </div>
     </div>
   </sc-demo>
 

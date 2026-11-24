@@ -65,7 +65,8 @@ export abstract class FxTableData<T> {
       this.config.locale,
     );
   });
-  private readonly sorted = computed<readonly T[]>(() => {
+  /** All rows after filtering and sorting (every page). */
+  protected readonly sorted = computed<readonly T[]>(() => {
     const sort = this.sortMeta();
     const rows = this.filtered();
     if (!sort.length) return rows;

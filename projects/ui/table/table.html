@@ -18,11 +18,21 @@
             styles.align[column.align ?? 'start'] +
             (column.sortable ? '' : ' ' + styles.padding)
           "
-          [style.width]="column.width"
+          [style.width]="column.width ?? (column.type ? '3rem' : null)"
           [attr.aria-sort]="ariaSort(column)"
         >
           <div [class]="styles.headerInner + ' ' + styles.justify[column.align ?? 'start']">
-            @if (column.sortable) {
+            @if (column.type === 'selection') {
+              @if (selectionMode() === 'multiple') {
+                <fx-checkbox
+                  [aria-label]="config.labels.selectAll"
+                  [value]="allState().checked"
+                  [indeterminate]="allState().indeterminate"
+                  [disabled]="allState().empty"
+                  (valueChange)="toggleAll()"
+                />
+              }
+            } @else if (column.sortable) {
               <button
                 type="button"
                 [class]="styles.sortButton + ' ' + styles.justify[column.align ?? 'start']"
@@ -55,6 +65,12 @@
         >
           @if (skeleton()) {
             <fx-skeleton height="1rem" />
+          } @else if (column.type === 'selection') {
+            <fx-checkbox
+              [aria-label]="config.labels.selectRow"
+              [value]="isRowSelected(row)"
+              (valueChange)="toggleRow(row)"
+            />
           } @else if (templateOf(column); as template) {
             <ng-container *ngTemplateOutlet="template; context: context(row, column)" />
           } @else {
@@ -65,7 +81,15 @@
     }
 
     <tr cdk-header-row *cdkHeaderRowDef="columnNames()"></tr>
-    <tr cdk-row *cdkRowDef="let row; columns: columnNames()"></tr>
+    <tr
+      cdk-row
+      *cdkRowDef="let row; columns: columnNames()"
+      [class]="rowClass(row)"
+      [attr.aria-selected]="selectionMode() && !skeleton() ? isRowSelected(row) : null"
+      [attr.tabindex]="rowClickable() && !skeleton() ? 0 : null"
+      (click)="!skeleton() && onRowClick($event, row)"
+      (keydown)="!skeleton() && onRowKey($event, row)"
+    ></tr>
 
     <ng-template cdkNoDataRow>
       <tr>

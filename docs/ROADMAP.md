@@ -94,7 +94,8 @@ Plan: `docs/plans/M5.md` (scope from the app scan, see below).
 - [x] Column filters (42× in the app): text, boolean, custom (`fxFilter` template), global filter (step 3b); date filter after M6 (see M6)
 - [x] Paginator (`rows`, `rowsPerPageOptions`, `[(rows)]`, report template) (step 3a)
 - [ ] Loading + empty templates (Skeleton)
-- [ ] Selection (single / multiple, `dataKey`, header + row checkbox), row expansion (`expandedRowKeys`)
+- [x] Selection (single / multiple, `dataKey`, header + row checkbox) (step 4a)
+- [ ] Row expansion (`expandedRowKeys`)
 - [ ] Lazy mode (`onLazyLoad`, `totalRecords`), `stateStorage`, virtual scroll via `@flxg/ui/scrolling`
 - Not needed for now (owner decision): inline editing (7×), column reorder (4×) – see Open TODOs
 - Dropped (1 use each, rebuild in the app): row grouping, resizable columns, frozen columns, `metaKeySelection`

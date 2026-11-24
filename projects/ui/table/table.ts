@@ -22,13 +22,14 @@ import {
   CdkRowDef,
   CdkTable,
 } from '@angular/cdk/table';
+import { FxCheckbox } from '@flxg/ui/checkbox';
 import { FxSkeleton } from '@flxg/ui/skeleton';
 import { FxTableColumn } from './column';
 import { FxTableCell, FxTableCellContext } from './table-cell';
 import { FxTableColumnFilter } from './table-column-filter';
 import { FxTableFilterContext, FxTableFilterTemplate } from './table-filter-template';
 import { resolveField } from './table-field';
-import { FxTableData } from './table-data';
+import { FxTableSelection } from './table-selection';
 import { FxTablePaginator } from './table-paginator';
 import { FxSortMeta } from './table-sort';
 import { FxTableSortIcon } from './table-sort-icon';
@@ -42,6 +43,8 @@ import {
   TABLE_HEADER_INNER,
   TABLE_HOST,
   TABLE_ROOT,
+  TABLE_ROW_SELECTABLE,
+  TABLE_ROW_SELECTED,
   TABLE_SCROLL,
   TABLE_SORT_BUTTON,
   TABLE_SORT_INDEX,
@@ -49,7 +52,8 @@ import {
 
 /**
  * Data table on top of the CDK table. Config mode renders `[value]` with `[columns]`; custom cells
- * are `ng-template[fxCell]`. While `loading` and without rows, skeleton rows are shown.
+ * are `ng-template[fxCell]`. `selectionMode` + `[(selection)]` select rows (click, Enter / Space, or a column
+ * with `type: 'selection'`). While `loading` and without rows, skeleton rows are shown.
  *
  * ```html
  * <fx-table [value]="users" [columns]="columns" [loading]="loading()" [rows]="10" [rowsPerPageOptions]="[10, 25]" />
@@ -78,11 +82,12 @@ import {
     FxTableSortIcon,
     FxTablePaginator,
     FxTableColumnFilter,
+    FxCheckbox,
   ],
   host: { class: TABLE_HOST },
   templateUrl: './table.html',
 })
-export class FxTable<T = unknown> extends FxTableData<T> {
+export class FxTable<T = unknown> extends FxTableSelection<T> {
   protected readonly styles = {
     root: TABLE_ROOT,
     header: TABLE_HEADER_CELL,
@@ -119,6 +124,13 @@ export class FxTable<T = unknown> extends FxTableData<T> {
   private readonly templates = computed(
     () => new Map(this.cells().map((cell) => [cell.field(), cell.template])),
   );
+
+  protected rowClass(row: unknown): string {
+    if (this.skeleton() || !this.selectionMode()) return '';
+    if (this.isRowSelected(row))
+      return TABLE_ROW_SELECTED + (this.rowClickable() ? ' cursor-pointer' : '');
+    return this.rowClickable() ? TABLE_ROW_SELECTABLE : '';
+  }
 
   protected templateOf(column: FxTableColumn<T>): TemplateRef<FxTableCellContext> | undefined {
     return this.templates().get(column.field);

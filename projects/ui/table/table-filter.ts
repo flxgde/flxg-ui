@@ -56,7 +56,8 @@ export function filterRows<T>(
   const active = columns.filter((column) => isFilterActive(filters?.[column.field]));
   const needle = globalFilter?.trim();
   if (!active.length && !needle) return rows;
-  const fields = globalFields ?? columns.map((column) => column.field);
+  const fields =
+    globalFields ?? columns.filter((column) => !column.type).map((column) => column.field);
   return rows.filter(
     (row) =>
       active.every((column) =>

@@ -23,6 +23,7 @@ interface User {
 }
 
 interface Member {
+  id: number;
   name: string;
   team: string;
   active: boolean;
@@ -95,13 +96,26 @@ export default class TablePage {
     age: 20 + ((i * 7) % 40),
   }));
   protected readonly members: Member[] = [
-    { name: 'Ada Lovelace', team: 'Core', active: true, joined: '2024-02-01' },
-    { name: 'Alan Turing', team: 'Core', active: false, joined: '2023-06-15' },
-    { name: 'Grace Hopper', team: 'Compilers', active: true, joined: '2024-09-30' },
-    { name: 'Linus Torvalds', team: 'Kernel', active: true, joined: '2022-11-20' },
-    { name: 'Margaret Hamilton', team: 'Compilers', active: false, joined: '2025-01-08' },
-    { name: 'Dennis Ritchie', team: 'Kernel', active: true, joined: '2023-03-03' },
+    { id: 1, name: 'Ada Lovelace', team: 'Core', active: true, joined: '2024-02-01' },
+    { id: 2, name: 'Alan Turing', team: 'Core', active: false, joined: '2023-06-15' },
+    { id: 3, name: 'Grace Hopper', team: 'Compilers', active: true, joined: '2024-09-30' },
+    { id: 4, name: 'Linus Torvalds', team: 'Kernel', active: true, joined: '2022-11-20' },
+    { id: 5, name: 'Margaret Hamilton', team: 'Compilers', active: false, joined: '2025-01-08' },
+    { id: 6, name: 'Dennis Ritchie', team: 'Kernel', active: true, joined: '2023-03-03' },
   ];
+  protected readonly selectionColumns: FxTableColumn<Member>[] = [
+    { field: 'pick', type: 'selection' },
+    { field: 'name', header: 'Name', sortable: true, filter: 'text' },
+    { field: 'team', header: 'Team', sortable: true },
+  ];
+  protected readonly memberColumns: FxTableColumn<Member>[] = [
+    { field: 'name', header: 'Name' },
+    { field: 'team', header: 'Team' },
+  ];
+  protected readonly multiSelection = signal<Member[]>([]);
+  protected readonly singleSelection = signal<Member | null>(null);
+  protected readonly selectionState = signal<FxTableState | undefined>(undefined);
+
   protected readonly teams = ['Core', 'Compilers', 'Kernel'];
   protected readonly filterColumns: FxTableColumn<Member>[] = [
     { field: 'name', header: 'Name', sortable: true, filter: 'text' },

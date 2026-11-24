@@ -83,6 +83,29 @@ protected readonly state = signal<FxTableState | undefined>(undefined);
 // equals / in compare deeply; for object cells set dataKey on the column to compare by id.
 protected readonly state = signal<FxTableState | undefined>(undefined);`,
   },
+  selection: {
+    html: `<fx-table
+  [value]="members"
+  [columns]="columns"
+  [(selection)]="selection"
+  selectionMode="multiple"
+  dataKey="id"
+/>
+
+<!-- single: the selection is a row or null; click the selected row again to deselect -->
+<fx-table [value]="members" [columns]="columns" [(selection)]="selected" selectionMode="single" dataKey="id" />`,
+    ts: `// A column with type 'selection' renders the row checkboxes (and select-all in the header in multiple mode).
+// \`field\` is only the unique key of that column.
+protected readonly columns: FxTableColumn<Member>[] = [
+  { field: 'pick', type: 'selection' },
+  { field: 'name', header: 'Name', sortable: true, filter: 'text' },
+];
+protected readonly selection = signal<Member[]>([]);
+protected readonly selected = signal<Member | null>(null);
+
+// Select-all covers the whole filtered result on all pages; unchecking it removes just those rows.
+// Add selectOnRowClick="false" for checkbox-only selection.`,
+  },
   cell: {
     html: `<fx-table [value]="users" [columns]="columns">
   <ng-template fxCell="role" let-user>

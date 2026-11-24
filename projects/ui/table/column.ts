@@ -11,6 +11,12 @@ import { FxFilterMatchMode, FxFilterType } from './table-filter';
  * ```
  */
 export interface FxTableColumn<T = unknown> {
+  /**
+   * Special column: `selection` renders a checkbox per row (and a select-all checkbox in the header with
+   * `selectionMode="multiple"`), `expansion` an expand / collapse button (needs `fxRowExpansion` and `dataKey`).
+   * For these `field` is only the unique key of the column; they get a width of `3rem` unless `width` is set.
+   */
+  type?: 'selection' | 'expansion';
   /** Unique key of the column and the (dotted) path of the cell value in the row, e.g. `address.city`. */
   field: Extract<keyof T, string> | (string & {});
   /** Header text; defaults to `field`. */

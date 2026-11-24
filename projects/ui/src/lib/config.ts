@@ -26,6 +26,11 @@ export interface FxLabels {
   /** `aria-label` of the filter input. */
   filter: string;
   selectAll: string;
+  /** Table row checkbox `aria-label`. */
+  selectRow: string;
+  /** Table expansion toggle `aria-label` while the row is collapsed / expanded. */
+  expandRow: string;
+  collapseRow: string;
   /** Clear button of select / multiselect. */
   clear: string;
   /** Multiselect summary, `{0}` = count. */
@@ -78,6 +83,9 @@ export const FX_DEFAULT_CONFIG: FxConfig = {
     noRecords: 'No records found',
     filter: 'Filter',
     selectAll: 'Select all',
+    selectRow: 'Select row',
+    expandRow: 'Expand row',
+    collapseRow: 'Collapse row',
     clear: 'Clear',
     itemsSelected: '{0} items selected',
     pagination: 'Pagination',
