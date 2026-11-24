@@ -23,6 +23,29 @@ export class Users {
   ];
 }`,
   },
+  sort: {
+    html: `<fx-table [value]="users" [columns]="columns" [(state)]="state" />`,
+    ts: `protected readonly columns: FxTableColumn<User>[] = [
+  { field: 'name', header: 'Name', sortable: true },
+  { field: 'age', header: 'Age', sortable: true, align: 'end' },
+];
+// Optional initial sort; the table writes the user's choice back.
+protected readonly state = signal<FxTableState | undefined>({ sortField: 'name', sortOrder: 1 });`,
+  },
+  multi: {
+    html: `<fx-table [value]="users" [columns]="columns" [(state)]="state" sortMode="multiple" removableSort />`,
+    ts: `// sortMode="multiple" stores the sort in \`multiSort\` (PrimeNG: multiSortMeta), highest priority first.
+protected readonly state = signal<FxTableState | undefined>({
+  multiSort: [
+    { field: 'role', order: 1 },
+    { field: 'name', order: -1 },
+  ],
+});
+
+// Replace the built-in comparison, e.g. to sort roles by rank. Do not mutate \`rows\`.
+protected readonly customSort: FxTableCustomSort<User> = (rows, sort) =>
+  [...rows].sort((a, b) => rank(a.role) - rank(b.role));`,
+  },
   cell: {
     html: `<fx-table [value]="users" [columns]="columns">
   <ng-template fxCell="role" let-user>
@@ -46,7 +69,7 @@ export const TABLE_API: ApiRow[] = [
     type: 'FxTableColumn<T>[]',
     default: '[]',
     description:
-      'Column definitions: `field` (dotted path, unique key), `header`, `width`, `align`.',
+      'Column definitions: `field` (dotted path, unique key), `header`, `width`, `align`, `sortable`.',
   },
   {
     name: 'loading',
@@ -63,6 +86,31 @@ export const TABLE_API: ApiRow[] = [
     description: 'Text of the empty state.',
   },
   { name: 'label', type: 'string', description: 'Accessible name (`aria-label`) of the table.' },
+  {
+    name: 'state',
+    type: 'FxTableState',
+    description:
+      'Two-way state. Sort: `sortField` + `sortOrder` (1 / -1) in `single` mode, `multiSort` (`{ field, order }[]`) in `multiple` mode.',
+  },
+  {
+    name: 'sortMode',
+    type: "'single' | 'multiple'",
+    default: "'single'",
+    description:
+      'Multiple: ctrl / meta click adds columns, a plain click sorts by that column only.',
+  },
+  {
+    name: 'removableSort',
+    type: 'boolean',
+    default: 'false',
+    description: 'A third click on a sorted column removes the sort.',
+  },
+  {
+    name: 'customSort',
+    type: 'FxTableCustomSort<T>',
+    description:
+      'Replaces the built-in comparison: `(rows, sort) => rows`. Called only while a sort is active; must not mutate `rows`.',
+  },
   {
     name: 'ng-template[fxCell]',
     type: 'FxTableCell',

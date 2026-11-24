@@ -17,4 +17,6 @@ export interface FxTableColumn<T = unknown> {
   width?: string;
   /** Horizontal alignment of header and cells; default `start`. */
   align?: 'start' | 'center' | 'end';
+  /** Makes the header a sort button (`aria-sort`, sort icon); sorts by `field`. */
+  sortable?: boolean;
 }

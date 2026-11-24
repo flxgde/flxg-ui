@@ -1,12 +1,40 @@
 <sc-page title="Table" importPath="@flxg/ui/table" symbols="FxTable, FxTableCell, FxTableColumn">
   <span intro>
     Data table on top of the CDK table. This is config mode: pass <code>[value]</code> and
-    <code>[columns]</code>. Sorting, filters, paging, selection and template mode follow in the next
-    steps.
+    <code>[columns]</code>. Filters, paging, selection and template mode follow in the next steps.
   </span>
 
   <sc-demo title="Basic" description="Fields can be dotted paths." [code]="code.basic">
     <fx-table class="w-full" [value]="users" [columns]="columns" label="Users" />
+  </sc-demo>
+
+  <sc-demo
+    title="Sorting"
+    description="Mark columns as sortable; click the header to cycle ascending, descending, ascending. Empty values (Grace has no age) always come last. Strings are compared with the configured locale."
+    [code]="code.sort"
+  >
+    <div class="flex w-full flex-col gap-2">
+      <fx-table [value]="users" [columns]="sortableColumns" [(state)]="sortState" label="Users" />
+      <code class="text-xs text-fx-fg-muted">{{ sortState() | json }}</code>
+    </div>
+  </sc-demo>
+
+  <sc-demo
+    title="Multi sort"
+    description="Click sorts by one column, ctrl / meta click adds columns as tie-breakers. removableSort makes a third click remove the sort."
+    [code]="code.multi"
+  >
+    <div class="flex w-full flex-col gap-2">
+      <fx-table
+        [value]="users"
+        [columns]="sortableColumns"
+        [(state)]="multiState"
+        sortMode="multiple"
+        removableSort
+        label="Users"
+      />
+      <code class="text-xs text-fx-fg-muted">{{ multiState() | json }}</code>
+    </div>
   </sc-demo>
 
   <sc-demo title="Custom cells" [code]="code.cell">

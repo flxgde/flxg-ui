@@ -13,8 +13,19 @@
         scope="col"
         [class]="styles.header + ' ' + styles.align[column.align ?? 'start']"
         [style.width]="column.width"
+        [attr.aria-sort]="ariaSort(column)"
       >
-        {{ column.header ?? column.field }}
+        @if (column.sortable) {
+          <button type="button" [class]="styles.sortButton" (click)="toggleSort(column, $event)">
+            {{ column.header ?? column.field }}
+            <fx-table-sort-icon [order]="orderOf(column)" />
+            @if (sortIndex(column); as index) {
+              <span [class]="styles.sortIndex">{{ index }}</span>
+            }
+          </button>
+        } @else {
+          {{ column.header ?? column.field }}
+        }
       </th>
       <td
         cdk-cell

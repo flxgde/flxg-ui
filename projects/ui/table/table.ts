@@ -6,6 +6,7 @@ import {
   computed,
   contentChildren,
   input,
+  model,
   numberAttribute,
 } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
@@ -27,6 +28,9 @@ import { FxSkeleton } from '@flxg/ui/skeleton';
 import { FxTableColumn } from './column';
 import { FxTableCell, FxTableCellContext } from './table-cell';
 import { resolveField } from './table-field';
+import { FxSortMeta, FxTableCustomSort, nextSortMeta, sortRows } from './table-sort';
+import { FxSortMode, FxTableState, sortMetaOf, withSortMeta } from './table-state';
+import { FxTableSortIcon } from './table-sort-icon';
 import {
   TABLE_ALIGN,
   TABLE_CELL,
@@ -34,6 +38,8 @@ import {
   TABLE_HEADER_CELL,
   TABLE_HOST,
   TABLE_ROOT,
+  TABLE_SORT_BUTTON,
+  TABLE_SORT_INDEX,
 } from './table.styles';
 
 /**
@@ -64,6 +70,7 @@ import {
     CdkRow,
     CdkNoDataRow,
     FxSkeleton,
+    FxTableSortIcon,
   ],
   host: { class: TABLE_HOST },
   templateUrl: './table.html',
@@ -76,6 +83,8 @@ export class FxTable<T = unknown> {
     cell: TABLE_CELL,
     empty: TABLE_EMPTY,
     align: TABLE_ALIGN,
+    sortButton: TABLE_SORT_BUTTON,
+    sortIndex: TABLE_SORT_INDEX,
   };
 
   /** The rows. */
@@ -91,11 +100,32 @@ export class FxTable<T = unknown> {
   /** Accessible name of the table. */
   readonly label = input<string>();
 
+  /** Two-way state: the active sort (`sortField` + `sortOrder`, or `multiSort`). */
+  readonly state = model<FxTableState>();
+  /**
+   * `single`: one sorted column. `multiple`: ctrl / meta click adds columns, a plain click sorts by that column only.
+   */
+  readonly sortMode = input<FxSortMode>('single');
+  /** A third click on a sorted column removes the sort instead of starting over with ascending. */
+  readonly removableSort = input(false, { transform: booleanAttribute });
+  /** Replaces the built-in comparison, see `FxTableCustomSort`. */
+  readonly customSort = input<FxTableCustomSort<T>>();
+
   private readonly cells = contentChildren(FxTableCell);
 
   protected readonly skeleton = computed(() => this.loading() && this.value().length === 0);
+  private readonly collator = computed(() => new Intl.Collator(this.config.locale));
+  protected readonly sortMeta = computed(() => sortMetaOf(this.state(), this.sortMode()));
+  private readonly sorted = computed<readonly T[]>(() => {
+    const sort = this.sortMeta();
+    const rows = this.value();
+    if (!sort.length) return rows;
+    return this.customSort()?.(rows, sort) ?? sortRows(rows, sort, this.collator());
+  });
   protected readonly rows = computed<readonly unknown[]>(() =>
-    this.skeleton() ? Array.from({ length: Math.max(1, this.loadingRows()) || 1 }, () => ({})) : this.value(),
+    this.skeleton()
+      ? Array.from({ length: Math.max(1, this.loadingRows()) || 1 }, () => ({}))
+      : this.sorted(),
   );
   protected readonly columnNames = computed(() => this.columns().map((column) => column.field));
   private readonly templates = computed(
@@ -112,5 +142,32 @@ export class FxTable<T = unknown> {
 
   protected context(row: unknown, column: FxTableColumn<T>): FxTableCellContext {
     return { $implicit: row, value: this.valueOf(row, column), column: column as FxTableColumn };
+  }
+
+  protected orderOf(column: FxTableColumn<T>): FxSortMeta['order'] | undefined {
+    return this.sortMeta().find((meta) => meta.field === column.field)?.order;
+  }
+
+  protected ariaSort(column: FxTableColumn<T>): string | null {
+    if (!column.sortable) return null;
+    const order = this.orderOf(column);
+    return order === 1 ? 'ascending' : order === -1 ? 'descending' : 'none';
+  }
+
+  /** 1-based position of the column in a multi sort with more than one column. */
+  protected sortIndex(column: FxTableColumn<T>): number | null {
+    const sort = this.sortMeta();
+    return sort.length > 1
+      ? sort.findIndex((meta) => meta.field === column.field) + 1 || null
+      : null;
+  }
+
+  protected toggleSort(column: FxTableColumn<T>, event: MouseEvent): void {
+    const mode = this.sortMode();
+    const next = nextSortMeta(this.sortMeta(), column.field, {
+      additive: mode === 'multiple' && (event.ctrlKey || event.metaKey),
+      removable: this.removableSort(),
+    });
+    this.state.update((state) => withSortMeta(state, next, mode));
   }
 }
