@@ -140,6 +140,12 @@ Plan: `docs/plans/M5.md` (scope from the app scan, see below).
 - [ ] Optional facade service bundling toast/confirm/dialog (`inject(FxOverlay)`) – only if it proves useful
 - [ ] Signal Forms: switch boolean controls to `checked` / the pure signal contract once Angular 21 support is dropped
 
+## Docs search ✅
+
+- [x] Showcase search (gigamenu, `Ctrl/Cmd+K`, `/`, sidebar button) over pages, sections and API members – see
+      `docs/plans/docs-search.md` and ARCHITECTURE.md → Docs search
+- [ ] Row-level jump for API hits (currently the API section)
+
 ## Known limitations
 
 - `fxInput` uses `fxSize` instead of `size` (native `size` attribute on `<input>`).

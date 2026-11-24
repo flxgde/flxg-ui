@@ -1,6 +1,6 @@
 # Docs search: plan
 
-Status: decided A (gigamenu 0.8.0), generated git-ignored index, API members searchable. Steps 1-3 done (2026-11-24), Step 4 next.
+Status: decided A (gigamenu 0.8.0), generated git-ignored index, API members searchable. All steps done (2026-11-24); the browser check is left to `showcase-reviewer`.
 Written for an implementing agent. Read `CLAUDE.md`, `docs/CONVENTIONS.md`, `docs/TESTING.md` first.
 
 Goal: a global search in the showcase (`Ctrl/Cmd+K`, `/`, and a button in the sidebar) that finds components,
@@ -61,9 +61,9 @@ deep-link to sections or cannot be styled to match the theme (use `gmItem` / `gm
 
 ## Open questions
 
-- A or B after the spike?
-- Is the generated index committed or built every time?
-- Should API members be searchable on their own (many entries) or only page and section titles?
+- Resetting the query when the palette closes is being fixed in gigamenu itself.
+- Row-level jump for API hits (currently they open the API section).
+- Resolved: A (gigamenu); index built on every start/build; API members are searchable.
 
 ## Spike findings (Step 1, 2026-11-24)
 

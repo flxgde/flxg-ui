@@ -158,6 +158,19 @@ Core code must not import from big CDK entry points. Example: `injectId` uses it
 `_IdGenerator`, because `@angular/cdk/a11y` is shared with the overlays and esbuild would otherwise move the whole
 a11y chunk into the initial bundle of every app that renders a single form control.
 
+## Docs search (showcase only)
+
+The showcase search uses `@flxgde/gigamenu` as a **devDependency of the showcase only**; `@flxg/ui` neither imports
+it nor depends on it. `scripts/build-search-index.mjs` generates `projects/showcase/public/search-index.json` on every
+`npm start` / `npm run build` (git-ignored). It holds pages, sections (demo / API titles) and API members, which are
+registered with gigamenu as commands. PrimeNG names from `docs/MIGRATION.md` are keywords ("p-table" finds Table).
+Gigamenu is themed through its `--gm-*` variables, mapped to our `--fx-*` tokens.
+
+Known limitations:
+- API hits jump to the API section of the page, not to the row.
+- Sections have no category of their own (they share the list with pages and API members).
+- `ng serve` run directly does not regenerate the index; run `npm run search-index` first.
+
 ## Global config
 
 `provideFxUi()` sets defaults (control size, locale, UI labels). Everything works without it.

@@ -80,6 +80,10 @@ Showcase rules decided with the owner:
 - Every form-related control is shown with all four integrations on the "Forms integration" page
   (signals, template-driven, reactive, Signal Forms).
 
+The docs search index is generated from the `*.examples.ts` files and page templates by
+`scripts/build-search-index.mjs`; give demos and `sc-api` blocks meaningful titles and member descriptions, they are
+what users search for.
+
 `ScPage` builds the "on this page" table of contents from all `<sc-demo>` and `<sc-api>` blocks automatically,
 in page order. New section types extend `ScSection` and provide themselves under that token.
 
