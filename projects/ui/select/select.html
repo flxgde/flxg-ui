@@ -19,7 +19,7 @@
   (blur)="handleBlur()"
 >
   @if (selectedItem(); as item) {
-    <span class="min-w-0 flex-1 truncate">
+    <span class="min-w-0 flex-1 truncate" [class.pe-6]="clearVisible()">
       @if (selectedTemplate(); as tpl) {
         <ng-container *ngTemplateOutlet="tpl.template; context: { $implicit: item.option }" />
       } @else {
@@ -48,7 +48,7 @@
 @if (clearVisible()) {
   <button
     type="button"
-    class="absolute end-8 top-1/2 inline-flex -translate-y-1/2 cursor-pointer rounded-full border-0 bg-transparent p-0.5 text-fx-fg-muted hover:bg-fx-bg-muted hover:text-fx-fg"
+    class="absolute end-9 top-1/2 inline-flex -translate-y-1/2 cursor-pointer rounded-full border-0 bg-transparent p-0.5 text-fx-fg-muted hover:bg-fx-bg-muted hover:text-fx-fg"
     [attr.aria-label]="config.labels.clear"
     (click)="clear()"
   >

@@ -54,10 +54,6 @@ export class FxSelect extends FxDropdownControl<unknown> {
     return isSelected(this.value(), optionValue, false, this.dataKey());
   }
 
-  protected override triggerExtra(): string {
-    return this.clearVisible() ? 'pe-9' : '';
-  }
-
   protected handleKeydown(event: KeyboardEvent): void {
     if (this.isOpen()) {
       this.optionList()?.handleKeydown(event);
