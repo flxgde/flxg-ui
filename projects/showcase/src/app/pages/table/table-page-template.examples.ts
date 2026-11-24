@@ -13,7 +13,11 @@ export const TABLE_TEMPLATE_CODE = {
     <tr>
       <th><fx-table-header-checkbox /></th>
       <th fxSortable="name">Name <fx-table-sort-icon /> <fx-table-filter field="name" header="Name" /></th>
-      <th fxSortable="team">Team <fx-table-sort-icon /></th>
+      <th fxSortable="team">
+        Team <fx-table-sort-icon />
+        <!-- checkbox list; the filter value is an array of option values, matchMode defaults to in -->
+        <fx-table-filter field="team" type="options" [options]="teams" header="Team" />
+      </th>
       <th></th>
     </tr>
   </ng-template>

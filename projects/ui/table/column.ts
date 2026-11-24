@@ -1,3 +1,4 @@
+import { FxOptionAccessor } from '@flxg/ui';
 import { FxFilterMatchMode, FxFilterType } from './table-filter';
 
 /**
@@ -28,11 +29,12 @@ export interface FxTableColumn<T = unknown> {
   /** Makes the header a sort button (`aria-sort`, sort icon); sorts by `field`. */
   sortable?: boolean;
   /**
-   * Adds a filter button with a popover to the header: `text` (input), `boolean` (yes / no / all) or `custom`
-   * (an `ng-template[fxFilter="field"]`). The filter value lives in `state.filters[field]`.
+   * Adds a filter button with a popover to the header: `text` (input), `boolean` (yes / no / all), `options`
+   * (checkbox list of `filterOptions`, match mode `in`) or `custom` (an `ng-template[fxFilter="field"]`).
+   * The filter value lives in `state.filters[field]`.
    */
   filter?: FxFilterType;
-  /** How the filter value is compared with the cell value; default `contains` for `text`, otherwise `equals`. */
+  /** How the filter value is compared with the cell value; default `contains` for `text`, `in` for `options`, otherwise `equals`. */
   matchMode?: FxFilterMatchMode;
   /** Replaces the match mode: `(cellValue, filterValue) => boolean`. */
   // Method syntax so `(value: string, filter: Date) => …` is assignable.
@@ -40,4 +42,12 @@ export interface FxTableColumn<T = unknown> {
   filterFn?(value: any, filter: any): boolean;
   /** Identifying property of object cell values for `equals` and `in` (like `dataKey` of the select). */
   dataKey?: string;
+  /** Choices of an `options` filter: values or objects, like `options` of the select. */
+  filterOptions?: readonly unknown[];
+  /** Label of an option of `filterOptions` (key, dot path or function); default `label` / the value itself. */
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  optionLabel?: FxOptionAccessor<any, string>;
+  /** Value of an option (stored in the filter array); default `value` of objects without `optionLabel`, else the option. */
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  optionValue?: FxOptionAccessor<any, unknown>;
 }

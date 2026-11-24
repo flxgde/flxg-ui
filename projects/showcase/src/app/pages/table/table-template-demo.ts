@@ -18,7 +18,7 @@ import {
   FxTableSortIcon,
   FxTableState,
 } from '@flxg/ui/table';
-import { MEMBERS } from './table-page.columns';
+import { MEMBERS, TEAMS } from './table-page.columns';
 
 /** The template mode demo: a typical PrimeNG migration with custom header and body rows. */
 @Component({
@@ -47,6 +47,7 @@ import { MEMBERS } from './table-page.columns';
 })
 export class TableTemplateDemo {
   protected readonly members = MEMBERS;
+  protected readonly teams = TEAMS;
   protected readonly selection = signal<unknown[]>([]);
   protected readonly expanded = signal<Record<string, boolean>>({});
   protected readonly state = signal<FxTableState | undefined>(undefined);

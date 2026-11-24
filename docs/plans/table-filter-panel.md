@@ -1,6 +1,6 @@
 # Table filter panel (overlay on the left edge of the table): plan
 
-Status: steps 1 and 2 implemented (2026-11-24), step 3 reduced to a minimal showcase demo and docs, 3b open; the owner answered the open questions (see "Decisions from the owner" at the end).
+Status: steps 1, 2 and 3b implemented (2026-11-24), step 3 reduced to a minimal showcase demo and docs; the owner answered the open questions (see "Decisions from the owner" at the end).
 Written for an implementing agent. Read `CLAUDE.md`, `docs/CONVENTIONS.md`, `docs/TESTING.md`,
 `docs/ARCHITECTURE.md` and `docs/plans/M5.md` first (how the table, its filters and the FX_TABLE injection work).
 
@@ -77,7 +77,7 @@ roadmap item, it is not needed here.)
 4. Active filter chips above the table: later, not now (ROADMAP TODO).
 5. Live filtering, no Apply mode.
 
-## Step 3b: options filter (later, own step)
+## Step 3b: options filter (implemented 2026-11-24)
 
 Built-in `filter: 'options'` on a column: a checkbox list built from `FxTableColumn.filterOptions` (the option helpers
 of `@flxg/ui/listbox` / `lib/option.ts`), `matchMode` defaults to `in`, the value is an array. Works in the popover and
@@ -100,3 +100,13 @@ hand-written `custom` + `in` checkbox templates in the showcase. Not part of ste
   `closeFilters({ restoreFocus: true })` (header ×, footer button, Escape); the panel exists only in panel mode;
   result count announced in a separate `role="status"` region after 500 ms without change; the toggle's count is part
   of its `aria-label` ("Filters, 2 active filters").
+
+## Deviations in step 3b
+
+- The checkbox list is its own component `fx-table-options-filter` (used by `fx-table-filter-field`); the search field
+  appears from 8 options (`OPTIONS_FILTER_SEARCH_THRESHOLD`) and uses `labels.filter` as `aria-label`, the case-insensitive
+  `filterOptions` helper with the config locale and `labels.noResults` for an empty result.
+- The list group is named after the column header (`header ?? field`), also in the popover (where the other controls
+  use "Filter {header}").
+- The showcase "Filters" demo keeps `fxFilter` for the date column; the panel demo has no custom template any more.
+  `Member` got a `country` field for the long (searchable) options list.

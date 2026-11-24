@@ -64,14 +64,17 @@ protected readonly state = signal<FxTableState | undefined>(undefined);
     html: `<input fxInput #search placeholder="Search" (input)="dt.filterGlobal(search.value)" />
 <fx-table #dt [value]="members" [columns]="columns" [(state)]="state" [rows]="4">
   <!-- custom filter: $implicit is the current filter value, filter() sets it, close() closes the popover -->
-  <ng-template fxFilter="team" let-selected let-filter="filter">
-    <!-- e.g. a multiselect: [value]="selected" (valueChange)="filter($event)" -->
+  <ng-template fxFilter="joined" let-value let-filter="filter">
+    <input fxInput type="date" [value]="value ?? ''" (input)="filter($any($event.target).value)" />
   </ng-template>
 </fx-table>`,
     ts: `protected readonly columns: FxTableColumn<Member>[] = [
   { field: 'name', header: 'Name', filter: 'text' },                       // contains, case-insensitive
   { field: 'active', header: 'Active', filter: 'boolean' },                 // equals; yes / no / neither
-  { field: 'team', header: 'Team', filter: 'custom', matchMode: 'in' },     // filter value is an array
+  { field: 'team', header: 'Team', filter: 'options', filterOptions: ['Core', 'Compilers', 'Kernel'] },
+  // options: checkbox list, value = array of checked option values, matchMode defaults to in, [] = no filter.
+  // Objects work like in the select: optionLabel, optionValue, dataKey. From 8 options on there is a search field.
+  { field: 'country', header: 'Country', filter: 'options', filterOptions: countries, optionLabel: 'name', optionValue: 'code' },
   {
     field: 'joined',
     header: 'Joined since',

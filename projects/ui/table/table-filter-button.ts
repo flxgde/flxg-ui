@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, effect, input } from '@an
 import { FxTableColumn } from './column';
 import { injectTable } from './table-api';
 import { FxTableColumnFilter } from './table-column-filter';
+import { FxOptionAccessor } from '@flxg/ui';
 import { FxFilterMatchMode, FxFilterType } from './table-filter';
 
 /**
@@ -43,6 +44,14 @@ export class FxTableFilter {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   readonly filterFn = input<(value: any, filter: any) => boolean>();
   readonly dataKey = input<string>();
+  /** Choices of `type="options"`: values or objects like `options` of the select. */
+  readonly options = input<readonly unknown[]>();
+  /** Label of an option (key, dot path or function). */
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  readonly optionLabel = input<FxOptionAccessor<any, string>>();
+  /** Value of an option (key, dot path or function); the filter value is an array of these. */
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  readonly optionValue = input<FxOptionAccessor<any, unknown>>();
 
   protected readonly column = computed<FxTableColumn>(() => ({
     field: this.field(),
@@ -51,6 +60,9 @@ export class FxTableFilter {
     matchMode: this.matchMode(),
     filterFn: this.filterFn(),
     dataKey: this.dataKey(),
+    filterOptions: this.options(),
+    optionLabel: this.optionLabel(),
+    optionValue: this.optionValue(),
   }));
 
   constructor() {

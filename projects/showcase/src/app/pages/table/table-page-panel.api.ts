@@ -1,7 +1,20 @@
 import { ApiRow } from '../../shared';
 
 /** Filter panel rows of the table API. */
+/** Filter panel and options filter rows of the table API. */
 export const TABLE_PANEL_API: ApiRow[] = [
+  {
+    name: 'column.filterOptions',
+    type: 'unknown[]',
+    description:
+      'Choices of an `options` filter: values or objects, like `options` of the select. From 8 options on the list gets a search field (case-insensitive contains in the config locale). The list is a `role="group"` named after the column header and scrolls inside the popover and the panel when it is long.',
+  },
+  {
+    name: 'column.optionLabel / column.optionValue',
+    type: 'string | (option) => …',
+    description:
+      'Label and value of an `options` filter entry (key, dot path or function; PrimeNG compatible, same rules as the select). Without `optionValue` the object itself (or its `value` property) is the filter value; `dataKey` compares object values by that property.',
+  },
   {
     name: 'filterDisplay',
     type: "'menu' | 'panel'",

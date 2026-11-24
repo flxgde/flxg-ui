@@ -12,15 +12,16 @@ import { FxInput } from '@flxg/ui/input';
 import { FxSelectButton } from '@flxg/ui/select-button';
 import { FxTableColumn } from './column';
 import { FxTableFilterContext } from './table-filter-template';
+import { FxTableOptionsFilter } from './table-options-filter';
 
 /**
- * The control of one column filter (text input, yes / no select or a custom `fxFilter` template), without label or
+ * The control of one column filter (text input, yes / no select, option checkboxes or a custom `fxFilter` template), without label or
  * clear button. Shared by the header popover (`fx-table-column-filter`) and the filter panel.
  */
 @Component({
   selector: 'fx-table-filter-field',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [NgTemplateOutlet, FxInput, FxSelectButton],
+  imports: [NgTemplateOutlet, FxInput, FxSelectButton, FxTableOptionsFilter],
   host: { class: 'block' },
   templateUrl: './table-filter-field.html',
 })

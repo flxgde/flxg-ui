@@ -2,8 +2,11 @@ import { fxEquals } from '@flxg/ui';
 import { FxTableColumn } from './column';
 import { resolveField } from './table-field';
 
-/** Filter control of a column. `custom` renders an `ng-template[fxFilter]`. */
-export type FxFilterType = 'text' | 'boolean' | 'custom';
+/**
+ * Filter control of a column. `options` is a checkbox list (filter value: array of option values), `custom`
+ * renders an `ng-template[fxFilter]`.
+ */
+export type FxFilterType = 'text' | 'boolean' | 'options' | 'custom';
 
 /**
  * `contains`: case-insensitive substring. `equals`: deep equality, `dataKey` aware. `in`: the cell value
@@ -23,6 +26,10 @@ function contains(cell: unknown, needle: unknown, locale?: string): boolean {
   return text(cell).includes(text(needle).trim());
 }
 
+function defaultMatchMode(filter: FxFilterType | undefined): FxFilterMatchMode {
+  return filter === 'text' ? 'contains' : filter === 'options' ? 'in' : 'equals';
+}
+
 /** Whether a cell value passes the filter value of its column (`filterFn` wins over `matchMode`). */
 export function matchesFilter(
   cell: unknown,
@@ -31,7 +38,7 @@ export function matchesFilter(
   locale?: string,
 ): boolean {
   if (column.filterFn) return column.filterFn(cell, filter);
-  switch (column.matchMode ?? (column.filter === 'text' ? 'contains' : 'equals')) {
+  switch (column.matchMode ?? defaultMatchMode(column.filter)) {
     case 'contains':
       return contains(cell, filter, locale);
     case 'in':

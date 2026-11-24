@@ -127,7 +127,7 @@ Plan: `docs/plans/M5.md` (scope from the app scan, see below).
 ## Open TODOs
 
 - [ ] Table filter panel (all filters in one panel over the left edge of the table, not off canvas): plan `docs/plans/table-filter-panel.md` (steps 1-2 done, review fixes applied; open until step 3: showcase browser check, and 3b)
-- [ ] Table filter panel step 3b: built-in `filter: 'options'` (checkbox list from `filterOptions`, match mode `in`)
+- [x] Table filter panel step 3b: built-in `filter: 'options'` (checkbox list from `filterOptions`, match mode `in`, search from 8 options)
 - [ ] Table: removable chips of the active filters above the table (later, owner decision)
 - [ ] Table: inline editing (`pEditableColumn`, 7× in the app) and column reorder (`pReorderableColumn`, 4×) – not needed for now, build only if a migration needs them
 - [ ] Table: touch-friendly multi sort (ctrl / meta click is awkward on touch) – a toggle, or always additive in `multiple` mode

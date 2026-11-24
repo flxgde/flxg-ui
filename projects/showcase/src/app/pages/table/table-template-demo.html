@@ -34,7 +34,10 @@
         <th fxSortable="name">
           Name <fx-table-sort-icon /> <fx-table-filter field="name" header="Name" />
         </th>
-        <th fxSortable="team">Team <fx-table-sort-icon /></th>
+        <th fxSortable="team">
+          Team <fx-table-sort-icon />
+          <fx-table-filter field="team" type="options" [options]="teams" header="Team" />
+        </th>
         <th>Active <fx-table-filter field="active" type="boolean" header="Active" /></th>
         <th></th>
       </tr>

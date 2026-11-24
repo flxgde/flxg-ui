@@ -57,7 +57,7 @@
 
   <sc-demo
     title="Filters"
-    description="A filter adds a funnel button with a popover to the header: text (contains, case-insensitive), boolean (yes / no / neither) and custom. A custom filter is an ng-template[fxFilter] that receives the current value and a filter(value) callback; matching uses matchMode (contains, equals, in) or filterFn. The team column uses in with a list of teams; the date column is a custom filter with a native date input and a filterFn that matches rows on or after the chosen date (a DatePicker filter will follow). Sorting and filtering start over on the first page. The global filter searches globalFilterFields (default: all columns); call filterGlobal(text) from your own input."
+    description="A filter adds a funnel button with a popover to the header: text (contains, case-insensitive), boolean (yes / no / neither), options and custom. Options is a checkbox list built from filterOptions (strings or objects with optionLabel / optionValue / dataKey, like the select); the filter value is the array of checked values, matchMode defaults to in, and an empty selection removes the filter. From 8 options on the list gets a search field. A custom filter is an ng-template[fxFilter] that receives the current value and a filter(value) callback; matching uses matchMode (contains, equals, in) or filterFn. The team column is an options filter; the date column is a custom filter with a native date input and a filterFn that matches rows on or after the chosen date (a DatePicker filter will follow). Sorting and filtering start over on the first page. The global filter searches globalFilterFields (default: all columns); call filterGlobal(text) from your own input."
     [code]="code.filter"
   >
     <div class="flex w-full flex-col gap-2">
@@ -76,20 +76,6 @@
         [rows]="4"
         label="Members"
       >
-        <ng-template fxFilter="team" let-selected let-filter="filter">
-          <div class="flex flex-col gap-1">
-            @for (team of teams; track team) {
-              <label class="flex items-center gap-2 text-sm">
-                <input
-                  type="checkbox"
-                  [checked]="isTeamSelected(team, selected)"
-                  (change)="toggleTeam(team, selected, filter)"
-                />
-                {{ team }}
-              </label>
-            }
-          </div>
-        </ng-template>
         <ng-template fxFilter="joined" let-value let-filter="filter">
           <input
             fxInput
@@ -208,7 +194,7 @@
 
   <sc-demo
     title="Filter panel"
-    description='filterDisplay="panel" replaces the funnels with one Filters button and one panel over the left edge of the table, like the filter column of a web shop. Filters apply live, the badge counts the active ones and the button at the bottom shows the number of results. The panel is not modal: the table and its paginator stay usable, only Escape, the close button and the bottom button close it.'
+    description='filterDisplay="panel" replaces the funnels with one Filters button and one panel over the left edge of the table, like the filter column of a web shop. The team and country columns are built-in options filters (the country list is long enough for a search field). Filters apply live, the badge counts the active ones and the button at the bottom shows the number of results. The panel is not modal: the table and its paginator stay usable, only Escape, the close button and the bottom button close it.'
     [code]="panelCode.panel"
   >
     <sc-table-filter-panel-demo />

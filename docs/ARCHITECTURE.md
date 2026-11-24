@@ -156,6 +156,11 @@ complex cases (M4).
   `absolute inset-y-0 start-0` inside it (so the horizontal scroll container cannot clip it and the paginator stays
   free); the toggle and caption stay above the box and visible. Not modal: no backdrop, no focus trap, outside click
   keeps it open. Controls are shared with the header popover through `fx-table-filter-field`.
+- The built-in `filter: 'options'` is one component, `fx-table-options-filter` (checkbox list, optional search), used by
+  `fx-table-filter-field`, so popover and panel render the same list. Labels, values and equality come from the core
+  option helpers (`optionLabel`, `optionValue`, `fxEquals` with `dataKey`, `filterOptions`), nothing is duplicated.
+  The filter value is the array of option VALUES with match mode `in`; an empty array is no filter (`isFilterActive`).
+  The search field appears from `OPTIONS_FILTER_SEARCH_THRESHOLD` (8) options on.
 
 ## Bundle size
 

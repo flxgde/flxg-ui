@@ -18,6 +18,14 @@
       (valueChange)="valueChange.emit($event)"
     />
   }
+  @case ('options') {
+    <fx-table-options-filter
+      [column]="column()"
+      [value]="value()"
+      [label]="column().header ?? column().field"
+      (valueChange)="valueChange.emit($event)"
+    />
+  }
   @default {
     @if (template(); as tpl) {
       <ng-container *ngTemplateOutlet="tpl; context: context()" />

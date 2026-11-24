@@ -19,6 +19,7 @@ import {
   MEMBERS,
   Member,
   SELECTION_COLUMNS,
+  TEAMS,
 } from './table-page.columns';
 import { TABLE_API } from './table-page.api';
 import { TABLE_CODE } from './table-page.examples';
@@ -124,10 +125,9 @@ export default class TablePage {
   protected readonly expansionColumns = EXPANSION_COLUMNS;
   protected readonly expandedKeys = signal<Record<string, boolean>>({ '2': true });
 
-  protected readonly teams = ['Core', 'Compilers', 'Kernel'];
   protected readonly filterColumns: FxTableColumn<Member>[] = [
     { field: 'name', header: 'Name', sortable: true, filter: 'text' },
-    { field: 'team', header: 'Team', filter: 'custom', matchMode: 'in' },
+    { field: 'team', header: 'Team', filter: 'options', filterOptions: TEAMS },
     { field: 'active', header: 'Active', filter: 'boolean' },
     {
       field: 'joined',
@@ -141,15 +141,6 @@ export default class TablePage {
   protected readonly pageRows = signal<number | undefined>(5);
   protected readonly loading = signal(true);
   protected readonly loaded = signal<User[]>([]);
-
-  protected toggleTeam(team: string, selected: unknown, filter: (value: unknown) => void): void {
-    const current = Array.isArray(selected) ? (selected as string[]) : [];
-    filter(current.includes(team) ? current.filter((t) => t !== team) : [...current, team]);
-  }
-
-  protected isTeamSelected(team: string, selected: unknown): boolean {
-    return Array.isArray(selected) && selected.includes(team);
-  }
 
   protected toggleLoading(): void {
     this.loading.update((value) => !value);

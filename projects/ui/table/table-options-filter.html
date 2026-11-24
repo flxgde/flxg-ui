@@ -1,0 +1,22 @@
+<div class="flex flex-col gap-2" role="group" [attr.aria-label]="label()">
+  @if (searchable()) {
+    <input
+      fxInput
+      fluid
+      fxSize="sm"
+      type="search"
+      [value]="query()"
+      [attr.aria-label]="labels.filter"
+      (input)="query.set($any($event.target).value)"
+    />
+  }
+  <div [class]="styles.list">
+    @for (entry of visible(); track entry.index) {
+      <fx-checkbox [value]="entry.checked" (valueChange)="toggle(entry.value, $event)">
+        {{ entry.label }}
+      </fx-checkbox>
+    } @empty {
+      <p [class]="styles.empty">{{ labels.noResults }}</p>
+    }
+  </div>
+</div>

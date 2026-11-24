@@ -48,7 +48,7 @@ export const TABLE_TEMPLATE_API: ApiRow[] = [
     name: 'fx-table-filter',
     type: 'component',
     description:
-      'Column filter button for custom headers (PrimeNG `p-columnFilter`). Inputs: `field`, `type` (`text` / `boolean` / `custom`), `header`, `matchMode`, `filterFn`, `dataKey`; a `custom` type uses `ng-template[fxFilter="field"]`.',
+      'Column filter button for custom headers (PrimeNG `p-columnFilter`). Inputs: `field`, `type` (`text` / `boolean` / `options` / `custom`), `header`, `matchMode`, `filterFn`, `dataKey`, and for `options` `options`, `optionLabel`, `optionValue`; a `custom` type uses `ng-template[fxFilter="field"]`.',
   },
   {
     name: 'tr[fxSelectableRow]',

@@ -90,15 +90,15 @@ export const TABLE_API: ApiRow[] = [
   },
   {
     name: 'column.filter',
-    type: "'text' | 'boolean' | 'custom'",
+    type: "'text' | 'boolean' | 'options' | 'custom'",
     description:
-      'Adds a filter popover to the header. `custom` needs an `ng-template[fxFilter="field"]`. The value is stored in `state.filters[field]`; empty values (`null`, `\'\'`, `[]`) remove the filter, `false` is a filter.',
+      'Adds a filter popover to the header. `options` renders a checkbox list of `filterOptions` (value: array of checked option values). `custom` needs an `ng-template[fxFilter="field"]`. The value is stored in `state.filters[field]`; empty values (`null`, `\'\'`, `[]`) remove the filter, `false` is a filter.',
   },
   {
     name: 'column.matchMode',
     type: "'contains' | 'equals' | 'in'",
     description:
-      'Default `contains` for `text`, otherwise `equals` (deep equality). `in`: the cell value equals one entry of an array filter value.',
+      'Default `contains` for `text`, `in` for `options`, otherwise `equals` (deep equality). `in`: the cell value equals one entry of an array filter value.',
   },
   {
     name: 'column.filterFn',
