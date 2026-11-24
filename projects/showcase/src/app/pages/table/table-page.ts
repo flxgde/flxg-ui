@@ -4,7 +4,8 @@ import { FxButton } from '@flxg/ui/button';
 import { FxTag } from '@flxg/ui/tag';
 import { FxTable, FxTableCell, FxTableColumn, FxTableState } from '@flxg/ui/table';
 import { SC_DOC } from '../../shared';
-import { TABLE_API, TABLE_CODE } from './table-page.examples';
+import { TABLE_API } from './table-page.api';
+import { TABLE_CODE } from './table-page.examples';
 
 interface User {
   name: string;
@@ -63,6 +64,15 @@ export default class TablePage {
     sortOrder: 1,
   });
   protected readonly multiState = signal<FxTableState | undefined>(undefined);
+  protected readonly manyUsers: User[] = Array.from({ length: 23 }, (_, i) => ({
+    name: `User ${i + 1}`,
+    email: `user${i + 1}@example.com`,
+    role: i % 3 === 0 ? 'Admin' : 'Editor',
+    address: { city: ['London', 'Berlin', 'Paris', 'Rome'][i % 4] },
+    age: 20 + ((i * 7) % 40),
+  }));
+  protected readonly pageState = signal<FxTableState | undefined>(undefined);
+  protected readonly pageRows = signal<number | undefined>(5);
   protected readonly loading = signal(true);
   protected readonly loaded = signal<User[]>([]);
 

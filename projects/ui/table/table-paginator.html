@@ -1,0 +1,61 @@
+@if (report(); as text) {
+  <span [class]="styles.report">{{ text }}</span>
+}
+<div [class]="styles.pages">
+  <button
+    type="button"
+    [class]="styles.button"
+    [disabled]="page() === 0"
+    [attr.aria-label]="labels.firstPage"
+    (click)="go(0)"
+  >
+    <span aria-hidden="true">&laquo;</span>
+  </button>
+  <button
+    type="button"
+    [class]="styles.button"
+    [disabled]="page() === 0"
+    [attr.aria-label]="labels.previousPage"
+    (click)="go(page() - 1)"
+  >
+    <span aria-hidden="true">&lsaquo;</span>
+  </button>
+  @for (p of window(); track p) {
+    <button
+      type="button"
+      [class]="styles.button"
+      [attr.aria-current]="p === page() ? 'page' : null"
+      [attr.aria-label]="pageLabel(p)"
+      (click)="go(p)"
+    >
+      {{ p + 1 }}
+    </button>
+  }
+  <button
+    type="button"
+    [class]="styles.button"
+    [disabled]="page() >= count() - 1"
+    [attr.aria-label]="labels.nextPage"
+    (click)="go(page() + 1)"
+  >
+    <span aria-hidden="true">&rsaquo;</span>
+  </button>
+  <button
+    type="button"
+    [class]="styles.button"
+    [disabled]="page() >= count() - 1"
+    [attr.aria-label]="labels.lastPage"
+    (click)="go(count() - 1)"
+  >
+    <span aria-hidden="true">&raquo;</span>
+  </button>
+</div>
+@if (rowsPerPageOptions(); as options) {
+  <fx-select
+    size="sm"
+    [options]="options"
+    [value]="rows()"
+    [aria-label]="labels.rowsPerPage"
+    (valueChange)="setRows($event)"
+  />
+}

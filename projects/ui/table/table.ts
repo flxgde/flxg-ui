@@ -6,7 +6,6 @@ import {
   computed,
   contentChildren,
   input,
-  model,
   numberAttribute,
 } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
@@ -23,13 +22,13 @@ import {
   CdkRowDef,
   CdkTable,
 } from '@angular/cdk/table';
-import { injectFxConfig } from '@flxg/ui';
 import { FxSkeleton } from '@flxg/ui/skeleton';
 import { FxTableColumn } from './column';
 import { FxTableCell, FxTableCellContext } from './table-cell';
 import { resolveField } from './table-field';
-import { FxSortMeta, FxTableCustomSort, nextSortMeta, sortRows } from './table-sort';
-import { FxSortMode, FxTableState, sortMetaOf, withSortMeta } from './table-state';
+import { FxTableData } from './table-data';
+import { FxTablePaginator } from './table-paginator';
+import { FxSortMeta } from './table-sort';
 import { FxTableSortIcon } from './table-sort-icon';
 import {
   TABLE_ALIGN,
@@ -40,6 +39,7 @@ import {
   TABLE_HEADER_CELL,
   TABLE_HOST,
   TABLE_ROOT,
+  TABLE_SCROLL,
   TABLE_SORT_BUTTON,
   TABLE_SORT_INDEX,
 } from './table.styles';
@@ -49,7 +49,7 @@ import {
  * are `ng-template[fxCell]`. While `loading` and without rows, skeleton rows are shown.
  *
  * ```html
- * <fx-table [value]="users" [columns]="columns" [loading]="loading()" />
+ * <fx-table [value]="users" [columns]="columns" [loading]="loading()" [rows]="10" [rowsPerPageOptions]="[10, 25]" />
  * ```
  *
  * CSS variables: `--fx-table-font-size`, `--fx-table-cell-padding-x`, `--fx-table-cell-padding-y`,
@@ -73,12 +73,12 @@ import {
     CdkNoDataRow,
     FxSkeleton,
     FxTableSortIcon,
+    FxTablePaginator,
   ],
   host: { class: TABLE_HOST },
   templateUrl: './table.html',
 })
-export class FxTable<T = unknown> {
-  protected readonly config = injectFxConfig();
+export class FxTable<T = unknown> extends FxTableData<T> {
   protected readonly styles = {
     root: TABLE_ROOT,
     header: TABLE_HEADER_CELL,
@@ -89,12 +89,9 @@ export class FxTable<T = unknown> {
     justify: TABLE_SORT_JUSTIFY,
     sortButton: TABLE_SORT_BUTTON,
     sortIndex: TABLE_SORT_INDEX,
+    scroll: TABLE_SCROLL,
   };
 
-  /** The rows. */
-  readonly value = input<readonly T[]>([]);
-  /** Column definitions of config mode. */
-  readonly columns = input<readonly FxTableColumn<T>[]>([]);
   /** Shows skeleton rows while there are no rows yet, otherwise dims the rows; sets `aria-busy`. */
   readonly loading = input(false, { transform: booleanAttribute });
   /** Number of skeleton rows while loading. */
@@ -104,36 +101,13 @@ export class FxTable<T = unknown> {
   /** Accessible name of the table. */
   readonly label = input<string>();
 
-  /** Two-way state: the active sort (`sortField` + `sortOrder`, or `multiSort`). */
-  readonly state = model<FxTableState>();
-  /**
-   * `single`: one sorted column. `multiple`: ctrl / meta click adds columns, a plain click sorts by that column only.
-   */
-  readonly sortMode = input<FxSortMode>('single');
-  /** A third click on a sorted column removes the sort instead of starting over with ascending. */
-  readonly removableSort = input(false, { transform: booleanAttribute });
-  /** Sorts empty values (`null`, `undefined`, `NaN`) last in both directions. Default: like PrimeNG (first when ascending). */
-  readonly emptyLast = input(false, { transform: booleanAttribute });
-  /** Replaces the built-in comparison, see `FxTableCustomSort`. */
-  readonly customSort = input<FxTableCustomSort<T>>();
-
   private readonly cells = contentChildren(FxTableCell);
 
   protected readonly skeleton = computed(() => this.loading() && this.value().length === 0);
-  private readonly collator = computed(() => new Intl.Collator(this.config.locale));
-  protected readonly sortMeta = computed(() => sortMetaOf(this.state(), this.sortMode()));
-  private readonly sorted = computed<readonly T[]>(() => {
-    const sort = this.sortMeta();
-    const rows = this.value();
-    if (!sort.length) return rows;
-    return (
-      this.customSort()?.(rows, sort) ?? sortRows(rows, sort, this.collator(), this.emptyLast())
-    );
-  });
-  protected readonly rows = computed<readonly unknown[]>(() =>
+  protected readonly displayRows = computed<readonly unknown[]>(() =>
     this.skeleton()
       ? Array.from({ length: Math.max(1, this.loadingRows()) || 1 }, () => ({}))
-      : this.sorted(),
+      : this.pageRows(),
   );
   protected readonly columnNames = computed(() => this.columns().map((column) => column.field));
   private readonly templates = computed(
@@ -144,12 +118,12 @@ export class FxTable<T = unknown> {
     return this.templates().get(column.field);
   }
 
-  protected valueOf(row: unknown, column: FxTableColumn<T>): unknown {
+  protected cellValue(row: unknown, column: FxTableColumn<T>): unknown {
     return resolveField(row, column.field);
   }
 
   protected context(row: unknown, column: FxTableColumn<T>): FxTableCellContext {
-    return { $implicit: row, value: this.valueOf(row, column), column: column as FxTableColumn };
+    return { $implicit: row, value: this.cellValue(row, column), column: column as FxTableColumn };
   }
 
   protected orderOf(column: FxTableColumn<T>): FxSortMeta['order'] | undefined {
@@ -168,14 +142,5 @@ export class FxTable<T = unknown> {
     return sort.length > 1
       ? sort.findIndex((meta) => meta.field === column.field) + 1 || null
       : null;
-  }
-
-  protected toggleSort(column: FxTableColumn<T>, event: MouseEvent): void {
-    const mode = this.sortMode();
-    const next = nextSortMeta(this.sortMeta(), column.field, {
-      additive: mode === 'multiple' && (event.ctrlKey || event.metaKey),
-      removable: this.removableSort(),
-    });
-    this.state.update((state) => withSortMeta(state, next, mode));
   }
 }

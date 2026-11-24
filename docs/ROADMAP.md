@@ -92,7 +92,8 @@ Plan: `docs/plans/M5.md` (scope from the app scan, see below).
 - [ ] Template mode: `fxTableHeader` / `fxTableRow`
 - [x] Sorting (single + `multiSortMeta`, `customSort`) (step 2)
 - [ ] Column filters (42× in the app): text, boolean, custom (`fxFilter` template); date filter after M6; global filter
-- [ ] Paginator (`rows`, `rowsPerPageOptions`, `[(rows)]`, report template), loading + empty templates (Skeleton)
+- [x] Paginator (`rows`, `rowsPerPageOptions`, `[(rows)]`, report template) (step 3a)
+- [ ] Loading + empty templates (Skeleton)
 - [ ] Selection (single / multiple, `dataKey`, header + row checkbox), row expansion (`expandedRowKeys`)
 - [ ] Lazy mode (`onLazyLoad`, `totalRecords`), `stateStorage`, virtual scroll via `@flxg/ui/scrolling`
 - [ ] Decide after seeing the code: inline editing (7×), column reorder (4×)

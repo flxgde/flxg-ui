@@ -1,10 +1,14 @@
 import { FxSortMeta, FxSortOrder } from './table-sort';
 
 /**
- * State of the table, two-way bound with `[(state)]`. Later steps add paging, filters and the global filter.
+ * State of the table, two-way bound with `[(state)]`. Later steps add filters and the global filter.
  * Sorting is stored in `sortField` + `sortOrder` (`sortMode="single"`) or `multiSort` (`sortMode="multiple"`).
  */
 export interface FxTableState {
+  /** Index of the first row of the current page (after filtering and sorting). */
+  first?: number;
+  /** Page size; wins over the `rows` input. */
+  rows?: number;
   sortField?: string;
   sortOrder?: FxSortOrder;
   /** Sort columns in priority order (`multiSortMeta` in PrimeNG). */

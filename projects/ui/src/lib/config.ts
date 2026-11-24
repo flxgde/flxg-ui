@@ -30,6 +30,16 @@ export interface FxLabels {
   clear: string;
   /** Multiselect summary, `{0}` = count. */
   itemsSelected: string;
+  /** Table paginator: `aria-label` of the navigation and its buttons. */
+  pagination: string;
+  firstPage: string;
+  previousPage: string;
+  nextPage: string;
+  lastPage: string;
+  /** `aria-label` of a page button, `{0}` = page number. */
+  pageN: string;
+  /** `aria-label` of the rows-per-page select. */
+  rowsPerPage: string;
 }
 
 export interface FxToastConfig {
@@ -64,6 +74,13 @@ export const FX_DEFAULT_CONFIG: FxConfig = {
     selectAll: 'Select all',
     clear: 'Clear',
     itemsSelected: '{0} items selected',
+    pagination: 'Pagination',
+    firstPage: 'First page',
+    previousPage: 'Previous page',
+    nextPage: 'Next page',
+    lastPage: 'Last page',
+    pageN: 'Page {0}',
+    rowsPerPage: 'Rows per page',
   },
   toast: { position: 'top-right', life: 4000 },
 };

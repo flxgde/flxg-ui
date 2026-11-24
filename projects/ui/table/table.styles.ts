@@ -1,4 +1,5 @@
-export const TABLE_HOST = 'block w-full overflow-x-auto';
+export const TABLE_HOST = 'block w-full';
+export const TABLE_SCROLL = 'overflow-x-auto';
 export const TABLE_ROOT =
   'w-full border-collapse text-left text-[length:var(--fx-table-font-size,0.875rem)] text-fx-fg';
 export const TABLE_CELL_PADDING =

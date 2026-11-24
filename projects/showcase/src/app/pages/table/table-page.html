@@ -1,7 +1,7 @@
 <sc-page title="Table" importPath="@flxg/ui/table" symbols="FxTable, FxTableCell, FxTableColumn">
   <span intro>
     Data table on top of the CDK table. This is config mode: pass <code>[value]</code> and
-    <code>[columns]</code>. Filters, paging, selection and template mode follow in the next steps.
+    <code>[columns]</code>. Filters, selection and template mode follow in the next steps.
   </span>
 
   <sc-demo title="Basic" description="Fields can be dotted paths." [code]="code.basic">
@@ -34,6 +34,25 @@
         label="Users"
       />
       <code class="text-xs text-fx-fg-muted">{{ multiState() | json }}</code>
+    </div>
+  </sc-demo>
+
+  <sc-demo
+    title="Paginator"
+    description="Setting rows turns paging on. The pipeline is filter, sort, then page: sorting starts over on the first page and the page is clamped when the result shrinks. [(rows)] follows the rows-per-page select, first and rows are part of the state."
+    [code]="code.paginator"
+  >
+    <div class="flex w-full flex-col gap-2">
+      <fx-table
+        [value]="manyUsers"
+        [columns]="sortableColumns"
+        [(state)]="pageState"
+        [(rows)]="pageRows"
+        [rowsPerPageOptions]="[5, 10, 20]"
+        reportTemplate="Showing {first} to {last} of {totalRecords}"
+        label="Users"
+      />
+      <code class="text-xs text-fx-fg-muted">rows: {{ pageRows() }}, {{ pageState() | json }}</code>
     </div>
   </sc-demo>
 
