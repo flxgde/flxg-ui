@@ -1,7 +1,7 @@
-import { Directive, booleanAttribute, computed, input, model } from '@angular/core';
+import { Directive, booleanAttribute, computed, input, model, signal } from '@angular/core';
 import { injectFxConfig } from '@flxg/ui';
 import { FxTableColumn } from './column';
-import { isFilterActive, filterRows } from './table-filter';
+import { defaultGlobalFields, isFilterActive, filterRows } from './table-filter';
 import { FxPageEvent } from './table-paginator';
 import { clampFirst } from './table-page';
 import { FxTableCustomSort, nextSortMeta, sortRows } from './table-sort';
@@ -34,7 +34,10 @@ export abstract class FxTableData<T> {
   readonly rows = model<number>();
   /** Choices of the rows-per-page select; without it the select is hidden. */
   readonly rowsPerPageOptions = input<readonly number[]>();
-  /** Fields searched by the global filter (`state.globalFilter`); default: all columns. */
+  /**
+   * Fields searched by the global filter (`state.globalFilter`). Default: the `columns` (without selection and
+   * expansion columns); without `columns` (template mode) all primitive properties of a row. Object values are skipped.
+   */
   readonly globalFilterFields = input<readonly string[]>();
   /** Overrides `labels.paginatorReport` (e.g. `Showing {first} to {last} of {totalRecords}`). */
   readonly reportTemplate = input<string>();
@@ -53,12 +56,18 @@ export abstract class FxTableData<T> {
   );
   protected readonly sortMeta = computed(() => sortMetaOf(this.state(), this.sortMode()));
   private readonly collator = computed(() => new Intl.Collator(this.config.locale));
+  /** Columns registered by `fx-table-filter` (template mode); they only carry the filter definition. */
+  private readonly filterColumns = signal<readonly FxTableColumn<T>[]>([]);
+  private readonly filterable = computed(() => {
+    const own = this.columns();
+    return [...own, ...this.filterColumns().filter((c) => !own.some((o) => o.field === c.field))];
+  });
   private readonly filtered = computed(() => {
     const { filters, globalFilter } = this.state() ?? {};
-    const fields = this.globalFilterFields();
+    const fields = this.globalFilterFields() ?? defaultGlobalFields(this.columns());
     return filterRows(
       this.value(),
-      this.columns(),
+      this.filterable(),
       filters,
       globalFilter,
       fields,
@@ -86,13 +95,19 @@ export abstract class FxTableData<T> {
     return size ? this.sorted().slice(this.first(), this.first() + size) : this.sorted();
   });
 
-  protected toggleSort(column: FxTableColumn<T>, event: MouseEvent): void {
+  protected toggleSort(field: string, event: Pick<MouseEvent, 'ctrlKey' | 'metaKey'>): void {
     const mode = this.sortMode();
-    const next = nextSortMeta(this.sortMeta(), column.field, {
+    const next = nextSortMeta(this.sortMeta(), field, {
       additive: mode === 'multiple' && (event.ctrlKey || event.metaKey),
       removable: this.removableSort(),
     });
     this.state.update((state) => this.toFirstPage(withSortMeta(state, next, mode)));
+  }
+
+  /** Makes a filter definition known to the pipeline; returns the function that removes it again. */
+  protected registerFilterColumn(column: FxTableColumn<T>): () => void {
+    this.filterColumns.update((list) => [...list, column]);
+    return () => this.filterColumns.update((list) => list.filter((c) => c !== column));
   }
 
   /** Sets the filter of a column; an empty value removes it. Starts over on the first page. */

@@ -5,6 +5,7 @@ import {
   booleanAttribute,
   computed,
   contentChildren,
+  inject,
   input,
   numberAttribute,
 } from '@angular/core';
@@ -27,10 +28,11 @@ import { FxSkeleton } from '@flxg/ui/skeleton';
 import { FxTableColumn } from './column';
 import { FxTableCell, FxTableCellContext } from './table-cell';
 import { FxTableColumnFilter } from './table-column-filter';
-import { FxTableFilterContext, FxTableFilterTemplate } from './table-filter-template';
+import { FxTableFilterContext } from './table-filter-template';
 import { resolveField } from './table-field';
 import { FxTableExpandToggle } from './table-expand-toggle';
-import { FxTableExpansion } from './table-expansion';
+import { FX_TABLE } from './table-api';
+import { FxTableTemplate } from './table-template';
 import { FxTablePaginator } from './table-paginator';
 import { FxSortMeta } from './table-sort';
 import { FxTableSortIcon } from './table-sort-icon';
@@ -45,8 +47,9 @@ import {
   TABLE_HEADER_INNER,
   TABLE_HOST,
   TABLE_ROOT,
-  TABLE_ROW_SELECTABLE,
-  TABLE_ROW_SELECTED,
+  TABLE_CAPTION,
+  TABLE_TEMPLATE_ROOT,
+  TABLE_TEMPLATE_COLSPAN,
   TABLE_SCROLL,
   TABLE_SORT_BUTTON,
   TABLE_SORT_INDEX,
@@ -88,10 +91,11 @@ import {
     FxCheckbox,
     FxTableExpandToggle,
   ],
+  providers: [{ provide: FX_TABLE, useFactory: () => inject(FxTable).api }],
   host: { class: TABLE_HOST },
   templateUrl: './table.html',
 })
-export class FxTable<T = unknown> extends FxTableExpansion<T> {
+export class FxTable<T = unknown> extends FxTableTemplate<T> {
   protected readonly styles = {
     root: TABLE_ROOT,
     header: TABLE_HEADER_CELL,
@@ -104,6 +108,9 @@ export class FxTable<T = unknown> extends FxTableExpansion<T> {
     justify: TABLE_SORT_JUSTIFY,
     sortButton: TABLE_SORT_BUTTON,
     sortIndex: TABLE_SORT_INDEX,
+    caption: TABLE_CAPTION,
+    template: TABLE_TEMPLATE_ROOT,
+    colspan: TABLE_TEMPLATE_COLSPAN,
     scroll: TABLE_SCROLL,
   };
 
@@ -117,7 +124,6 @@ export class FxTable<T = unknown> extends FxTableExpansion<T> {
   readonly label = input<string>();
 
   private readonly cells = contentChildren(FxTableCell);
-  private readonly filterTemplates = contentChildren(FxTableFilterTemplate);
 
   protected readonly skeleton = computed(() => this.loading() && this.value().length === 0);
   protected readonly displayRows = computed<readonly unknown[]>(() =>
@@ -129,13 +135,6 @@ export class FxTable<T = unknown> extends FxTableExpansion<T> {
   private readonly templates = computed(
     () => new Map(this.cells().map((cell) => [cell.field(), cell.template])),
   );
-
-  protected rowClass(row: unknown): string {
-    if (this.skeleton() || !this.selectionMode()) return '';
-    if (this.isRowSelected(row))
-      return TABLE_ROW_SELECTED + (this.rowClickable() ? ' cursor-pointer' : '');
-    return this.rowClickable() ? TABLE_ROW_SELECTABLE : '';
-  }
 
   protected templateOf(column: FxTableColumn<T>): TemplateRef<FxTableCellContext> | undefined {
     return this.templates().get(column.field);

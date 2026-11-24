@@ -26,3 +26,12 @@ export const EXPANSION_COLUMNS: FxTableColumn<Member>[] = [
   { field: 'name', header: 'Name', sortable: true },
   { field: 'team', header: 'Team', sortable: true },
 ];
+
+export const MEMBERS: Member[] = [
+  { id: 1, name: 'Ada Lovelace', team: 'Core', active: true, joined: '2024-02-01' },
+  { id: 2, name: 'Alan Turing', team: 'Core', active: false, joined: '2023-06-15' },
+  { id: 3, name: 'Grace Hopper', team: 'Compilers', active: true, joined: '2024-09-30' },
+  { id: 4, name: 'Linus Torvalds', team: 'Kernel', active: true, joined: '2022-11-20' },
+  { id: 5, name: 'Margaret Hamilton', team: 'Compilers', active: false, joined: '2025-01-08' },
+  { id: 6, name: 'Dennis Ritchie', team: 'Kernel', active: true, joined: '2023-03-03' },
+];

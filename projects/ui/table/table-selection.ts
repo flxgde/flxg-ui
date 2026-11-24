@@ -1,51 +1,11 @@
 import { Directive, booleanAttribute, computed, input, model } from '@angular/core';
 import { fxEquals, isSelected, toggleValue } from '@flxg/ui';
 import { FxTableData } from './table-data';
+import { fromInteractive, hasTextSelectionIn } from './table-interactive';
+import { TABLE_ROW_SELECTABLE, TABLE_ROW_SELECTED } from './table.styles';
 
 /** `single`: one row, `multiple`: any number of rows. */
 export type FxSelectionMode = 'single' | 'multiple';
-
-/**
- * Controls inside a row whose events never toggle it: native controls, ARIA widgets (`fx-select`, `fx-toggle`,
- * `fx-multiselect` render a native `button` with `role` combobox / switch) and anything else in the tab order.
- */
-const INTERACTIVE = [
-  'a[href]',
-  'button',
-  'input',
-  'select',
-  'textarea',
-  'label',
-  'summary',
-  '[contenteditable="true"]',
-  '[tabindex]:not([tabindex^="-"])',
-  ...[
-    'button',
-    'checkbox',
-    'link',
-    'combobox',
-    'switch',
-    'menuitem',
-    'option',
-    'radio',
-    'slider',
-    'textbox',
-  ].map((role) => `[role="${role}"]`),
-].join(',');
-
-/** Whether the event came from a control inside the row (not from the row itself or plain cell content). */
-function fromInteractive(event: Event): boolean {
-  const row = event.currentTarget as HTMLElement;
-  const hit = (event.target as HTMLElement | null)?.closest?.(INTERACTIVE);
-  return !!hit && row.contains(hit) && hit !== row;
-}
-
-/** Whether the user has selected text inside the row (a drag ends in a click that must not toggle it). */
-function hasTextSelectionIn(row: HTMLElement): boolean {
-  const selection = window.getSelection();
-  if (!selection || selection.isCollapsed) return false;
-  return row.contains(selection.anchorNode) || row.contains(selection.focusNode);
-}
 
 /** Row selection of `FxTable`, derived from the `selection` value (no extra state). */
 @Directive()
@@ -88,6 +48,15 @@ export abstract class FxTableSelection<T> extends FxTableData<T> {
       empty: rows.length === 0,
     };
   });
+
+  /** Classes of a selectable row (hover, selected); empty without `selectionMode`. */
+  protected rowStateClass(row: unknown): string {
+    if (!this.selectionMode()) return '';
+    if (this.isRowSelected(row)) {
+      return TABLE_ROW_SELECTED + (this.rowClickable() ? ' cursor-pointer' : '');
+    }
+    return this.rowClickable() ? TABLE_ROW_SELECTABLE : '';
+  }
 
   protected isRowSelected(row: unknown): boolean {
     return isSelected(this.selection(), row, this.selectionMode() === 'multiple', this.dataKey());

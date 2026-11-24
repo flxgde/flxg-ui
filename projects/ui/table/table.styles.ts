@@ -34,3 +34,20 @@ export const TABLE_ROW_SELECTABLE =
 export const TABLE_ROW_SELECTED =
   'bg-fx-primary-subtle focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-(--fx-ring-color)';
 export const TABLE_DETAIL = `${TABLE_CELL_PADDING} border-b border-fx-border bg-fx-bg-muted/40`;
+
+/** Template mode: styles the consumer's own `th` / `td` like config mode (`:where` keeps specificity at zero). */
+export const TABLE_TEMPLATE_ROOT =
+  '[:where(&_th)]:border-b [:where(&_th)]:border-fx-border [:where(&_th)]:bg-[var(--fx-table-header-bg,var(--fx-bg-muted))] ' +
+  '[:where(&_th)]:font-semibold [:where(&_th)]:whitespace-nowrap [:where(&_th)]:text-start ' +
+  '[:where(&_th)]:px-[var(--fx-table-cell-padding-x,0.75rem)] [:where(&_th)]:py-[var(--fx-table-cell-padding-y,0.625rem)] ' +
+  '[:where(&_td)]:border-b [:where(&_td)]:border-fx-border [:where(&_td)]:px-[var(--fx-table-cell-padding-x,0.75rem)] ' +
+  '[:where(&_td)]:py-[var(--fx-table-cell-padding-y,0.625rem)]';
+
+/** A header cell that sorts on click (`th[fxSortable]`): the whole cell is the click target. */
+export const TABLE_SORTABLE_CELL =
+  'cursor-pointer select-none transition-colors hover:bg-[color-mix(in_oklab,currentColor_7%,transparent)] ' +
+  'focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-(--fx-ring-color)';
+
+export const TABLE_CAPTION = 'pb-3';
+/** Colspan of full-width rows in template mode, where the number of columns is unknown (browsers cap it at 1000). */
+export const TABLE_TEMPLATE_COLSPAN = 1000;

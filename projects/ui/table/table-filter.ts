@@ -41,9 +41,30 @@ export function matchesFilter(
   }
 }
 
+/** Fields of the global filter without `globalFilterFields`: the value columns, `undefined` without any. */
+export function defaultGlobalFields(columns: readonly FxTableColumn[]): string[] | undefined {
+  const fields = columns.filter((column) => !column.type).map((column) => column.field);
+  return fields.length ? fields : undefined;
+}
+
+/** Objects never match the global filter (they would be searched as `[object Object]`). */
+const searchable = (value: unknown) =>
+  value !== null && typeof value !== 'object' && typeof value !== 'function';
+
+function matchesGlobal(
+  row: unknown,
+  fields: readonly string[] | undefined,
+  needle: string,
+  locale?: string,
+): boolean {
+  const own = typeof row === 'object' && row !== null ? Object.values(row) : [row];
+  const values = fields ? fields.map((field) => resolveField(row, field)) : own;
+  return values.some((value) => searchable(value) && contains(value, needle, locale));
+}
+
 /**
  * Rows that pass every active column filter (all must match) and the global filter (any of `globalFields`
- * contains the text; default: all columns).
+ * contains the text; `undefined` = all primitive properties of the row; object values are skipped).
  */
 export function filterRows<T>(
   rows: readonly T[],
@@ -56,13 +77,11 @@ export function filterRows<T>(
   const active = columns.filter((column) => isFilterActive(filters?.[column.field]));
   const needle = globalFilter?.trim();
   if (!active.length && !needle) return rows;
-  const fields =
-    globalFields ?? columns.filter((column) => !column.type).map((column) => column.field);
   return rows.filter(
     (row) =>
       active.every((column) =>
         matchesFilter(resolveField(row, column.field), filters![column.field], column, locale),
       ) &&
-      (!needle || fields.some((field) => contains(resolveField(row, field), needle, locale))),
+      (!needle || matchesGlobal(row, globalFields, needle, locale)),
   );
 }

@@ -1,5 +1,6 @@
 import { ApiRow } from '../../shared';
 import { TABLE_SELECTION_API } from './table-page-selection.api';
+import { TABLE_TEMPLATE_API } from './table-page-template.api';
 
 export const TABLE_API: ApiRow[] = [
   { name: 'value', type: 'readonly T[]', default: '[]', description: 'The rows.' },
@@ -111,7 +112,8 @@ export const TABLE_API: ApiRow[] = [
   {
     name: 'globalFilterFields',
     type: 'string[]',
-    description: 'Fields searched by `state.globalFilter` (contains); default: all columns.',
+    description:
+      'Fields searched by `state.globalFilter` (contains); default: the `columns`, or all primitive properties of a row in template mode without `columns`. Object values are skipped.',
   },
   {
     name: 'filterGlobal(text)',
@@ -126,6 +128,7 @@ export const TABLE_API: ApiRow[] = [
       'Filter control of a `custom` column. Context: `$implicit` = current filter value, `filter(value)`, `close()`, `column`.',
   },
   ...TABLE_SELECTION_API,
+  ...TABLE_TEMPLATE_API,
   {
     name: 'ng-template[fxCell]',
     type: 'FxTableCell',

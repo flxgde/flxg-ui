@@ -1,0 +1,49 @@
+import { InjectionToken, TemplateRef, inject } from '@angular/core';
+import { FxTableColumn } from './column';
+import { FxTableFilterContext } from './table-filter-template';
+import { FxSelectionMode } from './table-selection';
+import { FxSortOrder } from './table-sort';
+
+/** State of the select-all checkbox: over all rows of the filtered result. */
+export interface FxTableAllState {
+  checked: boolean;
+  indeterminate: boolean;
+  /** No rows to select. */
+  empty: boolean;
+}
+
+/**
+ * What the building blocks of template mode (`fxSortable`, `fx-table-checkbox`, `fxSelectableRow`, …) need from
+ * their parent `fx-table`, provided under `FX_TABLE`. Every method reads signals, so calling it in a template or
+ * `computed` is reactive. Not meant to be called by apps; use the table's own API (`filterGlobal`, `[(state)]`).
+ */
+export interface FxTableApi {
+  sortOrder(field: string): FxSortOrder | undefined;
+  toggleSort(field: string, event: Pick<MouseEvent, 'ctrlKey' | 'metaKey'>): void;
+  filterValue(field: string): unknown;
+  setFilter(field: string, value: unknown): void;
+  /** Registers the definition of a filter button; returns the function that unregisters it. */
+  registerFilterColumn(column: FxTableColumn): () => void;
+  filterTemplate(field: string): TemplateRef<FxTableFilterContext> | undefined;
+  selectionMode(): FxSelectionMode | undefined;
+  rowClickable(): boolean;
+  rowClass(row: unknown): string;
+  isSelected(row: unknown): boolean;
+  toggleRow(row: unknown): void;
+  allState(): FxTableAllState;
+  toggleAll(): void;
+  onRowClick(event: MouseEvent, row: unknown): void;
+  onRowKey(event: KeyboardEvent, row: unknown): void;
+  rowKey(row: unknown): string | undefined;
+  isExpanded(row: unknown): boolean;
+  toggleExpanded(row: unknown): void;
+  detailId(row: unknown): string;
+}
+
+/** Provided by `fx-table` for everything inside it (header and row templates included). */
+export const FX_TABLE = new InjectionToken<FxTableApi>('FX_TABLE');
+
+/** The parent table of a building block; fails with a clear error outside an `fx-table`. */
+export function injectTable(): FxTableApi {
+  return inject(FX_TABLE);
+}

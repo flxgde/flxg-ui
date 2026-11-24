@@ -13,9 +13,17 @@ import {
   FxTableState,
 } from '@flxg/ui/table';
 import { SC_DOC } from '../../shared';
-import { EXPANSION_COLUMNS, MEMBER_COLUMNS, Member, SELECTION_COLUMNS } from './table-page.columns';
+import {
+  EXPANSION_COLUMNS,
+  MEMBER_COLUMNS,
+  MEMBERS,
+  Member,
+  SELECTION_COLUMNS,
+} from './table-page.columns';
 import { TABLE_API } from './table-page.api';
 import { TABLE_CODE } from './table-page.examples';
+import { TABLE_TEMPLATE_CODE } from './table-page-template.examples';
+import { TableTemplateDemo } from './table-template-demo';
 
 interface User {
   name: string;
@@ -38,11 +46,13 @@ interface User {
     FxButton,
     FxInput,
     FxToggle,
+    TableTemplateDemo,
   ],
   templateUrl: './table-page.html',
 })
 export default class TablePage {
   protected readonly code = TABLE_CODE;
+  protected readonly templateCode = TABLE_TEMPLATE_CODE;
   protected readonly api = TABLE_API;
 
   protected readonly users: User[] = [
@@ -92,14 +102,7 @@ export default class TablePage {
     address: { city: ['London', 'Berlin', 'Paris', 'Rome'][i % 4] },
     age: 20 + ((i * 7) % 40),
   }));
-  protected readonly members: Member[] = [
-    { id: 1, name: 'Ada Lovelace', team: 'Core', active: true, joined: '2024-02-01' },
-    { id: 2, name: 'Alan Turing', team: 'Core', active: false, joined: '2023-06-15' },
-    { id: 3, name: 'Grace Hopper', team: 'Compilers', active: true, joined: '2024-09-30' },
-    { id: 4, name: 'Linus Torvalds', team: 'Kernel', active: true, joined: '2022-11-20' },
-    { id: 5, name: 'Margaret Hamilton', team: 'Compilers', active: false, joined: '2025-01-08' },
-    { id: 6, name: 'Dennis Ritchie', team: 'Kernel', active: true, joined: '2023-03-03' },
-  ];
+  protected readonly members = MEMBERS;
   protected readonly selectionColumns = SELECTION_COLUMNS;
   protected readonly memberColumns = MEMBER_COLUMNS;
   protected readonly multiSelection = signal<Member[]>([]);

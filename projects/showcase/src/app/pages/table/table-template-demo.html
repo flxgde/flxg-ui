@@ -1,0 +1,71 @@
+<div class="flex w-full flex-col gap-2">
+  <fx-table
+    #dt
+    [value]="members"
+    [(selection)]="selection"
+    [(expandedRowKeys)]="expanded"
+    [(state)]="state"
+    [rows]="4"
+    selectionMode="multiple"
+    dataKey="id"
+    label="Members"
+  >
+    <ng-template fxTableCaption>
+      <input
+        fxInput
+        #search
+        placeholder="Search"
+        aria-label="Search members"
+        (input)="dt.filterGlobal(search.value)"
+      />
+    </ng-template>
+    <ng-template fxTableColgroup>
+      <colgroup>
+        <col style="width: 3rem" />
+        <col />
+        <col style="width: 10rem" />
+        <col style="width: 7rem" />
+        <col style="width: 3rem" />
+      </colgroup>
+    </ng-template>
+    <ng-template fxTableHeader>
+      <tr>
+        <th><fx-table-header-checkbox /></th>
+        <th fxSortable="name">
+          Name <fx-table-sort-icon /> <fx-table-filter field="name" header="Name" />
+        </th>
+        <th fxSortable="team">Team <fx-table-sort-icon /></th>
+        <th>Active <fx-table-filter field="active" type="boolean" header="Active" /></th>
+        <th></th>
+      </tr>
+    </ng-template>
+    <ng-template fxTableRow let-member let-expanded="expanded">
+      <tr [fxSelectableRow]="member">
+        <td><fx-table-checkbox [row]="member" /></td>
+        <td>{{ member.name }}</td>
+        <td>{{ member.team }}</td>
+        <td>
+          <fx-tag [severity]="member.active ? 'success' : 'secondary'">{{
+            member.active ? 'Yes' : 'No'
+          }}</fx-tag>
+        </td>
+        <td>
+          <button
+            type="button"
+            [fxRowToggler]="member"
+            [attr.aria-label]="'Details of ' + member.name"
+          >
+            {{ expanded ? '−' : '+' }}
+          </button>
+        </td>
+      </tr>
+    </ng-template>
+    <ng-template fxRowExpansion let-member>
+      {{ member.name }} joined the {{ member.team }} team on {{ member.joined }}.
+    </ng-template>
+    <ng-template fxTableEmpty>
+      <p class="m-0">No members match your search.</p>
+    </ng-template>
+  </fx-table>
+  <code class="text-xs text-fx-fg-muted">{{ selection().length }} selected</code>
+</div>

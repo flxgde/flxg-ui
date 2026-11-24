@@ -89,7 +89,7 @@ Plan: `docs/plans/M4.md`.
 Plan: `docs/plans/M5.md` (scope from the app scan, see below).
 
 - [x] Config mode: `[columns]`, `fxCell` overrides (step 1)
-- [ ] Template mode: `fxTableHeader` / `fxTableRow`
+- [x] Template mode: `fxTableHeader` / `fxTableRow` / caption / empty / colgroup with `fxSortable`, `fx-table-filter`, `fxSelectableRow`, checkboxes, `fxRowToggler` (step 5)
 - [x] Sorting (single + `multiSortMeta`, `customSort`) (step 2)
 - [x] Column filters (42× in the app): text, boolean, custom (`fxFilter` template), global filter (step 3b); date filter after M6 (see M6)
 - [x] Paginator (`rows`, `rowsPerPageOptions`, `[(rows)]`, report template) (step 3a)

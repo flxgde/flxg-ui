@@ -1,7 +1,7 @@
 <sc-page title="Table" importPath="@flxg/ui/table" symbols="FxTable, FxTableCell, FxTableColumn">
   <span intro>
     Data table on top of the CDK table. This is config mode: pass <code>[value]</code> and
-    <code>[columns]</code>. Template mode follows in the next steps.
+    <code>[columns]</code>. Template mode (custom header and row markup) is the last demo.
   </span>
 
   <sc-demo title="Basic" description="Fields can be dotted paths." [code]="code.basic">
@@ -196,6 +196,14 @@
         >{{ expandedKeys() | json }}, last action: {{ lastAction() }}</code
       >
     </div>
+  </sc-demo>
+
+  <sc-demo
+    title="Template mode"
+    description="Write the header and body rows yourself, like pTemplate header and body in PrimeNG, and keep sorting, filtering, selection and expansion. th[fxSortable] sorts (whole cell, aria-sort, ctrl / meta click for multi sort) and fx-table-sort-icon shows the direction; fx-table-filter is the column filter button; tr[fxSelectableRow] makes a row selectable with the same rules as config mode; fx-table-checkbox and fx-table-header-checkbox select rows (the header one covers the filtered result); [fxRowToggler] expands a row (needs dataKey and fxRowExpansion). fxTableCaption holds a search input calling filterGlobal, fxTableColgroup sets the column widths and fxTableEmpty replaces the empty text. Columns stay empty, so the global filter searches all primitive properties of a row (object values are skipped) unless globalFilterFields is set."
+    [code]="templateCode.template"
+  >
+    <sc-table-template-demo />
   </sc-demo>
 
   <sc-demo title="Custom cells" [code]="code.cell">
