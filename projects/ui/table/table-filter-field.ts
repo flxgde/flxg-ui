@@ -1,0 +1,55 @@
+import { NgTemplateOutlet } from '@angular/common';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  TemplateRef,
+  computed,
+  input,
+  output,
+} from '@angular/core';
+import { injectFxConfig } from '@flxg/ui';
+import { FxInput } from '@flxg/ui/input';
+import { FxSelectButton } from '@flxg/ui/select-button';
+import { FxTableColumn } from './column';
+import { FxTableFilterContext } from './table-filter-template';
+
+/**
+ * The control of one column filter (text input, yes / no select or a custom `fxFilter` template), without label or
+ * clear button. Shared by the header popover (`fx-table-column-filter`) and the filter panel.
+ */
+@Component({
+  selector: 'fx-table-filter-field',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [NgTemplateOutlet, FxInput, FxSelectButton],
+  host: { class: 'block' },
+  templateUrl: './table-filter-field.html',
+})
+export class FxTableFilterField {
+  private readonly labels = injectFxConfig().labels;
+
+  readonly column = input.required<FxTableColumn>();
+  /** Current filter value of the column. */
+  readonly value = input<unknown>();
+  /** The `ng-template[fxFilter]` of a `custom` column. */
+  readonly template = input<TemplateRef<FxTableFilterContext>>();
+  /** Accessible name of the control. */
+  readonly label = input<string>();
+  readonly valueChange = output<unknown>();
+  /** A custom template called `close()`. */
+  readonly closeRequest = output<void>();
+
+  protected readonly booleanOptions = computed(() => [
+    { label: this.labels.yes, value: true },
+    { label: this.labels.no, value: false },
+  ]);
+  protected readonly context = computed<FxTableFilterContext>(() => ({
+    $implicit: this.value(),
+    filter: (value) => this.valueChange.emit(value),
+    close: () => this.closeRequest.emit(),
+    column: this.column(),
+  }));
+
+  protected onText(event: Event): void {
+    this.valueChange.emit((event.target as HTMLInputElement).value);
+  }
+}

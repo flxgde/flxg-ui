@@ -16,32 +16,14 @@
 </button>
 <fx-popover #popover [aria-label]="label()">
   <div [class]="styles.body">
-    @switch (column().filter) {
-      @case ('text') {
-        <input
-          fxInput
-          fluid
-          fxSize="sm"
-          [value]="value() ?? ''"
-          [attr.aria-label]="label()"
-          (input)="onText($event)"
-        />
-      }
-      @case ('boolean') {
-        <fx-select-button
-          [options]="booleanOptions()"
-          [value]="value() ?? null"
-          [aria-label]="label()"
-          size="sm"
-          (valueChange)="valueChange.emit($event)"
-        />
-      }
-      @default {
-        @if (template(); as tpl) {
-          <ng-container *ngTemplateOutlet="tpl; context: context()" />
-        }
-      }
-    }
+    <fx-table-filter-field
+      [column]="column()"
+      [value]="value()"
+      [template]="template()"
+      [label]="label()"
+      (valueChange)="valueChange.emit($event)"
+      (closeRequest)="popover.close()"
+    />
     <div class="flex justify-end">
       <button fxButton variant="text" size="sm" [disabled]="!active()" (click)="clear()">
         {{ labels.clear }}

@@ -1,0 +1,26 @@
+@switch (column().filter) {
+  @case ('text') {
+    <input
+      fxInput
+      fluid
+      fxSize="sm"
+      [value]="value() ?? ''"
+      [attr.aria-label]="label()"
+      (input)="onText($event)"
+    />
+  }
+  @case ('boolean') {
+    <fx-select-button
+      [options]="booleanOptions()"
+      [value]="value() ?? null"
+      [aria-label]="label()"
+      size="sm"
+      (valueChange)="valueChange.emit($event)"
+    />
+  }
+  @default {
+    @if (template(); as tpl) {
+      <ng-container *ngTemplateOutlet="tpl; context: context()" />
+    }
+  }
+}

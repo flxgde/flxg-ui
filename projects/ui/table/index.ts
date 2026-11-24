@@ -4,6 +4,7 @@ export * from './table-cell';
 export * from './table-column-filter';
 export * from './table-data';
 export * from './table-filter';
+export * from './table-filter-field';
 export * from './table-filter-template';
 export * from './table-page';
 export * from './table-paginator';
