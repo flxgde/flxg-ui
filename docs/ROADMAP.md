@@ -91,7 +91,7 @@ Plan: `docs/plans/M5.md` (scope from the app scan, see below).
 - [x] Config mode: `[columns]`, `fxCell` overrides (step 1)
 - [ ] Template mode: `fxTableHeader` / `fxTableRow`
 - [x] Sorting (single + `multiSortMeta`, `customSort`) (step 2)
-- [ ] Column filters (42× in the app), global filter
+- [ ] Column filters (42× in the app): text, boolean, custom (`fxFilter` template); date filter after M6; global filter
 - [ ] Paginator (`rows`, `rowsPerPageOptions`, `[(rows)]`, report template), loading + empty templates (Skeleton)
 - [ ] Selection (single / multiple, `dataKey`, header + row checkbox), row expansion (`expandedRowKeys`)
 - [ ] Lazy mode (`onLazyLoad`, `totalRecords`), `stateStorage`, virtual scroll via `@flxg/ui/scrolling`
@@ -104,6 +104,7 @@ Plan: `docs/plans/M5.md` (scope from the app scan, see below).
 `appendTo` (1×, our overlay covers it). Not used: inline, month/year view, multiple, `timeOnly`.
 
 - [ ] Calendar grid, Intl localization, single + range selection, optional time, date format
+- [ ] Table date column filter (single + range) on top of the DatePicker
 - [ ] Plan `docs/plans/M6.md` after M5
 
 ## M7 – Navigation & layout
