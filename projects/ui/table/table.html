@@ -77,12 +77,14 @@
   </table>
 </div>
 @if (pageSize(); as size) {
-  <fx-table-paginator
-    [first]="first()"
-    [rows]="size"
-    [total]="total()"
-    [rowsPerPageOptions]="rowsPerPageOptions()"
-    [reportTemplate]="reportTemplate()"
-    (pageChange)="setPage($event)"
-  />
+  @if (total() > 0) {
+    <fx-table-paginator
+      [first]="first()"
+      [rows]="size"
+      [total]="total()"
+      [rowsPerPageOptions]="rowsPerPageOptions()"
+      [reportTemplate]="reportText()"
+      (pageChange)="setPage($event)"
+    />
+  }
 }

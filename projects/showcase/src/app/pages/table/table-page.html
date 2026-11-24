@@ -49,7 +49,6 @@
         [(state)]="pageState"
         [(rows)]="pageRows"
         [rowsPerPageOptions]="[5, 10, 20]"
-        reportTemplate="Showing {first} to {last} of {totalRecords}"
         label="Users"
       />
       <code class="text-xs text-fx-fg-muted">rows: {{ pageRows() }}, {{ pageState() | json }}</code>
@@ -58,7 +57,7 @@
 
   <sc-demo
     title="Filters"
-    description="filter adds a funnel button with a popover to the header: text (contains, case-insensitive), boolean (yes / no / neither) and custom. A custom filter is an ng-template[fxFilter] that receives the current value and a filter(value) callback; matching uses matchMode (contains, equals, in) or filterFn. The team column uses in with a list of teams, the date column a native date input and a filterFn until the DatePicker exists. Sorting and filtering start over on the first page. The global filter searches globalFilterFields (default: all columns); call filterGlobal(text) from your own input."
+    description="A filter adds a funnel button with a popover to the header: text (contains, case-insensitive), boolean (yes / no / neither) and custom. A custom filter is an ng-template[fxFilter] that receives the current value and a filter(value) callback; matching uses matchMode (contains, equals, in) or filterFn. The team column uses in with a list of teams; the date column is a custom filter with a native date input and a filterFn that matches rows on or after the chosen date (a DatePicker filter will follow). Sorting and filtering start over on the first page. The global filter searches globalFilterFields (default: all columns); call filterGlobal(text) from your own input."
     [code]="code.filter"
   >
     <div class="flex w-full flex-col gap-2">

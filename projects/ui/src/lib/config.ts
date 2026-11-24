@@ -36,6 +36,8 @@ export interface FxLabels {
   previousPage: string;
   nextPage: string;
   lastPage: string;
+  /** Table paginator report, placeholders `{first}`, `{last}`, `{totalRecords}`, `{currentPage}`, `{totalPages}`, `{rows}`. */
+  paginatorReport: string;
   /** `aria-label` of a page button, `{0}` = page number. */
   pageN: string;
   /** `aria-label` of the rows-per-page select. */
@@ -83,6 +85,7 @@ export const FX_DEFAULT_CONFIG: FxConfig = {
     previousPage: 'Previous page',
     nextPage: 'Next page',
     lastPage: 'Last page',
+    paginatorReport: 'Showing {first} to {last} of {totalRecords}',
     pageN: 'Page {0}',
     rowsPerPage: 'Rows per page',
     filterColumn: 'Filter {0}',

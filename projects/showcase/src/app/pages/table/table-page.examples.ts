@@ -53,7 +53,6 @@ protected readonly customSort: FxTableCustomSort<User> = (rows, sort) =>
   [(state)]="state"
   [(rows)]="rows"
   [rowsPerPageOptions]="[5, 10, 20]"
-  reportTemplate="Showing {first} to {last} of {totalRecords}"
 />`,
     ts: `// Setting \`rows\` shows the paginator. [(rows)] and state.rows describe the page size, state.first the first row.
 protected readonly rows = signal<number | undefined>(5);

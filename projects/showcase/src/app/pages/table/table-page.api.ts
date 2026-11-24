@@ -71,7 +71,13 @@ export const TABLE_API: ApiRow[] = [
     name: 'reportTemplate',
     type: 'string',
     description:
-      'Text next to the page buttons with the placeholders `{first}`, `{last}`, `{totalRecords}`, `{currentPage}`, `{totalPages}`, `{rows}`; hidden when not set.',
+      'Overrides `labels.paginatorReport` (default `Showing {first} to {last} of {totalRecords}`). Placeholders: `{first}`, `{last}`, `{totalRecords}`, `{currentPage}`, `{totalPages}`, `{rows}`.',
+  },
+  {
+    name: 'showPageReport',
+    type: 'boolean',
+    default: 'true',
+    description: 'Shows the report next to the page buttons while paging is on.',
   },
   {
     name: 'state.first / state.rows',

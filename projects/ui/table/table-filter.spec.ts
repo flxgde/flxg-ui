@@ -2,7 +2,13 @@ import { filterRows, isFilterActive, matchesFilter } from './table-filter';
 
 describe('table filter matching', () => {
   it('treats only empty values as no filter (false and 0 are filters)', () => {
-    expect([null, undefined, '', []].map(isFilterActive)).toEqual([false, false, false, false]);
+    expect([null, undefined, '', '  ', []].map(isFilterActive)).toEqual([
+      false,
+      false,
+      false,
+      false,
+      false,
+    ]);
     expect([false, 0, 'a', [1]].map(isFilterActive)).toEqual([true, true, true, true]);
   });
 

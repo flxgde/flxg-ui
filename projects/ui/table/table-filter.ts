@@ -11,9 +11,10 @@ export type FxFilterType = 'text' | 'boolean' | 'custom';
  */
 export type FxFilterMatchMode = 'contains' | 'equals' | 'in';
 
-/** `null`, `undefined`, an empty string and an empty array are no filter; `false` and `0` are. */
+/** `null`, `undefined`, a blank string and an empty array are no filter; `false` and `0` are. */
 export function isFilterActive(value: unknown): boolean {
-  if (value === null || value === undefined || value === '') return false;
+  if (value === null || value === undefined) return false;
+  if (typeof value === 'string') return value.trim() !== '';
   return !(Array.isArray(value) && value.length === 0);
 }
 

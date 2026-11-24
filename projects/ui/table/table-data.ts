@@ -36,14 +36,21 @@ export abstract class FxTableData<T> {
   readonly rowsPerPageOptions = input<readonly number[]>();
   /** Fields searched by the global filter (`state.globalFilter`); default: all columns. */
   readonly globalFilterFields = input<readonly string[]>();
-  /** Text of the paginator, e.g. `Showing {first} to {last} of {totalRecords}`; hidden when not set. */
+  /** Overrides `labels.paginatorReport` (e.g. `Showing {first} to {last} of {totalRecords}`). */
   readonly reportTemplate = input<string>();
+  /** Shows the report next to the page buttons (PrimeNG: `showCurrentPageReport`). */
+  readonly showPageReport = input(true, { transform: booleanAttribute });
 
   /** `state.rows` wins over the `rows` input; `undefined` = no paging. */
   protected readonly pageSize = computed(() => {
     const size = Math.floor(this.state()?.rows ?? this.rows() ?? 0);
     return size > 0 ? size : undefined;
   });
+  protected readonly reportText = computed(() =>
+    this.showPageReport()
+      ? (this.reportTemplate() ?? this.config.labels.paginatorReport)
+      : undefined,
+  );
   protected readonly sortMeta = computed(() => sortMetaOf(this.state(), this.sortMode()));
   private readonly collator = computed(() => new Intl.Collator(this.config.locale));
   private readonly filtered = computed(() => {
