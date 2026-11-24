@@ -113,7 +113,7 @@ Plan: `docs/plans/M5.md` (scope from the app scan, see below).
 
 - [ ] Stepper, Tabs
 - [ ] Inline dialog (`<p-dialog [(visible)]>`, 12 uses) – see open question
-- [ ] Drawer (moved up: built first for the table filter drawer, see `docs/plans/table-filter-drawer.md`), Breadcrumb, Timeline, Inplace, Slider
+- [ ] Drawer, Breadcrumb, Timeline, Inplace, Slider
 
 ## M8 – Trees (rare, large)
 
@@ -126,7 +126,7 @@ Plan: `docs/plans/M5.md` (scope from the app scan, see below).
 
 ## Open TODOs
 
-- [ ] Table filters in an off-canvas drawer (Amazon style): plan `docs/plans/table-filter-drawer.md`, waiting for the owner's answers to its open questions
+- [ ] Table filter panel (all filters in one panel over the left edge of the table, not off canvas): plan `docs/plans/table-filter-panel.md`, waiting for the owner's answers to its open questions
 - [ ] Table: inline editing (`pEditableColumn`, 7× in the app) and column reorder (`pReorderableColumn`, 4×) – not needed for now, build only if a migration needs them
 - [ ] Table: touch-friendly multi sort (ctrl / meta click is awkward on touch) – a toggle, or always additive in `multiple` mode
 - [ ] Table: optional per-column comparator (`FxTableColumn.compare`) if the table-level `customSort` turns out to be too coarse
