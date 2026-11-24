@@ -18,7 +18,7 @@ export type FxTableCustomSort<T = unknown> = (
   sort: readonly FxSortMeta[],
 ) => readonly T[];
 
-/** `null`, `undefined`, `NaN` and invalid dates count as empty and are always sorted last. */
+/** `null`, `undefined`, `NaN` and invalid dates count as empty. */
 function isEmpty(value: unknown): boolean {
   if (value == null) return true;
   if (typeof value === 'number') return Number.isNaN(value);
@@ -37,14 +37,22 @@ function compareValues(a: unknown, b: unknown, collator: Intl.Collator): number 
   return collator.compare(String(a), String(b));
 }
 
+/** Empty values sort before any value when `order` is `1`, after it when `-1`. */
+function emptyOrder(emptyX: boolean, emptyY: boolean, order: FxSortOrder): number {
+  if (emptyX === emptyY) return 0;
+  return emptyX ? -order : order;
+}
+
 /**
  * Returns a sorted copy of `rows` (stable: ties keep their original order). `sort` is applied left to right, later
- * entries break ties of earlier ones. Strings use `collator`; empty values come last in both directions.
+ * entries break ties of earlier ones. Strings use `collator`. Empty values count as smaller than any value like in
+ * PrimeNG (first when ascending, last when descending); with `emptyLast` they are last in both directions.
  */
 export function sortRows<T>(
   rows: readonly T[],
   sort: readonly FxSortMeta[],
   collator: Intl.Collator,
+  emptyLast = false,
 ): T[] {
   const entries = rows.map((row, index) => ({
     row,
@@ -59,11 +67,7 @@ export function sortRows<T>(
       const emptyY = isEmpty(y);
       const result =
         emptyX || emptyY
-          ? emptyX === emptyY
-            ? 0
-            : emptyX
-              ? 1
-              : -1
+          ? emptyOrder(emptyX, emptyY, emptyLast ? -1 : sort[i].order)
           : sort[i].order * compareValues(x, y, collator);
       if (result !== 0) return result;
     }

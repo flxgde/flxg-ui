@@ -11,12 +11,21 @@
         cdk-header-cell
         *cdkHeaderCellDef
         scope="col"
-        [class]="styles.header + ' ' + styles.align[column.align ?? 'start']"
+        [class]="
+          styles.header +
+          ' ' +
+          styles.align[column.align ?? 'start'] +
+          (column.sortable ? '' : ' ' + styles.padding)
+        "
         [style.width]="column.width"
         [attr.aria-sort]="ariaSort(column)"
       >
         @if (column.sortable) {
-          <button type="button" [class]="styles.sortButton" (click)="toggleSort(column, $event)">
+          <button
+            type="button"
+            [class]="styles.sortButton + ' ' + styles.justify[column.align ?? 'start']"
+            (click)="toggleSort(column, $event)"
+          >
             {{ column.header ?? column.field }}
             <fx-table-sort-icon [order]="orderOf(column)" />
             @if (sortIndex(column); as index) {

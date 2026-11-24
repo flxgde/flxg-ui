@@ -123,6 +123,8 @@ Plan: `docs/plans/M5.md` (scope from the app scan, see below).
 
 ## Open TODOs
 
+- [ ] Table: touch-friendly multi sort (ctrl / meta click is awkward on touch) – a toggle, or always additive in `multiple` mode
+- [ ] Table: optional per-column comparator (`FxTableColumn.compare`) if the table-level `customSort` turns out to be too coarse
 - [x] Scan the consumer app for actually used PrimeNG components/features and adjust the milestones
 - [x] Verify the Signal Forms `[formField]` integration (contract test + showcase example)
 - [ ] Precompiled CSS build for apps without Tailwind (optional)

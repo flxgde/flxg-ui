@@ -33,6 +33,8 @@ import { FxSortMode, FxTableState, sortMetaOf, withSortMeta } from './table-stat
 import { FxTableSortIcon } from './table-sort-icon';
 import {
   TABLE_ALIGN,
+  TABLE_CELL_PADDING,
+  TABLE_SORT_JUSTIFY,
   TABLE_CELL,
   TABLE_EMPTY,
   TABLE_HEADER_CELL,
@@ -83,6 +85,8 @@ export class FxTable<T = unknown> {
     cell: TABLE_CELL,
     empty: TABLE_EMPTY,
     align: TABLE_ALIGN,
+    padding: TABLE_CELL_PADDING,
+    justify: TABLE_SORT_JUSTIFY,
     sortButton: TABLE_SORT_BUTTON,
     sortIndex: TABLE_SORT_INDEX,
   };
@@ -108,6 +112,8 @@ export class FxTable<T = unknown> {
   readonly sortMode = input<FxSortMode>('single');
   /** A third click on a sorted column removes the sort instead of starting over with ascending. */
   readonly removableSort = input(false, { transform: booleanAttribute });
+  /** Sorts empty values (`null`, `undefined`, `NaN`) last in both directions. Default: like PrimeNG (first when ascending). */
+  readonly emptyLast = input(false, { transform: booleanAttribute });
   /** Replaces the built-in comparison, see `FxTableCustomSort`. */
   readonly customSort = input<FxTableCustomSort<T>>();
 
@@ -120,7 +126,9 @@ export class FxTable<T = unknown> {
     const sort = this.sortMeta();
     const rows = this.value();
     if (!sort.length) return rows;
-    return this.customSort()?.(rows, sort) ?? sortRows(rows, sort, this.collator());
+    return (
+      this.customSort()?.(rows, sort) ?? sortRows(rows, sort, this.collator(), this.emptyLast())
+    );
   });
   protected readonly rows = computed<readonly unknown[]>(() =>
     this.skeleton()

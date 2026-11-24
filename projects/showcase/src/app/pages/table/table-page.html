@@ -10,7 +10,7 @@
 
   <sc-demo
     title="Sorting"
-    description="Mark columns as sortable; click the header to cycle ascending, descending, ascending. Empty values (Grace has no age) always come last. Strings are compared with the configured locale."
+    description="Mark columns as sortable; click the header to cycle ascending, descending, ascending. Empty values (Grace has no age) come first when ascending and last when descending, like PrimeNG; add emptyLast to keep them last in both directions. Strings are compared with the configured locale."
     [code]="code.sort"
   >
     <div class="flex w-full flex-col gap-2">

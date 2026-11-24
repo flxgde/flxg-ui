@@ -1,10 +1,11 @@
 export const TABLE_HOST = 'block w-full overflow-x-auto';
 export const TABLE_ROOT =
   'w-full border-collapse text-left text-[length:var(--fx-table-font-size,0.875rem)] text-fx-fg';
+export const TABLE_CELL_PADDING =
+  'px-[var(--fx-table-cell-padding-x,0.75rem)] py-[var(--fx-table-cell-padding-y,0.625rem)]';
 export const TABLE_HEADER_CELL =
-  'px-[var(--fx-table-cell-padding-x,0.75rem)] py-[var(--fx-table-cell-padding-y,0.625rem)] border-b border-fx-border bg-[var(--fx-table-header-bg,var(--fx-bg-muted))] font-semibold whitespace-nowrap';
-export const TABLE_CELL =
-  'px-[var(--fx-table-cell-padding-x,0.75rem)] py-[var(--fx-table-cell-padding-y,0.625rem)] border-b border-fx-border';
+  'border-b border-fx-border bg-[var(--fx-table-header-bg,var(--fx-bg-muted))] font-semibold whitespace-nowrap';
+export const TABLE_CELL = `${TABLE_CELL_PADDING} border-b border-fx-border`;
 export const TABLE_EMPTY = 'px-3 py-8 text-center text-fx-fg-muted';
 
 export const TABLE_ALIGN = {
@@ -13,6 +14,15 @@ export const TABLE_ALIGN = {
   end: 'text-end',
 } as const;
 
+/** Fills the whole header cell (the cell has no padding then), so the entire cell is the click target. */
 export const TABLE_SORT_BUTTON =
-  'fx-focus-ring inline-flex cursor-pointer items-center gap-1 rounded-sm border-0 bg-transparent p-0 font-[inherit] text-inherit';
+  `${TABLE_CELL_PADDING} flex w-full cursor-pointer items-center gap-1 border-0 bg-transparent font-[inherit] text-inherit ` +
+  'transition-colors hover:bg-[color-mix(in_oklab,currentColor_7%,transparent)] focus-visible:outline-2 focus-visible:-outline-offset-2 ' +
+  'focus-visible:outline-(--fx-ring-color)';
+
+export const TABLE_SORT_JUSTIFY = {
+  start: 'justify-start',
+  center: 'justify-center',
+  end: 'justify-end',
+} as const;
 export const TABLE_SORT_INDEX = 'ms-1 text-[0.7em] font-normal tabular-nums text-fx-fg-muted';

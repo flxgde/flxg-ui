@@ -100,6 +100,13 @@ export const TABLE_API: ApiRow[] = [
       'Multiple: ctrl / meta click adds columns, a plain click sorts by that column only.',
   },
   {
+    name: 'emptyLast',
+    type: 'boolean',
+    default: 'false',
+    description:
+      'Sorts empty values (null, undefined, NaN) last in both directions. Default like PrimeNG: first when ascending.',
+  },
+  {
     name: 'removableSort',
     type: 'boolean',
     default: 'false',

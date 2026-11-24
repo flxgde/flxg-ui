@@ -33,9 +33,16 @@ describe('sortRows', () => {
     expect(values('sv')).toEqual(['a', 'z', 'ä']);
   });
 
-  it('reverses descending order but keeps empty values last in both directions', () => {
+  it('sorts empty values first when ascending and last when descending, like PrimeNG', () => {
     const rows = [{ v: 2 }, { v: null }, { v: 3 }, {}, { v: NaN }, { v: 1 }];
     const values = (...meta: FxSortMeta[]) => sort(rows, ...meta).map((r) => r.v);
+    expect(values(asc('v'))).toEqual([null, undefined, NaN, 1, 2, 3]);
+    expect(values(desc('v'))).toEqual([3, 2, 1, null, undefined, NaN]);
+  });
+
+  it('with emptyLast, empty values are last in both directions', () => {
+    const rows = [{ v: 2 }, { v: null }, { v: 3 }, {}, { v: NaN }, { v: 1 }];
+    const values = (...meta: FxSortMeta[]) => sortRows(rows, meta, collator, true).map((r) => r.v);
     expect(values(asc('v'))).toEqual([1, 2, 3, null, undefined, NaN]);
     expect(values(desc('v'))).toEqual([3, 2, 1, null, undefined, NaN]);
   });
@@ -82,7 +89,7 @@ describe('sortRows', () => {
 
   it('reads dotted fields and tolerates missing parents', () => {
     const rows = [{ a: { b: 2 } }, { a: null }, { a: { b: 1 } }];
-    expect(sort(rows, asc('a.b')).map((r) => r.a?.b ?? null)).toEqual([1, 2, null]);
+    expect(sort(rows, asc('a.b')).map((r) => r.a?.b ?? null)).toEqual([null, 1, 2]);
   });
 });
 
