@@ -130,4 +130,18 @@ describe('FxTable sorting', () => {
     expect(seen.at(-1)).toEqual([{ field: 'team', order: 1 }]);
     expect(t.names()).toEqual(['c', 'b', 'ä', 'a']);
   });
+
+  it('falls back to the built-in sort when customSort returns undefined', async () => {
+    const t = await mount('en');
+    await t.click(1);
+    const builtIn = t.names();
+    let called = false;
+    t.host.custom.set(() => {
+      called = true;
+      return undefined as never;
+    });
+    await t.stable();
+    expect(called).toBe(true);
+    expect(t.names()).toEqual(builtIn);
+  });
 });

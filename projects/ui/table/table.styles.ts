@@ -15,4 +15,4 @@ export const TABLE_ALIGN = {
 
 export const TABLE_SORT_BUTTON =
   'fx-focus-ring inline-flex cursor-pointer items-center gap-1 rounded-sm border-0 bg-transparent p-0 font-[inherit] text-inherit';
-export const TABLE_SORT_INDEX = 'text-[0.7em] font-normal text-fx-fg-muted';
+export const TABLE_SORT_INDEX = 'ms-1 text-[0.7em] font-normal tabular-nums text-fx-fg-muted';

@@ -40,6 +40,15 @@ describe('sortRows', () => {
     expect(values(desc('v'))).toEqual([3, 2, 1, null, undefined, NaN]);
   });
 
+  it('treats invalid dates as empty and compares bigint numerically', () => {
+    const dates = [{ v: new Date(2024, 0, 1) }, { v: new Date(NaN) }, { v: new Date(2023, 0, 1) }];
+    const sorted = sort(dates, desc('v'));
+    expect(sorted[0]).toBe(dates[0]);
+    expect(sorted[2]).toBe(dates[1]);
+    const big = [{ v: 10n }, { v: 9n }, { v: 100n }];
+    expect(sort(big, asc('v')).map((r) => r.v)).toEqual([9n, 10n, 100n]);
+  });
+
   it('is stable: equal keys keep their original order, also when descending', () => {
     const rows = [
       { k: 1, id: 'a' },

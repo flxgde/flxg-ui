@@ -20,7 +20,7 @@
             {{ column.header ?? column.field }}
             <fx-table-sort-icon [order]="orderOf(column)" />
             @if (sortIndex(column); as index) {
-              <span [class]="styles.sortIndex">{{ index }}</span>
+              <span [class]="styles.sortIndex" aria-hidden="true">{{ index }}</span>
             }
           </button>
         } @else {
