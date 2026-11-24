@@ -12,7 +12,11 @@ export function slugify(text) {
 }
 
 const decode = (s) =>
-  s.replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"');
+  s
+    .replace(/&amp;/g, '&')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"');
 
 /** String literal pattern (single, double or backtick quotes); `group` = number of its own quote group. */
 const str = (g) => `(['"\`])((?:\\\\.|(?!\\${g})[^\\\\])*)\\${g}`;
@@ -60,19 +64,30 @@ export function parseApiFields(source) {
 }
 
 /**
- * Rows of every `export const X_API: ApiRow[] = [ … ];` in a source file.
- * Spreads (`...OPTION_API`) are resolved against `known` (constants parsed earlier).
+ * Rows of every `export const X_API: ApiRow[] = [ … ];` in the given sources. Spreads (`...OPTION_API`) are
+ * resolved against all constants of all sources (and `known`), independent of file or declaration order.
  * Returns `{ NAME: [{ name, description }] }`.
  */
-export function parseApiRows(source, known = {}) {
-  const result = {};
+export function parseApiRowsOf(sources, known = {}) {
+  const bodies = {};
   const constRe = /export const (\w+_API)\b[^=]*=\s*\[([\s\S]*?)\n\];/g;
-  for (const [, constName, body] of source.matchAll(constRe)) {
+  for (const source of sources) {
+    for (const [, name, body] of source.matchAll(constRe)) bodies[name] = body;
+  }
+  const result = {};
+  const resolving = new Set();
+  const resolve = (constName) => {
+    if (result[constName]) return result[constName];
+    if (resolving.has(constName)) throw new Error(`${constName}: circular spread`);
+    resolving.add(constName);
     const rows = [];
-    const tokenRe = new RegExp(String.raw`\.\.\.(\w+)|\bname:\s*${str(2)}|\bdescription:\s*${str(4)}`, 'g');
-    for (const m of body.matchAll(tokenRe)) {
+    const tokenRe = new RegExp(
+      String.raw`\.\.\.(\w+)|\bname:\s*${str(2)}|\bdescription:\s*${str(4)}`,
+      'g',
+    );
+    for (const m of bodies[constName].matchAll(tokenRe)) {
       if (m[1]) {
-        const spread = known[m[1]] ?? result[m[1]];
+        const spread = m[1] in bodies ? resolve(m[1]) : known[m[1]];
         if (!spread) throw new Error(`${constName}: unknown spread ...${m[1]}`);
         rows.push(...spread);
       } else if (m[2]) {
@@ -82,9 +97,16 @@ export function parseApiRows(source, known = {}) {
       }
     }
     if (!rows.length) throw new Error(`${constName} has no rows`);
-    result[constName] = rows;
-  }
+    resolving.delete(constName);
+    return (result[constName] = rows);
+  };
+  for (const name of Object.keys(bodies)) resolve(name);
   return result;
+}
+
+/** Single-source variant of `parseApiRowsOf`; spreads of other files come from `known`. */
+export function parseApiRows(source, known = {}) {
+  return parseApiRowsOf([source], known);
 }
 
 /** Splits `a / b`, strips `[(value)]` brackets: search terms for an API row name. */

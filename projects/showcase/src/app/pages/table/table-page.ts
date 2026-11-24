@@ -3,6 +3,7 @@ import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { FxButton } from '@flxg/ui/button';
 import { FxInput } from '@flxg/ui/input';
 import { FxTag } from '@flxg/ui/tag';
+import { FxToggle } from '@flxg/ui/toggle';
 import {
   FxTable,
   FxRowExpansion,
@@ -36,6 +37,7 @@ interface User {
     FxTag,
     FxButton,
     FxInput,
+    FxToggle,
   ],
   templateUrl: './table-page.html',
 })
@@ -103,6 +105,14 @@ export default class TablePage {
   protected readonly multiSelection = signal<Member[]>([]);
   protected readonly singleSelection = signal<Member | null>(null);
   protected readonly selectionState = signal<FxTableState | undefined>(undefined);
+
+  protected readonly lastAction = signal('none');
+  protected readonly watched = signal<Record<number, boolean>>({});
+
+  protected setWatched(id: number, value: boolean): void {
+    this.watched.update((current) => ({ ...current, [id]: value }));
+    this.lastAction.set(`watch ${id}: ${value}`);
+  }
 
   protected readonly expansionColumns = EXPANSION_COLUMNS;
   protected readonly expandedKeys = signal<Record<string, boolean>>({ '2': true });

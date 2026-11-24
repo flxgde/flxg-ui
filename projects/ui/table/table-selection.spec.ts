@@ -1,6 +1,7 @@
 import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { FxTable } from './table';
+import { FxToggle } from '@flxg/ui/toggle';
 import { FxTableCell } from './table-cell';
 import { FxTableColumn } from './column';
 import { FxSelectionMode } from './table-selection';
@@ -12,11 +13,12 @@ interface Row {
 }
 
 @Component({
-  imports: [FxTable, FxTableCell],
+  imports: [FxTable, FxTableCell, FxToggle],
   template: `
     <fx-table
       [value]="rows()"
-      [columns]="columns"
+      [columns]="columns()"
+      [selectOnRowClick]="onRowClick()"
       [(selection)]="selection"
       [(state)]="state"
       [selectionMode]="mode()"
@@ -25,6 +27,7 @@ interface Row {
     >
       <ng-template fxCell="name" let-row>
         <button class="inner" type="button">{{ row.name }}</button>
+        <fx-toggle aria-label="Watch" />
       </ng-template>
     </fx-table>
   `,
@@ -34,10 +37,11 @@ class Host {
   readonly rows = signal<Row[]>(
     ['Ada', 'Alan', 'Anna', 'Bob', 'Cleo'].map((name, i) => ({ id: i + 1, name })),
   );
-  readonly columns: FxTableColumn<Row>[] = [
+  readonly onRowClick = signal(true);
+  readonly columns = signal<FxTableColumn<Row>[]>([
     { field: 'pick', type: 'selection' },
     { field: 'name', header: 'Name', filter: 'text' },
-  ];
+  ]);
   readonly selection = signal<Row[] | Row | null>([]);
   readonly state = signal<FxTableState | undefined>(undefined);
 }
@@ -76,7 +80,47 @@ describe('FxTable selection', () => {
     t.rows()[1].dispatchEvent(new KeyboardEvent('keydown', { key: ' ', bubbles: true }));
     await t.stable();
     expect(names(t.host.selection())).toEqual(['stale copy']);
-    expect(t.rows()[1].tabIndex).toBe(0);
+  });
+
+  it('inner controls, keys from them and text selection never toggle; no tabindex with a selection column', async () => {
+    const t = await mount();
+    const row = t.rows()[1];
+    row.querySelector<HTMLElement>('fx-toggle button')!.click();
+    for (const key of ['Enter', ' ']) {
+      row
+        .querySelector('.inner')!
+        .dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true }));
+    }
+    await t.stable();
+    expect(t.host.selection()).toEqual([]);
+    expect(row.hasAttribute('tabindex')).toBe(false);
+
+    const cell = row.querySelector('td:last-child')!;
+    window.getSelection()!.selectAllChildren(cell);
+    row.click();
+    window.getSelection()!.removeAllRanges();
+    await t.stable();
+    expect(t.host.selection()).toEqual([]);
+  });
+
+  it('without a selection column rows are focusable; selectOnRowClick off leaves the checkbox', async () => {
+    const t = await mount();
+    t.host.columns.set([{ field: 'name', header: 'Name' }]);
+    await t.stable();
+    expect(t.rows()[0].tabIndex).toBe(0);
+
+    t.host.columns.set([
+      { field: 'pick', type: 'selection' },
+      { field: 'name', header: 'Name' },
+    ]);
+    t.host.onRowClick.set(false);
+    await t.stable();
+    t.rows()[0].click();
+    await t.stable();
+    expect(t.host.selection()).toEqual([]);
+    t.rows()[0].querySelector<HTMLInputElement>('input[type=checkbox]')!.click();
+    await t.stable();
+    expect(names(t.host.selection())).toEqual(['Ada']);
   });
 
   it('single mode replaces the selection and deselects on a second click', async () => {

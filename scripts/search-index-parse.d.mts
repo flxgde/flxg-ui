@@ -9,4 +9,8 @@ export function parseApiRows(
   source: string,
   known?: Record<string, ParsedRow[]>,
 ): Record<string, ParsedRow[]>;
+export function parseApiRowsOf(
+  sources: string[],
+  known?: Record<string, ParsedRow[]>,
+): Record<string, ParsedRow[]>;
 export function nameTerms(name: string): string[];

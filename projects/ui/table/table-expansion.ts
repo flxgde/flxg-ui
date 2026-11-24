@@ -44,9 +44,12 @@ export abstract class FxTableExpansion<T> extends FxTableSelection<T> {
     this.expandedRowKeys.set(expanded ? rest : { ...rest, [key]: true });
   }
 
-  /** DOM id of the detail row of `row` (target of `aria-controls`). */
+  /** DOM id of the detail row of `row` (target of `aria-controls`): table id plus the injectively encoded key. */
   protected detailId(row: unknown): string {
-    return `${this.tableId}-detail-${this.rowKey(row)?.replace(/\W/g, '_')}`;
+    const key = this.rowKey(row) ?? '';
+    // Every char but [A-Za-z0-9] becomes `_<hex>_` (also `_` itself), so different keys never collide.
+    const encoded = key.replace(/[^A-Za-z0-9]/g, (c) => `_${c.codePointAt(0)!.toString(16)}_`);
+    return `${this.tableId}-detail-${encoded}`;
   }
 
   /** `rows` with a detail row after each expanded row; detail rows are cached so the CDK keeps them. */

@@ -3,7 +3,13 @@
 import { readFileSync, readdirSync, writeFileSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { nameTerms, parseApiFields, parseApiRows, parseNav, parseSections } from './search-index-parse.mjs';
+import {
+  nameTerms,
+  parseApiFields,
+  parseApiRowsOf,
+  parseNav,
+  parseSections,
+} from './search-index-parse.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const app = join(root, 'projects/showcase/src/app');
@@ -14,14 +20,14 @@ const norm = (s) => s.toLowerCase().replace(/[^a-z0-9]/g, '');
 const nav = parseNav(read(join(app, 'navigation.ts')));
 
 // API constants of all page sources and shared/option-api.ts (spreads resolve across files).
-const sourceFiles = (dir) => readdirSync(dir).filter((f) => f.endsWith('.ts') && !f.endsWith('.spec.ts'));
-const apiConsts = parseApiRows(read(join(app, 'shared/option-api.ts')));
+const sourceFiles = (dir) =>
+  readdirSync(dir).filter((f) => f.endsWith('.ts') && !f.endsWith('.spec.ts'));
+const apiSources = [read(join(app, 'shared/option-api.ts'))];
 for (const item of nav) {
   const dir = join(app, 'pages', item.path);
-  for (const file of sourceFiles(dir).sort((a, b) => a.localeCompare(b))) {
-    Object.assign(apiConsts, parseApiRows(read(join(dir, file)), apiConsts));
-  }
+  for (const file of sourceFiles(dir)) apiSources.push(read(join(dir, file)));
 }
+const apiConsts = parseApiRowsOf(apiSources);
 
 /** PrimeNG names per migration row: `p-select`, `pTooltip`, `DialogService`, … */
 function primeNames(cell) {
@@ -40,20 +46,37 @@ const migration = read(join(root, 'docs/MIGRATION.md'))
   .map((line) => line.split(/(?<!\\)\|/))
   .map((cells) => ({
     prime: primeNames(cells[1] ?? ''),
-    fx: /<(fx-[\w-]+)|\b(Fx[A-Z]\w+)|\b(fx[A-Z]\w+)/.exec(cells[2] ?? '')?.slice(1).find(Boolean) ?? '',
+    fx:
+      /<(fx-[\w-]+)|\b(Fx[A-Z]\w+)|\b(fx[A-Z]\w+)/
+        .exec(cells[2] ?? '')
+        ?.slice(1)
+        .find(Boolean) ?? '',
   }))
   .filter((row) => row.prime.length && row.fx);
 
 /** Keys a page is known by: its path and the words of its label ("Tag & Badge" -> tag, badge). */
 const pageKeys = (item) => [
-  ...new Set([norm(item.path), ...item.label.split(/\s+/).map(norm).filter((w) => w.length >= 3)]),
+  ...new Set([
+    norm(item.path),
+    ...item.label
+      .split(/\s+/)
+      .map(norm)
+      .filter((w) => w.length >= 3),
+  ]),
 ];
 
 /** A migration row belongs to the page with the longest key that prefixes its first fx token. */
 function primeKeywords(item) {
   const keys = pageKeys(item);
   const best = (token) =>
-    Math.max(0, ...nav.flatMap((i) => pageKeys(i).filter((k) => token.startsWith(k)).map((k) => k.length)));
+    Math.max(
+      0,
+      ...nav.flatMap((i) =>
+        pageKeys(i)
+          .filter((k) => token.startsWith(k))
+          .map((k) => k.length),
+      ),
+    );
   return migration
     .filter((row) => {
       const token = norm(row.fx.replace(/^fx-?/i, ''));
@@ -69,7 +92,10 @@ for (const item of nav) {
   const htmlFile = readdirSync(dir).find((f) => f.endsWith('-page.html'));
   if (!htmlFile) throw new Error(`No *-page.html in pages/${item.path}`);
   const html = read(join(dir, htmlFile));
-  const pageSource = sourceFiles(dir).map((f) => read(join(dir, f))).join('\n') + html;
+  const pageSource =
+    sourceFiles(dir)
+      .map((f) => read(join(dir, f)))
+      .join('\n') + html;
   const sections = parseSections(html);
   if (!sections.length) throw new Error(`pages/${item.path} has no sc-demo / sc-api sections`);
   const fields = parseApiFields(pageSource);

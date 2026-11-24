@@ -5,14 +5,46 @@ import { FxTableData } from './table-data';
 /** `single`: one row, `multiple`: any number of rows. */
 export type FxSelectionMode = 'single' | 'multiple';
 
-const INTERACTIVE =
-  'a[href],button,input,select,textarea,label,summary,[role="button"],[role="checkbox"],[role="link"],[contenteditable="true"]';
+/**
+ * Controls inside a row whose events never toggle it: native controls, ARIA widgets (`fx-select`, `fx-toggle`,
+ * `fx-multiselect` render a native `button` with `role` combobox / switch) and anything else in the tab order.
+ */
+const INTERACTIVE = [
+  'a[href]',
+  'button',
+  'input',
+  'select',
+  'textarea',
+  'label',
+  'summary',
+  '[contenteditable="true"]',
+  '[tabindex]:not([tabindex^="-"])',
+  ...[
+    'button',
+    'checkbox',
+    'link',
+    'combobox',
+    'switch',
+    'menuitem',
+    'option',
+    'radio',
+    'slider',
+    'textbox',
+  ].map((role) => `[role="${role}"]`),
+].join(',');
 
 /** Whether the event came from a control inside the row (not from the row itself or plain cell content). */
 function fromInteractive(event: Event): boolean {
   const row = event.currentTarget as HTMLElement;
   const hit = (event.target as HTMLElement | null)?.closest?.(INTERACTIVE);
   return !!hit && row.contains(hit) && hit !== row;
+}
+
+/** Whether the user has selected text inside the row (a drag ends in a click that must not toggle it). */
+function hasTextSelectionIn(row: HTMLElement): boolean {
+  const selection = window.getSelection();
+  if (!selection || selection.isCollapsed) return false;
+  return row.contains(selection.anchorNode) || row.contains(selection.focusNode);
 }
 
 /** Row selection of `FxTable`, derived from the `selection` value (no extra state). */
@@ -29,11 +61,22 @@ export abstract class FxTableSelection<T> extends FxTableData<T> {
   readonly selection = model<any>();
   /** Identifying (dotted) property of a row, used for selection and `expandedRowKeys`. */
   readonly dataKey = input<string>();
-  /** A click on a row (or Enter / Space on the focused row) toggles it; turn off for checkbox-only selection. */
+  /**
+   * A click on a row toggles it, and so do Enter / Space on the focused row. The row is only focusable
+   * (`tabindex="0"`) when there is no `type: 'selection'` column, whose checkbox is the focus target then.
+   * Turn off for checkbox-only selection.
+   */
   readonly selectOnRowClick = input(true, { transform: booleanAttribute });
 
   protected readonly rowClickable = computed(
     () => !!this.selectionMode() && this.selectOnRowClick(),
+  );
+  protected readonly hasSelectionColumn = computed(() =>
+    this.columns().some((column) => column.type === 'selection'),
+  );
+  /** Rows get `tabindex="0"` only without a selection column (one tab stop per row). */
+  protected readonly rowFocusable = computed(
+    () => this.rowClickable() && !this.hasSelectionColumn(),
   );
   /** State of the select-all checkbox: over all rows of the filtered result, not just the page. */
   protected readonly allState = computed(() => {
@@ -73,7 +116,10 @@ export abstract class FxTableSelection<T> extends FxTableData<T> {
   }
 
   protected onRowClick(event: MouseEvent, row: unknown): void {
-    if (this.rowClickable() && !fromInteractive(event)) this.toggleRow(row);
+    const target = event.currentTarget as HTMLElement;
+    if (this.rowClickable() && !fromInteractive(event) && !hasTextSelectionIn(target)) {
+      this.toggleRow(row);
+    }
   }
 
   protected onRowKey(event: KeyboardEvent, row: unknown): void {

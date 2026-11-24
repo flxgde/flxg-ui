@@ -55,7 +55,8 @@ import {
 /**
  * Data table on top of the CDK table. Config mode renders `[value]` with `[columns]`; custom cells
  * are `ng-template[fxCell]`. `selectionMode` + `[(selection)]` select rows (click, Enter / Space, or a column
- * with `type: 'selection'`); `ng-template[fxRowExpansion]` + a column `type: 'expansion'` expands rows. While `loading` and without rows, skeleton rows are shown.
+ * with `type: 'selection'`); `ng-template[fxRowExpansion]` + a column `type: 'expansion'` expands rows.
+ * While `loading` and without rows, skeleton rows are shown.
  *
  * ```html
  * <fx-table [value]="users" [columns]="columns" [loading]="loading()" [rows]="10" [rowsPerPageOptions]="[10, 25]" />

@@ -6,7 +6,7 @@ export const TABLE_SELECTION_API: ApiRow[] = [
     name: 'selectionMode',
     type: "'single' | 'multiple'",
     description:
-      'Turns on selection: row click and Enter / Space on the focused row toggle it (`aria-selected`, rows get `tabindex="0"`). Clicks on buttons, links, inputs and other controls inside a row are ignored. `single` also deselects on a second click (no `metaKeySelection`).',
+      'Turns on selection: row click and Enter / Space on the focused row toggle it (`aria-selected`; rows get `tabindex="0"` only without a selection column, whose checkbox is the tab stop then). Clicks on buttons, links, inputs, selects, toggles and other controls inside a row, and clicks that end a text selection, are ignored. `single` also deselects on a second click (no `metaKeySelection`).',
   },
   {
     name: 'selection',
@@ -30,7 +30,7 @@ export const TABLE_SELECTION_API: ApiRow[] = [
     name: "column.type: 'selection'",
     type: 'FxTableColumn',
     description:
-      'A checkbox column (`field` is just its unique key, default width 3rem). In `multiple` mode the header checkbox selects every row of the filtered result on all pages; it is indeterminate when only some are selected.',
+      'A checkbox column (`field` is just its unique key, default width 3rem). The header cell is named by `header` or `labels.selectColumn` (screen reader only). In `multiple` mode the header checkbox selects every row of the filtered result on all pages; it is indeterminate when only some are selected.',
   },
   {
     name: 'expandedRowKeys',
@@ -43,7 +43,7 @@ export const TABLE_SELECTION_API: ApiRow[] = [
     name: "column.type: 'expansion'",
     type: 'FxTableColumn',
     description:
-      'A column with the expand / collapse button (`aria-expanded`, `aria-controls` while expanded; `field` is just its unique key, default width 3rem).',
+      'A column with the expand / collapse button (`aria-expanded`, `aria-controls` while expanded; `field` is just its unique key, default width 3rem). The header cell is named by `header` or `labels.expansionColumn` (screen reader only).',
   },
   {
     name: 'ng-template[fxRowExpansion]',

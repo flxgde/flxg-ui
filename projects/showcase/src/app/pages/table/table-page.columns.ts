@@ -13,6 +13,7 @@ export const SELECTION_COLUMNS: FxTableColumn<Member>[] = [
   { field: 'pick', type: 'selection' },
   { field: 'name', header: 'Name', sortable: true, filter: 'text' },
   { field: 'team', header: 'Team', sortable: true },
+  { field: 'actions', header: 'Actions' },
 ];
 
 export const MEMBER_COLUMNS: FxTableColumn<Member>[] = [

@@ -31,9 +31,11 @@
                   [disabled]="allState().empty"
                   (valueChange)="toggleAll()"
                 />
+              } @else {
+                <span class="sr-only">{{ column.header ?? config.labels.selectColumn }}</span>
               }
             } @else if (column.type === 'expansion') {
-              <span class="sr-only">{{ column.header ?? config.labels.expandRow }}</span>
+              <span class="sr-only">{{ column.header ?? config.labels.expansionColumn }}</span>
             } @else if (column.sortable) {
               <button
                 type="button"
@@ -110,7 +112,7 @@
       *cdkRowDef="let row; columns: columnNames()"
       [class]="rowClass(row)"
       [attr.aria-selected]="selectionMode() && !skeleton() ? isRowSelected(row) : null"
-      [attr.tabindex]="rowClickable() && !skeleton() ? 0 : null"
+      [attr.tabindex]="rowFocusable() && !skeleton() ? 0 : null"
       (click)="!skeleton() && onRowClick($event, row)"
       (keydown)="!skeleton() && onRowKey($event, row)"
     ></tr>

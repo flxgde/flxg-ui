@@ -111,7 +111,7 @@
 
   <sc-demo
     title="Selection"
-    description="selectionMode turns on selection; [(selection)] holds the row (single) or an array (multiple). A click toggles a row (Enter / Space on the focused row too); controls inside a row such as buttons, links and inputs never toggle it. A column with type selection adds row checkboxes and, in multiple mode, a select-all checkbox: it covers the whole filtered result on all pages and shows an indeterminate state. dataKey compares rows by id, so re-fetched objects stay selected; the selection persists across pages, sorting and filters. selectOnRowClick off leaves the checkboxes as the only way to select."
+    description="selectionMode turns on selection; [(selection)] holds the row (single) or an array (multiple). A click toggles a row (Enter / Space on the focused row too); controls inside a row such as buttons, links, inputs, selects and toggles never toggle it, and neither does selecting text. Without a selection column rows are focusable (Tab), with one the checkbox is the only tab stop. A column with type selection adds row checkboxes and, in multiple mode, a select-all checkbox: it covers the whole filtered result on all pages and shows an indeterminate state. dataKey compares rows by id, so re-fetched objects stay selected; the selection persists across pages, sorting and filters. selectOnRowClick off leaves the checkboxes as the only way to select."
     [code]="code.selection"
   >
     <div class="flex w-full flex-col gap-4">
@@ -125,8 +125,28 @@
           selectionMode="multiple"
           dataKey="id"
           label="Members (multiple selection)"
-        />
-        <code class="text-xs text-fx-fg-muted">{{ multiSelection().length }} selected</code>
+        >
+          <ng-template fxCell="actions" let-member>
+            <div class="flex items-center gap-3">
+              <button
+                fxButton
+                variant="outlined"
+                size="sm"
+                (click)="lastAction.set('details ' + member.id)"
+              >
+                Details
+              </button>
+              <fx-toggle
+                [aria-label]="'Watch ' + member.name"
+                [value]="!!watched()[member.id]"
+                (valueChange)="setWatched(member.id, $event)"
+              />
+            </div>
+          </ng-template>
+        </fx-table>
+        <code class="text-xs text-fx-fg-muted"
+          >{{ multiSelection().length }} selected, last action: {{ lastAction() }}</code
+        >
       </div>
       <div class="flex flex-col gap-2">
         <fx-table
@@ -152,16 +172,29 @@
         [value]="members"
         [columns]="expansionColumns"
         [(expandedRowKeys)]="expandedKeys"
+        [rows]="3"
         dataKey="id"
         label="Members with details"
       >
         <ng-template fxRowExpansion let-member>
-          <p class="m-0 text-sm">
-            {{ member.name }} joined the {{ member.team }} team on {{ member.joined }}.
-          </p>
+          <div class="flex items-center gap-3">
+            <p class="m-0 text-sm">
+              {{ member.name }} joined the {{ member.team }} team on {{ member.joined }}.
+            </p>
+            <button
+              fxButton
+              variant="outlined"
+              size="sm"
+              (click)="lastAction.set('message ' + member.id)"
+            >
+              Message
+            </button>
+          </div>
         </ng-template>
       </fx-table>
-      <code class="text-xs text-fx-fg-muted">{{ expandedKeys() | json }}</code>
+      <code class="text-xs text-fx-fg-muted"
+        >{{ expandedKeys() | json }}, last action: {{ lastAction() }}</code
+      >
     </div>
   </sc-demo>
 

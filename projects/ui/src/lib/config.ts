@@ -28,6 +28,9 @@ export interface FxLabels {
   selectAll: string;
   /** Table row checkbox `aria-label`. */
   selectRow: string;
+  /** Table: screen reader header of the selection column (single mode) and of the expansion column. */
+  selectColumn: string;
+  expansionColumn: string;
   /** Table expansion toggle `aria-label` while the row is collapsed / expanded. */
   expandRow: string;
   collapseRow: string;
@@ -84,6 +87,8 @@ export const FX_DEFAULT_CONFIG: FxConfig = {
     filter: 'Filter',
     selectAll: 'Select all',
     selectRow: 'Select row',
+    selectColumn: 'Selection',
+    expansionColumn: 'Row expansion',
     expandRow: 'Expand row',
     collapseRow: 'Collapse row',
     clear: 'Clear',
