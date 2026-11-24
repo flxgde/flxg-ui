@@ -2,7 +2,7 @@
 /* In a consuming app: @import '@flxg/ui/theme.css'; @source '../node_modules/@flxg/ui'; */
 @import '../../ui/styles/theme.css';
 @source '../../ui';
-@source '../../../node_modules/@flxgde/gigamenu'; /* gigamenu ships Tailwind classes inside its templates */
+@source '../../../node_modules/@flxgde/gigamenu/fesm2022'; /* gigamenu ships Tailwind classes inside its templates */
 
 @custom-variant dark (&:where(.dark, .dark *));
 

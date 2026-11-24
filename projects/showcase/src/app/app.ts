@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { GigamenuComponent, GigamenuService } from '@flxgde/gigamenu';
-import { Router, RouterOutlet } from '@angular/router';
+import { RouterOutlet } from '@angular/router';
 import { Sidebar } from './layout/sidebar';
 import { NAV } from './navigation';
 
@@ -22,8 +22,6 @@ import { NAV } from './navigation';
 export class App {
   constructor() {
     const gigamenu = inject(GigamenuService);
-    const router = inject(Router);
-    gigamenu.setRouter(router);
     for (const item of NAV) {
       gigamenu.registerPage({
         id: `page:${item.path}`,
