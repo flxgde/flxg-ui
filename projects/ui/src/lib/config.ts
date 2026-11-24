@@ -21,6 +21,8 @@ export interface FxLabels {
   noOptions: string;
   /** Select / multiselect: the filter matched nothing. */
   noResults: string;
+  /** Table: no rows to show. */
+  noRecords: string;
   /** `aria-label` of the filter input. */
   filter: string;
   selectAll: string;
@@ -57,6 +59,7 @@ export const FX_DEFAULT_CONFIG: FxConfig = {
     reject: 'Cancel',
     noOptions: 'No options',
     noResults: 'No results found',
+    noRecords: 'No records found',
     filter: 'Filter',
     selectAll: 'Select all',
     clear: 'Clear',

@@ -26,6 +26,7 @@ export const NAV: NavItem[] = [
   { path: 'meter-group', label: 'Meter Group', group: 'Display' },
   { path: 'message', label: 'Message', group: 'Display' },
   { path: 'skeleton', label: 'Skeleton', group: 'Display' },
+  { path: 'table', label: 'Table', group: 'Display' },
   { path: 'card', label: 'Card', group: 'Layout' },
   { path: 'panel', label: 'Panel', group: 'Layout' },
   { path: 'divider', label: 'Divider', group: 'Layout' },

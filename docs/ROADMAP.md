@@ -6,10 +6,8 @@ Status of @flxg/ui. Tick items off when done (lint + tests + build + showcase pa
 
 1. Owner review of M3 and M4 (open questions at the end of `docs/plans/M3.md` and `docs/plans/M4.md`). The M4 pages
    (Select, MultiSelect, Listbox, SelectButton, Forms integration) were **not** checked in a browser yet.
-2. Refine the app scan: the first grep cut tag names at the first capital letter (`<p-sort` = `sortIcon`, `<p-column` =
-   `columnFilter`, …). Needed before M5/M6: which Table features (lazy, paginator, selection, scroll, filters,
-   row expansion, …) and which DatePicker modes (range, time, month view, inline, …) the app uses.
-3. Plan M5 (Table) once the refined app scan is done.
+2. ~~Refine the app scan~~ done (2026-11-24), results under "App scan results" below.
+3. Owner review of `docs/plans/M5.md` (Table), then let a cheaper model implement it. Plan M6 (DatePicker) afterwards.
 
 ## M0 – Workspace ✅
 
@@ -46,6 +44,19 @@ Used in the app, by number of tags/imports. Not used at all: AutoComplete, Input
   Tree, TreeTable, TreeSelect, OrganizationChart, Timeline, Inplace, Breadcrumb, IftaLabel, OverlayBadge,
   `pAutoFocus`, Chart
 
+### App scan results (2026-11-24)
+
+- **Table (31 uses, 24 files):** columnFilter 42, sortIcon 37, pSortableColumn 32, pSelectableRow 18, pRowToggler 10,
+  pEditableColumn 7, pReorderableColumn 4, header/row checkbox 3, pFrozenColumn 1. Inputs: `rows` 20,
+  `rowsPerPageOptions` 16, `loading` 16, `paginator` 11, `selectionMode` 10, `sortField` 10, `dataKey` 8,
+  `sortOrder` 5, `globalFilterFields` 5, `stateStorage` 4, `expandedRowKeys` 3, `onLazyLoad` 3 (`totalRecords` 2),
+  `customSort` 2; single use: scrollable/`scrollHeight`, `virtualScroll`, `resizableColumns`, `multiSortMeta`,
+  `rowGroupMode`, `groupRowsBy`, `metaKeySelection`, `filters`, `onFilter`, `onRowSelect`.
+  Templates: header, body, emptymessage 7, filter 5, caption 5, colgroup 2.
+- **DatePicker (6 files):** `selectionMode` single and range, `showTime` 1, `dateFormat` 1, `appendTo` 1.
+- **Not yet covered, rare:** Stepper (4 stepper / 18 step-panel), Tabs (4), Tree 3, Drawer 2, OrganizationChart 2,
+  TreeSelect, Timeline, Slider, Inplace, Breadcrumb 1 each, Progress(Bar) 6 (`<p-progress…`, check whether bar or spinner).
+
 ## M3 – Quick wins (small, high usage) ✅
 
 Plan: `docs/plans/M3.md`.
@@ -75,15 +86,24 @@ Plan: `docs/plans/M4.md`.
 
 ## M5 – Table (`cdk/table`)
 
-- [ ] Config mode: `[columns]`, `fxCell` overrides
+Plan: `docs/plans/M5.md` (scope from the app scan, see below).
+
+- [x] Config mode: `[columns]`, `fxCell` overrides (step 1)
 - [ ] Template mode: `fxTableHeader` / `fxTableRow`
-- [ ] Sorting (sortIcon), column filters (columnFilter), `state` model, lazy mode (used in the app)
-- [ ] Virtual scroll (used in the app) with the shared approach from M4 (`@flxg/ui/scrolling`, data-index navigation)
-- [ ] Selection (pure helpers on the value, like M4), paginator, empty/loading templates (Skeleton) – scope after the refined scan
+- [ ] Sorting (single + `multiSortMeta`, `customSort`), column filters (42× in the app), global filter
+- [ ] Paginator (`rows`, `rowsPerPageOptions`, `[(rows)]`, report template), loading + empty templates (Skeleton)
+- [ ] Selection (single / multiple, `dataKey`, header + row checkbox), row expansion (`expandedRowKeys`)
+- [ ] Lazy mode (`onLazyLoad`, `totalRecords`), `stateStorage`, virtual scroll via `@flxg/ui/scrolling`
+- [ ] Decide after seeing the code: inline editing (7×), column reorder (4×)
+- Dropped (1 use each, rebuild in the app): row grouping, resizable columns, frozen columns, `metaKeySelection`
 
 ## M6 – DatePicker
 
-- [ ] Calendar grid, Intl localization; modes (range, time, …) after the refined scan
+6 files in the app. Modes needed: **single and range** (`selectionMode`), `showTime` (1×), `dateFormat` (1×),
+`appendTo` (1×, our overlay covers it). Not used: inline, month/year view, multiple, `timeOnly`.
+
+- [ ] Calendar grid, Intl localization, single + range selection, optional time, date format
+- [ ] Plan `docs/plans/M6.md` after M5
 
 ## M7 – Navigation & layout
 

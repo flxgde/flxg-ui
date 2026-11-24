@@ -28,6 +28,7 @@ export const routes: Routes = [
   { path: 'meter-group', loadComponent: () => import('./pages/meter-group/meter-group-page') },
   { path: 'message', loadComponent: () => import('./pages/message/message-page') },
   { path: 'skeleton', loadComponent: () => import('./pages/skeleton/skeleton-page') },
+  { path: 'table', loadComponent: () => import('./pages/table/table-page') },
   { path: 'divider', loadComponent: () => import('./pages/divider/divider-page') },
   { path: 'card', loadComponent: () => import('./pages/card/card-page') },
   { path: 'panel', loadComponent: () => import('./pages/panel/panel-page') },

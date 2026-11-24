@@ -1,0 +1,46 @@
+<table
+  cdk-table
+  [class]="styles.root"
+  [dataSource]="rows()"
+  [attr.aria-label]="label()"
+  [attr.aria-busy]="loading()"
+>
+  @for (column of columns(); track column.field) {
+    <ng-container [cdkColumnDef]="column.field">
+      <th
+        cdk-header-cell
+        *cdkHeaderCellDef
+        scope="col"
+        [class]="styles.header + ' ' + styles.align[column.align ?? 'start']"
+        [style.width]="column.width"
+      >
+        {{ column.header ?? column.field }}
+      </th>
+      <td
+        cdk-cell
+        *cdkCellDef="let row"
+        [class]="styles.cell + ' ' + styles.align[column.align ?? 'start']"
+        [class.opacity-60]="loading() && !skeleton()"
+      >
+        @if (skeleton()) {
+          <fx-skeleton height="1rem" />
+        } @else if (templateOf(column); as template) {
+          <ng-container *ngTemplateOutlet="template; context: context(row, column)" />
+        } @else {
+          {{ valueOf(row, column) }}
+        }
+      </td>
+    </ng-container>
+  }
+
+  <tr cdk-header-row *cdkHeaderRowDef="columnNames()"></tr>
+  <tr cdk-row *cdkRowDef="let row; columns: columnNames()"></tr>
+
+  <ng-template cdkNoDataRow>
+    <tr>
+      <td [attr.colspan]="columns().length || 1" [class]="styles.empty">
+        {{ emptyMessage() ?? config.labels.noRecords }}
+      </td>
+    </tr>
+  </ng-template>
+</table>

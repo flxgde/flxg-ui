@@ -1,0 +1,49 @@
+<sc-page title="Table" importPath="@flxg/ui/table" symbols="FxTable, FxTableCell, FxTableColumn">
+  <span intro>
+    Data table on top of the CDK table. This is config mode: pass <code>[value]</code> and
+    <code>[columns]</code>. Sorting, filters, paging, selection and template mode follow in the next
+    steps.
+  </span>
+
+  <sc-demo title="Basic" description="Fields can be dotted paths." [code]="code.basic">
+    <fx-table class="w-full" [value]="users" [columns]="columns" label="Users" />
+  </sc-demo>
+
+  <sc-demo title="Custom cells" [code]="code.cell">
+    <fx-table class="w-full" [value]="users" [columns]="columns">
+      <ng-template fxCell="role" let-user>
+        <fx-tag [severity]="user.role === 'Admin' ? 'info' : 'secondary'">{{ user.role }}</fx-tag>
+      </ng-template>
+    </fx-table>
+  </sc-demo>
+
+  <sc-demo
+    title="Loading"
+    description="Skeleton rows while there is no data yet; dimmed rows when data is refreshed."
+    [code]="code.loading"
+  >
+    <div class="flex w-full flex-col gap-3">
+      <div>
+        <button fxButton variant="outlined" size="sm" (click)="toggleLoading()">
+          {{ loading() ? 'Finish loading' : 'Load again' }}
+        </button>
+      </div>
+      <fx-table
+        [value]="loaded()"
+        [columns]="columns"
+        [loading]="loading()"
+        [loadingRows]="3"
+        label="Users"
+      />
+    </div>
+  </sc-demo>
+
+  <sc-demo title="Empty state" [code]="code.empty">
+    <div class="flex w-full flex-col gap-3">
+      <fx-table [value]="[]" [columns]="columns" />
+      <fx-table [value]="[]" [columns]="columns" emptyMessage="No users yet" />
+    </div>
+  </sc-demo>
+
+  <sc-api [rows]="api" />
+</sc-page>
