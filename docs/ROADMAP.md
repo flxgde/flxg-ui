@@ -96,7 +96,7 @@ Plan: `docs/plans/M5.md` (scope from the app scan, see below).
 - [ ] Loading + empty templates (Skeleton)
 - [ ] Selection (single / multiple, `dataKey`, header + row checkbox), row expansion (`expandedRowKeys`)
 - [ ] Lazy mode (`onLazyLoad`, `totalRecords`), `stateStorage`, virtual scroll via `@flxg/ui/scrolling`
-- [ ] Decide after seeing the code: inline editing (7×), column reorder (4×)
+- Not needed for now (owner decision): inline editing (7×), column reorder (4×) – see Open TODOs
 - Dropped (1 use each, rebuild in the app): row grouping, resizable columns, frozen columns, `metaKeySelection`
 
 ## M6 – DatePicker
@@ -125,6 +125,7 @@ Plan: `docs/plans/M5.md` (scope from the app scan, see below).
 
 ## Open TODOs
 
+- [ ] Table: inline editing (`pEditableColumn`, 7× in the app) and column reorder (`pReorderableColumn`, 4×) – not needed for now, build only if a migration needs them
 - [ ] Table: touch-friendly multi sort (ctrl / meta click is awkward on touch) – a toggle, or always additive in `multiple` mode
 - [ ] Table: optional per-column comparator (`FxTableColumn.compare`) if the table-level `customSort` turns out to be too coarse
 - [x] Scan the consumer app for actually used PrimeNG components/features and adjust the milestones
