@@ -1,0 +1,60 @@
+<section class="overflow-hidden rounded-fx-lg border border-fx-border">
+  <header
+    class="flex flex-wrap items-center gap-3 border-b border-fx-border bg-fx-bg-muted px-4 py-2"
+  >
+    <h2 class="m-0 flex-1 text-sm font-semibold">{{ title() }}</h2>
+    @if (activeCode()) {
+      <button
+        type="button"
+        class="cursor-pointer rounded-fx border-0 bg-transparent px-2 py-1 text-xs text-fx-fg-muted fx-focus-ring hover:bg-fx-bg-emphasis"
+        (click)="copy()"
+      >
+        {{ copied() ? 'Copied ✓' : 'Copy' }}
+      </button>
+    }
+    @if (tabs().length > 1) {
+      <div
+        role="tablist"
+        class="flex gap-0.5 rounded-fx bg-fx-bg-emphasis p-0.5"
+        [attr.aria-label]="title()"
+      >
+        @for (tab of tabs(); track tab) {
+          <button
+            type="button"
+            role="tab"
+            class="cursor-pointer rounded-fx-sm border-0 px-2.5 py-1 text-xs font-medium fx-focus-ring"
+            [class]="
+              active() === tab
+                ? 'bg-fx-bg text-fx-fg shadow-fx'
+                : 'bg-transparent text-fx-fg-muted hover:text-fx-fg'
+            "
+            [attr.data-tab]="tab"
+            [attr.aria-selected]="active() === tab"
+            [attr.aria-controls]="id() + '-panel'"
+            [tabIndex]="active() === tab ? 0 : -1"
+            (click)="select(tab)"
+            (keydown.arrowRight)="move($event, 1)"
+            (keydown.arrowLeft)="move($event, -1)"
+          >
+            {{ tab === 'preview' ? 'Preview' : labels[tab] }}
+          </button>
+        }
+      </div>
+    }
+  </header>
+  @if (description()) {
+    <p class="m-0 px-5 pt-4 text-sm text-fx-fg-muted">{{ description() }}</p>
+  }
+  <div role="tabpanel" [id]="id() + '-panel'">
+    <!-- [hidden] instead of @if: keeps the preview's state while looking at the code -->
+    <div
+      class="flex flex-wrap items-center gap-3 p-5 empty:hidden"
+      [hidden]="active() !== 'preview'"
+    >
+      <ng-content />
+    </div>
+    @if (activeCode(); as code) {
+      <sc-code-block [code]="code.source" [lang]="code.lang" [class.mt-4]="!!description()" />
+    }
+  </div>
+</section>

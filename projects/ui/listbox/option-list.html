@@ -1,0 +1,107 @@
+@if (filter()) {
+  <div class="border-b border-fx-border p-2">
+    <input
+      #filterInput
+      type="text"
+      class="h-(--fx-control-height-sm) w-full rounded-[var(--fx-input-radius,var(--fx-radius))] border border-(--fx-control-border) bg-(--fx-control-bg) px-3 text-sm text-fx-fg outline-none placeholder:text-fx-fg-subtle focus:border-fx-primary focus:shadow-[0_0_0_var(--fx-ring-width)_var(--fx-ring-color)]"
+      autocomplete="off"
+      aria-autocomplete="list"
+      [attr.aria-label]="config.labels.filter"
+      [attr.aria-controls]="listId()"
+      [attr.aria-activedescendant]="activeId()"
+      [attr.placeholder]="filterPlaceholder() || null"
+      [value]="query()"
+      (input)="setQuery(filterInput.value)"
+      (keydown)="handleKeydown($event)"
+    />
+  </div>
+}
+
+<ng-template #optionRow let-row>
+  <fx-option
+    [item]="row.item"
+    [optionId]="idOf(row.index)"
+    [active]="activeId() === idOf(row.index)"
+    [checkbox]="checkbox()"
+    [checkmark]="checkmark()"
+    [template]="optionTemplate()"
+    [setSize]="virtualScroll() ? items().length : 0"
+    [posInSet]="virtualScroll() ? row.index + 1 : 0"
+    [style.height.px]="virtualScroll() ? virtualScrollItemSize() : null"
+    (chosen)="choose($event)"
+  />
+</ng-template>
+
+<ng-template #groupHeader let-header let-id="id">
+  <div
+    class="truncate px-4 py-1.5 text-xs font-semibold text-fx-fg-muted"
+    [id]="id"
+    [attr.role]="virtualScroll() ? 'presentation' : null"
+    [style.height.px]="virtualScroll() ? virtualScrollItemSize() : null"
+  >
+    @if (groupTemplate(); as tpl) {
+      <ng-container *ngTemplateOutlet="tpl; context: { $implicit: header.group }" />
+    } @else {
+      {{ header.label }}
+    }
+  </div>
+</ng-template>
+
+@if (!items().length) {
+  <div class="px-3 py-2 text-sm text-fx-fg-muted">
+    {{ query() ? noResultsMessage() : emptyMessage() }}
+  </div>
+} @else if (virtualScroll()) {
+  <cdk-virtual-scroll-viewport
+    role="listbox"
+    class="outline-none"
+    [id]="listId()"
+    [itemSize]="virtualScrollItemSize()"
+    [style.height]="viewportHeight()"
+    [attr.aria-multiselectable]="multiple() || null"
+    [attr.aria-label]="ariaLabel() || null"
+    [attr.tabindex]="focusable() ? 0 : null"
+    [attr.aria-activedescendant]="focusable() ? activeId() : null"
+    (keydown)="focusable() && handleKeydown($event)"
+    (focusout)="blurred.emit()"
+  >
+    <ng-container *cdkVirtualFor="let row of rows(); trackBy: trackRow">
+      @if (row.kind === 'header') {
+        <ng-container
+          *ngTemplateOutlet="groupHeader; context: { $implicit: row.group, id: row.id }"
+        />
+      } @else {
+        <ng-container *ngTemplateOutlet="optionRow; context: { $implicit: row }" />
+      }
+    </ng-container>
+  </cdk-virtual-scroll-viewport>
+} @else {
+  <div
+    role="listbox"
+    class="max-h-[var(--fx-option-list-max-height,15rem)] overflow-auto outline-none"
+    [id]="listId()"
+    [attr.aria-multiselectable]="multiple() || null"
+    [attr.aria-label]="ariaLabel() || null"
+    [attr.tabindex]="focusable() ? 0 : null"
+    [attr.aria-activedescendant]="focusable() ? activeId() : null"
+    (keydown)="focusable() && handleKeydown($event)"
+    (focusout)="blurred.emit()"
+  >
+    @for (block of blocks(); track $index) {
+      @if (block.header; as header) {
+        <div role="group" [attr.aria-labelledby]="header.id">
+          <ng-container
+            *ngTemplateOutlet="groupHeader; context: { $implicit: header.group, id: header.id }"
+          />
+          @for (row of block.options; track row.index) {
+            <ng-container *ngTemplateOutlet="optionRow; context: { $implicit: row }" />
+          }
+        </div>
+      } @else {
+        @for (row of block.options; track row.index) {
+          <ng-container *ngTemplateOutlet="optionRow; context: { $implicit: row }" />
+        }
+      }
+    }
+  </div>
+}

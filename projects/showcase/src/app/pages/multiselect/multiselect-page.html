@@ -1,0 +1,105 @@
+<sc-page title="MultiSelect" importPath="@flxg/ui/multiselect" symbols="FxMultiSelect">
+  <span intro>
+    Dropdown for several values. Same options handling as Select (objects, groups, filter, virtual
+    scrolling). The value is an array in the order of the options.
+  </span>
+
+  <sc-demo title="Basic" [code]="code.basic">
+    <fx-multiselect
+      [options]="cities"
+      optionLabel="name"
+      dataKey="id"
+      placeholder="Select cities"
+      [(value)]="basic"
+    />
+    <span class="text-sm text-fx-fg-muted">{{ basic().length }} selected</span>
+  </sc-demo>
+
+  <sc-demo
+    title="Chips"
+    description="Chips can be removed with the mouse; Backspace on the closed control removes the last one."
+    [code]="code.chips"
+  >
+    <fx-multiselect
+      class="w-80"
+      [options]="cities"
+      optionLabel="name"
+      dataKey="id"
+      display="chip"
+      placeholder="Select cities"
+      [(value)]="chips"
+    />
+  </sc-demo>
+
+  <sc-demo title="Groups" [code]="code.groups">
+    <fx-multiselect [options]="groups" group placeholder="Select cities" [(value)]="grouped" />
+  </sc-demo>
+
+  <sc-demo
+    title="Filter and toggle all"
+    description="The header checkbox applies to the filtered, enabled options."
+    [code]="code.filter"
+  >
+    <fx-multiselect
+      [options]="cities"
+      optionLabel="name"
+      dataKey="id"
+      filter
+      placeholder="Select cities"
+      [(value)]="filtered"
+    />
+  </sc-demo>
+
+  <sc-demo
+    title="Selection limit"
+    description="Up to two options; the others become disabled."
+    [code]="code.limit"
+  >
+    <fx-multiselect
+      [options]="cities"
+      optionLabel="name"
+      dataKey="id"
+      [selectionLimit]="2"
+      placeholder="Pick two"
+      [(value)]="limited"
+    />
+  </sc-demo>
+
+  <sc-demo
+    title="Many selected"
+    description="More than maxSelectedLabels options are summarized."
+    [code]="code.summary"
+  >
+    <fx-multiselect
+      [options]="cities"
+      optionLabel="name"
+      dataKey="id"
+      [maxSelectedLabels]="2"
+      selectedItemsLabel="{0} cities"
+      [(value)]="many"
+    />
+  </sc-demo>
+
+  <sc-demo title="Invalid, disabled, float label" [code]="code.states">
+    <fx-multiselect
+      [options]="cities"
+      optionLabel="name"
+      invalid
+      [touched]="true"
+      placeholder="Invalid"
+    />
+    <fx-multiselect [options]="cities" optionLabel="name" disabled placeholder="Disabled" />
+    <fx-float-label variant="on">
+      <fx-multiselect
+        inputId="float-cities"
+        [options]="cities"
+        optionLabel="name"
+        dataKey="id"
+        [(value)]="floating"
+      />
+      <label for="float-cities">Cities</label>
+    </fx-float-label>
+  </sc-demo>
+
+  <sc-api [rows]="api" />
+</sc-page>

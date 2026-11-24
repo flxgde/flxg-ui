@@ -1,0 +1,67 @@
+import { ScCode } from '../../shared';
+
+export const THEMING_COLOR_TOKENS = [
+  '--fx-primary',
+  '--fx-secondary',
+  '--fx-success',
+  '--fx-info',
+  '--fx-warn',
+  '--fx-danger',
+  '--fx-bg',
+  '--fx-bg-muted',
+  '--fx-bg-emphasis',
+  '--fx-overlay-bg',
+  '--fx-fg',
+  '--fx-fg-muted',
+  '--fx-fg-subtle',
+  '--fx-border',
+  '--fx-border-strong',
+  '--fx-ring-color',
+];
+
+export const THEMING_CODE = {
+  scoped: {
+    css: `/* global */
+:root {
+  --fx-primary: oklch(0.6 0.15 155);
+}`,
+    html: `<!-- subtree -->
+<section style="--fx-radius: 0">…</section>
+
+<!-- single instance, component-specific -->
+<button fxButton style="--fx-button-radius: 999px">Pill</button>`,
+  },
+  tokens: {
+    css: `:root {
+  /* shape */
+  --fx-radius: 0.375rem;
+  --fx-radius-sm: 0.25rem;
+  --fx-radius-lg: 0.75rem;
+
+  /* focus ring */
+  --fx-ring-color: color-mix(in oklab, var(--fx-primary) 45%, transparent);
+  --fx-ring-width: 3px;
+
+  /* effects */
+  --fx-shadow: …;
+  --fx-shadow-lg: …;
+  --fx-transition: 150ms ease;
+
+  /* form controls */
+  --fx-control-height-sm: 2rem;
+  --fx-control-height: 2.5rem;
+  --fx-control-height-lg: 3rem;
+  --fx-control-bg: var(--fx-bg);
+  --fx-control-border: var(--fx-border-strong);
+}
+
+/* Tailwind utilities: bg-fx-primary, text-fx-fg-muted, border-fx-border, rounded-fx, shadow-fx, fx-focus-ring … */`,
+  },
+  dark: {
+    ts: `document.documentElement.classList.toggle('dark', isDark);`,
+    css: `/* custom dark values */
+.dark {
+  --fx-primary: oklch(0.75 0.15 155);
+}`,
+  },
+} satisfies Record<string, ScCode>;

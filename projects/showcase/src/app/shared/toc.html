@@ -1,0 +1,21 @@
+<div class="mb-3 text-xs font-semibold tracking-wide text-fx-fg-subtle uppercase">On this page</div>
+<nav aria-label="On this page">
+  <ul class="m-0 flex list-none flex-col border-l border-fx-border p-0">
+    @for (section of sections(); track section.id()) {
+      <li>
+        <a
+          routerLink="."
+          [fragment]="section.id()"
+          class="-ml-px block border-l-2 py-1 pl-3 no-underline hover:text-fx-fg"
+          [class]="
+            active() === section.id()
+              ? 'border-fx-primary text-fx-primary'
+              : 'border-transparent text-fx-fg-muted'
+          "
+          [attr.aria-current]="active() === section.id() ? 'location' : null"
+          >{{ section.title() }}</a
+        >
+      </li>
+    }
+  </ul>
+</nav>

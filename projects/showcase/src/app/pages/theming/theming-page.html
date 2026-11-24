@@ -1,0 +1,47 @@
+<sc-page title="Theming">
+  <span intro>
+    Everything is a CSS variable (<code>--fx-*</code>). Derived colors (hover, tints) are computed
+    with
+    <code>color-mix()</code> at the element that uses them – overriding one base color is enough,
+    even inside a subtree.
+  </span>
+
+  <sc-demo title="Color tokens">
+    <div class="grid w-full grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
+      @for (t of colorTokens; track t) {
+        <div class="flex items-center gap-2 text-xs">
+          <span
+            class="size-7 shrink-0 rounded-fx border border-fx-border"
+            [style.background]="'var(' + t + ')'"
+          ></span>
+          <code>{{ t }}</code>
+        </div>
+      }
+    </div>
+  </sc-demo>
+
+  <sc-demo
+    title="Dark mode"
+    codeOnly
+    description='Add the class dark or the attribute data-theme="dark" to any ancestor.'
+    [code]="code.dark"
+  />
+
+  <sc-demo title="More tokens" codeOnly [code]="code.tokens" />
+
+  <sc-demo
+    title="Scoped overrides"
+    [code]="code.scoped"
+    description="Three areas, same components, only different variables."
+  >
+    <div class="grid w-full grid-cols-1 gap-4 md:grid-cols-3">
+      <sc-theme-sample>Default</sc-theme-sample>
+      <sc-theme-sample style="--fx-primary: oklch(0.6 0.15 155); --fx-radius: 0; --fx-radius-sm: 0"
+        >Green, square</sc-theme-sample
+      >
+      <sc-theme-sample class="dark" style="--fx-primary: oklch(0.75 0.15 60); --fx-radius: 1rem"
+        >Dark subtree</sc-theme-sample
+      >
+    </div>
+  </sc-demo>
+</sc-page>

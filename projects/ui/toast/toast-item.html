@@ -1,0 +1,24 @@
+<fx-status-icon class="mt-0.5" [severity]="message().severity" />
+<div class="min-w-0 flex-1">
+  <div class="font-semibold">{{ message().summary }}</div>
+  @if (message().detail) {
+    <div class="mt-0.5 text-fx-fg-muted">{{ message().detail }}</div>
+  }
+</div>
+@if (message().closable) {
+  <button
+    type="button"
+    class="-m-1 shrink-0 cursor-pointer rounded-fx border-0 bg-transparent p-1 text-fx-fg-muted fx-focus-ring hover:bg-fx-bg-emphasis hover:text-fx-fg"
+    [attr.aria-label]="config.labels.close"
+    (click)="dismiss.emit()"
+  >
+    <svg class="block size-4" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      <path
+        d="M4 4l8 8M12 4l-8 8"
+        stroke="currentColor"
+        stroke-width="1.6"
+        stroke-linecap="round"
+      />
+    </svg>
+  </button>
+}

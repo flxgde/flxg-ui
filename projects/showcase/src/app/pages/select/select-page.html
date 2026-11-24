@@ -1,0 +1,88 @@
+<sc-page title="Select" importPath="@flxg/ui/select" symbols="FxSelect, FxSelectedTemplate">
+  <span intro>
+    Dropdown for a single value. Built on the same option list as Listbox and MultiSelect: keyboard
+    navigation, filter, groups and virtual scrolling.
+  </span>
+
+  <sc-demo title="Basic" [code]="code.basic">
+    <fx-select [options]="fruits" placeholder="Select a fruit" [(value)]="fruit" />
+    <span class="text-sm text-fx-fg-muted">Value: {{ fruit() ?? 'none' }}</span>
+  </sc-demo>
+
+  <sc-demo
+    title="Objects"
+    description="optionLabel and optionValue, a disabled option, and a clear button."
+    [code]="code.objects"
+  >
+    <fx-select
+      [options]="cities"
+      optionLabel="name"
+      optionValue="id"
+      optionDisabled="off"
+      showClear
+      placeholder="Select a city"
+      [(value)]="cityId"
+    />
+    <span class="text-sm text-fx-fg-muted">Value: {{ cityId() ?? 'none' }}</span>
+  </sc-demo>
+
+  <sc-demo title="Filter" [code]="code.filter">
+    <fx-select
+      [options]="cities"
+      optionLabel="name"
+      dataKey="id"
+      filter
+      filterBy="name,country"
+      filterPlaceholder="Name or country"
+      placeholder="Search a city"
+      [(value)]="city"
+    />
+  </sc-demo>
+
+  <sc-demo title="Groups" [code]="code.groups">
+    <fx-select [options]="groups" group filter placeholder="Select a city" [(value)]="group" />
+  </sc-demo>
+
+  <sc-demo
+    title="Templates"
+    description="One template for the options, one for the selected value in the trigger."
+    [code]="code.templates"
+  >
+    <fx-select [options]="cities" dataKey="id" checkmark placeholder="Select a city">
+      <ng-template fxSelected let-city>
+        <span class="font-medium">{{ city.name }}</span>
+        <span class="text-fx-fg-muted"> · {{ city.country }}</span>
+      </ng-template>
+      <ng-template fxOption let-city>
+        <span class="flex-1">{{ city.name }}</span>
+        <span class="text-xs text-fx-fg-muted">{{ city.country }}</span>
+      </ng-template>
+    </fx-select>
+  </sc-demo>
+
+  <sc-demo title="Virtual scroll" description="10 000 options." [code]="code.virtual">
+    <fx-select [options]="many" virtualScroll filter placeholder="Select an item" [(value)]="big" />
+  </sc-demo>
+
+  <sc-demo title="Sizes, loading, disabled, invalid" [code]="code.states">
+    <fx-select [options]="fruits" size="sm" placeholder="Small" />
+    <fx-select [options]="fruits" size="lg" placeholder="Large" />
+    <fx-select [options]="fruits" loading placeholder="Loading" />
+    <fx-select [options]="fruits" disabled placeholder="Disabled" />
+    <fx-select [options]="fruits" invalid [touched]="true" placeholder="Invalid" />
+    <fx-select class="w-full" [options]="fruits" fluid placeholder="Fluid" />
+  </sc-demo>
+
+  <sc-demo title="Float label" [code]="code.float">
+    <fx-float-label variant="on">
+      <fx-select inputId="float-city" [options]="fruits" [(value)]="floating" />
+      <label for="float-city">Fruit</label>
+    </fx-float-label>
+    <fx-float-label variant="in">
+      <fx-select inputId="float-city-in" [options]="fruits" [(value)]="floating" />
+      <label for="float-city-in">Fruit</label>
+    </fx-float-label>
+  </sc-demo>
+
+  <sc-api [rows]="api" />
+</sc-page>

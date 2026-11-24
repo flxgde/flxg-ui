@@ -1,0 +1,108 @@
+import {
+  OverlayRef,
+  createFlexibleConnectedPositionStrategy,
+  createOverlayRef,
+  createRepositionScrollStrategy,
+} from '@angular/cdk/overlay';
+import { TemplatePortal } from '@angular/cdk/portal';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  DestroyRef,
+  Injector,
+  TemplateRef,
+  ViewContainerRef,
+  afterNextRender,
+  inject,
+  input,
+  output,
+  signal,
+  viewChild,
+} from '@angular/core';
+import { FX_OVERLAY_PANEL, FxPlacement, fxConnectedPositions, injectId } from '@flxg/ui';
+
+const FOCUSABLE = 'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])';
+
+/**
+ * Floating panel with arbitrary content, opened by `[fxPopoverTrigger]`. Closes on Escape and
+ * outside click and returns focus to the trigger.
+ *
+ * ```html
+ * <button fxButton [fxPopoverTrigger]="filter">Filter</button>
+ * <fx-popover #filter aria-label="Filter">…<button (click)="filter.close()">OK</button></fx-popover>
+ * ```
+ *
+ * CSS variables: `--fx-overlay-radius`, `--fx-popover-padding`.
+ */
+@Component({
+  selector: 'fx-popover',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  exportAs: 'fxPopover',
+  templateUrl: './popover.html',
+})
+export class FxPopover {
+  private readonly injector = inject(Injector);
+  private readonly vcr = inject(ViewContainerRef);
+  private readonly content = viewChild.required<TemplateRef<unknown>>('content');
+  private overlayRef?: OverlayRef;
+  private origin?: HTMLElement;
+
+  protected readonly panelClass = FX_OVERLAY_PANEL;
+  readonly id = injectId('popover');
+  readonly position = input<FxPlacement>('bottom-start');
+  readonly ariaLabel = input<string>(undefined, { alias: 'aria-label' });
+  readonly closed = output();
+  readonly isOpen = signal(false);
+
+  constructor() {
+    inject(DestroyRef).onDestroy(() => this.overlayRef?.dispose());
+  }
+
+  toggle(origin: HTMLElement): void {
+    if (this.isOpen()) this.close();
+    else this.open(origin);
+  }
+
+  open(origin: HTMLElement): void {
+    if (this.isOpen()) return;
+    this.origin = origin;
+    const ref = this.createOverlay(origin);
+    ref.attach(new TemplatePortal(this.content(), this.vcr));
+    this.isOpen.set(true);
+    afterNextRender(
+      () => {
+        const pane = ref.overlayElement;
+        (
+          pane.querySelector<HTMLElement>(FOCUSABLE) ??
+          pane.querySelector<HTMLElement>('[role=dialog]')
+        )?.focus();
+      },
+      { injector: this.injector },
+    );
+  }
+
+  /** Closes the popover; focus goes back to the trigger. */
+  close(): void {
+    if (!this.isOpen()) return;
+    this.overlayRef?.detach();
+    this.isOpen.set(false);
+    this.origin?.focus();
+    this.closed.emit();
+  }
+
+  private createOverlay(origin: HTMLElement): OverlayRef {
+    this.overlayRef?.dispose();
+    const ref = createOverlayRef(this.injector, {
+      positionStrategy: createFlexibleConnectedPositionStrategy(this.injector, origin)
+        .withPositions(fxConnectedPositions(this.position()))
+        .withViewportMargin(8),
+      scrollStrategy: createRepositionScrollStrategy(this.injector),
+    });
+    ref.keydownEvents().subscribe((e) => e.key === 'Escape' && this.close());
+    ref.outsidePointerEvents().subscribe((e) => {
+      if (!origin.contains(e.target as Node)) this.close();
+    });
+    this.overlayRef = ref;
+    return ref;
+  }
+}

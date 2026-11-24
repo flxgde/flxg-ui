@@ -1,0 +1,57 @@
+<a routerLink="/" class="text-lg font-bold text-fx-fg no-underline">
+  <span class="text-fx-primary">@flxg</span>/ui
+</a>
+<nav class="flex flex-col gap-5">
+  @for (group of groups; track group.name) {
+    <div>
+      <div class="mb-1.5 text-xs font-semibold tracking-wide text-fx-fg-subtle uppercase">
+        {{ group.name }}
+      </div>
+      <ul class="m-0 flex list-none flex-col gap-0.5 p-0">
+        @for (item of group.items; track item.path) {
+          <li>
+            <a
+              [routerLink]="item.path"
+              routerLinkActive="!bg-fx-primary-subtle !text-fx-primary font-medium"
+              class="block rounded-fx px-3 py-1.5 text-sm text-fx-fg-muted no-underline hover:bg-fx-bg-emphasis hover:text-fx-fg"
+              >{{ item.label }}</a
+            >
+          </li>
+        }
+      </ul>
+    </div>
+  }
+</nav>
+
+<section class="mt-auto flex flex-col gap-3 border-t border-fx-border pt-4 text-sm">
+  <div class="text-xs font-semibold tracking-wide text-fx-fg-subtle uppercase">Theme</div>
+  <fx-toggle [value]="theme.dark()" (valueChange)="theme.dark.set($event)">Dark Mode</fx-toggle>
+  <div class="flex flex-col gap-1.5">
+    <span class="text-fx-fg-muted">--fx-primary</span>
+    <div class="flex gap-2">
+      @for (p of presets; track p.label) {
+        <button
+          type="button"
+          class="size-6 cursor-pointer rounded-full border-2 fx-focus-ring"
+          [class.border-fx-fg]="theme.primary() === p.value"
+          [class.border-transparent]="theme.primary() !== p.value"
+          [style.background]="p.value || 'oklch(0.55 0.2 262)'"
+          [attr.aria-label]="p.label"
+          [title]="p.label"
+          (click)="theme.primary.set(p.value)"
+        ></button>
+      }
+    </div>
+  </div>
+  <label class="flex flex-col gap-1.5">
+    <span class="text-fx-fg-muted">--fx-radius: {{ theme.radius() }}px</span>
+    <input
+      type="range"
+      min="0"
+      max="16"
+      class="accent-(--fx-primary)"
+      [value]="theme.radius()"
+      (input)="theme.radius.set(+$any($event.target).value)"
+    />
+  </label>
+</section>

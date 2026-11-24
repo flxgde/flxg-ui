@@ -1,0 +1,23 @@
+<sc-page title="Avatar" importPath="@flxg/ui/avatar" symbols="FxAvatar">
+  <span intro>Initials, an icon or a picture.</span>
+
+  <sc-demo title="Label, icon and image" [code]="code.basic">
+    <div class="flex flex-wrap items-center gap-3">
+      @for (s of sizes; track s) {
+        <fx-avatar label="AL" [size]="s" />
+      }
+      @for (s of sizes; track s) {
+        <fx-avatar label="AL" shape="circle" [size]="s" />
+      }
+      <fx-avatar>
+        <svg class="size-1/2" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <circle cx="8" cy="5" r="3" />
+          <path d="M2 14c0-3 2.7-5 6-5s6 2 6 5z" />
+        </svg>
+      </fx-avatar>
+      <fx-avatar image="/this-image-does-not-exist.png" label="FB" shape="circle" size="lg" />
+    </div>
+  </sc-demo>
+
+  <sc-api [rows]="api" />
+</sc-page>

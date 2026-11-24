@@ -1,0 +1,49 @@
+<div
+  class="flex min-h-12 items-center gap-2 bg-[var(--fx-panel-header-bg,var(--fx-bg-muted))] px-[var(--fx-panel-padding,1rem)] py-2"
+>
+  @if (toggleable()) {
+    <button
+      type="button"
+      class="-ml-2 flex min-w-0 flex-1 cursor-pointer items-center gap-2 rounded-fx border-0 bg-transparent px-2 py-1 text-left font-semibold text-inherit fx-focus-ring"
+      [attr.aria-expanded]="!collapsed()"
+      [attr.aria-controls]="contentId"
+      (click)="toggle()"
+    >
+      <svg
+        class="size-4 shrink-0 text-fx-fg-muted transition-transform duration-200"
+        [class.-rotate-90]="collapsed()"
+        viewBox="0 0 16 16"
+        fill="none"
+        aria-hidden="true"
+      >
+        <path
+          d="M4 6l4 4 4-4"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+      <span class="min-w-0 truncate" [id]="headerId">
+        <ng-content select="[fxPanelHeader]">{{ header() }}</ng-content>
+      </span>
+    </button>
+  } @else {
+    <span class="min-w-0 flex-1 truncate font-semibold" [id]="headerId">
+      <ng-content select="[fxPanelHeader]">{{ header() }}</ng-content>
+    </span>
+  }
+  <ng-content select="[fxPanelActions]" />
+</div>
+<div
+  role="region"
+  class="grid transition-[grid-template-rows] duration-200"
+  [class]="collapsed() ? 'grid-rows-[0fr]' : 'grid-rows-[1fr]'"
+  [id]="contentId"
+  [attr.aria-labelledby]="headerId"
+  [attr.inert]="collapsed() ? '' : null"
+>
+  <div class="overflow-hidden">
+    <div class="border-t border-fx-border p-[var(--fx-panel-padding,1rem)]"><ng-content /></div>
+  </div>
+</div>

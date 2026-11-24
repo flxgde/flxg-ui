@@ -1,0 +1,35 @@
+<sc-page title="SelectButton" importPath="@flxg/ui/select-button" symbols="FxSelectButton">
+  <span intro>Joined toggle buttons for choosing one or several options.</span>
+
+  <sc-demo title="Single" [code]="code.single">
+    <fx-select-button [options]="ranges" [(value)]="range" aria-label="Range" />
+    <span class="text-sm text-fx-fg-muted">Value: {{ range() ?? 'none' }}</span>
+  </sc-demo>
+
+  <sc-demo
+    title="Objects without empty selection"
+    description="optionLabel / optionValue / optionDisabled, and allowEmpty=false."
+    [code]="code.objects"
+  >
+    <fx-select-button
+      [options]="views"
+      optionLabel="name"
+      optionValue="id"
+      optionDisabled="off"
+      [allowEmpty]="false"
+      [(value)]="view"
+      aria-label="View"
+    />
+  </sc-demo>
+
+  <sc-demo title="Multiple, sizes and template" [code]="code.multiple">
+    <fx-select-button [options]="weekdays" multiple size="sm" [(value)]="days" aria-label="Days" />
+    <fx-select-button [options]="ranges" size="lg" aria-label="Large">
+      <ng-template fxOption let-label let-selected="selected">
+        {{ selected ? '✓ ' : '' }}{{ label }}
+      </ng-template>
+    </fx-select-button>
+  </sc-demo>
+
+  <sc-api [rows]="api" />
+</sc-page>

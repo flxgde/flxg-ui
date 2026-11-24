@@ -1,0 +1,158 @@
+/*
+ * @flxg/ui theme
+ *
+ * Usage (in your global styles.css, after tailwind):
+ *   @import 'tailwindcss';
+ *   @import '@flxg/ui/theme.css';
+ *   @source '../node_modules/@flxg/ui';
+ *
+ * Every visual decision is a CSS custom property (--fx-*). Override them anywhere:
+ *   :root { --fx-primary: oklch(0.6 0.2 150); }            global
+ *   .admin-area { --fx-radius: 0; }                         scoped
+ *   <button fxButton style="--fx-button-radius: 999px">     per instance
+ *
+ * Derived colors (hover, active, subtle tints) are computed with color-mix() at the
+ * element that uses them, so overriding a single base color is enough – also scoped.
+ *
+ * Dark mode: add class "dark" or attribute data-theme="dark" to any ancestor (e.g. <html>).
+ */
+
+@layer fx-base {
+  :root,
+  .light,
+  [data-theme='light'] {
+    color-scheme: light;
+
+    /* Brand & severities */
+    --fx-primary: oklch(0.55 0.2 262);
+    --fx-primary-contrast: oklch(1 0 0);
+    --fx-secondary: oklch(0.55 0.02 264);
+    --fx-secondary-contrast: oklch(1 0 0);
+    --fx-success: oklch(0.6 0.15 155);
+    --fx-success-contrast: oklch(1 0 0);
+    --fx-info: oklch(0.6 0.13 235);
+    --fx-info-contrast: oklch(1 0 0);
+    --fx-warn: oklch(0.75 0.16 70);
+    --fx-warn-contrast: oklch(0.25 0.05 60);
+    --fx-danger: oklch(0.58 0.21 25);
+    --fx-danger-contrast: oklch(1 0 0);
+
+    /* Surfaces & text */
+    --fx-bg: oklch(1 0 0);
+    --fx-bg-muted: oklch(0.97 0.003 264);
+    --fx-bg-emphasis: oklch(0.93 0.006 264);
+    --fx-overlay-bg: oklch(1 0 0);
+    --fx-backdrop: oklch(0.2 0.01 264 / 0.45);
+    --fx-fg: oklch(0.25 0.02 264);
+    --fx-fg-muted: oklch(0.5 0.02 264);
+    --fx-fg-subtle: oklch(0.65 0.015 264);
+    --fx-border: oklch(0.9 0.008 264);
+    --fx-border-strong: oklch(0.8 0.012 264);
+
+    /* Shape & effects */
+    --fx-radius: 0.375rem;
+    --fx-radius-sm: 0.25rem;
+    --fx-radius-lg: 0.75rem;
+    --fx-ring-color: color-mix(in oklab, var(--fx-primary) 45%, transparent);
+    --fx-ring-width: 3px;
+    --fx-shadow: 0 1px 2px oklch(0 0 0 / 0.06), 0 1px 3px oklch(0 0 0 / 0.1);
+    --fx-shadow-lg: 0 10px 15px -3px oklch(0 0 0 / 0.1), 0 4px 6px -4px oklch(0 0 0 / 0.1);
+    --fx-transition: 150ms ease;
+
+    /* Form controls */
+    --fx-control-height-sm: 2rem;
+    --fx-control-height: 2.5rem;
+    --fx-control-height-lg: 3rem;
+    --fx-control-bg: var(--fx-bg);
+    --fx-control-border: var(--fx-border-strong);
+    --fx-control-disabled-bg: var(--fx-bg-muted);
+  }
+
+  .dark,
+  [data-theme='dark'] {
+    color-scheme: dark;
+
+    --fx-primary: oklch(0.68 0.17 262);
+    --fx-primary-contrast: oklch(0.18 0.03 264);
+    --fx-secondary: oklch(0.7 0.02 264);
+    --fx-secondary-contrast: oklch(0.18 0.02 264);
+    --fx-success: oklch(0.72 0.15 155);
+    --fx-success-contrast: oklch(0.18 0.04 155);
+    --fx-info: oklch(0.72 0.12 235);
+    --fx-info-contrast: oklch(0.18 0.04 235);
+    --fx-warn: oklch(0.8 0.15 75);
+    --fx-warn-contrast: oklch(0.22 0.05 60);
+    --fx-danger: oklch(0.68 0.19 25);
+    --fx-danger-contrast: oklch(0.18 0.05 25);
+
+    --fx-bg: oklch(0.19 0.01 264);
+    --fx-bg-muted: oklch(0.23 0.012 264);
+    --fx-bg-emphasis: oklch(0.29 0.014 264);
+    --fx-overlay-bg: oklch(0.23 0.012 264);
+    --fx-backdrop: oklch(0 0 0 / 0.6);
+    --fx-fg: oklch(0.95 0.005 264);
+    --fx-fg-muted: oklch(0.75 0.015 264);
+    --fx-fg-subtle: oklch(0.6 0.015 264);
+    --fx-border: oklch(0.3 0.012 264);
+    --fx-border-strong: oklch(0.4 0.015 264);
+
+    --fx-shadow: 0 1px 2px oklch(0 0 0 / 0.4), 0 1px 3px oklch(0 0 0 / 0.5);
+    --fx-shadow-lg: 0 10px 15px -3px oklch(0 0 0 / 0.5), 0 4px 6px -4px oklch(0 0 0 / 0.5);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :root {
+      --fx-transition: 0ms;
+    }
+  }
+}
+
+/*
+ * Tailwind mapping. "inline" makes Tailwind write var(--fx-…) / color-mix() directly into each
+ * utility, so values resolve at the element – scoped overrides keep working.
+ * Provides: bg-fx-primary, text-fx-fg, border-fx-border, rounded-fx, shadow-fx, …
+ */
+@theme inline {
+  --color-fx-primary: var(--fx-primary);
+  --color-fx-primary-contrast: var(--fx-primary-contrast);
+  --color-fx-primary-hover: color-mix(in oklab, var(--fx-primary) 88%, var(--fx-fg));
+  --color-fx-primary-subtle: color-mix(in oklab, var(--fx-primary) 12%, var(--fx-bg));
+  --color-fx-secondary: var(--fx-secondary);
+  --color-fx-secondary-contrast: var(--fx-secondary-contrast);
+  --color-fx-success: var(--fx-success);
+  --color-fx-success-contrast: var(--fx-success-contrast);
+  --color-fx-info: var(--fx-info);
+  --color-fx-info-contrast: var(--fx-info-contrast);
+  --color-fx-warn: var(--fx-warn);
+  --color-fx-warn-contrast: var(--fx-warn-contrast);
+  --color-fx-danger: var(--fx-danger);
+  --color-fx-danger-contrast: var(--fx-danger-contrast);
+
+  --color-fx-bg: var(--fx-bg);
+  --color-fx-bg-muted: var(--fx-bg-muted);
+  --color-fx-bg-emphasis: var(--fx-bg-emphasis);
+  --color-fx-overlay: var(--fx-overlay-bg);
+  --color-fx-backdrop: var(--fx-backdrop);
+  --color-fx-fg: var(--fx-fg);
+  --color-fx-fg-muted: var(--fx-fg-muted);
+  --color-fx-fg-subtle: var(--fx-fg-subtle);
+  --color-fx-border: var(--fx-border);
+  --color-fx-border-strong: var(--fx-border-strong);
+  --color-fx-ring: var(--fx-ring-color);
+
+  --radius-fx: var(--fx-radius);
+  --radius-fx-sm: var(--fx-radius-sm);
+  --radius-fx-lg: var(--fx-radius-lg);
+
+  --shadow-fx: var(--fx-shadow);
+  --shadow-fx-lg: var(--fx-shadow-lg);
+}
+
+/* Shared focus ring utility used by all interactive components. */
+@utility fx-focus-ring {
+  outline: none;
+  &:focus-visible {
+    outline: var(--fx-ring-width) solid var(--fx-ring-color);
+    outline-offset: 1px;
+  }
+}

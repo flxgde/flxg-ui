@@ -1,0 +1,48 @@
+import { NgTemplateOutlet } from '@angular/common';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  input,
+  numberAttribute,
+} from '@angular/core';
+import { FX_SEVERITY_VARS, FxSeverity } from '@flxg/ui';
+import { FxMeterItem } from './meter-group.types';
+
+const CYCLE: FxSeverity[] = ['primary', 'success', 'warn', 'danger', 'info', 'secondary'];
+
+/**
+ * Stacked bar that shows how parts add up to a whole, with a legend.
+ *
+ * ```html
+ * <fx-meter-group [value]="[{ label: 'Apps', value: 16 }, { label: 'Media', value: 24, severity: 'success' }]" />
+ * ```
+ */
+@Component({
+  selector: 'fx-meter-group',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [NgTemplateOutlet],
+  host: { class: 'flex flex-col gap-2' },
+  templateUrl: './meter-group.html',
+})
+export class FxMeterGroup {
+  readonly value = input<FxMeterItem[]>([]);
+  /** Value that fills the whole bar. */
+  readonly max = input(100, { transform: numberAttribute });
+  readonly labelPosition = input<'start' | 'end' | 'none'>('end');
+
+  /** Widths in percent; the segments never add up to more than the bar. */
+  protected readonly segments = computed(() => {
+    let rest = 100;
+    return this.value().map((item, index) => {
+      const width = Math.max(0, Math.min((item.value / this.max()) * 100, rest));
+      rest -= width;
+      return {
+        item,
+        width,
+        color: item.color ?? null,
+        vars: FX_SEVERITY_VARS[item.severity ?? CYCLE[index % CYCLE.length]],
+      };
+    });
+  });
+}

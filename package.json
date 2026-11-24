@@ -1,0 +1,47 @@
+{
+  "name": "flxg-utils",
+  "version": "0.0.0",
+  "scripts": {
+    "ng": "ng",
+    "start": "ng serve showcase",
+    "build": "ng build ui && ng build showcase",
+    "build:ui": "ng build ui",
+    "watch:ui": "ng build ui --watch --configuration development",
+    "test": "ng test ui --watch=false && ng test showcase --watch=false",
+    "test:watch": "ng test ui",
+    "lint": "ng lint"
+  },
+  "private": true,
+  "packageManager": "npm@12.2.0",
+  "dependencies": {
+    "@angular/cdk": "~21.2.14",
+    "@angular/common": "~21.2.26",
+    "@angular/compiler": "~21.2.26",
+    "@angular/core": "~21.2.26",
+    "@angular/forms": "~21.2.26",
+    "@angular/platform-browser": "~21.2.26",
+    "@angular/router": "~21.2.26",
+    "rxjs": "~7.8.0",
+    "tslib": "^2.3.0"
+  },
+  "devDependencies": {
+    "@angular/build": "~21.2.31",
+    "@angular/cli": "~21.2.31",
+    "@angular/compiler-cli": "~21.2.26",
+    "@eslint/js": "^10.0.1",
+    "@shikijs/langs": "^4.6.0",
+    "@shikijs/themes": "^4.6.0",
+    "@tailwindcss/postcss": "^4.1.12",
+    "angular-eslint": "21.4.0",
+    "eslint": "^10.3.0",
+    "jsdom": "^27.0.0",
+    "ng-packagr": "~21.2.7",
+    "postcss": "^8.5.3",
+    "prettier": "^3.8.1",
+    "shiki": "^4.6.0",
+    "tailwindcss": "^4.1.12",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "8.59.2",
+    "vitest": "^4.1.12"
+  }
+}

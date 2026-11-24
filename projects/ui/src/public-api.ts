@@ -1,0 +1,13 @@
+/*
+ * Public API of @flxg/ui (core). Components live in secondary entry points:
+ * @flxg/ui/button, @flxg/ui/input, @flxg/ui/checkbox, …
+ */
+export * from './lib/types';
+export * from './lib/config';
+export * from './lib/field';
+export * from './lib/form-control';
+export * from './lib/id';
+export * from './lib/overlay';
+export * from './lib/status-icon';
+export * from './lib/option';
+export * from './lib/selection';

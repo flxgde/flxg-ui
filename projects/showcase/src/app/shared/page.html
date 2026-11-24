@@ -1,0 +1,20 @@
+<div class="flex min-w-0 flex-1 flex-col gap-8">
+  <header class="flex flex-col gap-2">
+    <h1 class="m-0 text-3xl font-bold tracking-tight">{{ title() }}</h1>
+    @if (importPath()) {
+      <code class="w-fit rounded-fx bg-fx-bg-muted px-2 py-0.5 text-sm text-fx-fg-muted"
+        >import {{ '{' }} {{ symbols() }} {{ '}' }} from '{{ importPath() }}';</code
+      >
+    }
+    <p class="m-0 max-w-3xl text-fx-fg-muted"><ng-content select="[intro]" /></p>
+  </header>
+  <ng-content />
+</div>
+
+@if (sections().length > 1) {
+  <aside
+    class="sticky top-8 hidden max-h-[calc(100dvh-4rem)] w-52 shrink-0 self-start overflow-y-auto xl:block"
+  >
+    <sc-toc [sections]="sections()" />
+  </aside>
+}

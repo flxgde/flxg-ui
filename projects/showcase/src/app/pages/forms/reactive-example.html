@@ -1,0 +1,46 @@
+<form
+  class="flex w-full max-w-sm flex-col gap-4"
+  [formGroup]="form"
+  (ngSubmit)="form.markAllAsTouched()"
+>
+  <label class="flex flex-col gap-1.5 text-sm">
+    Name *
+    <input fxInput fluid formControlName="name" />
+  </label>
+  <fx-radio-group formControlName="plan" aria-label="Plan">
+    <fx-radio value="free">Free</fx-radio>
+    <fx-radio value="pro">Pro</fx-radio>
+  </fx-radio-group>
+  <fx-select
+    [options]="tiers"
+    optionLabel="label"
+    optionValue="id"
+    placeholder="Tier *"
+    aria-label="Tier"
+    formControlName="tier"
+  />
+  <fx-multiselect
+    [options]="interestOptions"
+    placeholder="Interests"
+    aria-label="Interests"
+    formControlName="interests"
+  />
+  <fx-toggle formControlName="newsletter">Newsletter</fx-toggle>
+  <fx-checkbox
+    formControlName="terms"
+    [invalid]="form.controls.terms.invalid"
+    [touched]="form.controls.terms.touched"
+  >
+    Accept terms *
+  </fx-checkbox>
+  <div class="flex flex-wrap gap-2">
+    <button fxButton type="submit">Submit</button>
+    <button fxButton type="button" variant="outlined" severity="secondary" (click)="form.reset()">
+      Reset
+    </button>
+    <button fxButton type="button" variant="text" severity="secondary" (click)="toggleDisabled()">
+      {{ form.disabled ? 'Enable' : 'Disable' }}
+    </button>
+  </div>
+</form>
+<sc-form-output [value]="value()" [status]="status()" />

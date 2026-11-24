@@ -1,0 +1,30 @@
+@if (header() || closable()) {
+  <header
+    class="flex items-center gap-3 px-[var(--fx-dialog-padding,1.5rem)] pt-[var(--fx-dialog-padding,1.5rem)]"
+  >
+    <h2 class="m-0 min-w-0 flex-1 text-lg font-semibold" [id]="headerId">{{ header() }}</h2>
+    @if (closable()) {
+      <button
+        type="button"
+        class="-m-1 cursor-pointer rounded-fx border-0 bg-transparent p-1.5 text-fx-fg-muted fx-focus-ring hover:bg-fx-bg-emphasis hover:text-fx-fg"
+        [attr.aria-label]="config.labels.close"
+        (click)="ref.close()"
+      >
+        <svg class="block size-4" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path
+            d="M4 4l8 8M12 4l-8 8"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"
+          />
+        </svg>
+      </button>
+    }
+  </header>
+}
+<div class="min-h-0 flex-1 overflow-y-auto p-[var(--fx-dialog-padding,1.5rem)]">
+  <ng-content />
+</div>
+<div class="px-[var(--fx-dialog-padding,1.5rem)] pb-[var(--fx-dialog-padding,1.5rem)] empty:hidden">
+  <ng-content select="[fxDialogFooter]" />
+</div>

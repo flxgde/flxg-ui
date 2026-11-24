@@ -1,0 +1,57 @@
+<sc-page title="Toast" importPath="@flxg/ui/toast" symbols="FxToast">
+  <span intro>
+    Global notifications via a service. No <code>&lt;p-toast&gt;</code> in the template and no
+    <code>MessageService</code> provider – the container is attached automatically on first use.
+    Screen readers get the message through the CDK LiveAnnouncer.
+  </span>
+
+  <sc-demo title="Severities" [code]="code.basic">
+    <button
+      fxButton
+      severity="success"
+      (click)="toast.success('Saved', 'Your changes were applied.')"
+    >
+      Success
+    </button>
+    <button
+      fxButton
+      severity="info"
+      (click)="toast.info('Heads up', 'A new version is available.')"
+    >
+      Info
+    </button>
+    <button fxButton severity="warn" (click)="toast.warn('Warning', 'Storage is almost full.')">
+      Warn
+    </button>
+    <button fxButton severity="danger" (click)="toast.error('Error', 'Saving failed.')">
+      Error
+    </button>
+  </sc-demo>
+
+  <sc-demo title="Sticky & options" [code]="code.options">
+    <button
+      fxButton
+      variant="outlined"
+      (click)="toast.info('Sticky', 'Stays until you close it.', { life: 0 })"
+    >
+      Sticky
+    </button>
+    <button
+      fxButton
+      variant="outlined"
+      (click)="toast.success('Short', undefined, { life: 1500, closable: false })"
+    >
+      1.5 s, not closable
+    </button>
+    <button fxButton variant="text" severity="secondary" (click)="toast.clear()">Clear all</button>
+  </sc-demo>
+
+  <sc-demo
+    title="Position & default life"
+    codeOnly
+    description="Configured globally with provideFxUi. This showcase uses the defaults (top right, 4 s)."
+    [code]="code.config"
+  />
+
+  <sc-api title="FxToast" [rows]="api" />
+</sc-page>

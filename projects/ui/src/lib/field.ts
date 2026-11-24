@@ -1,0 +1,25 @@
+import { InjectionToken, Signal } from '@angular/core';
+
+/**
+ * What wrapper components (float label, icon field, …) need to know about the field inside them.
+ * Error and disabled styling stay CSS based (`aria-invalid`, `.ng-invalid.ng-touched`, `:disabled`),
+ * because reactive forms only expose the error state as classes.
+ *
+ * Provided by `FxFormControl` subclasses (via `provideFxValueAccessor`) and by `fxInput`.
+ * Shared building block, not part of the documented API.
+ */
+export interface FxField {
+  /** The field holds a value (non-empty string, non-empty array, any other non-null value). */
+  readonly filled: Signal<boolean>;
+  /** Focus is inside the field. */
+  readonly focused: Signal<boolean>;
+}
+
+export const FX_FIELD = new InjectionToken<FxField>('FX_FIELD');
+
+/** `null`, `undefined`, `''` and `[]` count as empty. */
+export function isEmptyValue(value: unknown): boolean {
+  return (
+    value === null || value === undefined || value === '' || (Array.isArray(value) && !value.length)
+  );
+}

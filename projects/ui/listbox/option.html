@@ -1,0 +1,38 @@
+@if (checkbox()) {
+  <span
+    class="inline-flex size-4.5 shrink-0 items-center justify-center rounded-fx-sm border border-(--fx-control-border) bg-(--fx-control-bg)"
+    [class.border-fx-primary]="item().selected"
+    [class.bg-fx-primary]="item().selected"
+    aria-hidden="true"
+  >
+    @if (item().selected) {
+      <svg class="size-3 text-fx-primary-contrast" viewBox="0 0 16 16" fill="none">
+        <path
+          d="M3 8.5l3.2 3L13 4.5"
+          stroke="currentColor"
+          stroke-width="2.4"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+    }
+  </span>
+}
+@if (template(); as tpl) {
+  <ng-container
+    *ngTemplateOutlet="tpl; context: { $implicit: item().option, selected: item().selected }"
+  />
+} @else {
+  <span class="min-w-0 flex-1 truncate">{{ item().label }}</span>
+}
+@if (checkmark() && item().selected) {
+  <svg class="size-4 shrink-0" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+    <path
+      d="M3 8.5l3.2 3L13 4.5"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+  </svg>
+}

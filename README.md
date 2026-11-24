@@ -1,0 +1,32 @@
+# flxg-utils
+
+Workspace for **@flxg/ui** – a lightweight, signal-only Angular component library built on Angular CDK and
+Tailwind CSS 4 – and its showcase/documentation app.
+
+| Project    | Path                |                                                                                |
+| ---------- | ------------------- | ------------------------------------------------------------------------------ |
+| `ui`       | `projects/ui`       | The library, published as `@flxg/ui` ([package README](projects/ui/README.md)) |
+| `showcase` | `projects/showcase` | Docs + manual test app                                                         |
+
+```bash
+npm start        # showcase
+npm test         # library tests
+npm run lint     # ESLint
+npm run build    # library + showcase
+```
+
+## Docs
+
+- [Architecture & decisions](docs/ARCHITECTURE.md)
+- [Conventions](docs/CONVENTIONS.md)
+- [Testing](docs/TESTING.md)
+- [Roadmap & TODOs](docs/ROADMAP.md)
+- [Migration from PrimeNG](docs/MIGRATION.md)
+
+## Publishing
+
+```bash
+npm run build:ui && cd dist/ui && npm publish --access public
+```
+
+or push a `v*` tag – CI publishes (`NPM_TOKEN` secret required).

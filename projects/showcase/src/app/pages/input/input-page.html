@@ -1,0 +1,41 @@
+<sc-page title="Input" importPath="@flxg/ui/input" symbols="FxInput">
+  <span intro>
+    Directive for native <code>input</code>, <code>textarea</code> and <code>select</code> elements.
+    No wrapper component – ngModel, formControl and Signal Forms work directly.
+  </span>
+
+  <sc-demo title="Basic" [code]="code.basic">
+    <input
+      fxInput
+      placeholder="Name"
+      [value]="name()"
+      (input)="name.set($any($event.target).value)"
+    />
+    <span class="text-sm text-fx-fg-muted">Value: {{ name() || '–' }}</span>
+  </sc-demo>
+
+  <sc-demo title="Sizes" [code]="code.sizes">
+    <input fxInput fxSize="sm" placeholder="sm" />
+    <input fxInput placeholder="md" />
+    <input fxInput fxSize="lg" placeholder="lg" />
+  </sc-demo>
+
+  <sc-demo title="Textarea & Select (fluid)" [code]="code.fluid">
+    <div class="flex w-full flex-col gap-3">
+      <textarea fxInput fluid rows="3" placeholder="Description"></textarea>
+      <select fxInput fluid>
+        <option>Option A</option>
+        <option>Option B</option>
+      </select>
+    </div>
+  </sc-demo>
+
+  <sc-demo title="States" [code]="code.states">
+    <input fxInput placeholder="Disabled" disabled />
+    <input fxInput value="Readonly" readonly />
+    <input fxInput placeholder="Invalid" invalid touched />
+    <input fxInput placeholder="Required (focus & leave)" [formControl]="required" />
+  </sc-demo>
+
+  <sc-api [rows]="api" />
+</sc-page>

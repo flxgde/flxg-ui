@@ -1,0 +1,63 @@
+import {
+  OverlayRef,
+  createFlexibleConnectedPositionStrategy,
+  createOverlayRef,
+  createRepositionScrollStrategy,
+} from '@angular/cdk/overlay';
+import { TemplatePortal } from '@angular/cdk/portal';
+import { DestroyRef, Injector, TemplateRef, ViewContainerRef, signal } from '@angular/core';
+import { fxConnectedPositions } from '@flxg/ui';
+
+export type FxDropdownCloseReason = 'escape' | 'tab' | 'outside' | 'programmatic';
+
+/**
+ * Popup below a trigger with the trigger's width: closes on Escape, Tab and clicks outside.
+ * A plain class created by Select / MultiSelect (`new FxDropdown(injector, onClose)`), disposed
+ * together with its owner. Building block, not part of the documented API.
+ */
+export class FxDropdown {
+  private ref?: OverlayRef;
+  private readonly openState = signal(false);
+  readonly isOpen = this.openState.asReadonly();
+
+  constructor(
+    private readonly injector: Injector,
+    private readonly onClose: (reason: FxDropdownCloseReason) => void,
+  ) {
+    injector.get(DestroyRef).onDestroy(() => this.ref?.dispose());
+  }
+
+  open(origin: HTMLElement, template: TemplateRef<unknown>, viewContainer: ViewContainerRef): void {
+    if (this.openState()) return;
+    const ref = createOverlayRef(this.injector, {
+      positionStrategy: createFlexibleConnectedPositionStrategy(this.injector, origin)
+        .withPositions(fxConnectedPositions('bottom-start'))
+        .withViewportMargin(8),
+      scrollStrategy: createRepositionScrollStrategy(this.injector),
+      minWidth: origin.getBoundingClientRect().width,
+    });
+    ref.keydownEvents().subscribe((e) => {
+      if (e.key === 'Escape') this.close('escape');
+      else if (e.key === 'Tab') this.close('tab');
+    });
+    ref.outsidePointerEvents().subscribe((e) => {
+      if (!origin.contains(e.target as Node)) this.close('outside');
+    });
+    ref.attach(new TemplatePortal(template, viewContainer));
+    this.ref = ref;
+    this.openState.set(true);
+  }
+
+  /** The overlay's pane while open, e.g. to focus the filter input. */
+  get pane(): HTMLElement | undefined {
+    return this.ref?.overlayElement;
+  }
+
+  close(reason: FxDropdownCloseReason = 'programmatic'): void {
+    if (!this.openState()) return;
+    this.ref?.dispose();
+    this.ref = undefined;
+    this.openState.set(false);
+    this.onClose(reason);
+  }
+}

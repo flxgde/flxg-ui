@@ -1,0 +1,25 @@
+<sc-page title="@flxg/ui">
+  <span intro>
+    Lightweight, signal-based Angular components built on Angular CDK and Tailwind CSS 4. The only
+    peer dependency besides Angular is <code>&#64;angular/cdk</code>. Every component is its own
+    entry point – only what you import ends up in your bundle.
+  </span>
+
+  <sc-demo
+    title="1. Install"
+    codeOnly
+    description="Angular 21 or 22, Tailwind CSS 4."
+    [code]="install"
+  />
+
+  <sc-demo
+    title="2. Add the styles (styles.css)"
+    codeOnly
+    description="Tailwind generates the component classes, so the package has to be registered as @source."
+    [code]="styles"
+  />
+
+  <sc-demo title="3. Optional: global configuration" codeOnly [code]="config" />
+
+  <sc-demo title="4. Use components" codeOnly [code]="usage" />
+</sc-page>

@@ -1,0 +1,78 @@
+<sc-page
+  title="Listbox"
+  importPath="@flxg/ui/listbox"
+  symbols="FxListbox, FxOptionTemplate, FxOptionGroupTemplate"
+>
+  <span intro>
+    Always visible list of options with keyboard navigation, filter, groups and virtual scrolling.
+    Select and MultiSelect are built on the same list.
+  </span>
+
+  <sc-demo title="Basic" [code]="code.basic">
+    <fx-listbox class="w-64" [options]="fruits" [(value)]="fruit" aria-label="Fruit" />
+    <span class="text-sm text-fx-fg-muted">Value: {{ fruit() ?? 'none' }}</span>
+  </sc-demo>
+
+  <sc-demo
+    title="Objects and disabled options"
+    description="optionLabel, dataKey and a disabled option (optionDisabled)."
+    [code]="code.objects"
+  >
+    <fx-listbox
+      class="w-64"
+      [options]="cities"
+      optionLabel="name"
+      optionDisabled="off"
+      dataKey="id"
+      [(value)]="city"
+      aria-label="City"
+    />
+    <span class="text-sm text-fx-fg-muted">Value: {{ city()?.name ?? 'none' }}</span>
+  </sc-demo>
+
+  <sc-demo title="Multiple with checkboxes and filter" [code]="code.multiple">
+    <fx-listbox
+      class="w-64"
+      [options]="cities"
+      optionLabel="name"
+      dataKey="id"
+      multiple
+      checkbox
+      filter
+      [(value)]="selectedCities"
+      aria-label="Cities"
+    />
+    <span class="text-sm text-fx-fg-muted">{{ selectedCities().length }} selected</span>
+  </sc-demo>
+
+  <sc-demo title="Option template" [code]="code.template">
+    <fx-listbox class="w-64" [options]="cities" dataKey="id" aria-label="City with country">
+      <ng-template fxOption let-city let-selected="selected">
+        <span class="flex-1">{{ city.name }}</span>
+        <span class="text-xs text-fx-fg-muted">{{ city.country }}</span>
+      </ng-template>
+    </fx-listbox>
+  </sc-demo>
+
+  <sc-demo title="Groups" [code]="code.groups">
+    <fx-listbox class="w-64" [options]="groups" group filter aria-label="Cities by country" />
+  </sc-demo>
+
+  <sc-demo
+    title="Virtual scroll"
+    description="10 000 options, only the visible ones are rendered. Arrows, Home / End, Page Up / Down and typeahead work on the data."
+    [code]="code.virtual"
+  >
+    <fx-listbox
+      class="w-64"
+      [options]="many"
+      virtualScroll
+      [virtualScrollItemSize]="36"
+      [(value)]="manyValue"
+      aria-label="Many items"
+    />
+    <span class="text-sm text-fx-fg-muted">Value: {{ manyValue() ?? 'none' }}</span>
+  </sc-demo>
+
+  <sc-api [rows]="api" />
+</sc-page>

@@ -1,0 +1,87 @@
+<button
+  #trigger
+  type="button"
+  role="combobox"
+  aria-haspopup="listbox"
+  [id]="inputId()"
+  [class]="triggerClasses()"
+  [disabled]="isDisabled()"
+  [attr.aria-expanded]="isOpen()"
+  [attr.aria-controls]="isOpen() ? listId : null"
+  [attr.aria-activedescendant]="isOpen() && !filter() ? optionList()?.activeId() : null"
+  [attr.aria-invalid]="errorState() || null"
+  [attr.aria-required]="required() || null"
+  [attr.aria-label]="ariaLabel() || null"
+  [attr.aria-busy]="loading() || null"
+  (click)="toggle()"
+  (keydown)="handleKeydown($event)"
+  (keyup)="$event.key === ' ' && $event.preventDefault()"
+  (blur)="handleBlur()"
+>
+  @if (selectedItem(); as item) {
+    <span class="min-w-0 flex-1 truncate">
+      @if (selectedTemplate(); as tpl) {
+        <ng-container *ngTemplateOutlet="tpl.template; context: { $implicit: item.option }" />
+      } @else {
+        {{ item.label }}
+      }
+    </span>
+  } @else {
+    <span class="min-w-0 flex-1 truncate text-fx-fg-subtle" data-placeholder>
+      {{ placeholder() }}
+    </span>
+  }
+  @if (loading()) {
+    <fx-spinner size="1rem" class="text-fx-fg-muted" />
+  } @else {
+    <svg [class]="chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      <path
+        d="M4 6l4 4 4-4"
+        stroke="currentColor"
+        stroke-width="1.6"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+    </svg>
+  }
+</button>
+@if (clearVisible()) {
+  <button
+    type="button"
+    class="absolute end-8 top-1/2 inline-flex -translate-y-1/2 cursor-pointer rounded-full border-0 bg-transparent p-0.5 text-fx-fg-muted hover:bg-fx-bg-muted hover:text-fx-fg"
+    [attr.aria-label]="config.labels.clear"
+    (click)="clear()"
+  >
+    <svg class="size-3.5" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      <path
+        d="M4 4l8 8M12 4l-8 8"
+        stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linecap="round"
+      />
+    </svg>
+  </button>
+}
+
+<ng-template #panel>
+  <div
+    class="overflow-hidden py-1 transition-[opacity,translate] duration-150 starting:-translate-y-1 starting:opacity-0"
+    [class]="panelClass"
+  >
+    <fx-option-list
+      [listId]="listId"
+      [entries]="entries()"
+      [checkmark]="checkmark()"
+      [filter]="filter()"
+      [filterPlaceholder]="filterPlaceholder()"
+      [optionTemplate]="optionTemplate()?.template"
+      [groupTemplate]="groupTemplate()?.template"
+      [emptyMessage]="emptyMessage() ?? config.labels.noOptions"
+      [noResultsMessage]="emptyFilterMessage() ?? config.labels.noResults"
+      [virtualScroll]="virtualScroll()"
+      [virtualScrollItemSize]="virtualScrollItemSize()"
+      [(query)]="query"
+      (optionSelect)="select($event)"
+    />
+  </div>
+</ng-template>

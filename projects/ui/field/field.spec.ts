@@ -1,0 +1,53 @@
+import { Component } from '@angular/core';
+import { TestBed } from '@angular/core/testing';
+import { FormsModule } from '@angular/forms';
+import { FxInput } from '@flxg/ui/input';
+import { FxFloatLabel } from './float-label';
+
+describe('FxFloatLabel', () => {
+  it('is active while focused or filled and rests when empty and blurred', async () => {
+    @Component({
+      imports: [FxFloatLabel, FxInput],
+      template: `<fx-float-label><input fxInput id="a" /><label for="a">A</label></fx-float-label>`,
+    })
+    class Host {}
+    const fixture = TestBed.createComponent(Host);
+    await fixture.whenStable();
+    const label: HTMLElement = fixture.nativeElement.querySelector('fx-float-label');
+    const input: HTMLInputElement = fixture.nativeElement.querySelector('input');
+    const active = () => label.hasAttribute('data-active');
+    expect(active()).toBe(false);
+
+    input.dispatchEvent(new Event('focus'));
+    await fixture.whenStable();
+    expect(active()).toBe(true);
+
+    input.value = 'typed';
+    input.dispatchEvent(new Event('input'));
+    input.dispatchEvent(new Event('blur'));
+    await fixture.whenStable();
+    expect(active()).toBe(true);
+
+    input.value = '';
+    input.dispatchEvent(new Event('input'));
+    await fixture.whenStable();
+    expect(active()).toBe(false);
+  });
+
+  it('is active on load when ngModel already has a value', async () => {
+    @Component({
+      imports: [FxFloatLabel, FxInput, FormsModule],
+      template: `<fx-float-label
+        ><input fxInput id="b" [(ngModel)]="name" /><label for="b">B</label></fx-float-label
+      >`,
+    })
+    class Host {
+      name = 'Ada';
+    }
+    const fixture = TestBed.createComponent(Host);
+    await fixture.whenStable();
+    expect(fixture.nativeElement.querySelector('fx-float-label').hasAttribute('data-active')).toBe(
+      true,
+    );
+  });
+});

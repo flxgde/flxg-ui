@@ -1,0 +1,42 @@
+<sc-page title="Forms integration">
+  <span intro>
+    Every form control (<code>fx-checkbox</code>, <code>fx-radio-group</code>,
+    <code>fx-toggle</code>, <code>fx-select</code>, <code>fx-multiselect</code>) works with all four
+    ways of handling form state in Angular. Text inputs use the <code>fxInput</code> directive on
+    native elements, so they need no integration at all. The same form is shown in each variant.
+  </span>
+
+  <sc-demo
+    title="Signals"
+    description="Two-way binding with [(value)] – no forms module needed."
+    [code]="code.signals"
+  >
+    <sc-signals-example />
+  </sc-demo>
+
+  <sc-demo
+    title="Template-driven forms"
+    description="[(ngModel)] with FormsModule – the most direct migration path from PrimeNG templates."
+    [code]="code.templateDriven"
+  >
+    <sc-template-driven-example />
+  </sc-demo>
+
+  <sc-demo
+    title="Reactive forms"
+    description="formControlName with validators. Try submit, reset and disable."
+    [code]="code.reactive"
+  >
+    <sc-reactive-example />
+  </sc-demo>
+
+  <sc-demo
+    title="Signal Forms"
+    description="[formField] from @angular/forms/signals, following the pattern on angular.dev/essentials/signal-forms: schema validators with messages, errors shown once a field is touched, submit() marks everything touched. The fx controls pick up invalid, required and touched automatically."
+    [code]="code.signalForms"
+  >
+    <sc-signal-forms-example />
+  </sc-demo>
+
+  <sc-api title="Form control contract" [rows]="api" />
+</sc-page>

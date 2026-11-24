@@ -1,0 +1,70 @@
+<sc-page title="Message" importPath="@flxg/ui/message" symbols="FxMessage">
+  <span intro>
+    Inline notices and validation messages. <code>warn</code> and <code>danger</code> are announced
+    as alerts by screen readers.
+  </span>
+
+  <sc-demo title="Severities" [code]="code.severities">
+    <div class="flex w-full flex-col gap-2">
+      @for (s of severities; track s) {
+        <fx-message [severity]="s">{{ s }} message</fx-message>
+      }
+    </div>
+  </sc-demo>
+
+  <sc-demo title="Variants and sizes" [code]="code.variants">
+    <div class="flex w-full flex-col gap-2">
+      @for (v of variants; track v) {
+        <fx-message severity="success" [variant]="v" size="sm">{{ v }} · sm</fx-message>
+        <fx-message severity="warn" [variant]="v">{{ v }} · md</fx-message>
+        <fx-message severity="danger" [variant]="v" size="lg">{{ v }} · lg</fx-message>
+      }
+    </div>
+  </sc-demo>
+
+  <sc-demo
+    title="Validation error"
+    description="Focus the field and leave it empty."
+    [code]="code.error"
+  >
+    <div class="flex flex-col gap-1">
+      <input
+        fxInput
+        name="name"
+        placeholder="Name"
+        required
+        [ngModel]="name()"
+        (ngModelChange)="name.set($event)"
+        #model="ngModel"
+      />
+      @if (model.invalid && model.touched) {
+        <fx-message severity="danger" variant="simple" size="sm">Name is required</fx-message>
+      }
+    </div>
+  </sc-demo>
+
+  <sc-demo
+    title="Closable and timed"
+    description="Reload the page to see them again."
+    [code]="code.closable"
+  >
+    <div class="flex w-full flex-col gap-2">
+      <fx-message severity="warn" closable>Closable</fx-message>
+      <fx-message severity="info" [life]="5000">Hides itself after 5 s</fx-message>
+    </div>
+  </sc-demo>
+
+  <sc-demo title="Icon" [code]="code.icon">
+    <div class="flex w-full flex-col gap-2">
+      <fx-message>
+        <svg fxMessageIcon class="mt-0.5 size-4 shrink-0" viewBox="0 0 16 16" fill="currentColor">
+          <path d="M8 1l2 4.5 5 .5-3.8 3.3 1.2 5L8 11.8 3.6 14.3l1.2-5L1 6l5-.5z" />
+        </svg>
+        Custom icon
+      </fx-message>
+      <fx-message [icon]="false">No icon</fx-message>
+    </div>
+  </sc-demo>
+
+  <sc-api [rows]="api" />
+</sc-page>

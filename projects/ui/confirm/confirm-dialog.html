@@ -1,0 +1,22 @@
+<fx-dialog [header]="options.header" [closable]="false">
+  <p class="m-0 text-sm text-fx-fg-muted">{{ options.message }}</p>
+  <div fxDialogFooter>
+    <button
+      fxButton
+      variant="outlined"
+      severity="secondary"
+      [attr.data-fx-autofocus]="danger ? '' : null"
+      (click)="ref.close(false)"
+    >
+      {{ options.rejectLabel ?? labels.reject }}
+    </button>
+    <button
+      fxButton
+      [severity]="danger ? 'danger' : 'primary'"
+      [attr.data-fx-autofocus]="danger ? null : ''"
+      (click)="ref.close(true)"
+    >
+      {{ options.acceptLabel ?? labels.accept }}
+    </button>
+  </div>
+</fx-dialog>

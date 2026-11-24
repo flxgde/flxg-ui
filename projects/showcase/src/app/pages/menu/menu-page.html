@@ -1,0 +1,33 @@
+<sc-page title="Menu" importPath="@flxg/ui/menu" symbols="FxMenu, FxMenuTrigger, FxMenuItem">
+  <span intro>
+    Action menu built on <code>&#64;angular/cdk/menu</code>: arrow keys, typeahead, Escape and focus
+    handling are built in. Items are data like in PrimeNG (<code>label</code>, <code>icon</code>,
+    <code>command</code>).
+  </span>
+
+  <sc-demo
+    title="Basic"
+    description="Keyboard works too: focus the button, then press Enter or Arrow Down."
+    [code]="code.basic"
+  >
+    <button fxButton variant="outlined" [fxMenuTrigger]="actions">Actions ▾</button>
+    <fx-menu #actions [items]="simple" />
+  </sc-demo>
+
+  <sc-demo title="Separator, disabled & danger" [code]="code.full">
+    <button
+      fxButton
+      iconOnly
+      variant="text"
+      severity="secondary"
+      aria-label="More"
+      [fxMenuTrigger]="more"
+      menuPosition="bottom-end"
+    >
+      ⋯
+    </button>
+    <fx-menu #more [items]="full" />
+  </sc-demo>
+
+  <sc-api [rows]="api" />
+</sc-page>

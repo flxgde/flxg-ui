@@ -1,0 +1,51 @@
+<sc-page title="Tooltip" importPath="@flxg/ui/tooltip" symbols="FxTooltip">
+  <span intro>
+    Short hint on hover and keyboard focus. The text is also attached to the element via
+    <code>aria-describedby</code>, so screen readers announce it without hovering.
+  </span>
+
+  <sc-demo title="Positions" [code]="code.basic">
+    @for (p of positions; track p) {
+      <button fxButton variant="outlined" [fxTooltip]="'Tooltip ' + p" [tooltipPosition]="p">
+        {{ p }}
+      </button>
+    }
+  </sc-demo>
+
+  <sc-demo title="On inputs & icon buttons" [code]="code.icon">
+    <input fxInput placeholder="IBAN" fxTooltip="Enter without spaces" tooltipPosition="right" />
+    <button fxButton iconOnly variant="text" aria-label="Delete" fxTooltip="Delete entry">✕</button>
+  </sc-demo>
+
+  <sc-demo title="Delay & disabling" [code]="code.options">
+    <button fxButton variant="outlined" fxTooltip="Right away" tooltipShowDelay="0">
+      No delay
+    </button>
+    <button fxButton variant="outlined" fxTooltip="After one second" tooltipShowDelay="1000">
+      1 s delay
+    </button>
+    <button
+      fxButton
+      variant="outlined"
+      fxTooltip="Only when enabled"
+      [tooltipDisabled]="!enabled()"
+    >
+      Conditional
+    </button>
+    <fx-toggle [(value)]="enabled">Tooltip enabled</fx-toggle>
+  </sc-demo>
+
+  <sc-demo title="Colors via CSS variables" [code]="code.css">
+    <button
+      fxButton
+      variant="outlined"
+      severity="danger"
+      fxTooltip="Careful!"
+      style="--fx-tooltip-bg: var(--fx-danger); --fx-tooltip-fg: var(--fx-danger-contrast)"
+    >
+      Dangerous
+    </button>
+  </sc-demo>
+
+  <sc-api [rows]="api" />
+</sc-page>

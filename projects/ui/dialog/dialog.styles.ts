@@ -1,0 +1,8 @@
+import { FX_OVERLAY_PANEL } from '@flxg/ui';
+
+export const DIALOG_PANEL = (
+  FX_OVERLAY_PANEL +
+  ' flex max-h-[calc(100dvh-2rem)] overflow-hidden transition-[opacity,scale] duration-150 starting:scale-95 starting:opacity-0'
+).split(/\s+/);
+
+export const DIALOG_BACKDROP = ['bg-fx-backdrop'];

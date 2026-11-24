@@ -1,0 +1,23 @@
+@if (icon()) {
+  <ng-content select="[fxMessageIcon]">
+    <fx-status-icon class="mt-0.5" [severity]="severity()" />
+  </ng-content>
+}
+<div class="min-w-0 flex-1">{{ text() }}<ng-content /></div>
+@if (closable()) {
+  <button
+    type="button"
+    class="-m-1 shrink-0 cursor-pointer rounded-fx border-0 bg-transparent p-1 text-inherit fx-focus-ring hover:bg-fx-bg-emphasis"
+    [attr.aria-label]="config.labels.close"
+    (click)="close()"
+  >
+    <svg class="block size-4" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      <path
+        d="M4 4l8 8M12 4l-8 8"
+        stroke="currentColor"
+        stroke-width="1.6"
+        stroke-linecap="round"
+      />
+    </svg>
+  </button>
+}

@@ -1,0 +1,16 @@
+<div [attr.inert]="inertContent() ? '' : null" [attr.aria-busy]="blocked() ? 'true' : null">
+  <ng-content />
+</div>
+@if (blocked() && !fullScreen()) {
+  <ng-container [ngTemplateOutlet]="maskTemplate()" />
+}
+<ng-template #mask>
+  <div
+    class="absolute inset-0 z-10 flex items-center justify-center bg-[var(--fx-block-ui-bg,color-mix(in_oklab,var(--fx-bg)_65%,transparent))] text-fx-fg"
+    [class.fixed]="fullScreen()"
+  >
+    <ng-content select="[fxBlockUiContent]">
+      <fx-spinner size="2rem" />
+    </ng-content>
+  </div>
+</ng-template>

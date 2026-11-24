@@ -1,0 +1,41 @@
+<sc-page
+  title="Dialog & Confirm"
+  importPath="@flxg/ui/dialog · @flxg/ui/confirm"
+  symbols="FxDialog, FxConfirm"
+>
+  <span intro>
+    Open any component as a modal dialog via a service – focus trap, Escape, backdrop and focus
+    restore come from the CDK. <code>&lt;fx-dialog&gt;</code> provides the standard layout.
+    Confirmations return a <code>Promise&lt;boolean&gt;</code>.
+  </span>
+
+  <sc-demo title="Component as dialog" [code]="code.open">
+    <button fxButton (click)="edit()">Edit user</button>
+    <span class="text-sm text-fx-fg-muted">Name: {{ user().name }}</span>
+  </sc-demo>
+
+  <sc-demo title="Confirm" [code]="code.confirm">
+    <button fxButton variant="outlined" (click)="confirm(false)">Ask for confirmation</button>
+    <span class="text-sm text-fx-fg-muted">Answer: {{ lastAnswer() }}</span>
+  </sc-demo>
+
+  <sc-demo
+    title="Destructive confirmation"
+    description="severity: 'danger' makes the accept button red and focuses 'Cancel' first."
+    [code]="code.danger"
+  >
+    <button fxButton severity="danger" variant="outlined" (click)="confirm(true)">Delete…</button>
+  </sc-demo>
+
+  <sc-demo
+    title="disableClose"
+    description="Escape and backdrop clicks do not close the dialog – only its buttons do."
+    [code]="code.disableClose"
+  >
+    <button fxButton variant="outlined" severity="secondary" (click)="edit(true)">Open</button>
+  </sc-demo>
+
+  <sc-api title="FxDialog.open(component, config)" [rows]="dialogApi" />
+  <sc-api title="FxDialogRef & fx-dialog" [rows]="refApi" />
+  <sc-api title="FxConfirm.confirm(options)" [rows]="confirmApi" />
+</sc-page>

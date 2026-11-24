@@ -1,0 +1,55 @@
+export type FxFloatLabelVariant = 'over' | 'in' | 'on';
+export type FxInputIconPosition = 'start' | 'end';
+
+/**
+ * Room for the icons inside the input. Both sides are always listed; a rule only applies when its
+ * `:has()` matches.
+ */
+export const ICON_FIELD =
+  'relative [&:has([data-position=start])_input]:ps-9 [&:has([data-position=end])_input]:pe-9';
+
+export const INPUT_ICON: Record<FxInputIconPosition, string> = {
+  start: 'pointer-events-none absolute start-3 top-1/2 -translate-y-1/2 text-fx-fg-muted',
+  end: 'pointer-events-none absolute end-3 top-1/2 -translate-y-1/2 text-fx-fg-muted',
+};
+
+export const INPUT_GROUP =
+  'relative flex items-stretch ' +
+  '[&>*]:relative [&>*:focus-within]:z-10 [&>input]:flex-1 ' +
+  '[&>*:not(:first-child)]:-ms-px [&>*:not(:first-child)]:rounded-s-none ' +
+  '[&>*:not(:last-child)]:rounded-e-none';
+
+export const INPUT_GROUP_ADDON =
+  'inline-flex h-(--fx-control-height) shrink-0 items-center justify-center gap-2 border ' +
+  'border-(--fx-control-border) bg-fx-bg-muted px-3 text-sm text-fx-fg-muted ' +
+  'rounded-[var(--fx-input-radius,var(--fx-radius))]';
+
+/** Label inside the field's box; the variants only differ in where an active label goes. */
+const FLOAT_LABEL =
+  '[&>label]:pointer-events-none [&>label]:absolute [&>label]:start-3 [&>label]:top-1/2 ' +
+  '[&>label]:-translate-y-1/2 [&>label]:text-sm [&>label]:leading-none [&>label]:whitespace-nowrap ' +
+  '[&>label]:text-fx-fg-subtle [&>label]:transition-all [&>label]:duration-150 ' +
+  '[&:focus-within>label]:text-fx-primary ' +
+  '[&:has([aria-invalid=true])>label]:text-fx-danger [&:has(.ng-invalid.ng-touched)>label]:text-fx-danger ' +
+  '[&>input]:placeholder:text-transparent [&[data-active]>input]:placeholder:text-fx-fg-subtle ' +
+  '[&:not([data-active])_[data-placeholder]]:text-transparent';
+
+export const FLOAT_LABEL_VARIANTS: Record<FxFloatLabelVariant, string> = {
+  over: `${FLOAT_LABEL} [&[data-active]>label]:top-0 [&[data-active]>label]:-translate-y-[1.5rem] [&[data-active]>label]:text-xs`,
+  in:
+    `${FLOAT_LABEL} [&>input]:h-auto [&>input]:pt-5 [&>input]:pb-1.5 [&>select]:h-auto [&>select]:pt-5 [&>select]:pb-1.5 ` +
+    '[&>fx-select_[role=combobox]]:h-auto [&>fx-select_[role=combobox]]:pt-5 [&>fx-select_[role=combobox]]:pb-1.5 ' +
+    '[&[data-active]>label]:top-2 [&[data-active]>label]:translate-y-0 [&[data-active]>label]:text-xs',
+  on:
+    `${FLOAT_LABEL} [&[data-active]>label]:top-0 [&[data-active]>label]:start-2 [&[data-active]>label]:px-1 ` +
+    '[&[data-active]>label]:text-xs [&[data-active]>label]:bg-(--fx-control-bg)',
+};
+
+export const IFTA_LABEL =
+  'relative block [&>label]:pointer-events-none [&>label]:absolute [&>label]:start-3 [&>label]:top-1.5 ' +
+  '[&>label]:text-xs [&>label]:leading-none [&>label]:text-fx-fg-muted ' +
+  '[&:focus-within>label]:text-fx-primary ' +
+  '[&:has([aria-invalid=true])>label]:text-fx-danger [&:has(.ng-invalid.ng-touched)>label]:text-fx-danger ' +
+  '[&>input]:h-auto [&>input]:pt-5 [&>input]:pb-1.5 [&>select]:h-auto [&>select]:pt-5 [&>select]:pb-1.5 ' +
+  '[&>fx-select_[role=combobox]]:h-auto [&>fx-select_[role=combobox]]:pt-5 [&>fx-select_[role=combobox]]:pb-1.5 ' +
+  '[&>textarea]:pt-6';

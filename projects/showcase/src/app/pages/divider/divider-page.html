@@ -1,0 +1,29 @@
+<sc-page title="Divider" importPath="@flxg/ui/divider" symbols="FxDivider">
+  <span intro>Separates content, optionally with a label on the line.</span>
+
+  <sc-demo title="Line styles" [code]="code.basic">
+    <div class="w-full">
+      <fx-divider />
+      <fx-divider type="dashed" />
+      <fx-divider type="dotted" />
+    </div>
+  </sc-demo>
+
+  <sc-demo title="With content" [code]="code.content">
+    <div class="w-full">
+      <fx-divider>OR</fx-divider>
+      <fx-divider align="start">Start</fx-divider>
+      <fx-divider align="end" type="dashed">End</fx-divider>
+    </div>
+  </sc-demo>
+
+  <sc-demo title="Vertical" [code]="code.vertical">
+    <div class="flex h-12 items-center">
+      <span>Left</span>
+      <fx-divider layout="vertical" />
+      <span>Right</span>
+    </div>
+  </sc-demo>
+
+  <sc-api [rows]="api" />
+</sc-page>

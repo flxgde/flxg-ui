@@ -1,0 +1,22 @@
+@if (image()) {
+  <img class="-ms-2 size-6 rounded-full object-cover" [src]="image()" alt="" />
+}
+<ng-content />{{ label() }}
+@if (removable()) {
+  <button
+    type="button"
+    tabindex="-1"
+    class="-me-1.5 inline-flex cursor-pointer rounded-full border-0 bg-transparent p-0.5 text-fx-fg-muted hover:bg-fx-bg-muted hover:text-fx-fg"
+    [attr.aria-label]="config.labels.remove"
+    (click)="remove()"
+  >
+    <svg class="size-3.5" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      <path
+        d="M4 4l8 8M12 4l-8 8"
+        stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linecap="round"
+      />
+    </svg>
+  </button>
+}

@@ -1,0 +1,24 @@
+<sc-page title="Panel" importPath="@flxg/ui/panel" symbols="FxPanel, FxPanelHeader, FxPanelActions">
+  <span intro
+    >Container with a header, optionally collapsible (animated without an animation package).</span
+  >
+
+  <sc-demo title="Toggleable" [code]="code.toggle">
+    <fx-panel header="Filter" toggleable [(collapsed)]="collapsed" class="w-full">
+      <p class="m-0 text-sm">Content that can be collapsed and expanded.</p>
+    </fx-panel>
+    <span class="text-sm text-fx-fg-muted">collapsed: {{ collapsed() }}</span>
+  </sc-demo>
+
+  <sc-demo title="Custom header & actions" [code]="code.custom">
+    <fx-panel class="w-full">
+      <span fxPanelHeader>Users <span class="font-normal text-fx-fg-muted">(12)</span></span>
+      <div fxPanelActions>
+        <button fxButton size="sm" variant="text" iconOnly aria-label="Refresh">↻</button>
+      </div>
+      <p class="m-0 text-sm">Static panel without toggle.</p>
+    </fx-panel>
+  </sc-demo>
+
+  <sc-api [rows]="api" />
+</sc-page>

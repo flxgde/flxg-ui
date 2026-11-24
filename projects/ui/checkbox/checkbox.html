@@ -1,0 +1,46 @@
+<label
+  class="inline-flex items-center gap-2"
+  [class.cursor-pointer]="!isDisabled()"
+  [class.opacity-60]="isDisabled()"
+>
+  <span class="relative inline-flex shrink-0">
+    <input
+      #box
+      type="checkbox"
+      class="peer m-0 size-[var(--fx-checkbox-size,1.125rem)] cursor-pointer appearance-none rounded-[var(--fx-checkbox-radius,var(--fx-radius-sm))] border border-(--fx-control-border) bg-(--fx-control-bg) transition-colors duration-150 fx-focus-ring hover:border-fx-primary checked:border-fx-primary checked:bg-fx-primary indeterminate:border-fx-primary indeterminate:bg-fx-primary disabled:cursor-not-allowed aria-invalid:border-fx-danger"
+      [id]="inputId()"
+      [attr.name]="name() || null"
+      [attr.aria-invalid]="errorState() || null"
+      [attr.aria-required]="required() || null"
+      [attr.aria-label]="ariaLabel() || null"
+      [checked]="value()"
+      [indeterminate]="indeterminate()"
+      [disabled]="isDisabled()"
+      (change)="handleChange(box.checked)"
+      (blur)="markTouched()"
+    />
+    <svg
+      class="pointer-events-none absolute inset-0 hidden size-full p-[15%] text-fx-primary-contrast peer-checked:block peer-indeterminate:hidden"
+      viewBox="0 0 16 16"
+      fill="none"
+      aria-hidden="true"
+    >
+      <path
+        d="M3 8.5l3.2 3L13 4.5"
+        stroke="currentColor"
+        stroke-width="2.2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+    </svg>
+    <svg
+      class="pointer-events-none absolute inset-0 hidden size-full p-[15%] text-fx-primary-contrast peer-indeterminate:block"
+      viewBox="0 0 16 16"
+      fill="none"
+      aria-hidden="true"
+    >
+      <path d="M3.5 8h9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+    </svg>
+  </span>
+  <span class="empty:hidden"><ng-content /></span>
+</label>

@@ -1,0 +1,97 @@
+import {
+  EnvironmentProviders,
+  InjectionToken,
+  inject,
+  makeEnvironmentProviders,
+} from '@angular/core';
+import { FxSize, FxToastPosition } from './types';
+
+/** User-facing texts used inside components (screen reader labels, default buttons …). */
+export interface FxLabels {
+  loading: string;
+  close: string;
+  /** Remove button of chips. */
+  remove: string;
+  toggle: string;
+  /** Default accept button of confirm dialogs. */
+  accept: string;
+  /** Default reject button of confirm dialogs. */
+  reject: string;
+  /** Select / multiselect: no options at all. */
+  noOptions: string;
+  /** Select / multiselect: the filter matched nothing. */
+  noResults: string;
+  /** `aria-label` of the filter input. */
+  filter: string;
+  selectAll: string;
+  /** Clear button of select / multiselect. */
+  clear: string;
+  /** Multiselect summary, `{0}` = count. */
+  itemsSelected: string;
+}
+
+export interface FxToastConfig {
+  position: FxToastPosition;
+  /** Default display time in ms; `0` keeps toasts until dismissed. */
+  life: number;
+}
+
+export interface FxConfig {
+  /** Default size for controls that do not set `size` explicitly. */
+  size: FxSize;
+  /** BCP 47 locale for number / date formatting. Defaults to the browser locale. */
+  locale: string | undefined;
+  labels: FxLabels;
+  toast: FxToastConfig;
+}
+
+export const FX_DEFAULT_CONFIG: FxConfig = {
+  size: 'md',
+  locale: undefined,
+  labels: {
+    loading: 'Loading',
+    close: 'Close',
+    remove: 'Remove',
+    toggle: 'Toggle',
+    accept: 'OK',
+    reject: 'Cancel',
+    noOptions: 'No options',
+    noResults: 'No results found',
+    filter: 'Filter',
+    selectAll: 'Select all',
+    clear: 'Clear',
+    itemsSelected: '{0} items selected',
+  },
+  toast: { position: 'top-right', life: 4000 },
+};
+
+export const FX_CONFIG = new InjectionToken<FxConfig>('FX_CONFIG', {
+  providedIn: 'root',
+  factory: () => FX_DEFAULT_CONFIG,
+});
+
+export type FxConfigInput = Partial<Omit<FxConfig, 'labels' | 'toast'>> & {
+  labels?: Partial<FxLabels>;
+  toast?: Partial<FxToastConfig>;
+};
+
+/**
+ * Global defaults for @flxg/ui. Optional – every component works without it.
+ *
+ * ```ts
+ * bootstrapApplication(App, { providers: [provideFxUi({ locale: 'de-DE', labels: { close: 'Schließen' } })] });
+ * ```
+ */
+export function provideFxUi(config: FxConfigInput = {}): EnvironmentProviders {
+  const merged: FxConfig = {
+    ...FX_DEFAULT_CONFIG,
+    ...config,
+    labels: { ...FX_DEFAULT_CONFIG.labels, ...config.labels },
+    toast: { ...FX_DEFAULT_CONFIG.toast, ...config.toast },
+  };
+  return makeEnvironmentProviders([{ provide: FX_CONFIG, useValue: merged }]);
+}
+
+export function injectFxConfig(): FxConfig {
+  return inject(FX_CONFIG);
+}

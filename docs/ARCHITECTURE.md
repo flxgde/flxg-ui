@@ -1,0 +1,163 @@
+# Architecture & decisions
+
+## Goals
+
+Replace the (now commercial) PrimeNG in our apps with a small library that contains only what we use,
+with as few dependencies as possible, built on modern Angular (signals, standalone, zoneless-ready).
+
+## Toolchain: Angular 21, peer range 21–22
+
+Our consumer apps run Angular 21 and migrate away from PrimeNG _before_ moving to 22. Code compiled by a newer
+Angular compiler may use runtime instructions an older `@angular/core` does not have, so the library is built
+with Angular 21 (partial compilation) and declares `>=21.0.0 <23.0.0` peer dependencies.
+Upgrade the workspace to 22 once all consumers are on 22.
+
+## Dependencies
+
+- Runtime: only `@angular/cdk` (peer) besides Angular itself. Overlays, a11y (focus trap, key managers, live
+  announcer), dialog, table, virtual scrolling and selection come from the CDK.
+- No date, icon or utility libraries. Dates/numbers use native `Date` + `Intl`; icons are inline SVG or projected.
+
+## Package layout: secondary entry points
+
+Each component is its own entry point (`@flxg/ui/button`, `@flxg/ui/checkbox`, …), the primary entry `@flxg/ui`
+holds the shared core (`types`, `config`, `FxFormControl`, `injectId`). Apps only bundle what they import and
+entry points can depend on each other (`button` → `spinner`).
+
+In the workspace, `tsconfig.json` `paths` map `@flxg/ui/*` to the sources, so the showcase runs against
+source code without building the library.
+
+## Styling & theming
+
+- Components are styled with Tailwind utilities in their templates / `*.styles.ts` files. The consumer's
+  Tailwind build generates the CSS: apps add `@source '../node_modules/@flxg/ui'`. Class strings must therefore
+  be **literal** (no string concatenation of class fragments).
+- `projects/ui/styles/theme.css` (shipped as `@flxg/ui/theme.css`) defines every design token as a CSS variable
+  (`--fx-primary`, `--fx-bg`, `--fx-radius`, …) for light and dark (`.dark` / `[data-theme=dark]`).
+- An `@theme inline` block maps tokens to Tailwind utilities (`bg-fx-primary`, `rounded-fx`). `inline` makes
+  Tailwind emit `var(--fx-…)` directly, so values resolve at the element and **scoped overrides work**.
+- Derived colors (hover, tints) use `color-mix()` at the element, so overriding one base color is enough.
+- Severities are expressed through two private variables `--_fx-c` / `--_fx-c-contrast`
+  (`FX_SEVERITY_VARS`), which keeps the class matrix (severity × variant) small.
+- Component-specific knobs follow `var(--fx-<component>-<prop>, <global token>)`, e.g. `--fx-button-radius`.
+
+## Forms
+
+`FxFormControl<T>` (`projects/ui/src/lib/form-control.ts`) is the base of every form control:
+
+- Signal API: `value = model<T>()`, `disabled` / `invalid` / `required` inputs, `touched` model.
+- `ControlValueAccessor`, registered via `provideFxValueAccessor()`. Subclasses call `updateValue()` on user input
+  and override `coerceValue()` for form-written values (e.g. `null`).
+- **Error state = `invalid && touched`** (`errorState`), so untouched required fields are not red on load. This
+  matches angular.dev's Signal Forms guidance (`touched() && invalid()`) and `ng-invalid.ng-touched` for reactive forms.
+
+### Signal Forms (`[formField]`)
+
+Checked against angular.dev/essentials/signal-forms (written for v22) and the `FormField` source of 21.2 and 22.3:
+
+- `FormField` **prefers a ControlValueAccessor** when the host provides one (both versions). Our controls therefore
+  run through the CVA path for value / touched / disabled. In addition `FormField` sets the field state on inputs of
+  the same name – `disabled`, `invalid`, `required`, `touched`, `name`, `errors`, … – which is why the controls expose
+  them. Covered by the contract test in `form-control.spec.ts`.
+- We deliberately do **not** rely on the pure signal contract (`FormValueControl` / `FormCheckboxControl`): it changed
+  between 21 and 22 (`touched` model + `touchedChange` in 21 → `touched` input + `touch` output in 22), and boolean
+  controls are expected to use `checked` instead of `value`. The CVA path is stable across our peer range 21–22.
+  Revisit (e.g. `checked` for checkbox/toggle) once the API is stable and we drop Angular 21.
+- Plain text inputs are **not** wrapped: `fxInput` is a directive on native elements, so all form APIs work natively;
+  `[formField]` sets `invalid` / `touched` on the directive as well.
+
+## Shared building blocks
+
+Behavior that several components need lives once in the core (`@flxg/ui`, `projects/ui/src/lib`), not in a
+component entry point and not in separate packages. These blocks are internal (not documented for apps), so
+they can change freely. Planned after the app scan (2026-11-24):
+
+| Block                                                                                                                                    | Used by                                                               | Built on                                               |
+| ---------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- | ------------------------------------------------------ |
+| Field contract (`FX_FIELD`: `filled`, `focused`; error / disabled stay CSS based via `aria-invalid`, `.ng-invalid.ng-touched`, `:has()`) | FloatLabel, IftaLabel, IconField, InputGroup around any field         | `fxInput`, `FxFormControl` implement it                |
+| Option list with filter (keyboard, type-to-filter = "autocomplete", empty state, option templates)                                       | Select, MultiSelect, Listbox, TreeSelect, table column filters        | CDK `ListKeyManager` over the data (decided before M4) |
+| Option accessors (`optionLabel` / `optionValue` / `optionDisabled` as key or function)                                                   | Select, MultiSelect, Listbox, SelectButton, TreeSelect, table `field` | Plain functions                                        |
+| Selection model (single / multi, compare via `dataKey`) – built in M4 (`isSelected`, `toggleValue`, `fxEquals`)                          | Select, MultiSelect, Listbox, SelectButton, table and tree selection  | Pure helpers on the value model (no `SelectionModel`)  |
+| Dropdown overlay (connected, trigger width, outside click / Escape closes)                                                               | Select, MultiSelect, DatePicker, TreeSelect, column filters           | Existing `overlay.ts` (`fxConnectedPositions`)         |
+| Severity icons + colors (`FxStatusIcon`, built in M3)                                                                                    | Message, Toast                                                        | `FX_SEVERITY_VARS`                                     |
+| Texts + locale (`FxLabels`, `locale`)                                                                                                    | Paginator, MultiSelect, filters, DatePicker                           | `provideFxUi()`, `Intl`                                |
+| Tree data model (flatten, expansion state)                                                                                               | Tree, TreeTable, TreeSelect, OrganizationChart                        | `cdk/tree` (decide in M8)                              |
+
+Reusable visual pieces stay normal components that others import: Skeleton (table loading), Paginator (table).
+
+The field contract and the status icon were built in M3; option accessors, option list, dropdown overlay and the
+selection helpers in M4.
+
+**`@angular/aria` evaluated before M4 – not used.** In 21.2 every directive is `@developerPreview 21.0`, the package
+pins `@angular/cdk` to its exact version, and the API changes between majors (21.2 `Listbox` has a `values` model,
+the v22 guide binds `value`). With our peer range 21–22 we would support two preview APIs. The option list uses
+the CDK `ListKeyManager`, the CDK overlay and `cdk/scrolling` instead. Revisit once we are on Angular 22 and Aria is
+stable.
+
+**Virtual scroll is generalized.** Every list-like component (Listbox, Select, MultiSelect, later the table) offers
+PrimeNG's `virtualScroll` + `virtualScrollItemSize` and renders with `cdk-virtual-scroll-viewport` (fixed item
+size). Keyboard navigation and the active item work on the **data index**, not on DOM elements (most rows are not
+rendered): a `ListKeyManager` over the item array, ids derived from the index for `aria-activedescendant`,
+`aria-setsize` / `aria-posinset` on rendered rows. `keepIndexInView()` (`@flxg/ui/scrolling`) scrolls only as far as
+needed – the CDK's `scrollToIndex()` always aligns the row to the top. Lazy loading (table, M5) builds on the
+viewport's rendered range.
+
+**Selection is derived from the value.** No `SelectionModel` from `cdk/collections`: the control's `value` model is
+the single source of truth, `isSelected` / `toggleValue` are pure helpers. Option helpers live in the core (no CDK
+import); the option list and the dropdown overlay live in `@flxg/ui/listbox`, so `cdk/a11y` and `cdk/overlay` stay
+out of the core bundle.
+
+## Selection controls (M4)
+
+- **Entry points:** core `@flxg/ui` has the pure helpers (`option.ts`, `selection.ts`). `@flxg/ui/listbox` holds the
+  building blocks (option list, `fx-option`, templates, `FxDropdown`, `FxOptionsControl`, `FxDropdownControl`) and the
+  Listbox. Select, MultiSelect and SelectButton sit on top. `@flxg/ui/scrolling` has `keepIndexInView()`.
+- **Inheritance instead of copies:** `FxOptionsControl<T>` (options, accessors, groups, filter, templates, virtual scroll
+  inputs, `entries`) → `FxDropdownControl<T>` (trigger + popup, open/close, focus) → `FxSelect` / `FxMultiSelect`.
+  Listbox extends `FxOptionsControl`. `buildEntries()` turns `options` into flat or grouped, filtered entries once.
+- **Option list + key manager:** `fx-option-list` owns a CDK `ListKeyManager<FxOptionItem>` over the **item array** (not
+  DOM elements). Option ids are `${listId}-${index}`, so `aria-activedescendant` is valid before a row is rendered.
+  The owner of the focus forwards `keydown` to `handleKeydown()`: arrows skip disabled options, Home / End, PageUp /
+  PageDown, typeahead (only without filter input), Enter / Space select. Active option scrolls into view
+  (`scrollIntoView({ block: 'nearest' })`, or `keepIndexInView` with virtual scroll).
+- **Focus handling of Select / MultiSelect:** without filter the focus stays on the trigger
+  (`aria-activedescendant` points into the popup). With filter the focus moves into the filter input when the popup
+  opens (the input carries `aria-activedescendant`) and back to the trigger when it closes – except after an outside
+  click. Tab closes the popup and moves on from the trigger. `focused` of the field contract is also true while the
+  popup is open, so a float label does not drop while the user picks an option.
+- **Triggers:** Select uses a native `<button role="combobox">` (disabled, focus, Enter / Space for free), MultiSelect a
+  `<div role="combobox" tabindex="0">` because chips with remove buttons must not sit inside a `<button>`. Keyboard
+  open / Space / Enter are handled in code (default prevented, so no synthetic click).
+- **Known limitations:** groups are flat with virtual scroll (no `role="group"`); the MultiSelect toggle-all
+  checkbox is mouse only (Tab closes the popup).
+
+## API style
+
+Slim by default: configuration over templates, services for global UI (toast/confirm/dialog – M2),
+directives on native elements where possible. The table additionally offers a PrimeNG-like template mode for
+complex cases (M4).
+
+## Overlays
+
+- Everything floating uses the CDK's functional APIs (`createOverlayRef`, `createFlexibleConnectedPositionStrategy`,
+  `createGlobalPositionStrategy`); the CDK loads its structural overlay CSS itself.
+- Global UI is service-based: `FxToast` attaches its container on first use (state in an internal `FxToastStore`
+  to avoid a service ↔ component import cycle), `FxDialog` wraps `cdk/dialog`, `FxConfirm` is a dialog.
+- Dialogs: the visual surface is applied as `panelClass` (works for any component), `fx-dialog` only adds layout.
+  The header id is pushed to the CDK container _and_ set directly, because the container's host binding already ran
+  and zoneless apps may not trigger another change detection.
+- BlockUI in `fullScreen` mode is a CDK overlay with a mask; keyboard focus behind it is not trapped (known limitation,
+  same as PrimeNG). Region mode uses `inert` on the content.
+- Menus reuse `cdk/menu` (keyboard, typeahead, ARIA) instead of reimplementing it.
+- Placements (`FxPlacement`) map to CDK positions with the opposite side as fallback (`fxConnectedPositions`).
+- Enter animations use Tailwind's `starting:` variant (`@starting-style`), no animation package.
+
+## Bundle size
+
+Core code must not import from big CDK entry points. Example: `injectId` uses its own counter instead of the CDK's
+`_IdGenerator`, because `@angular/cdk/a11y` is shared with the overlays and esbuild would otherwise move the whole
+a11y chunk into the initial bundle of every app that renders a single form control.
+
+## Global config
+
+`provideFxUi()` sets defaults (control size, locale, UI labels). Everything works without it.

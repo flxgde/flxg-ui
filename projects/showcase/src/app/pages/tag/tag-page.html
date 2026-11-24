@@ -1,0 +1,45 @@
+<sc-page
+  title="Tag & Badge"
+  importPath="@flxg/ui/tag · @flxg/ui/badge"
+  symbols="FxTag, FxBadge, FxOverlayBadge"
+>
+  <span intro>Status labels and counters.</span>
+
+  <sc-demo title="Tag variants" [code]="code.tag">
+    @for (v of variants; track v) {
+      <div class="flex basis-full flex-wrap gap-2">
+        @for (s of severities; track s) {
+          <fx-tag [severity]="s" [variant]="v">{{ s }}</fx-tag>
+        }
+      </div>
+    }
+    <fx-tag rounded severity="success" value="rounded" />
+  </sc-demo>
+
+  <sc-demo title="Badge" [code]="code.badge">
+    @for (s of severities; track s) {
+      <fx-badge [severity]="s" [value]="$index + 1" />
+    }
+    <fx-badge size="sm" value="sm" />
+    <fx-badge size="lg" value="99+" severity="danger" />
+    <span class="inline-flex items-center gap-2 text-sm"
+      >Online <fx-badge severity="success"
+    /></span>
+  </sc-demo>
+
+  <sc-demo title="Overlay badge" [code]="code.overlay">
+    <fx-overlay-badge [value]="3" severity="danger">
+      <button fxButton variant="outlined" iconOnly aria-label="Notifications">🔔</button>
+    </fx-overlay-badge>
+    <fx-overlay-badge severity="success">
+      <button fxButton variant="outlined" iconOnly aria-label="Messages">✉</button>
+    </fx-overlay-badge>
+    <fx-overlay-badge value="99+" size="lg">
+      <fx-avatar label="AL" shape="circle" size="lg" />
+    </fx-overlay-badge>
+  </sc-demo>
+
+  <sc-api title="FxTag" [rows]="tagApi" />
+  <sc-api title="FxBadge" [rows]="badgeApi" />
+  <sc-api title="FxOverlayBadge" [rows]="overlayApi" />
+</sc-page>

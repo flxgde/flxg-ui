@@ -1,0 +1,89 @@
+<div
+  #trigger
+  role="combobox"
+  aria-haspopup="listbox"
+  [id]="inputId()"
+  [class]="triggerClasses()"
+  [attr.tabindex]="isDisabled() ? -1 : 0"
+  [attr.aria-disabled]="isDisabled() || null"
+  [attr.aria-expanded]="isOpen()"
+  [attr.aria-controls]="isOpen() ? listId : null"
+  [attr.aria-activedescendant]="isOpen() && !filter() ? optionList()?.activeId() : null"
+  [attr.aria-invalid]="errorState() || null"
+  [attr.aria-required]="required() || null"
+  [attr.aria-label]="ariaLabel() || null"
+  [attr.aria-busy]="loading() || null"
+  (click)="toggle()"
+  (keydown)="handleKeydown($event)"
+  (keyup)="$event.key === ' ' && $event.preventDefault()"
+  (blur)="handleBlur()"
+>
+  <span class="flex min-w-0 flex-1 flex-wrap items-center gap-1">
+    @if (!selectedItems().length) {
+      <span class="truncate text-fx-fg-subtle" data-placeholder>{{ placeholder() }}</span>
+    } @else if (summary()) {
+      <span class="truncate">{{ summary() }}</span>
+    } @else if (display() === 'chip') {
+      @for (item of selectedItems(); track $index) {
+        <fx-chip
+          class="text-xs"
+          [label]="item.label"
+          removable
+          [focusable]="false"
+          (removed)="select(item)"
+          (click)="$event.stopPropagation()"
+        />
+      }
+    } @else {
+      <span class="truncate">{{ commaText() }}</span>
+    }
+  </span>
+  @if (loading()) {
+    <fx-spinner size="1rem" class="text-fx-fg-muted" />
+  } @else {
+    <svg [class]="chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      <path
+        d="M4 6l4 4 4-4"
+        stroke="currentColor"
+        stroke-width="1.6"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+    </svg>
+  }
+</div>
+
+<ng-template #panel>
+  <div
+    class="overflow-hidden py-1 transition-[opacity,translate] duration-150 starting:-translate-y-1 starting:opacity-0"
+    [class]="panelClass"
+  >
+    @if (showToggleAll() && selectionLimit() === undefined) {
+      <div class="border-b border-fx-border px-3 py-2" (mousedown)="$event.preventDefault()">
+        <fx-checkbox
+          [value]="allChecked()"
+          [indeterminate]="someChecked()"
+          (valueChange)="toggleAll($event)"
+        >
+          {{ config.labels.selectAll }}
+        </fx-checkbox>
+      </div>
+    }
+    <fx-option-list
+      multiple
+      checkbox
+      [listId]="listId"
+      [entries]="entries()"
+      [filter]="filter()"
+      [filterPlaceholder]="filterPlaceholder()"
+      [optionTemplate]="optionTemplate()?.template"
+      [groupTemplate]="groupTemplate()?.template"
+      [emptyMessage]="emptyMessage() ?? config.labels.noOptions"
+      [noResultsMessage]="emptyFilterMessage() ?? config.labels.noResults"
+      [virtualScroll]="virtualScroll()"
+      [virtualScrollItemSize]="virtualScrollItemSize()"
+      [(query)]="query"
+      (optionSelect)="select($event)"
+    />
+  </div>
+</ng-template>

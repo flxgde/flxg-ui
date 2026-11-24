@@ -1,0 +1,19 @@
+<sc-page title="Meter Group" importPath="@flxg/ui/meter-group" symbols="FxMeterGroup, FxMeterItem">
+  <span intro>
+    A stacked bar that shows how parts add up to a whole. Each segment is exposed to assistive
+    technology as a <code>meter</code>.
+  </span>
+
+  <sc-demo title="Basic" [code]="code.basic">
+    <fx-meter-group class="w-full" [value]="storage" />
+  </sc-demo>
+
+  <sc-demo title="Maximum and legend position" [code]="code.options">
+    <div class="flex w-full flex-col gap-6">
+      <fx-meter-group [value]="storage" [max]="200" labelPosition="start" />
+      <fx-meter-group [value]="storage" labelPosition="none" />
+    </div>
+  </sc-demo>
+
+  <sc-api [rows]="api" />
+</sc-page>
