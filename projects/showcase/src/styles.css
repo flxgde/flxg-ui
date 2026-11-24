@@ -32,3 +32,27 @@ body {
 .dark .sc-code .shiki span {
   color: var(--shiki-dark) !important;
 }
+
+/* Docs search palette (gigamenu): follow the @flxg/ui theme tokens, so primary color, radius and dark mode apply. */
+gm-gigamenu {
+  --gm-bg: var(--fx-overlay-bg);
+  --gm-fg: var(--fx-fg);
+  --gm-fg-muted: var(--fx-fg-muted);
+  --gm-fg-subtle: var(--fx-fg-subtle);
+  --gm-fg-icon: var(--fx-fg-muted);
+  --gm-border: var(--fx-border);
+  --gm-hover-bg: var(--fx-bg-muted);
+  --gm-selected-bg: color-mix(in oklab, var(--fx-primary) 12%, var(--fx-overlay-bg));
+  --gm-badge-bg: var(--fx-bg-emphasis);
+  --gm-kbd-bg: var(--fx-bg-muted);
+  --gm-kbd-border: var(--fx-border);
+  --gm-accent-bg: color-mix(in oklab, var(--fx-primary) 15%, transparent);
+  --gm-accent-hover-bg: color-mix(in oklab, var(--fx-primary) 25%, transparent);
+  --gm-accent-fg: var(--fx-primary);
+  --gm-page-bg: color-mix(in oklab, var(--fx-primary) 14%, transparent);
+  --gm-page-fg: var(--fx-primary);
+  --gm-command-bg: var(--fx-bg-emphasis);
+  --gm-command-fg: var(--fx-fg-muted);
+  --gm-radius: var(--fx-radius-lg);
+  --gm-overlay: var(--fx-backdrop);
+}

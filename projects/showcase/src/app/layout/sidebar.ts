@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { FxToggle } from '@flxg/ui/toggle';
 import { NAV, NavItem } from '../navigation';
+import { SearchButton } from '../search/search-button';
 import { ThemeService } from '../theme.service';
 
 const PRESETS = [
@@ -16,7 +17,7 @@ const PRESETS = [
 @Component({
   selector: 'sc-sidebar',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterLink, RouterLinkActive, FxToggle],
+  imports: [RouterLink, RouterLinkActive, FxToggle, SearchButton],
   host: {
     class:
       'sticky top-0 flex h-dvh w-64 shrink-0 flex-col gap-6 overflow-y-auto border-r border-fx-border bg-fx-bg-muted p-5',
