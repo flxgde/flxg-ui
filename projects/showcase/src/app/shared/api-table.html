@@ -1,4 +1,4 @@
-<section class="overflow-hidden rounded-fx-lg border border-fx-border">
+<section class="@container overflow-hidden rounded-fx-lg border border-fx-border">
   <header class="border-b border-fx-border bg-fx-bg-muted px-4 py-3">
     <h2 class="m-0 text-lg font-semibold">{{ title() }}</h2>
     @if (intro()) {
@@ -6,7 +6,7 @@
     }
   </header>
   <div
-    class="hidden gap-4 border-b border-fx-border px-4 py-2 text-sm font-medium text-fx-fg-muted md:grid md:grid-cols-[minmax(9rem,15rem)_minmax(7rem,14rem)_minmax(4rem,9rem)_1fr]"
+    class="hidden gap-4 border-b border-fx-border px-4 py-2 text-sm font-medium text-fx-fg-muted @5xl:grid @5xl:grid-cols-[minmax(9rem,15rem)_minmax(7rem,14rem)_minmax(4rem,9rem)_1fr]"
     aria-hidden="true"
   >
     <span>Name</span><span>Type</span><span>Default</span><span>Description</span>
@@ -14,7 +14,7 @@
   <ul class="m-0 flex list-none flex-col p-0 text-sm">
     @for (row of rows(); track row.name) {
       <li
-        class="flex flex-wrap items-baseline gap-x-3 gap-y-1 border-t border-fx-border px-4 py-3 first:border-t-0 md:grid md:grid-cols-[minmax(9rem,15rem)_minmax(7rem,14rem)_minmax(4rem,9rem)_1fr] md:gap-x-4"
+        class="flex flex-wrap items-baseline gap-x-3 gap-y-1 border-t border-fx-border px-4 py-3 first:border-t-0 @5xl:grid @5xl:grid-cols-[minmax(9rem,15rem)_minmax(7rem,14rem)_minmax(4rem,9rem)_1fr] @5xl:gap-x-4"
       >
         <span class="font-mono text-[0.8125rem] [overflow-wrap:anywhere] text-fx-primary">
           {{ row.name }}
@@ -33,13 +33,13 @@
         >
         @if (row.default) {
           <span
-            class="font-mono text-[0.8125rem] [overflow-wrap:anywhere] text-fx-fg-subtle max-md:basis-full"
-            ><span class="font-sans md:hidden">Default: </span>{{ row.default }}</span
+            class="font-mono text-[0.8125rem] [overflow-wrap:anywhere] text-fx-fg-subtle @max-5xl:basis-full"
+            ><span class="font-sans @5xl:hidden">Default: </span>{{ row.default }}</span
           >
         } @else {
-          <span class="text-fx-fg-subtle max-md:hidden">–</span>
+          <span class="text-fx-fg-subtle @max-5xl:hidden">–</span>
         }
-        <span class="max-md:basis-full">
+        <span class="@max-5xl:basis-full">
           @for (part of parts(row.description); track $index) {
             @if (part.code) {
               <code class="rounded-fx-sm bg-fx-bg-muted px-1 py-px font-mono text-[0.8125rem]">{{
