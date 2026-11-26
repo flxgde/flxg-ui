@@ -26,14 +26,20 @@
  *   body { background: var(--fx-page-bg, var(--fx-bg)); }
  *
  * Contrast exception (owner decision): the bright light amber primary is below 3:1 as a graphic (icons, outlines,
- * borders) on the light surfaces. Text rules stay at 4.5:1 (solid buttons and the derived/pinned text color
- * --fx-primary-text pass). The marker below is read by scripts/check-contrast.mjs, which reports it on every run.
+ * borders) on the light surfaces. The secondary is a light grey raised button (like the select-button items) with
+ * dark text in light mode and a mid-dark grey with light text in dark mode: as a graphic (outlined border, icon) it
+ * is far below 3:1 on the surfaces in both modes (documented exceptions "secondary graphic light" / "dark"; its
+ * outlined and text variants stay readable through the pinned --fx-secondary-text). Text rules stay at 4.5:1 (solid
+ * buttons and the derived/pinned text colors pass). The markers below are read by scripts/check-contrast.mjs, which
+ * reports them on every run.
  *
  * Derived tokens (--fx-ring-color, --fx-control-*, --fx-sunken-bg) are redeclared on every scope, like in theme.css,
  * so nested light/dark islands inside the preset get their own values. Tokens declared once here (typography,
  * tab-indicator) are inherited. scripts/check-contrast.mjs checks the colors below, including the raised overlay.
  */
 /* contrast-exception: primary graphic light */
+/* contrast-exception: secondary graphic light */
+/* contrast-exception: secondary graphic dark */
 @layer fx-base, fx-theme;
 
 @layer fx-theme {
@@ -44,8 +50,9 @@
     --fx-primary-shade: oklch(1 0 0);
     --fx-primary-contrast: oklch(0.15 0.03 60);
     --fx-primary-text: oklch(0.45 0.1 65);
-    --fx-secondary: oklch(0.43 0.02 80);
-    --fx-secondary-contrast: oklch(1 0 0);
+    --fx-secondary: oklch(0.9 0.005 80);
+    --fx-secondary-contrast: oklch(0.24 0.01 80);
+    --fx-secondary-text: oklch(0.38 0.01 80);
     --fx-success: oklch(0.43 0.12 155);
     --fx-success-contrast: oklch(1 0 0);
     --fx-info: oklch(0.43 0.12 235);
@@ -72,16 +79,16 @@
     --fx-radius: 0.125rem;
     --fx-radius-sm: 0.125rem;
     --fx-radius-lg: 0.25rem;
-    --fx-shadow: inset 0 0.5px 0 oklch(1 0 0 / 0.9), 0 1px 3px oklch(0 0 0 / 0.3);
+    --fx-shadow: inset 0 0.5px 0 oklch(1 0 0 / 0.9), 0 1px 2px oklch(0 0 0 / 0.18);
     --fx-shadow-lg:
-      inset 0 0.5px 0 oklch(1 0 0 / 0.9), 0 10px 20px -4px oklch(0 0 0 / 0.4),
-      0 2px 4px oklch(0 0 0 / 0.2);
+      inset 0 0.5px 0 oklch(1 0 0 / 0.9), 0 8px 16px -6px oklch(0 0 0 / 0.28),
+      0 1px 3px oklch(0 0 0 / 0.14);
 
     /* Raised buttons and pressed state */
     --fx-raised-bg-image: linear-gradient(oklch(1 0 0 / 0.2), oklch(0 0 0 / 0.08));
     --fx-raised-shadow:
       inset 0 0 0 1px oklch(0 0 0 / 0.28), inset 0 1.5px 0 oklch(1 0 0 / 0.65),
-      0 1px 2px oklch(0 0 0 / 0.25);
+      0 1px 1px oklch(0 0 0 / 0.14);
     --fx-pressed-bg-image: none;
     --fx-pressed-shadow: inset 0 0 0 1px oklch(0 0 0 / 0.28), inset 0 2px 3px oklch(0 0 0 / 0.2);
     --fx-inset-shadow: inset 0 1px 3px oklch(0 0 0 / 0.22);
@@ -115,8 +122,10 @@
     --fx-primary: oklch(0.8 0.15 80);
     --fx-primary-contrast: oklch(0.2 0.03 60);
     --fx-primary-text: oklch(0.85 0.13 80);
-    --fx-secondary: oklch(0.72 0.02 80);
-    --fx-secondary-contrast: oklch(0.18 0.02 80);
+    --fx-secondary: oklch(0.4 0.006 80);
+    --fx-secondary-contrast: oklch(1 0 0);
+    --fx-secondary-shade: oklch(0 0 0);
+    --fx-secondary-text: oklch(0.8 0.008 80);
     --fx-success: oklch(0.72 0.15 155);
     --fx-success-contrast: oklch(0.18 0.04 155);
     --fx-info: oklch(0.72 0.12 235);
@@ -140,15 +149,15 @@
     --fx-border: oklch(0.15 0.004 80);
     --fx-border-strong: oklch(0.58 0.008 80);
 
-    --fx-shadow: inset 0 0.5px 0 oklch(1 0 0 / 0.16), 0 1px 3px oklch(0 0 0 / 0.6);
+    --fx-shadow: inset 0 0.5px 0 oklch(1 0 0 / 0.16), 0 1px 2px oklch(0 0 0 / 0.45);
     --fx-shadow-lg:
-      inset 0 0.5px 0 oklch(1 0 0 / 0.16), 0 10px 20px -4px oklch(0 0 0 / 0.7),
-      0 2px 4px oklch(0 0 0 / 0.4);
+      inset 0 0.5px 0 oklch(1 0 0 / 0.16), 0 8px 16px -6px oklch(0 0 0 / 0.55),
+      0 1px 3px oklch(0 0 0 / 0.3);
 
     --fx-raised-bg-image: linear-gradient(oklch(1 0 0 / 0.2), oklch(0 0 0 / 0.1));
     --fx-raised-shadow:
       inset 0 0 0 1px oklch(0 0 0 / 0.6), inset 0 1.5px 0 oklch(1 0 0 / 0.45),
-      0 1px 2px oklch(0 0 0 / 0.45);
+      0 1px 1px oklch(0 0 0 / 0.3);
     --fx-pressed-shadow: inset 0 0 0 1px oklch(0 0 0 / 0.6), inset 0 2px 3px oklch(0 0 0 / 0.35);
     --fx-inset-shadow: inset 0 1px 3px oklch(0 0 0 / 0.5);
     --fx-checked-shadow: inset 0 0 0 1px oklch(0 0 0 / 0.6), inset 0 1.5px 0 oklch(1 0 0 / 0.45);
