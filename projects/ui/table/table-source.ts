@@ -38,9 +38,15 @@ export abstract class FxTableSource<T> implements OnInit {
    * filter, sort or page it. The header checkbox of a selection column acts on the current page.
    */
   readonly lazy = input(false, { transform: booleanAttribute });
-  /** Total number of records in lazy mode (drives the paginator); defaults to `value().length`. */
+  /**
+   * Total number of records in lazy mode (drives the paginator). Set it when paging: without it the total is
+   * `value().length`, so the paginator knows only the current page.
+   */
   readonly totalRecords = input(undefined, {
-    transform: (value: unknown) => (value == null ? undefined : numberAttribute(value)),
+    transform: (value: unknown): number | undefined => {
+      const n = value == null ? NaN : numberAttribute(value);
+      return Number.isNaN(n) ? undefined : n;
+    },
   });
   /**
    * Lazy mode: emitted once on init and whenever sort, filter, global filter or page change. Not debounced,
@@ -72,6 +78,12 @@ export abstract class FxTableSource<T> implements OnInit {
       const event = this.lazyEvent();
       if (this.lazy()) untracked(() => this.lazyLoad.emit(event));
     });
+    if (isDevMode()) {
+      effect(() => {
+        if (this.lazy() && this.pageSize() && this.totalRecords() === undefined)
+          console.warn('fx-table: set `totalRecords` so the paginator knows the page count.');
+      });
+    }
     effect(() => {
       const state = this.state();
       const key = this.stateKey();

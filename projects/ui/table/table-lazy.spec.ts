@@ -49,7 +49,7 @@ describe('FxTable lazy mode and stateStorage', () => {
     const t = await mount();
     expect(t.host.events).toEqual([{ first: 0, rows: 2 }]);
 
-    t.root.querySelector('th button')!.dispatchEvent(new MouseEvent('click'));
+    t.root.querySelector('[role=columnheader] button')!.dispatchEvent(new MouseEvent('click'));
     await t.stable();
     expect(t.host.events.at(-1)).toMatchObject({
       first: 0,
@@ -57,15 +57,13 @@ describe('FxTable lazy mode and stateStorage', () => {
       sortField: 'name',
       sortOrder: 1,
     });
-    const names = Array.from(t.root.querySelectorAll('tbody tr')).map((tr) =>
-      tr.textContent!.trim(),
+    const names = Array.from(t.root.querySelectorAll('[role=cell]')).map((c) =>
+      c.textContent!.trim(),
     );
     expect(names).toEqual(['z', 'y']);
     expect(t.root.querySelector('[role=navigation]')!.textContent).toContain('of 50');
 
-    const next = Array.from(t.root.querySelectorAll<HTMLElement>('[role=navigation] button')).find(
-      (b) => b.getAttribute('aria-label')?.toLowerCase().includes('next'),
-    )!;
+    const next = t.root.querySelector<HTMLElement>('[role=navigation] button[aria-label*=next i]')!;
     next.click();
     await t.stable();
     expect(t.host.events.at(-1)).toMatchObject({ first: 2, rows: 2, sortField: 'name' });
@@ -90,5 +88,35 @@ describe('FxTable lazy mode and stateStorage', () => {
     t.host.state.update((s) => ({ ...s, first: 6 }));
     await t.stable();
     expect(JSON.parse(sessionStorage.getItem('lazy-spec')!).first).toBe(6);
+  });
+});
+
+@Component({
+  imports: [FxTable],
+  template: `<fx-table
+    [value]="data"
+    [columns]="columns"
+    sortMode="multiple"
+    stateStorage="session"
+    stateKey="broken-spec"
+  />`,
+})
+class BrokenStateHost {
+  readonly data: Row[] = [{ name: 'a' }, { name: 'b' }];
+  readonly columns: FxTableColumn<Row>[] = [{ field: 'name', header: 'Name', sortable: true }];
+}
+
+describe('FxTable with a broken stored state', () => {
+  afterEach(() => sessionStorage.clear());
+
+  it('drops invalid fields and still renders the rows', async () => {
+    sessionStorage.setItem(
+      'broken-spec',
+      JSON.stringify({ multiSort: 5, globalFilter: {}, first: 'abc', rows: 'x' }),
+    );
+    const fixture = TestBed.createComponent(BrokenStateHost);
+    await fixture.whenStable();
+    const cells = Array.from<Element>(fixture.nativeElement.querySelectorAll('[role=cell]'));
+    expect(cells.map((c) => c.textContent!.trim())).toEqual(['a', 'b']);
   });
 });

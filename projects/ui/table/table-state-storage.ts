@@ -1,3 +1,4 @@
+import { FxSortMeta, FxSortOrder } from './table-sort';
 import { FxTableState } from './table-state';
 
 /** Where `FxTable` keeps its state: `sessionStorage` or `localStorage`. */
@@ -12,16 +13,40 @@ export function tableStorage(kind: FxTableStateStorage): Storage | undefined {
   }
 }
 
-/** Reads a stored state; missing, invalid or non-object values give `undefined`. Never throws. */
+const isObject = (v: unknown): v is Record<string, unknown> =>
+  !!v && typeof v === 'object' && !Array.isArray(v);
+const isCount = (v: unknown, min: number): v is number =>
+  typeof v === 'number' && Number.isFinite(v) && v >= min;
+const isOrder = (v: unknown): v is FxSortOrder => v === 1 || v === -1;
+
+/** Keeps the valid fields of a parsed value; invalid ones are dropped. */
+function sanitizeState(raw: Record<string, unknown>): FxTableState {
+  const state: FxTableState = {};
+  if (isCount(raw['first'], 0)) state.first = raw['first'];
+  if (isCount(raw['rows'], 1)) state.rows = raw['rows'];
+  if (typeof raw['sortField'] === 'string') state.sortField = raw['sortField'];
+  if (isOrder(raw['sortOrder'])) state.sortOrder = raw['sortOrder'];
+  if (Array.isArray(raw['multiSort'])) {
+    state.multiSort = raw['multiSort'].filter(
+      (m): m is FxSortMeta => isObject(m) && typeof m['field'] === 'string' && isOrder(m['order']),
+    );
+  }
+  if (isObject(raw['filters'])) state.filters = raw['filters'];
+  if (typeof raw['globalFilter'] === 'string') state.globalFilter = raw['globalFilter'];
+  return state;
+}
+
+/**
+ * Reads a stored state; missing, invalid or non-object values give `undefined`, invalid fields are dropped.
+ * Never throws.
+ */
 export function readTableState(
   storage: Storage | undefined,
   key: string,
 ): FxTableState | undefined {
   try {
     const parsed: unknown = JSON.parse(storage?.getItem(key) ?? 'null');
-    return parsed && typeof parsed === 'object' && !Array.isArray(parsed)
-      ? (parsed as FxTableState)
-      : undefined;
+    return isObject(parsed) ? sanitizeState(parsed) : undefined;
   } catch {
     return undefined;
   }

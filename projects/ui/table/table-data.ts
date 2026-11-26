@@ -77,9 +77,11 @@ export abstract class FxTableData<T> extends FxTableSource<T> {
   protected readonly total = computed(() =>
     this.lazy() ? (this.totalRecords() ?? this.value().length) : this.sorted().length,
   );
-  /** `state.first`, kept on an existing page when the result shrinks. */
+  /** `state.first`, kept on an existing page when the result shrinks (not clamped in lazy mode). */
   protected readonly first = computed(() =>
-    clampFirst(this.state()?.first ?? 0, this.total(), this.pageSize()),
+    this.lazy()
+      ? (this.state()?.first ?? 0)
+      : clampFirst(this.state()?.first ?? 0, this.total(), this.pageSize()),
   );
   /** The rows of the current page. */
   protected readonly pageRows = computed<readonly T[]>(() => {
