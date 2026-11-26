@@ -33,6 +33,9 @@ export const THEMING_CODE = {
   },
   tokens: {
     css: `:root {
+  /* severity as text: derived from --fx-<severity> (75 % mixed with --fx-text-mix); pin it per severity */
+  --fx-danger-text: oklch(0.45 0.18 25);
+
   /* shape */
   --fx-radius: 0.375rem;
   --fx-radius-sm: 0.25rem;

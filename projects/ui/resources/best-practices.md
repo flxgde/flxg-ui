@@ -79,7 +79,8 @@ built on Angular CDK and Tailwind CSS 4. It replaces PrimeNG. Follow these rules
 - Overrides work globally (`:root`), per subtree (`style="--fx-radius: 0"`) and per instance with component
   variables (`style="--fx-button-radius: 999px"`). Overriding one base color is enough for hover and tint colors
   (derived with `color-mix()`); also set the matching `-contrast` token (`--fx-primary-contrast` is the text on
-  `--fx-primary`). `--fx-ring-color` and `--fx-control-*` are declared on every theme scope (`:root`, `.light`,
+  `--fx-primary`). Severity colors used as text (`text-fx-<severity>-text`, labels, links, outlined variants) are
+  derived from the base color and pass 4.5:1; pin one with `--fx-<severity>-text`. `--fx-ring-color` and `--fx-control-*` are declared on every theme scope (`:root`, `.light`,
   `.dark`, `[data-theme]`): a custom scope (`.admin-area`) does not recompute them, and an override of one of them on
   `:root` must be repeated for `.dark`.
 - Dark mode: add the class `dark` or the attribute `data-theme="dark"` to any ancestor, usually `<html>`.

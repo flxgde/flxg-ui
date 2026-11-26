@@ -1,3 +1,5 @@
+import { THEME_SELECTORS } from './pages/theme-designer/theme-css';
+
 /** Showcase accent color: one value per mode, because a single `--fx-primary` cannot reach AA contrast in both. */
 export interface PrimaryPreset {
   label: string;
@@ -21,8 +23,5 @@ export const PRIMARY_PRESETS: PrimaryPreset[] = [
 export function primaryPresetCss(label: string): string {
   const preset = PRIMARY_PRESETS.find((p) => p.label === label);
   if (!preset || preset === PRIMARY_PRESETS[0]) return '';
-  return (
-    `:root:not(.dark),.light,[data-theme='light']{--fx-primary:${preset.light}}` +
-    `:root.dark,.dark,[data-theme='dark']{--fx-primary:${preset.dark}}`
-  );
+  return `${THEME_SELECTORS.light}{--fx-primary:${preset.light}}${THEME_SELECTORS.dark}{--fx-primary:${preset.dark}}`;
 }
