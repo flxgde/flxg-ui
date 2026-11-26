@@ -141,7 +141,6 @@ Plan: `docs/plans/M5.md` (scope from the app scan, see below).
       the older pages from M0–M2, the Forms integration page and all M4 pages – incl. virtual scroll – are unchecked)
 - [ ] Chip: focus is lost after removing a chip by keyboard – decide whether the chip or the parent should move focus
 - [ ] Float label for textareas and later for DatePicker (currently single-line fields; Select / MultiSelect work)
-- [ ] Select / MultiSelect invalid border: `[.ng-invalid.ng-touched_&]` in `listbox/dropdown.styles.ts` matches any ancestor (invalid, touched form turns a valid select red); target the host like the datepicker does
 - [ ] Menu: submenus, `routerLink` items, context menu trigger
 - [ ] Toast: exit animation, pause on hover, custom content template
 - [ ] Optional facade service bundling toast/confirm/dialog (`inject(FxOverlay)`) – only if it proves useful
