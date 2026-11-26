@@ -38,7 +38,8 @@ but everything in the repo (code, comments, docs, showcase texts) is **English**
 
 - Work only in the worktree path you are given, on the named branch. Bring it up to date with the commit the main
   session names (`git merge --no-edit <sha>`) before you start. Never merge into `main`, never push.
-- Use the dev server port you are given (e.g. 4042/4043). Check with `curl` whether it already runs; never kill a
+- Use the dev server port you are given (e.g. 4042/4043). Chrome blocks some ports as unsafe (e.g. 4045, 6000,
+  6665–6669) with `ERR_UNSAFE_PORT` – if that happens pick a nearby port (e.g. +100) and say so. Check with `curl` whether it already runs; never kill a
   server you did not start, never touch :4200 (the owner's).
 
 ## Browser checks (Chrome tools)
