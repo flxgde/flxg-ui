@@ -95,6 +95,23 @@ Showcase rules decided with the owner:
 - Every form-related control is shown with all four integrations on the "Forms integration" page
   (signals, template-driven, reactive, Signal Forms).
 
+Layout and API conventions (docs layout milestone):
+
+- **Breakpoints** (Tailwind defaults, no custom ones): phone `< md` (768 px) – the sidebar is an off-canvas drawer
+  (`fx-drawer`, opened from a sticky top bar, closes on navigation), main padding `px-4`, TOC hidden, API rows are
+  stacked cards; laptop `md`–`2xl`, TOC from `xl`; wide `>= 2xl` (1536 px) – content max width grows.
+- **Split view:** on `2xl` a demo with code shows preview and code side by side (decided with `matchMedia`, so the
+  Preview tab disappears and only the code-language tabs remain); below `2xl` it uses tabs. Set `[split]="false"` on
+  demos whose preview needs the full width (tables, wide toolbars); they keep the tab layout.
+- **Page tabs "Examples | API":** `ScPage` shows them automatically when the page contains an `sc-api`; the state is
+  the query param `?tab=api` (the tabs are links). Pages without API show no tabs. The TOC lists the sections of
+  the active tab.
+- **`[toc]="false"`** on `sc-page` drops the table of contents (pages that need the width, e.g. the theme designer).
+- **API rows** (`*.api.ts`): the shape of the `name` decides the badge – `[x]` input, `(x)` output, `[(x)]` model,
+  `x()` method, `--x` css; type `Slot` gives a slot badge, a function type (`(…) => T`, except predicates returning
+  `boolean`) a method badge; anything else has none. Backticks in `description` render as inline code. Keep
+  descriptions to one sentence.
+
 The docs search index is generated from the `*.api.ts` files and page templates by
 `scripts/build-search-index.mjs`; give demos and `sc-api` blocks meaningful titles and member descriptions, they are
 what users search for.
