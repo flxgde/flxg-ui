@@ -144,6 +144,17 @@ Plan: `docs/plans/M5.md` (scope from the app scan, see below).
 - [ ] Toast: exit animation, pause on hover, custom content template
 - [ ] Optional facade service bundling toast/confirm/dialog (`inject(FxOverlay)`) – only if it proves useful
 - [ ] Signal Forms: switch boolean controls to `checked` / the pure signal contract once Angular 21 support is dropped
+- [ ] Showcase: theme designer – edit every theme token of `theme.css` (colors, radii, sizes, fonts, light + dark)
+      live, preview on the showcase components, export the result as a CSS block of `--fx-*` overrides
+- [ ] Agent docs, modelled on Angular (`@angular/core/resources/best-practices.md` + `ng mcp`):
+      `projects/ui/resources/best-practices.md` (how to use @flxg/ui: imports per entry point, signals, forms,
+      theming, PrimeNG mapping hints) and `resources/components/<name>.md` per component (purpose, import,
+      inputs/outputs/models, examples, a11y), shipped in the npm package and announced in its `package.json`
+      (`"flxg": { "bestPractices": { "format": "markdown", "path": … }, "docs": … }`, same shape as Angular's
+      `"angular"` key); generated as far as possible from the showcase `*.api.ts` / `*.examples.ts`. Then a small MCP
+      server as a separate package (`@flxg/ui-mcp`, stdio, `@modelcontextprotocol/sdk` like `ng mcp`) with tools
+      named after Angular's: `get_best_practices`, `list_components`, `get_component_docs`, `search_documentation`,
+      `find_examples`; reads the installed, version-matched files and stays inside the package boundary
 
 ## Docs search ✅
 
