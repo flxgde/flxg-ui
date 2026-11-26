@@ -38,7 +38,12 @@ source code without building the library.
   (`--fx-primary`, `--fx-bg`, `--fx-radius`, …) for light and dark (`.dark` / `[data-theme=dark]`).
 - An `@theme inline` block maps tokens to Tailwind utilities (`bg-fx-primary`, `rounded-fx`). `inline` makes
   Tailwind emit `var(--fx-…)` directly, so values resolve at the element and **scoped overrides work**.
-- Derived colors (hover, tints) use `color-mix()` at the element, so overriding one base color is enough.
+- Derived colors (hover, tints) use `color-mix()` at the element, so overriding one base color is enough, globally or
+  per scope. Exception (owner decision: keep the scope fix, accept the trade-off): `--fx-ring-color` and
+  `--fx-control-*` reference other tokens, and a custom property is resolved where it is declared, so they are
+  declared on every theme scope (`:root`, `.light`, `.dark`, `[data-theme]`). A custom scope like
+  `.admin-area { --fx-primary }` does not recompute them, and an app overriding one of them on `:root` must repeat it
+  for `.dark`.
 - Severities are expressed through two private variables `--_fx-c` / `--_fx-c-contrast`
   (`FX_SEVERITY_VARS`), which keeps the class matrix (severity × variant) small.
 - Entry points may share class constants through a **public export of the owning entry point** (e.g. `INPUT_BASE` /
@@ -263,7 +268,8 @@ and copied by the ng-package `assets`. Component and guide pages are generated a
 ## Theme designer (showcase only)
 
 `pages/theme-designer` edits the `--fx-*` tokens live; no library code. Overrides live in one
-`<style id="fx-theme-designer">` element (written with `!important`, so it beats the sidebar's inline variables) and in
+`<style id="fx-theme-designer">` element (written with `!important`, so it beats the sidebar's inline variables; the light block uses
+`:root:not(.dark, [data-theme='dark'])` so it cannot leak into a dark root, in the export too) and in
 `localStorage`. Defaults are read with `getComputedStyle` from hidden `light` / `dark` probe elements, only the token
 list (`THEME_TOKENS`) is a copy; `scripts/check-theme-tokens.mjs` fails the build when it and `theme.css` differ.
 The page is skipped by the agent docs generator.

@@ -26,7 +26,7 @@ describe('ScThemeOverrides', () => {
 
     overrides.set('light', '--fx-primary', 'red');
     overrides.set('dark', '--fx-bg', 'black');
-    expect(styleText()).toMatch(/:root,[\s\S]*\{[^}]*--fx-primary: red/);
+    expect(styleText()).toMatch(/:root:not\(.*\)[\s\S]*\{[^}]*--fx-primary: red/);
     expect(styleText()).toMatch(/\.dark,[\s\S]*\{[^}]*--fx-bg: black/);
 
     overrides.reset('light', '--fx-primary');
@@ -44,5 +44,18 @@ describe('ScThemeOverrides', () => {
     const overrides = TestBed.inject(ScThemeOverrides);
     expect(overrides.light()).toEqual({ '--fx-radius': '0' });
     expect(styleText()).toContain('--fx-radius: 0');
+  });
+
+  it('ignores stored data that is not a plain object of safe string values', () => {
+    localStorage.setItem(
+      'fx-theme-designer',
+      JSON.stringify({
+        light: { '--fx-primary': 5, color: 'red', '--fx-bg': 'x; } *{', '--fx-fg': 'black' },
+        dark: ['--fx-bg'],
+      }),
+    );
+    const overrides = TestBed.inject(ScThemeOverrides);
+    expect(overrides.light()).toEqual({ '--fx-fg': 'black' });
+    expect(overrides.dark()).toEqual({});
   });
 });

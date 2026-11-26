@@ -12,9 +12,13 @@
  *   .admin-area { --fx-radius: 0; }                         scoped
  *   <button fxButton style="--fx-button-radius: 999px">     per instance
  *
- * Derived colors (hover, active, subtle tints) are computed with color-mix() at the
- * element that uses them, so overriding a single base color is enough – also scoped. Set the matching
- * -contrast token as well (text on top of the color).
+ * Derived colors (hover, active, subtle tints) are computed with color-mix() at the element that uses them, so
+ * overriding a single base color is enough, globally or in any scope. Set the matching -contrast token as well
+ * (text on top of the color).
+ * Exception: --fx-ring-color and --fx-control-* are declared on every theme scope (:root, .light, .dark,
+ * [data-theme]) so nested light/dark areas get their own values. A custom scope such as
+ * ".admin-area { --fx-primary: … }" therefore does not recompute them (set them there too), and an override of one
+ * of them on :root must be repeated for .dark.
  *
  * Dark mode: add class "dark" or attribute data-theme="dark" to any ancestor (e.g. <html>).
  */

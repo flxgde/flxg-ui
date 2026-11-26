@@ -6,7 +6,11 @@
     even inside a subtree. Set the matching <code>-contrast</code> token as well (<code
       >--fx-primary-contrast</code
     >
-    is the text color on <code>--fx-primary</code>).
+    is the text color on <code>--fx-primary</code>). Exception: <code>--fx-ring-color</code> and
+    <code>--fx-control-*</code> are declared on every theme scope (<code>:root</code>,
+    <code>.light</code>, <code>.dark</code>, <code>[data-theme]</code>), so a custom scope like
+    <code>.admin-area</code> does not recompute them – set them there too, and repeat a
+    <code>:root</code> override of one of them for <code>.dark</code>.
   </span>
 
   <sc-demo title="Color tokens">

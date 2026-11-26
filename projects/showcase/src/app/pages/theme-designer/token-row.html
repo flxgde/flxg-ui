@@ -6,6 +6,8 @@
   fxInput
   fxSize="sm"
   fluid
+  [invalid]="!!error()"
+  touched
   class="font-mono"
   [attr.aria-label]="token().name + ' (' + mode() + ')'"
   [value]="override()"
@@ -28,13 +30,26 @@
   <span
     [class]="ratio < 4.5 ? 'font-semibold text-fx-danger' : 'text-fx-fg-muted'"
     [title]="'WCAG contrast of this color on ' + token().name.replace('-contrast', '')"
-    >{{ ratio.toFixed(2) }}:1</span
+    ><span class="sr-only">Contrast ratio </span>{{ ratio.toFixed(2) }}:1<span class="sr-only">{{
+      ratio < 4.5 ? ', below AA 4.5' : ', passes AA'
+    }}</span></span
   >
 } @else {
   <span></span>
 }
 @if (override()) {
-  <button fxButton size="sm" variant="text" (click)="set('')">Reset</button>
+  <button
+    fxButton
+    size="sm"
+    variant="text"
+    [attr.aria-label]="'Reset ' + token().name + ' (' + mode() + ')'"
+    (click)="set('')"
+  >
+    Reset
+  </button>
 } @else {
   <span></span>
+}
+@if (error(); as message) {
+  <span class="col-span-full text-fx-danger" role="alert">{{ message }}</span>
 }

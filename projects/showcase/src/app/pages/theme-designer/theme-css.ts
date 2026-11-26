@@ -2,9 +2,12 @@
 export type ThemeOverrides = Record<string, string>;
 export type ThemeMode = 'light' | 'dark';
 
-/** The selectors of the two token blocks, as in `theme.css`. */
+/**
+ * The selectors of the two token blocks. Unlike `theme.css` (where the layered `.dark` block simply comes later),
+ * the light block excludes a dark `:root`: our rules are unlayered and would otherwise beat the `.dark` block.
+ */
 export const THEME_SELECTORS: Record<ThemeMode, string> = {
-  light: ":root,\n.light,\n[data-theme='light']",
+  light: ":root:not(.dark, [data-theme='dark']),\n.light,\n[data-theme='light']",
   dark: ".dark,\n[data-theme='dark']",
 };
 

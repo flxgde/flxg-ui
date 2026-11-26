@@ -1,9 +1,10 @@
-import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, input, signal } from '@angular/core';
 import { FxButton } from '@flxg/ui/button';
 import { FxInput } from '@flxg/ui/input';
 import { contrastRatio, resolveColor, toHex } from './color-utils';
 import { ThemeMode } from './theme-css';
 import { ScThemeOverrides } from './theme-overrides';
+import { isValidValue } from './theme-validate';
 import { ThemeToken } from './theme-tokens';
 
 /** One token of the theme designer: raw value input, color picker, contrast hint and reset. */
@@ -41,8 +42,17 @@ export class ScTokenRow {
     return text && background ? contrastRatio(text, background) : null;
   });
 
+  /** Set while the typed text is not a valid value; the previous valid override stays in place. */
+  protected readonly error = signal('');
+
   protected set(value: string): void {
-    this.overrides.set(this.mode(), this.token().name, value);
+    const { name, kind } = this.token();
+    if (value.trim() && !isValidValue(kind, value.trim())) {
+      this.error.set(`Not a valid ${kind} value, keeping the previous one.`);
+      return;
+    }
+    this.error.set('');
+    this.overrides.set(this.mode(), name, value);
   }
 
   /** Reads a token from the probe; the dependency on the overrides makes it re-run after every change. */

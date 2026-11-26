@@ -93,6 +93,16 @@ Decisions taken while implementing (all in `projects/showcase/src/app/pages/them
 - **Color picker** drops alpha (`#rrggbb` only); tokens with alpha (backdrop, ring) keep the typed text value.
 - **Contrast hint** is shown on the `*-contrast` rows only; for the dark primary pair it reads 6.40:1. The 3.48:1 measured in the M7 check came from the
   showcase's purple primary preset (sidebar), not from the theme defaults – ROADMAP TODO corrected.
+- **Light selector** (review fix) – `:root` also matches `<html class="dark">`, and our unlayered rules beat the
+  layered `.dark` block. Taken: the light block (live and export) uses `:root:not(.dark, [data-theme='dark'])`,
+  `.light`, `[data-theme='light']`. Nested `.light` in `.dark` and the side-by-side preview still follow their block.
+- **Validation** – a value is stored only when it passes `CSS.supports` for the token kind (color, width for lengths,
+  box-shadow, transition) and a bracket / `{};<` check (`CSS.supports` accepts unclosed functions); otherwise the row
+  shows an error and keeps the previous value. Stored data is sanitized on load (plain objects, `--fx-*` keys, safe
+  strings). Alternative: validate only on blur.
+- **Derived tokens** – documented trade-off (theme.css header, ARCHITECTURE, theming page, best-practices): custom
+  scopes do not recompute `--fx-ring-color` / `--fx-control-*`; an override on `:root` must be repeated for `.dark`.
+- **a11y** – reset buttons and the contrast ratio have text for screen readers; copy shows "Copy failed" on errors.
 - **Layout** – preview first, then the token tabs (Light / Dark, all rows rendered), then export. "Reset all" sits
   above the tabs. Text input applies on every keystroke.
 

@@ -1,8 +1,24 @@
 import { DOCUMENT, Injectable, computed, inject, signal } from '@angular/core';
 import { ThemeMode, ThemeOverrides, themeCss } from './theme-css';
+import { isSafeValue } from './theme-validate';
 
 const STORAGE_KEY = 'fx-theme-designer';
 const STYLE_ID = 'fx-theme-designer';
+
+const isRecord = (value: unknown): value is Record<string, unknown> =>
+  typeof value === 'object' && value !== null && !Array.isArray(value);
+
+/** Keeps only `--fx-*` tokens with safe string values; anything else in the stored data is ignored. */
+function sanitize(value: unknown): ThemeOverrides {
+  const result: ThemeOverrides = {};
+  if (!isRecord(value)) return result;
+  for (const [name, css] of Object.entries(value)) {
+    if (/^--fx-[\w-]+$/.test(name) && typeof css === 'string' && css && isSafeValue(css)) {
+      result[name] = css;
+    }
+  }
+  return result;
+}
 
 /**
  * Showcase-only: the token overrides of the theme designer. They live in one `<style id="fx-theme-designer">`
@@ -67,9 +83,10 @@ export class ScThemeOverrides {
 
   private load(): void {
     try {
-      const stored = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? 'null');
-      if (stored?.light) this.light.set(stored.light);
-      if (stored?.dark) this.dark.set(stored.dark);
+      const stored: unknown = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? 'null');
+      if (!isRecord(stored)) return;
+      this.light.set(sanitize(stored['light']));
+      this.dark.set(sanitize(stored['dark']));
     } catch {
       // corrupt or unavailable: start without overrides
     }

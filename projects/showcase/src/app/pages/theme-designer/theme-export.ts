@@ -1,4 +1,11 @@
-import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  DestroyRef,
+  computed,
+  inject,
+  signal,
+} from '@angular/core';
 import { FxButton } from '@flxg/ui/button';
 import { ScCodeBlock } from '../../shared/code-block';
 import { themeCss } from './theme-css';
@@ -14,7 +21,7 @@ import { ScThemeOverrides } from './theme-overrides';
     @if (css(); as css) {
       <sc-code-block [code]="css" lang="css" />
       <button fxButton size="sm" variant="outlined" class="self-start" (click)="copy(css)">
-        {{ copied() ? 'Copied ✓' : 'Copy' }}
+        {{ label() }}
       </button>
     } @else {
       <p class="m-0 text-sm text-fx-fg-muted">
@@ -25,12 +32,22 @@ import { ScThemeOverrides } from './theme-overrides';
 })
 export class ScThemeExport {
   private readonly overrides = inject(ScThemeOverrides);
-  protected readonly copied = signal(false);
+  private timer: ReturnType<typeof setTimeout> | undefined;
+  protected readonly label = signal('Copy');
   protected readonly css = computed(() => themeCss(this.overrides.light(), this.overrides.dark()));
 
+  constructor() {
+    inject(DestroyRef).onDestroy(() => clearTimeout(this.timer));
+  }
+
   protected async copy(css: string): Promise<void> {
-    await navigator.clipboard.writeText(css);
-    this.copied.set(true);
-    setTimeout(() => this.copied.set(false), 1500);
+    try {
+      await navigator.clipboard.writeText(css);
+      this.label.set('Copied ✓');
+    } catch {
+      this.label.set('Copy failed');
+    }
+    clearTimeout(this.timer);
+    this.timer = setTimeout(() => this.label.set('Copy'), 1500);
   }
 }
