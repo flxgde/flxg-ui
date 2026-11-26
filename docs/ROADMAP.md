@@ -7,7 +7,7 @@ Status of @flxg/ui. Tick items off when done (lint + tests + build + showcase pa
 1. Owner review of M3 and M4 (open questions at the end of `docs/plans/M3.md` and `docs/plans/M4.md`). The M4 pages
    (Select, MultiSelect, Listbox, SelectButton, Forms integration) were **not** checked in a browser yet.
 2. ~~Refine the app scan~~ done (2026-11-24), results under "App scan results" below.
-3. Owner review of `docs/plans/M5.md` (Table), then let a cheaper model implement it. Plan M6 (DatePicker) afterwards.
+3. M5 (Table) is implemented; owner review of `docs/plans/M5.md` (open questions at its end) and a browser check of the table demos (scrolling, virtual scroll, lazy) are pending. Plan M6 (DatePicker) afterwards.
 
 ## M0 – Workspace ✅
 
@@ -84,16 +84,16 @@ Plan: `docs/plans/M4.md`.
 - [x] SelectButton
 - [x] Select + MultiSelect in all four forms integrations
 
-## M5 – Table (`cdk/table`)
+## M5 – Table (`cdk/table`) ✅
 
 Plan: `docs/plans/M5.md` (scope from the app scan, see below).
 
 - [x] Config mode: `[columns]`, `fxCell` overrides (step 1)
 - [x] Template mode: `fxTableHeader` / `fxTableRow` / caption / empty / colgroup with `fxSortable`, `fx-table-filter`, `fxSelectableRow`, checkboxes, `fxRowToggler` (step 5)
 - [x] Sorting (single + `multiSortMeta`, `customSort`) (step 2)
-- [x] Column filters (42× in the app): text, boolean, custom (`fxFilter` template), global filter (step 3b); date filter after M6 (see M6)
+- [x] Column filters (42× in the app): text, boolean, custom (`fxFilter` template), global filter (step 3b); date filter moves to M6 (see M6)
 - [x] Paginator (`rows`, `rowsPerPageOptions`, `[(rows)]`, report template) (step 3a)
-- [ ] Loading + empty templates (Skeleton)
+- [x] Loading + empty templates (Skeleton) (step 1)
 - [x] Selection (single / multiple, `dataKey`, header + row checkbox) (step 4a)
 - [x] Row expansion (`expandedRowKeys`, `fxRowExpansion`) (step 4b)
 - [x] Lazy mode (`lazy`, `lazyLoad`, `totalRecords`) and `stateStorage` (step 6a)

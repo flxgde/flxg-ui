@@ -131,6 +131,24 @@ out of the core bundle.
 - **Known limitations:** groups are flat with virtual scroll (no `role="group"`); the MultiSelect toggle-all
   checkbox is mouse only (Tab closes the popup).
 
+## Table (M5)
+
+- **Layer chain instead of one big class:** `FxTableSource` (value, state, rows, lazy, state storage) → `FxTableData`
+  (filter / sort / page pipeline) → selection / expansion layers → `FxTableTemplate` (template mode, building-block
+  API behind the `FX_TABLE` token) → `FxTableScroll` (`scrollHeight`, virtual scroll) → `FxTable` (inputs of the
+  config columns and the template). Each file stays under 150 lines; the building blocks only talk to `FxTableApi`.
+- **Lazy mode:** the table skips filter, sort and paging and returns `value()` as the current page. `lazyLoad` is
+  emitted from an `effect()` over the state (plus `first` / `rows`, JSON equality, so unrelated state writes do not
+  re-emit). `first` is not clamped in lazy mode (without `totalRecords` the total is only the current page).
+- **State storage:** `readTableState` validates per field and drops invalid ones, so a broken or hand-edited
+  storage never breaks rendering. Values are raw JSON (a `Date` filter comes back as an ISO string, custom
+  `filterFn`s must cope). An `in` filter with a non-array value counts as inactive. Selection and expanded rows are not stored.
+- **Virtual scroll:** native CDK table virtual scrolling: `CdkTable` injects `CDK_VIRTUAL_SCROLL_VIEWPORT` and
+  renders the rows itself (no `*cdkVirtualFor`). The config table lives in one shared `ng-template`, so the viewport
+  is passed to it with `ngTemplateOutletInjector` (`FxTableScroll.viewportInjector`). Not combined with template
+  mode or row expansion (the CDK rejects conditional row defs inside the viewport, so the detail row def and the
+  toggle are not rendered). Needs `scrollHeight` and a fixed row height (`virtualScrollItemSize`).
+
 ## API style
 
 Slim by default: configuration over templates, services for global UI (toast/confirm/dialog – M2),
