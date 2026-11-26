@@ -1,0 +1,54 @@
+<sc-page title="Theme designer">
+  <span intro>
+    Edit every <code>--fx-*</code> token of <code>theme.css</code>, light and dark, and see the
+    result live: the overrides apply to the whole showcase (every page) and survive a reload. Export
+    copies only the changed tokens as CSS for your own stylesheet.
+  </span>
+
+  <sc-demo
+    title="Preview"
+    description="The same components in a light and a dark scope. They follow the edited tokens."
+  >
+    <div class="grid w-full grid-cols-1 gap-4 lg:grid-cols-2">
+      <sc-theme-preview mode="light" />
+      <sc-theme-preview mode="dark" />
+    </div>
+  </sc-demo>
+
+  <sc-demo
+    title="Tokens"
+    description="Type any CSS value (oklch, hex, var(--fx-…)) or pick a color. Empty means the default (shown as placeholder). The ratio next to a -contrast token is its WCAG contrast on the base color; red below 4.5."
+  >
+    <div class="flex w-full flex-col gap-3">
+      <div>
+        <button
+          fxButton
+          size="sm"
+          variant="outlined"
+          severity="danger"
+          [disabled]="!overrides.changed()"
+          (click)="overrides.resetAll()"
+        >
+          Reset all
+        </button>
+      </div>
+      <fx-tabs [(value)]="mode">
+        <fx-tablist>
+          <fx-tab value="light">Light</fx-tab>
+          <fx-tab value="dark">Dark</fx-tab>
+        </fx-tablist>
+        <fx-tabpanels>
+          <fx-tabpanel value="light"><sc-token-editor mode="light" /></fx-tabpanel>
+          <fx-tabpanel value="dark"><sc-token-editor mode="dark" /></fx-tabpanel>
+        </fx-tabpanels>
+      </fx-tabs>
+    </div>
+  </sc-demo>
+
+  <sc-demo
+    title="Export"
+    description="Only the changed tokens, in the selector shape of theme.css. Paste it after the theme.css import."
+  >
+    <sc-theme-export />
+  </sc-demo>
+</sc-page>

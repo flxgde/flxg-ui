@@ -8,6 +8,7 @@ export interface NavItem {
 export const NAV: NavItem[] = [
   { path: 'getting-started', label: 'Getting started', group: 'Start' },
   { path: 'theming', label: 'Theming', group: 'Start' },
+  { path: 'theme-designer', label: 'Theme designer', group: 'Start' },
   { path: 'forms', label: 'Forms integration', group: 'Start' },
   { path: 'button', label: 'Button', group: 'Form' },
   { path: 'input', label: 'Input', group: 'Form' },

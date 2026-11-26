@@ -152,6 +152,7 @@ function checkSymbols(page, header) {
 const indexRows = { components: [], guides: [] };
 for (const page of pages) {
   const { item } = page;
+  if (item.path === 'theme-designer') continue; // interactive tool page, nothing for agents to read
   const header = parsePageHeader(page.html);
   // The getting-started intro ends with a hint for the showcase's search; it means nothing in a package.
   header.intro = header.intro.replace(/\s*Press `?Ctrl.*$/, '').replace(/\s*Press Ctrl.*$/, '');
@@ -214,7 +215,7 @@ const index = [
 ].join('\n\n');
 output.set('components/index.md', index + '\n');
 
-const missing = nav.filter((i) => !index.includes(`${i.path}.md)`));
+const missing = nav.filter((i) => i.path !== 'theme-designer' && !index.includes(`${i.path}.md)`));
 if (missing.length)
   throw new Error(`agent docs: index misses ${missing.map((i) => i.path).join(', ')}`);
 const orphans = migration.filter(

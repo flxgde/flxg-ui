@@ -7,6 +7,10 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/getting-started/getting-started-page'),
   },
   { path: 'theming', loadComponent: () => import('./pages/theming/theming-page') },
+  {
+    path: 'theme-designer',
+    loadComponent: () => import('./pages/theme-designer/theme-designer-page'),
+  },
   { path: 'forms', loadComponent: () => import('./pages/forms/forms-page') },
   { path: 'button', loadComponent: () => import('./pages/button/button-page') },
   { path: 'input', loadComponent: () => import('./pages/input/input-page') },

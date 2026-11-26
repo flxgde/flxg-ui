@@ -1,0 +1,40 @@
+<code class="truncate" [class.font-bold]="override()" [title]="token().name">{{
+  token().name
+}}</code>
+<input
+  #text
+  fxInput
+  fxSize="sm"
+  fluid
+  class="font-mono"
+  [attr.aria-label]="token().name + ' (' + mode() + ')'"
+  [value]="override()"
+  [placeholder]="effective()"
+  (input)="set(text.value)"
+/>
+@if (hex(); as hex) {
+  <input
+    #picker
+    type="color"
+    class="h-8 w-8 cursor-pointer rounded-fx-sm border border-fx-border bg-transparent p-0.5"
+    [attr.aria-label]="token().name + ' color picker (' + mode() + ')'"
+    [value]="hex"
+    (input)="set(picker.value)"
+  />
+} @else {
+  <span></span>
+}
+@if (contrast(); as ratio) {
+  <span
+    [class]="ratio < 4.5 ? 'font-semibold text-fx-danger' : 'text-fx-fg-muted'"
+    [title]="'WCAG contrast of this color on ' + token().name.replace('-contrast', '')"
+    >{{ ratio.toFixed(2) }}:1</span
+  >
+} @else {
+  <span></span>
+}
+@if (override()) {
+  <button fxButton size="sm" variant="text" (click)="set('')">Reset</button>
+} @else {
+  <span></span>
+}
