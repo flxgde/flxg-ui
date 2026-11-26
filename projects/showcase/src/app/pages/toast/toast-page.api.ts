@@ -30,7 +30,7 @@ export const TOAST_API: ApiRow[] = [
   {
     name: 'config.toast.life',
     type: 'number (ms)',
-    default: '4000',
+    default: '8000',
     description: 'Default display time, 0 = until closed.',
   },
   {

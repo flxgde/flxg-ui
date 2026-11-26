@@ -155,7 +155,7 @@ export const FX_DEFAULT_CONFIG: FxConfig = {
     minute: 'Minute',
     invalidDate: 'Invalid date',
   },
-  toast: { position: 'top-right', life: 4000 },
+  toast: { position: 'top-right', life: 8000 },
 };
 
 export const FX_CONFIG = new InjectionToken<FxConfig>('FX_CONFIG', {
