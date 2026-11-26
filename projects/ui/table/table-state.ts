@@ -42,3 +42,6 @@ export function withSortMeta(
     ? { ...state, multiSort: sort, sortField: undefined, sortOrder: undefined }
     : { ...state, sortField: sort[0]?.field, sortOrder: sort[0]?.order, multiSort: undefined };
 }
+
+/** Payload of `lazyLoad`: the state with `first` always set and `rows` = page size (`undefined` without paging). */
+export type FxTableLazyLoadEvent = FxTableState & { first: number; rows: number | undefined };

@@ -200,6 +200,21 @@
     <sc-table-filter-panel-demo />
   </sc-demo>
 
+  <sc-demo
+    title="Lazy loading"
+    description="lazy makes value the current page: the table stops filtering, sorting and paging and emits lazyLoad (on init and on every sort, filter or page change) so you can fetch the page. Pass totalRecords for the paginator and drive loading yourself. This demo uses a fake server with a 400 ms delay, ignores outdated answers, and has stateStorage on, so reload the page to see sort, filter and page restored (and the first lazyLoad already carries them)."
+    [code]="lazyCode.lazy"
+  >
+    <sc-table-lazy-demo />
+  </sc-demo>
+
+  <sc-demo
+    title="State storage"
+    description="stateStorage with a stateKey keeps the state (sort, filters, global filter, page) in sessionStorage or localStorage and restores it on init. Selection and expanded rows are not stored. Stored as JSON, so Date filter values come back as ISO strings."
+    [code]="lazyCode.storage"
+    codeOnly
+  />
+
   <sc-demo title="Custom cells" [code]="code.cell">
     <fx-table class="w-full" [value]="users" [columns]="columns">
       <ng-template fxCell="role" let-user>

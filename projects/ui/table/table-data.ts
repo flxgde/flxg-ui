@@ -1,25 +1,20 @@
-import { Directive, booleanAttribute, computed, input, model, signal } from '@angular/core';
+import { Directive, booleanAttribute, computed, input, signal } from '@angular/core';
 import { injectFxConfig } from '@flxg/ui';
 import { FxTableColumn } from './column';
 import { defaultGlobalFields, isFilterActive, filterRows } from './table-filter';
 import { FxPageEvent } from './table-paginator';
 import { clampFirst } from './table-page';
 import { FxTableCustomSort, nextSortMeta, sortRows } from './table-sort';
+import { FxTableSource } from './table-source';
 import { FxSortMode, FxTableState, sortMetaOf, withSortMeta } from './table-state';
 
 /** State and the filter, sort, page pipeline of `FxTable`; the view lives in `FxTable`. */
 @Directive()
-export abstract class FxTableData<T> {
+export abstract class FxTableData<T> extends FxTableSource<T> {
   protected readonly config = injectFxConfig();
 
-  /** The rows. */
-  readonly value = input<readonly T[]>([]);
   /** Column definitions of config mode. */
   readonly columns = input<readonly FxTableColumn<T>[]>([]);
-  /**
-   * Two-way state: paging (`first`, `rows`) and the active sort (`sortField` + `sortOrder`, or `multiSort`).
-   */
-  readonly state = model<FxTableState>();
   /**
    * `single`: one sorted column. `multiple`: ctrl / meta click adds columns, a plain click sorts by that column only.
    */
@@ -30,8 +25,6 @@ export abstract class FxTableData<T> {
   readonly emptyLast = input(false, { transform: booleanAttribute });
   /** Replaces the built-in comparison, see `FxTableCustomSort`. */
   readonly customSort = input<FxTableCustomSort<T>>();
-  /** Page size. Setting it shows the paginator; `[(rows)]` follows the rows-per-page select. */
-  readonly rows = model<number>();
   /** Choices of the rows-per-page select; without it the select is hidden. */
   readonly rowsPerPageOptions = input<readonly number[]>();
   /**
@@ -44,11 +37,6 @@ export abstract class FxTableData<T> {
   /** Shows the report next to the page buttons (PrimeNG: `showCurrentPageReport`). */
   readonly showPageReport = input(true, { transform: booleanAttribute });
 
-  /** `state.rows` wins over the `rows` input; `undefined` = no paging. */
-  protected readonly pageSize = computed(() => {
-    const size = Math.floor(this.state()?.rows ?? this.rows() ?? 0);
-    return size > 0 ? size : undefined;
-  });
   protected readonly reportText = computed(() =>
     this.showPageReport()
       ? (this.reportTemplate() ?? this.config.labels.paginatorReport)
@@ -64,6 +52,7 @@ export abstract class FxTableData<T> {
     return [...own, ...this.filterColumns().filter((c) => !own.some((o) => o.field === c.field))];
   });
   private readonly filtered = computed(() => {
+    if (this.lazy()) return this.value();
     const { filters, globalFilter } = this.state() ?? {};
     const fields = this.globalFilterFields() ?? defaultGlobalFields(this.columns());
     return filterRows(
@@ -79,13 +68,15 @@ export abstract class FxTableData<T> {
   protected readonly sorted = computed<readonly T[]>(() => {
     const sort = this.sortMeta();
     const rows = this.filtered();
-    if (!sort.length) return rows;
+    if (this.lazy() || !sort.length) return rows;
     return (
       this.customSort()?.(rows, sort) ?? sortRows(rows, sort, this.collator(), this.emptyLast())
     );
   });
   /** Number of records after filtering (all pages). */
-  protected readonly total = computed(() => this.sorted().length);
+  protected readonly total = computed(() =>
+    this.lazy() ? (this.totalRecords() ?? this.value().length) : this.sorted().length,
+  );
   /** `state.first`, kept on an existing page when the result shrinks. */
   protected readonly first = computed(() =>
     clampFirst(this.state()?.first ?? 0, this.total(), this.pageSize()),
@@ -93,6 +84,7 @@ export abstract class FxTableData<T> {
   /** The rows of the current page. */
   protected readonly pageRows = computed<readonly T[]>(() => {
     const size = this.pageSize();
+    if (this.lazy()) return this.value();
     return size ? this.sorted().slice(this.first(), this.first() + size) : this.sorted();
   });
 

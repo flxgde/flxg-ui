@@ -1,4 +1,5 @@
 import { ApiRow } from '../../shared';
+import { TABLE_LAZY_API } from './table-page-lazy.api';
 import { TABLE_PANEL_API } from './table-page-panel.api';
 import { TABLE_SELECTION_API } from './table-page-selection.api';
 import { TABLE_TEMPLATE_API } from './table-page-template.api';
@@ -12,14 +13,6 @@ export const TABLE_API: ApiRow[] = [
     description:
       'Column definitions: `field` (dotted path, unique key), `header`, `width`, `align`, `sortable`.',
   },
-  {
-    name: 'loading',
-    type: 'boolean',
-    default: 'false',
-    description:
-      'Skeleton rows while there are no rows yet, otherwise dimmed rows. Sets `aria-busy`.',
-  },
-  { name: 'loadingRows', type: 'number', default: '5', description: 'Number of skeleton rows.' },
   {
     name: 'emptyMessage',
     type: 'string',
@@ -129,6 +122,7 @@ export const TABLE_API: ApiRow[] = [
       'Filter control of a `custom` column. Context: `$implicit` = current filter value, `filter(value)`, `close()`, `column`.',
   },
   ...TABLE_PANEL_API,
+  ...TABLE_LAZY_API,
   ...TABLE_SELECTION_API,
   ...TABLE_TEMPLATE_API,
   {

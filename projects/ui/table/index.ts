@@ -2,6 +2,8 @@ export * from './column';
 export * from './table';
 export * from './table-cell';
 export * from './table-column-filter';
+export * from './table-source';
+export * from './table-state-storage';
 export * from './table-data';
 export * from './table-filter';
 export * from './table-filter-field';

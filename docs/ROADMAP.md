@@ -96,7 +96,8 @@ Plan: `docs/plans/M5.md` (scope from the app scan, see below).
 - [ ] Loading + empty templates (Skeleton)
 - [x] Selection (single / multiple, `dataKey`, header + row checkbox) (step 4a)
 - [x] Row expansion (`expandedRowKeys`, `fxRowExpansion`) (step 4b)
-- [ ] Lazy mode (`onLazyLoad`, `totalRecords`), `stateStorage`, virtual scroll via `@flxg/ui/scrolling`
+- [x] Lazy mode (`lazy`, `lazyLoad`, `totalRecords`) and `stateStorage` (step 6a)
+- [ ] Scroll height + virtual scroll via `@flxg/ui/scrolling` (step 6b)
 - Not needed for now (owner decision): inline editing (7×), column reorder (4×) – see Open TODOs
 - Dropped (1 use each, rebuild in the app): row grouping, resizable columns, frozen columns, `metaKeySelection`
 
