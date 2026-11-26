@@ -62,6 +62,8 @@ export class FxOptionList {
   private readonly injector = inject(Injector);
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   private readonly viewport = viewChild(CdkVirtualScrollViewport);
+  private readonly filterInput = viewChild<ElementRef<HTMLInputElement>>('filterInput');
+  private readonly list = viewChild<unknown, ElementRef<HTMLElement>>('list', { read: ElementRef });
   protected readonly config = injectFxConfig();
 
   /** Already filtered entries (see `buildEntries`). */
@@ -146,6 +148,10 @@ export class FxOptionList {
     this.setActive(selected >= 0 ? selected : items.findIndex((i) => !i.disabled));
   }
 
+  focusFilter(): void {
+    this.filterInput()?.nativeElement.focus();
+  }
+
   protected setQuery(value: string): void {
     this.query.set(value);
     afterNextRender(() => this.activateSelectedOrFirst(), { injector: this.injector });
@@ -153,6 +159,11 @@ export class FxOptionList {
 
   protected choose(item: FxOptionItem): void {
     this.setActive(this.items().indexOf(item));
+    // Options prevent mousedown (keeps focus on a trigger); a focusable list takes focus itself,
+    // otherwise its keys would go to the page.
+    if (this.focusable()) {
+      (this.filterInput() ?? this.list())?.nativeElement.focus({ preventScroll: true });
+    }
     this.optionSelect.emit(item);
   }
 

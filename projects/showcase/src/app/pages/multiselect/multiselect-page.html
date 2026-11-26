@@ -17,7 +17,7 @@
 
   <sc-demo
     title="Chips"
-    description="Chips can be removed with the mouse; Backspace on the closed control removes the last one."
+    description="Chips are removed with the × button."
     [code]="code.chips"
   >
     <fx-multiselect
@@ -78,6 +78,17 @@
       selectedItemsLabel="{0} cities"
       [(value)]="many"
     />
+  </sc-demo>
+
+  <sc-demo title="Virtual scroll" description="10 000 options." [code]="code.virtual">
+    <fx-multiselect
+      [options]="items"
+      virtualScroll
+      filter
+      placeholder="Select items"
+      [(value)]="bigSelection"
+    />
+    <span class="text-sm text-fx-fg-muted">{{ bigSelection().length }} selected</span>
   </sc-demo>
 
   <sc-demo title="Invalid, disabled, float label" [code]="code.states">

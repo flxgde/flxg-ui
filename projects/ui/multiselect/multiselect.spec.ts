@@ -3,7 +3,7 @@ import { TestBed } from '@angular/core/testing';
 import { FormsModule } from '@angular/forms';
 import { FxMultiSelect } from './multiselect';
 
-const KEY_CODES: Record<string, number> = { Backspace: 8, ArrowDown: 40 };
+const KEY_CODES: Record<string, number> = { ArrowDown: 40 };
 
 function press(element: Element, key: string): void {
   element.dispatchEvent(
@@ -75,6 +75,7 @@ describe('FxMultiSelect', () => {
     const input = document.querySelector<HTMLInputElement>(
       '.cdk-overlay-container input[type=text]',
     )!;
+    expect(document.activeElement).toBe(input);
     input.value = 'b';
     input.dispatchEvent(new Event('input'));
     await t.stable();
@@ -112,7 +113,7 @@ describe('FxMultiSelect', () => {
     expect(t.trigger().textContent).toContain('3 items selected');
   });
 
-  it('removes chips without opening the popup and the last value with Backspace', async () => {
+  it('removes chips without opening the popup', async () => {
     @Component({
       imports: [FxMultiSelect, FormsModule],
       template: `<fx-multiselect [options]="fruits" display="chip" [(ngModel)]="value" />`,
@@ -127,8 +128,5 @@ describe('FxMultiSelect', () => {
     await t.stable();
     expect(t.host.value).toEqual(['Banana', 'Cherry']);
     expect(t.trigger().getAttribute('aria-expanded')).toBe('false');
-    press(t.trigger(), 'Backspace');
-    await t.stable();
-    expect(t.host.value).toEqual(['Banana']);
   });
 });

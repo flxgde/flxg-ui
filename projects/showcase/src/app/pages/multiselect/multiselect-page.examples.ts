@@ -40,6 +40,11 @@ protected readonly selected = signal<string[]>([]);`,
   [(value)]="selected"
 />`,
   },
+  virtual: {
+    html: `<fx-multiselect [options]="items" virtualScroll filter [(value)]="selected" />`,
+    ts: `protected readonly items = Array.from({ length: 10000 }, (_, i) => \`Item \${i + 1}\`);
+protected readonly selected = signal<string[]>([]);`,
+  },
   states: {
     html: `<fx-multiselect [options]="cities" optionLabel="name" invalid [touched]="true" />
 <fx-multiselect [options]="cities" optionLabel="name" disabled />

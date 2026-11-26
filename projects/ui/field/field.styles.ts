@@ -24,6 +24,14 @@ export const INPUT_GROUP_ADDON =
   'border-(--fx-control-border) bg-fx-bg-muted px-3 text-sm text-fx-fg-muted ' +
   'rounded-[var(--fx-input-radius,var(--fx-radius))]';
 
+/**
+ * Select inside a label variant with the label in the box: room on top for the label, and the
+ * chevron centered on the whole box again ((pt-5 - pb-1.5) / 2 = 7px up).
+ */
+const SELECT_IN =
+  '[&>fx-select_[role=combobox]]:h-auto [&>fx-select_[role=combobox]]:pt-5 [&>fx-select_[role=combobox]]:pb-1.5 ' +
+  '[&>fx-select_[role=combobox]>svg]:-translate-y-[0.4375rem]';
+
 /** Label inside the field's box; the variants only differ in where an active label goes. */
 const FLOAT_LABEL =
   '[&>label]:pointer-events-none [&>label]:absolute [&>label]:start-3 [&>label]:top-1/2 ' +
@@ -38,7 +46,7 @@ export const FLOAT_LABEL_VARIANTS: Record<FxFloatLabelVariant, string> = {
   over: `${FLOAT_LABEL} [&[data-active]>label]:top-0 [&[data-active]>label]:-translate-y-[1.5rem] [&[data-active]>label]:text-xs`,
   in:
     `${FLOAT_LABEL} [&>input]:h-auto [&>input]:pt-5 [&>input]:pb-1.5 [&>select]:h-auto [&>select]:pt-5 [&>select]:pb-1.5 ` +
-    '[&>fx-select_[role=combobox]]:h-auto [&>fx-select_[role=combobox]]:pt-5 [&>fx-select_[role=combobox]]:pb-1.5 ' +
+    `${SELECT_IN} ` +
     '[&[data-active]>label]:top-2 [&[data-active]>label]:translate-y-0 [&[data-active]>label]:text-xs',
   on:
     `${FLOAT_LABEL} [&[data-active]>label]:top-0 [&[data-active]>label]:start-2 [&[data-active]>label]:px-1 ` +
@@ -51,5 +59,5 @@ export const IFTA_LABEL =
   '[&:focus-within>label]:text-fx-primary ' +
   '[&:has([aria-invalid=true])>label]:text-fx-danger [&:has(.ng-invalid.ng-touched)>label]:text-fx-danger ' +
   '[&>input]:h-auto [&>input]:pt-5 [&>input]:pb-1.5 [&>select]:h-auto [&>select]:pt-5 [&>select]:pb-1.5 ' +
-  '[&>fx-select_[role=combobox]]:h-auto [&>fx-select_[role=combobox]]:pt-5 [&>fx-select_[role=combobox]]:pb-1.5 ' +
+  `${SELECT_IN} ` +
   '[&>textarea]:pt-6';

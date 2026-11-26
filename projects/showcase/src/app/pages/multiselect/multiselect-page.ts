@@ -40,4 +40,7 @@ export default class MultiselectPage {
   protected readonly limited = signal<City[]>([]);
   protected readonly many = signal<City[]>(this.cities.slice(0, 5));
   protected readonly floating = signal<City[]>([]);
+
+  protected readonly items = Array.from({ length: 10000 }, (_, i) => `Item ${i + 1}`);
+  protected readonly bigSelection = signal<string[]>([]);
 }

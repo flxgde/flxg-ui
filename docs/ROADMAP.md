@@ -4,8 +4,8 @@ Status of @flxg/ui. Tick items off when done (lint + tests + build + showcase pa
 
 ## Next steps
 
-1. Owner review of M3 and M4 (open questions at the end of `docs/plans/M3.md` and `docs/plans/M4.md`). The M4 pages
-   (Select, MultiSelect, Listbox, SelectButton, Forms integration) were **not** checked in a browser yet.
+1. ~~Owner review of M3 and M4~~ done (2026-11-26): open questions decided, M4 pages checked in the browser and the
+   findings fixed (see the decisions at the end of `docs/plans/M3.md` and `docs/plans/M4.md`).
 2. ~~Refine the app scan~~ done (2026-11-24), results under "App scan results" below.
 3. Owner review of M5 (`docs/plans/M5.md`, open questions at its end; browser check of the table demos: scrolling,
    virtual scroll, lazy) and M6 (`docs/plans/M6.md`; browser check of the datepicker page and the table date filter).
@@ -143,9 +143,8 @@ Plan: `docs/plans/M5.md` (scope from the app scan, see below).
 - [x] Verify the Signal Forms `[formField]` integration (contract test + showcase example)
 - [ ] Precompiled CSS build for apps without Tailwind (optional)
 - [ ] Register npm scope `@flxg`, first publish (`0.x`) – name `@flxg/ui` was still free on npm
-- [ ] Visual check of the remaining showcase pages in a browser (checked so far: tooltip, menu and all M3 pages;
-      the older pages from M0–M2, the Forms integration page and all M4 pages – incl. virtual scroll – are unchecked)
-- [ ] Chip: focus is lost after removing a chip by keyboard – decide whether the chip or the parent should move focus
+- [ ] Visual check of the remaining showcase pages in a browser (checked so far: tooltip, menu, all M3 and M4
+      pages incl. the Forms integration page and virtual scroll; the older pages from M0–M2 are unchecked)
 - [ ] Float label for textareas and later for DatePicker (currently single-line fields; Select / MultiSelect work)
 - [ ] Menu: submenus, `routerLink` items, context menu trigger
 - [ ] Toast: exit animation, pause on hover, custom content template

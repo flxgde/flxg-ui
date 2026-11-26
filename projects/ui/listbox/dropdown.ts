@@ -54,11 +54,6 @@ export class FxDropdown {
     this.openState.set(true);
   }
 
-  /** The overlay's pane while open, e.g. to focus the filter input. */
-  get pane(): HTMLElement | undefined {
-    return this.ref?.overlayElement;
-  }
-
   close(reason: FxDropdownCloseReason = 'programmatic'): void {
     if (!this.openState()) return;
     this.ref?.dispose();

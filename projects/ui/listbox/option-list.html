@@ -53,6 +53,7 @@
   </div>
 } @else if (virtualScroll()) {
   <cdk-virtual-scroll-viewport
+    #list
     role="listbox"
     class="outline-none"
     [id]="listId()"
@@ -77,6 +78,7 @@
   </cdk-virtual-scroll-viewport>
 } @else {
   <div
+    #list
     role="listbox"
     class="max-h-[var(--fx-option-list-max-height,15rem)] overflow-auto outline-none"
     [id]="listId()"

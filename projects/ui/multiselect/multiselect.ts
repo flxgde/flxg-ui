@@ -19,8 +19,8 @@ const OPEN_KEYS = ['ArrowDown', 'ArrowUp', 'Enter', ' '];
 /**
  * Dropdown for several values (array). Same options handling as `fx-select`; the selection is
  * shown as comma separated text or as removable chips. Selecting keeps the popup open.
- * Keyboard: arrows / Enter / Space open, arrows move, Enter / Space toggle, Escape closes,
- * Backspace on the closed control removes the last value.
+ * Keyboard: arrows / Enter / Space open, arrows move, Enter / Space toggle, Escape closes.
+ * Chips are removed with the mouse (× button).
  *
  * ```html
  * <fx-multiselect [options]="cities" optionLabel="name" display="chip" placeholder="Cities" [(ngModel)]="cities" />
@@ -96,9 +96,6 @@ export class FxMultiSelect extends FxDropdownControl<unknown[]> {
     } else if (OPEN_KEYS.includes(event.key)) {
       event.preventDefault();
       this.open();
-    } else if (event.key === 'Backspace' && !this.isDisabled()) {
-      const last = this.selectedItems().at(-1);
-      if (last) this.select(last);
     }
   }
 

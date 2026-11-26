@@ -29,7 +29,6 @@
           class="text-xs"
           [label]="item.label"
           removable
-          [focusable]="false"
           (removed)="select(item)"
           (click)="$event.stopPropagation()"
         />

@@ -74,7 +74,7 @@ export abstract class FxDropdownControl<T> extends FxOptionsControl<T> {
     afterNextRender(
       () => {
         this.optionList()?.activateSelectedOrFirst();
-        if (this.filter()) this.dropdown.pane?.querySelector('input')?.focus();
+        if (this.filter()) this.optionList()?.focusFilter();
       },
       { injector: this.injector },
     );

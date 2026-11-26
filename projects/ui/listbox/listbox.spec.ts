@@ -134,7 +134,7 @@ describe('FxListbox', () => {
     expect(t.root.querySelectorAll('[role=group]').length).toBe(1);
   });
 
-  it('renders only a window of a long list and still reaches the last option', async () => {
+  it('renders only a window of a long list, takes focus on click and reaches the last option', async () => {
     @Component({
       imports: [FxListbox],
       template: `<fx-listbox [options]="options" [(value)]="value" virtualScroll />`,
@@ -148,6 +148,13 @@ describe('FxListbox', () => {
     expect(t.options().length).toBeGreaterThan(0);
     expect(t.options().length).toBeLessThan(100);
     expect(t.options()[0].getAttribute('aria-setsize')).toBe('1000');
+    t.options()[0].click();
+    await t.stable();
+    expect(document.activeElement).toBe(t.list());
+    press(t.list(), 'ArrowDown');
+    press(t.list(), 'Enter');
+    await t.stable();
+    expect(t.host.value()).toBe('Item 2');
     press(t.list(), 'End');
     await t.stable();
     expect(t.list().getAttribute('aria-activedescendant')).toMatch(/-999$/);
