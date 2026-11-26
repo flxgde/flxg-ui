@@ -1,7 +1,6 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { FxBreadcrumb, FxBreadcrumbItem } from '@flxg/ui/breadcrumb';
 
-// The app needs provideRouter() because router items use RouterLink.
 @Component({
   selector: 'sc-breadcrumb-items-example',
   changeDetection: ChangeDetectionStrategy.OnPush,
