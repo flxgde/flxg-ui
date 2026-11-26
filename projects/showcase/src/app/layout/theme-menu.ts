@@ -5,11 +5,14 @@ import {
   inject,
   viewChild,
 } from '@angular/core';
+import { Router } from '@angular/router';
 import { FxButton } from '@flxg/ui/button';
+import { FxConfirm } from '@flxg/ui/confirm';
 import { FxOptionTemplate } from '@flxg/ui/listbox';
 import { FxPopover } from '@flxg/ui/popover';
 import { FxSelectButton } from '@flxg/ui/select-button';
 import { FxToggle } from '@flxg/ui/toggle';
+import { ScThemeOverrides } from '../pages/theme-designer/theme-overrides';
 import { ThemeHandover } from '../theme-handover';
 import { PRESET_PRIMARY, PRIMARY_PRESETS, THEME_PRESETS } from '../theme-presets';
 import { ThemeService } from '../theme.service';
@@ -27,6 +30,9 @@ export class ThemeMenu {
   protected readonly state = inject(ThemeMenuState);
   protected readonly themePresets = THEME_PRESETS;
   protected readonly accents = PRIMARY_PRESETS;
+  protected readonly overrides = inject(ScThemeOverrides);
+  private readonly confirmation = inject(FxConfirm);
+  private readonly router = inject(Router);
   private readonly handover = inject(ThemeHandover);
   private readonly popover = viewChild.required(FxPopover);
 
@@ -44,5 +50,20 @@ export class ThemeMenu {
   protected async customize(): Promise<void> {
     this.popover().close();
     await this.handover.customize();
+  }
+
+  protected async resetOverrides(): Promise<void> {
+    const ok = await this.confirmation.confirm({
+      header: 'Reset designer overrides?',
+      message: 'All token overrides of the theme designer are removed.',
+      acceptLabel: 'Reset',
+      severity: 'danger',
+    });
+    if (ok) this.overrides.resetAll();
+  }
+
+  protected openDesigner(): void {
+    this.popover().close();
+    void this.router.navigateByUrl('/theme-designer');
   }
 }

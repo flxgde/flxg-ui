@@ -249,3 +249,11 @@ dark). Values:
   sunken) and the Amber accent as light graphic over Default/Soft/Sharp (2.03:1 and below) and over Relief.
 - **Drift guard:** `check-contrast.mjs` fails when the showcase `PRESET_PRIMARY` copy differs from a theme's own light/dark
   `--fx-primary`.
+
+### Bug fix: designer overrides beat the Theme menu (2026-11-26)
+
+Stored designer overrides (`fx-theme-designer`, applied with `!important`) silently beat the menu's accent and radius.
+Now `ThemeService.chooseAccent` / `chooseRadius` (used by the menu) remove the designer's accent tokens (`--fx-primary`,
+`-contrast`, `-shade`, `-text`, `--fx-ring-color`) or radius tokens from both modes; choosing a preset leaves them alone.
+The menu shows "Theme designer overrides active (N tokens)" with "Reset" (FxConfirm, then `resetAll`) and "Open
+designer". Tests in `theme-handover.spec.ts`. Checked on :4200 incl. 390 px (notice fits, no horizontal scroll).

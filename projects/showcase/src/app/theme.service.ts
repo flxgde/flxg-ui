@@ -1,4 +1,5 @@
 import { DOCUMENT, Injectable, effect, inject, signal } from '@angular/core';
+import { ScThemeOverrides } from './pages/theme-designer/theme-overrides';
 import {
   PRIMARY_PRESETS,
   THEME_PRESETS,
@@ -28,11 +29,21 @@ function storedRadius(): number | null {
   return Number.isFinite(radius) ? radius : null;
 }
 
+const ACCENT_TOKENS = [
+  '--fx-primary',
+  '--fx-primary-contrast',
+  '--fx-primary-shade',
+  '--fx-primary-text',
+  '--fx-ring-color',
+];
+const RADIUS_TOKENS = Object.keys(radiusTokens(0));
+
 /** Showcase-only: demonstrates overriding @flxg/ui tokens at runtime. */
 @Injectable({ providedIn: 'root' })
 export class ThemeService {
   private readonly doc = inject(DOCUMENT);
   private readonly root = this.doc.documentElement;
+  private readonly overrides = inject(ScThemeOverrides);
 
   readonly dark = signal(localStorage.getItem('sc-dark') === '1');
   /** Library theme preset, applied as `data-fx-theme` on `<html>`. */
@@ -41,6 +52,18 @@ export class ThemeService {
   readonly primary = signal(storedPreset());
   /** Radius in px set with the slider; `null` keeps the radius of the selected preset (nothing is overridden). */
   readonly radius = signal<number | null>(storedRadius());
+
+  /** Chooses an accent from the menu; the designer's primary overrides would beat it silently, so they are removed. */
+  chooseAccent(label: string): void {
+    this.overrides.remove(ACCENT_TOKENS);
+    this.primary.set(label);
+  }
+
+  /** Sets (or with `null` clears) the radius from the menu; the designer's radius overrides are removed. */
+  chooseRadius(radius: number | null): void {
+    this.overrides.remove(RADIUS_TOKENS);
+    this.radius.set(radius);
+  }
 
   constructor() {
     effect(() => {

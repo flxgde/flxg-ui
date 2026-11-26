@@ -24,7 +24,7 @@
         optionValue="label"
         [allowEmpty]="false"
         [value]="theme.primary()"
-        (valueChange)="theme.primary.set($any($event))"
+        (valueChange)="theme.chooseAccent($any($event))"
       >
         <ng-template fxOption let-accent>
           <span
@@ -40,7 +40,13 @@
       <span class="flex items-center justify-between text-fx-fg-muted">
         <span>Radius: {{ theme.radius() === null ? 'preset' : theme.radius() + 'px' }}</span>
         @if (theme.radius() !== null) {
-          <button fxButton size="sm" variant="text" type="button" (click)="theme.radius.set(null)">
+          <button
+            fxButton
+            size="sm"
+            variant="text"
+            type="button"
+            (click)="theme.chooseRadius(null)"
+          >
             Use preset radius
           </button>
         }
@@ -51,9 +57,25 @@
         max="16"
         class="accent-(--fx-primary)"
         [value]="theme.radius() ?? 6"
-        (input)="theme.radius.set(+$any($event.target).value)"
+        (input)="theme.chooseRadius(+$any($event.target).value)"
       />
     </label>
+    @if (overrides.count() > 0) {
+      <div class="flex flex-col gap-1.5 rounded-fx border border-fx-border p-2 text-xs">
+        <span
+          >Theme designer overrides active ({{ overrides.count() }}
+          {{ overrides.count() === 1 ? 'token' : 'tokens' }})</span
+        >
+        <span class="flex flex-wrap gap-x-2">
+          <button fxButton size="sm" variant="text" type="button" (click)="resetOverrides()">
+            Reset
+          </button>
+          <button fxButton size="sm" variant="text" type="button" (click)="openDesigner()">
+            Open designer
+          </button>
+        </span>
+      </div>
+    }
     <div class="flex flex-col gap-1.5 border-t border-fx-border pt-3">
       <button fxButton size="sm" variant="outlined" type="button" (click)="customize()">
         Customize in Theme designer

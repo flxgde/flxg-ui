@@ -88,3 +88,44 @@ describe('ThemeHandover', () => {
     expect(navigate).not.toHaveBeenCalled();
   });
 });
+
+describe('ThemeService menu choices', () => {
+  beforeEach(() => {
+    stubStorage();
+  });
+  afterEach(() => {
+    document.getElementById('fx-theme-designer')?.remove();
+    document.documentElement.removeAttribute('style');
+    document.documentElement.removeAttribute('data-fx-theme');
+    document.documentElement.classList.remove('dark');
+    vi.unstubAllGlobals();
+  });
+
+  it('choosing an accent removes the designer primary overrides but keeps other tokens', () => {
+    const overrides = TestBed.inject(ScThemeOverrides);
+    overrides.set('light', '--fx-primary', 'green');
+    overrides.set('dark', '--fx-primary-text', 'green');
+    overrides.set('light', '--fx-bg', 'white');
+    overrides.set('light', '--fx-radius', '3px');
+    const theme = TestBed.inject(ThemeService);
+
+    theme.chooseAccent('Red');
+
+    expect(theme.primary()).toBe('Red');
+    expect(overrides.light()).toEqual({ '--fx-bg': 'white', '--fx-radius': '3px' });
+    expect(overrides.dark()).toEqual({});
+  });
+
+  it('changing the radius removes the designer radius overrides only', () => {
+    const overrides = TestBed.inject(ScThemeOverrides);
+    overrides.set('light', '--fx-radius-lg', '9px');
+    overrides.set('dark', '--fx-primary', 'green');
+    const theme = TestBed.inject(ThemeService);
+
+    theme.chooseRadius(8);
+
+    expect(theme.radius()).toBe(8);
+    expect(overrides.light()).toEqual({});
+    expect(overrides.dark()).toEqual({ '--fx-primary': 'green' });
+  });
+});

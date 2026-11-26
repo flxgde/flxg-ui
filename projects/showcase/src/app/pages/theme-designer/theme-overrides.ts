@@ -72,6 +72,20 @@ export class ScThemeOverrides {
     this.set(mode, token, '');
   }
 
+  /** Number of overridden tokens over both modes. */
+  readonly count = computed(
+    () => Object.keys(this.light()).length + Object.keys(this.dark()).length,
+  );
+
+  /** Removes the given tokens from both modes (the Theme menu takes over what the designer overrode). */
+  remove(tokens: readonly string[]): void {
+    const strip = (o: ThemeOverrides) =>
+      Object.fromEntries(Object.entries(o).filter(([name]) => !tokens.includes(name)));
+    this.light.set(strip(this.light()));
+    this.dark.set(strip(this.dark()));
+    this.apply();
+  }
+
   resetAll(): void {
     this.light.set({});
     this.dark.set({});
