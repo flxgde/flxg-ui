@@ -91,6 +91,21 @@ built on Angular CDK and Tailwind CSS 4. It replaces PrimeNG. Follow these rules
 - Tailwind utilities for the tokens exist (`bg-fx-primary`, `text-fx-fg-muted`, `border-fx-border`, `rounded-fx`).
 - Details and the full token list: `node_modules/@flxg/ui/resources/guides/theming.md`.
 
+### Theme presets
+
+- Optional presets `relief`, `soft` and `sharp` (light and dark each): `@import '@flxg/ui/themes/<name>.css';` after
+  `@import '@flxg/ui/theme.css';` (and after `@import 'tailwindcss'`), then set `data-fx-theme="<name>"` on `<html>`
+  or on a subtree. Without the attribute the default theme is unchanged. Dark mode works as usual.
+- Presets only set `--fx-*` variables in the `fx-theme` layer; override a preset token with unlayered CSS
+  (`[data-fx-theme='relief'] { --fx-primary: … }`, repeat it for `.dark` if the dark value differs).
+- Apply `background: var(--fx-page-bg, var(--fx-bg))` to `body`; a preset cannot paint the page itself.
+- Put `.light` / `.dark` on the preset element or inside it, not between a dark ancestor and the preset element.
+- Keep contrast when you override: 4.5:1 for text, 3:1 for graphics, form control borders and the focus ring. The
+  only built-in exception is the Relief light primary as a graphic.
+- Surface and typography hooks (`--fx-raised-*`, `--fx-pressed-*`, `--fx-inset-shadow`, `--fx-checked-shadow`,
+  `--fx-surface-border`, `--fx-sunken-bg`, `--fx-page-bg`, `--fx-tab-*`, `--fx-heading-*`, `--fx-label-weight`,
+  `--fx-text-transform`, `--fx-text-tracking`) are listed in the theming guide.
+
 ## Accessibility
 
 - Components set their own roles and ARIA state (`role="switch"` on the toggle, `role="combobox"` on select

@@ -5,6 +5,7 @@ export const GETTING_STARTED_INSTALL: ScCode = { bash: `npm i @flxg/ui @angular/
 export const GETTING_STARTED_STYLES: ScCode = {
   css: `@import 'tailwindcss';
 @import '@flxg/ui/theme.css';
+@import '@flxg/ui/themes/relief.css'; /* optional preset (soft.css, sharp.css); activate with <html data-fx-theme="relief"> */
 @source '../node_modules/@flxg/ui';
 @source not '../node_modules/@flxg/ui/resources';
 

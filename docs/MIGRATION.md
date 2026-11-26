@@ -83,3 +83,5 @@ single declarable (button, input, tag, ...) need no bundle.
 Severity names: PrimeNG `warning`/`warn` → `warn`, `help`/`contrast` → no equivalent (use `secondary` or override a token).
 
 Theming: PrimeNG design tokens / presets → CSS variables in `@flxg/ui/theme.css` (see showcase → Theming). Severity colors used as text (labels, links, outlined/subtle variants: `text-fx-<severity>-text`) are derived from the base color (75 % mixed with black in light, white in dark; token `--fx-text-mix`), so overriding a severity base changes its text color too; `--fx-<severity>-text` pins it (tag and message subtle variants now use this text color directly, so a pinned value shows at full strength). The light `success` and `info` colors are darker than in earlier versions to keep white text at 4.5:1, and light `warn` is darker for the 3:1 graphic rule (it keeps its dark contrast text; `--fx-warn-shade` lightens its solid hover/active).
+
+Note: PrimeNG themes (Aura, Lara, Nora) do not map 1:1 to the @flxg/ui presets (Relief, Soft, Sharp); the presets are our own looks. Pick the closest one (or none) and adjust tokens in the theme designer.

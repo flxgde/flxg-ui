@@ -1,6 +1,6 @@
 # Theme presets (Relief, Soft, Sharp): implementation plan
 
-Status: planned (2026-11-26). Written for `milestone-implementer` (one step per run, one commit per step). Read
+Status: done (2026-11-26, steps 1-6; visual sweep of all pages per preset by showcase-reviewer). Written for `milestone-implementer` (one step per run, one commit per step). Read
 `CLAUDE.md`, `docs/CONVENTIONS.md`, `docs/TESTING.md`, the "Theming" and "Motion" sections of `docs/ARCHITECTURE.md`
 and `docs/plans/theme-contrast.md` (the contrast rules and `scripts/check-contrast.mjs` apply to every preset).
 
@@ -201,3 +201,12 @@ dark). Values:
   Values: default `--fx-border-strong` .8 -> .64 light, .4 -> .54 dark; ring primary 45 % -> 80 %. Relief border-strong
   .56 -> .52 light, .52 -> .58 dark, ring from `--fx-primary-text` 75 % (light) / primary 60 % (dark). Soft
   border-strong .72 -> .62 light, .5 -> .56 dark, ring 80 %.
+
+### Result of step 6 (2026-11-26)
+
+- Theming page: sections "Theme presets" (import, global and scoped `data-fx-theme`, dark mode), "Overriding a preset
+  token" (links the designer hand-over) and "Preset notes" (`--fx-page-bg`, `.light` / `.dark` island limitation,
+  Relief primary graphic exception, no switching off a preset on `<html>`); the hook list was already complete
+  (incl. `--fx-checked-shadow`, `--fx-surface-border`, `--fx-page-bg`). Getting-started and library README show the
+  optional preset import line; agent best-practices got a "Theme presets" section; MIGRATION notes that PrimeNG
+  themes (Aura, Lara, Nora) do not map 1:1. ARCHITECTURE reviewed (selectors, layers, exceptions, contrast rules).

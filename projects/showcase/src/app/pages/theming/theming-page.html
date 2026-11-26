@@ -44,6 +44,43 @@
   />
 
   <sc-demo
+    title="Theme presets"
+    codeOnly
+    description="Optional presets on top of the default theme, each with light and dark: Relief (tactile: raised buttons, recessed fields, grey levels, uppercase labels, amber primary), Soft (large radius, pill buttons, soft shadows, no surface borders) and Sharp (radius 0, flat, strong outlines). Import the preset file and set data-fx-theme globally or on a subtree; dark mode works as usual (class dark or data-theme=dark on the same element or an ancestor). Without the attribute nothing changes."
+    [code]="presets.activate"
+  />
+
+  <sc-demo
+    title="Overriding a preset token"
+    codeOnly
+    description="A preset only sets variables in the fx-theme layer, so your unlayered CSS wins. Pick values with the Theme designer: its Customize in Theme designer action in the top bar Theme menu takes the current preset, accent color and radius over as a starting point and exports the CSS. Colors must keep their contrast pairs (4.5:1 text, 3:1 graphics, form control borders and the focus ring)."
+    [code]="presets.override"
+  />
+
+  <sc-demo title="Preset notes" description="Limitations and exceptions worth knowing.">
+    <ul class="m-0 list-disc space-y-1 pl-5 text-sm">
+      <li>
+        A preset cannot paint the page. Apply
+        <code>background: var(--fx-page-bg, var(--fx-bg))</code> to <code>body</code> (or your app
+        shell) to get the preset's page level behind cards and panels.
+      </li>
+      <li>
+        Put <code>.light</code> / <code>.dark</code> on the preset element or inside it. A
+        <code>.light</code> island between a dark ancestor and the preset element still resolves
+        dark.
+      </li>
+      <li>
+        Relief light: the amber primary is below 3:1 as a graphic (outline, icon) on surfaces; text,
+        solid fills and hover states pass 4.5:1. This is the only contrast exception.
+      </li>
+      <li>
+        A preset on <code>&lt;html&gt;</code> cannot be switched off inside the page; scope presets
+        to the area you want instead.
+      </li>
+    </ul>
+  </sc-demo>
+
+  <sc-demo
     title="Motion tokens"
     codeOnly
     description="Three durations and three easings drive every transition. With prefers-reduced-motion all durations are 0 ms, so enter, leave and state changes are instant. Nothing is longer than 220 ms by default."

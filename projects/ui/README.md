@@ -19,6 +19,7 @@ npm i @flxg/ui @angular/cdk
 ```css
 @import 'tailwindcss';
 @import '@flxg/ui/theme.css';
+@import '@flxg/ui/themes/relief.css'; /* optional preset: relief, soft, sharp */
 @source '../node_modules/@flxg/ui';
 @source not '../node_modules/@flxg/ui/resources';
 ```

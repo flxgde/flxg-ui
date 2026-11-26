@@ -76,7 +76,8 @@ source code without building the library.
 - Components expose **hooks** whose defaults reproduce today's look exactly (verified with computed styles before /
   after): raised (`--fx-raised-bg-image`, `--fx-raised-shadow`, `--fx-pressed-*`; an image **overlay** on top of the
   severity color, so it works for every severity and hover shade), recessed (`--fx-inset-shadow`, replaced by the focus
-  ring), `--fx-sunken-bg` (table / panel header), tabs (`--fx-tab-active-bg|fg`, `--fx-tab-indicator`) and
+  ring), `--fx-checked-shadow` (checked checkbox / radio extra layers, not declared), `--fx-surface-border` (outer
+  border of card, panel, overlays, drawer, toast, not declared), `--fx-sunken-bg` (table / panel header), tabs (`--fx-tab-active-bg|fg`, `--fx-tab-indicator`) and
   typography (`--fx-heading-font|weight`, `--fx-label-weight`, shared `--fx-text-transform|tracking`). The class `fx-heading` / `fx-label`
   (Tailwind `@utility` in theme.css) applies them.
 - Surface shadows need no extra token: card, dialog, drawer, menu, popover and toast already use `--fx-shadow` /
