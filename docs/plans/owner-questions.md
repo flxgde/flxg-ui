@@ -107,3 +107,14 @@ Decisions taken while implementing (all in `projects/showcase/src/app/pages/them
   above the tabs. Text input applies on every keystroke.
 
 ## Other
+
+## Docs layout + motion (parallel run, 2026-11-26)
+
+- **Reduced motion** – the plan said "fade only, no translate/scale". Taken: under `prefers-reduced-motion` all
+  duration tokens are `0ms`, so enter/leave are instant (stricter than fade-only). Alternative: keep a short opacity
+  fade (needs its own non-zero token).
+- **Toast time limit (WCAG 2.2.1)** – hover/focus pauses the toast, but keyboard users rarely reach a toast before it
+  disappears (default `life: 4000`). Open: make important toasts sticky (`life: 0`) by convention, raise the default,
+  or add a global "keep toasts" option? Nothing changed yet.
+- **Phone drawer focus** – after a link click in the drawer the CDK returns focus to the menu button (verified); no
+  extra "focus main" logic.
