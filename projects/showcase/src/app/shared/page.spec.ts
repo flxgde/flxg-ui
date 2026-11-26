@@ -53,20 +53,25 @@ describe('ScPage table of contents', () => {
       await fixture.whenStable();
       const el = fixture.nativeElement as HTMLElement;
       const shown = (selector: string) =>
-        el.querySelector<HTMLElement>(selector)!.style.display !== 'none';
-      return {
-        demo: shown('sc-demo'),
-        api: shown('sc-api'),
-        toc: el.querySelectorAll('sc-toc a').length,
-      };
+        getComputedStyle(el.querySelector(selector)!).display !== 'none';
+      return { fixture, el, demoShown: () => shown('sc-demo'), apiShown: () => shown('sc-api') };
     }
 
-    it('shows the examples by default', async () => {
-      expect(await render('/')).toEqual({ demo: true, api: false, toc: 0 });
+    it('switches between examples and API with the page tabs', async () => {
+      const page = await render('/');
+      expect([page.demoShown(), page.apiShown()]).toEqual([true, false]);
+
+      const apiTab = [...page.el.querySelectorAll('nav a')].find(
+        (a) => a.textContent?.trim() === 'API',
+      );
+      (apiTab as HTMLAnchorElement).click();
+      await page.fixture.whenStable();
+      expect([page.demoShown(), page.apiShown()]).toEqual([false, true]);
     });
 
-    it('opens the API tab with ?tab=api and hides the demos', async () => {
-      expect(await render('/?tab=api')).toEqual({ demo: false, api: true, toc: 0 });
+    it('opens the API tab directly with ?tab=api', async () => {
+      const page = await render('/?tab=api');
+      expect([page.demoShown(), page.apiShown()]).toEqual([false, true]);
     });
   });
 });

@@ -6,6 +6,7 @@ import {
   inject,
   input,
   signal,
+  untracked,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ScSection } from './section';
@@ -30,6 +31,8 @@ export class ScToc {
     // Re-observe whenever the set of sections changes (after it is rendered).
     afterRenderEffect(() => {
       const ids = this.sections().map((s) => s.id());
+      // The highlighted section may be gone after a tab switch.
+      untracked(() => this.active.update((id) => (id && ids.includes(id) ? id : null)));
       this.observer?.disconnect();
       this.observer = new IntersectionObserver(
         (entries) => {
