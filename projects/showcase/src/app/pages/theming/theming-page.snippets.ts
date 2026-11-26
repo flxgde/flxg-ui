@@ -53,6 +53,7 @@ export const THEMING_CODE = {
   --fx-ease-out: cubic-bezier(0.2, 0, 0, 1);
   --fx-ease-in: cubic-bezier(0.4, 0, 1, 1);
   --fx-ease: cubic-bezier(0.2, 0, 0.2, 1);
+  --fx-transition: var(--fx-duration) ease; /* compatibility alias */
 
   /* form controls */
   --fx-control-height-sm: 2rem;

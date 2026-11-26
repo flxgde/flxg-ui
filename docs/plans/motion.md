@@ -40,7 +40,8 @@ cubic-bezier(0.2, 0, 0.2, 1)` (state). All durations become `0ms` under `prefers
   render): use `starting:` only for elements that appear after the first render, and suppress transitions on first
   paint where a class would otherwise animate (e.g. tab indicator) – a `data-ready` attribute set after the first
   render, transitions only under `[data-ready]`.
-- **Reduced motion:** durations 0 via tokens; additionally no `translate`/`scale` under `motion-reduce` (fade only).
+- **Reduced motion:** durations 0 via tokens; additionally no `translate`/`scale` under `motion-reduce` (fade only) –
+  implemented in step 3 together with the translate-based enter/leave.
 - **No tests for visuals** (TESTING.md). One behaviour test per shared leave helper: the element/overlay is removed
   after the leave (with 0 ms durations in jsdom), focus is restored immediately.
 

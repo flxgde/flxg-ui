@@ -182,6 +182,9 @@
   --ease-fx: var(--fx-ease);
   --ease-fx-out: var(--fx-ease-out);
   --ease-fx-in: var(--fx-ease-in);
+  /* bare transition-colors / transition-transform also follow the tokens (and reduced motion) */
+  --default-transition-duration: var(--fx-duration);
+  --default-transition-timing-function: var(--fx-ease);
 }
 
 /* Shared focus ring utility used by all interactive components. */

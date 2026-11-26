@@ -61,7 +61,12 @@ source code without building the library.
   `ease-fx`, `ease-fx-out`, `ease-fx-in` (mapped in the `@theme inline` block via `--transition-duration-fx*` /
   `--ease-fx*`, so scoped overrides work).
 - `prefers-reduced-motion: reduce` sets all three durations to `0ms` in one media block in `theme.css`; nothing else
-  has to care. Only `opacity`, `translate`/`scale`, colors, `box-shadow` and `grid-template-rows` are animated.
+  has to care. Tailwind's default transition duration/easing point at `--fx-duration` / `--fx-ease`, so a bare
+  `transition-colors` follows the tokens too. Consumers who override the duration tokens themselves (unlayered or
+  scoped) win over that media block and must zero them under reduced motion on their own.
+- Preferred animated properties: `opacity`, `translate`/`scale`, colors, `box-shadow` and `grid-template-rows`.
+  Existing exceptions: progressbar `width`, radio `border-width`, field label `transition-all`, and the indeterminate
+  progressbar loop (`1.4s` keyframe animation, `motion-safe` only – a loop, not a transition).
 - Plan and remaining steps (leave animations, overlays, expand/collapse): `docs/plans/motion.md`.
 
 ## Forms
