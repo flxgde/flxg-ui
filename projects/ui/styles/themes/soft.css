@@ -1,0 +1,146 @@
+/*
+ * @flxg/ui theme preset "Soft": rounded, borderless, floating surfaces.
+ *
+ * Usage (after theme.css, which declares the layer order):
+ *   @import 'tailwindcss';
+ *   @import '@flxg/ui/theme.css';
+ *   @import '@flxg/ui/themes/soft.css';
+ * Activate it with data-fx-theme="soft" on <html> or on any container (scoped like dark mode). Light and dark
+ * follow the usual .dark / [data-theme='dark'] scopes: on the preset element itself, on an ancestor that has no
+ * .light island between it and the preset element, or on an island inside the preset element.
+ * Limitation: CSS cannot find the nearest light/dark scope above the preset element, so a .light island between a
+ * dark ancestor and the preset element (body.dark > .light > [data-fx-theme]) still resolves dark. Put .light / .dark
+ * on the preset element itself or inside it in that case.
+ * Without the attribute nothing changes. The preset only sets --fx-* variables, in the fx-theme layer, so your own
+ * unlayered overrides still win:
+ *   [data-fx-theme='soft'] { --fx-primary: oklch(0.6 0.2 150); }
+ *
+ * Look: large radius, pill buttons (--fx-button-radius), no borders on surfaces and dividers (soft layered shadows
+ * separate them instead), a cool grey page behind white cards, slightly tinted recessed inputs (their border stays,
+ * form fields need a visible boundary) and a tinted pill for the active tab. The palette is a calm variant of the
+ * default one.
+ *
+ * --fx-page-bg is the area behind the surfaces (--fx-bg is the surface itself). The preset cannot paint it (it sets
+ * no properties), so apply it where your page background is set:
+ *   body { background: var(--fx-page-bg, var(--fx-bg)); }
+ *
+ * Derived tokens (--fx-ring-color, --fx-control-*, --fx-sunken-bg) are redeclared on every scope, like in theme.css,
+ * so nested light/dark islands inside the preset get their own values. Tokens declared once here are inherited.
+ * scripts/check-contrast.mjs checks the colors below without exceptions.
+ */
+@layer fx-base, fx-theme;
+
+@layer fx-theme {
+  /* Light */
+  [data-fx-theme='soft'],
+  [data-fx-theme='soft'] :is(.light, [data-theme='light']) {
+    --fx-primary: oklch(0.55 0.17 262);
+    --fx-primary-contrast: oklch(1 0 0);
+    --fx-secondary: oklch(0.5 0.025 264);
+    --fx-secondary-contrast: oklch(1 0 0);
+    --fx-success: oklch(0.5 0.13 160);
+    --fx-success-contrast: oklch(1 0 0);
+    --fx-info: oklch(0.5 0.12 235);
+    --fx-info-contrast: oklch(1 0 0);
+    --fx-warn: oklch(0.55 0.14 60);
+    --fx-warn-contrast: oklch(1 0 0);
+    --fx-warn-shade: oklch(0 0 0);
+    --fx-danger: oklch(0.55 0.19 20);
+    --fx-danger-contrast: oklch(1 0 0);
+
+    --fx-page-bg: oklch(0.96 0.008 264);
+    --fx-bg: oklch(1 0 0);
+    --fx-bg-muted: oklch(0.975 0.005 264);
+    --fx-bg-emphasis: oklch(0.94 0.008 264);
+    --fx-overlay-bg: oklch(1 0 0);
+    --fx-backdrop: oklch(0.2 0.02 264 / 0.35);
+    --fx-fg: oklch(0.27 0.02 264);
+    --fx-fg-muted: oklch(0.5 0.02 264);
+    --fx-fg-subtle: oklch(0.62 0.015 264);
+    --fx-border: transparent;
+    --fx-border-strong: oklch(0.72 0.015 264);
+
+    --fx-radius: 0.875rem;
+    --fx-radius-sm: 0.625rem;
+    --fx-radius-lg: 1.5rem;
+    --fx-button-radius: 999px;
+    --fx-shadow:
+      0 1px 2px oklch(0.3 0.03 264 / 0.05), 0 4px 14px -2px oklch(0.3 0.03 264 / 0.1),
+      0 10px 28px -10px oklch(0.3 0.03 264 / 0.12);
+    --fx-shadow-lg:
+      0 2px 4px oklch(0.3 0.03 264 / 0.05), 0 12px 28px -4px oklch(0.3 0.03 264 / 0.14),
+      0 28px 56px -16px oklch(0.3 0.03 264 / 0.2);
+
+    --fx-raised-shadow: 0 2px 8px -2px oklch(0.3 0.03 264 / 0.35);
+    --fx-pressed-shadow: inset 0 2px 5px oklch(0 0 0 / 0.2);
+    --fx-inset-shadow: inset 0 1px 2px oklch(0.3 0.03 264 / 0.08);
+
+    --fx-ring-color: color-mix(in oklab, var(--fx-primary) 45%, transparent);
+    --fx-control-bg: oklch(0.985 0.004 264);
+    --fx-control-border: var(--fx-border-strong);
+    --fx-control-disabled-bg: var(--fx-bg-muted);
+    --fx-sunken-bg: oklch(0.975 0.005 264);
+
+    /* Tabs: tinted pill instead of an underline */
+    --fx-tab-active-bg: oklch(0.94 0.035 262);
+    --fx-tab-active-fg: oklch(0.38 0.15 262);
+    --fx-tab-indicator: transparent;
+
+    /* Typography (inherited by dark scopes) */
+    --fx-heading-weight: 600;
+    --fx-label-weight: 600;
+  }
+
+  /* Dark */
+  :is(
+    [data-fx-theme='soft']:is(.dark, [data-theme='dark']),
+    :is(.dark, [data-theme='dark']) [data-fx-theme='soft']:not(.light, [data-theme='light']),
+    [data-fx-theme='soft'] :is(.dark, [data-theme='dark'])
+  ) {
+    --fx-primary: oklch(0.72 0.14 262);
+    --fx-primary-contrast: oklch(0.18 0.03 264);
+    --fx-secondary: oklch(0.72 0.02 264);
+    --fx-secondary-contrast: oklch(0.18 0.02 264);
+    --fx-success: oklch(0.74 0.14 160);
+    --fx-success-contrast: oklch(0.18 0.04 160);
+    --fx-info: oklch(0.74 0.11 235);
+    --fx-info-contrast: oklch(0.18 0.04 235);
+    --fx-warn: oklch(0.8 0.13 70);
+    --fx-warn-contrast: oklch(0.22 0.05 60);
+    --fx-warn-shade: oklch(1 0 0);
+    --fx-danger: oklch(0.7 0.17 20);
+    --fx-danger-contrast: oklch(0.18 0.05 20);
+
+    --fx-page-bg: oklch(0.16 0.01 264);
+    --fx-bg: oklch(0.22 0.012 264);
+    --fx-bg-muted: oklch(0.25 0.012 264);
+    --fx-bg-emphasis: oklch(0.31 0.014 264);
+    --fx-overlay-bg: oklch(0.25 0.012 264);
+    --fx-backdrop: oklch(0 0 0 / 0.6);
+    --fx-fg: oklch(0.95 0.005 264);
+    --fx-fg-muted: oklch(0.76 0.015 264);
+    --fx-fg-subtle: oklch(0.62 0.015 264);
+    --fx-border: transparent;
+    --fx-border-strong: oklch(0.5 0.015 264);
+
+    --fx-shadow:
+      0 1px 2px oklch(0 0 0 / 0.3), 0 4px 14px -2px oklch(0 0 0 / 0.4),
+      0 10px 28px -10px oklch(0 0 0 / 0.5);
+    --fx-shadow-lg:
+      0 2px 4px oklch(0 0 0 / 0.3), 0 12px 28px -4px oklch(0 0 0 / 0.5),
+      0 28px 56px -16px oklch(0 0 0 / 0.6);
+
+    --fx-raised-shadow: 0 2px 8px -2px oklch(0 0 0 / 0.55);
+    --fx-pressed-shadow: inset 0 2px 5px oklch(0 0 0 / 0.4);
+    --fx-inset-shadow: inset 0 1px 2px oklch(0 0 0 / 0.3);
+
+    --fx-ring-color: color-mix(in oklab, var(--fx-primary) 45%, transparent);
+    --fx-control-bg: oklch(0.19 0.012 264);
+    --fx-control-border: var(--fx-border-strong);
+    --fx-control-disabled-bg: var(--fx-bg-muted);
+    --fx-sunken-bg: oklch(0.25 0.012 264);
+
+    --fx-tab-active-bg: oklch(0.3 0.05 262);
+    --fx-tab-active-fg: oklch(0.88 0.08 262);
+  }
+}

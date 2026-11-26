@@ -168,3 +168,22 @@ Final hook tokens (14 new, all in the theme designer list). Declared on `:root` 
   not declared in `theme.css`). The designer shows a hint in that case.
 - "Customize in Theme designer" asks for confirmation when overrides exist or the designer base preset differs from
   the menu preset; it replaces all designer overrides.
+
+### Result of step 3 (2026-11-26)
+
+`themes/soft.css` and `themes/sharp.css` (same structure as relief.css), package exports and showcase `styles.css`
+imports added; `check-contrast.mjs` picked them up unchanged. **No contrast exceptions** for either preset (light and
+dark). Values:
+
+- Soft light: radius 14/10/24 px, `--fx-button-radius: 999px` (pill), `--fx-border: transparent` (no surface or divider
+  borders; inputs keep `--fx-control-border` = border-strong so fields stay visible), page `.96`, surface white, muted
+  `.975`, three-layer soft shadows, buttons get a small drop shadow (`--fx-raised-shadow`) and sink on press, recessed
+  controls a faint inset, active tab = tinted pill (`.94 .035 262` / text `.38 .15 262`, no underline). No gradient.
+  Calm palette: primary `.55 .17 262`, others `.5` (warn `.55 .14 60` with white text and black shade). Dark: surface
+  `.22`, page `.16`, border transparent.
+- Sharp light: radius 0, `--fx-shadow*: none`, no gradients, `--fx-border` `.45` grey and border-strong near-black,
+  text `.15`, `--fx-ring-width: 4px` with a solid primary ring, bold labels/headings (700), underline tab kept.
+  Severities deep (`.42`-`.5`, warn pinned `-text`). Dark: surface `.15`, page `.1`, border `.6`, strong `.9`;
+  dark block must redeclare `--fx-warn-text` (the light pin would be inherited otherwise).
+- Soft has no extra spacing; "roomier" comes from the radius only (no new hooks).
+- Limitation unchanged (see relief.css). Soft's transparent borders also remove dividers in tables and tab lists.

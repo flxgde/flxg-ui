@@ -1,0 +1,120 @@
+/*
+ * @flxg/ui theme preset "Sharp": flat, square, high contrast.
+ *
+ * Usage (after theme.css, which declares the layer order):
+ *   @import 'tailwindcss';
+ *   @import '@flxg/ui/theme.css';
+ *   @import '@flxg/ui/themes/sharp.css';
+ * Activate it with data-fx-theme="sharp" on <html> or on any container (scoped like dark mode). Light and dark
+ * follow the usual .dark / [data-theme='dark'] scopes: on the preset element itself, on an ancestor that has no
+ * .light island between it and the preset element, or on an island inside the preset element.
+ * Limitation: CSS cannot find the nearest light/dark scope above the preset element, so a .light island between a
+ * dark ancestor and the preset element (body.dark > .light > [data-fx-theme]) still resolves dark. Put .light / .dark
+ * on the preset element itself or inside it in that case.
+ * Without the attribute nothing changes. The preset only sets --fx-* variables, in the fx-theme layer, so your own
+ * unlayered overrides still win:
+ *   [data-fx-theme='sharp'] { --fx-primary: oklch(0.6 0.2 150); }
+ *
+ * Look: radius 0, no shadows and no gradients (--fx-shadow* are none, so overlays rely on their border), crisp
+ * dark 1 px borders on every surface, near-black text on white, a thick solid focus ring (4px) and bold labels. The
+ * active tab keeps its underline. Severity colors are deep, saturated variants.
+ *
+ * --fx-page-bg is the area behind the surfaces (--fx-bg is the surface itself). The preset cannot paint it (it sets
+ * no properties), so apply it where your page background is set:
+ *   body { background: var(--fx-page-bg, var(--fx-bg)); }
+ *
+ * Derived tokens (--fx-ring-color, --fx-control-*, --fx-sunken-bg) are redeclared on every scope, like in theme.css,
+ * so nested light/dark islands inside the preset get their own values. Tokens declared once here are inherited.
+ * scripts/check-contrast.mjs checks the colors below without exceptions.
+ */
+@layer fx-base, fx-theme;
+
+@layer fx-theme {
+  /* Light */
+  [data-fx-theme='sharp'],
+  [data-fx-theme='sharp'] :is(.light, [data-theme='light']) {
+    --fx-primary: oklch(0.45 0.2 262);
+    --fx-primary-contrast: oklch(1 0 0);
+    --fx-secondary: oklch(0.4 0.02 264);
+    --fx-secondary-contrast: oklch(1 0 0);
+    --fx-success: oklch(0.42 0.12 155);
+    --fx-success-contrast: oklch(1 0 0);
+    --fx-info: oklch(0.42 0.12 235);
+    --fx-info-contrast: oklch(1 0 0);
+    --fx-warn: oklch(0.47 0.15 45);
+    --fx-warn-text: oklch(0.42 0.1 45);
+    --fx-warn-contrast: oklch(1 0 0);
+    --fx-warn-shade: oklch(0 0 0);
+    --fx-danger: oklch(0.5 0.2 25);
+    --fx-danger-contrast: oklch(1 0 0);
+
+    --fx-page-bg: oklch(0.97 0 0);
+    --fx-bg: oklch(1 0 0);
+    --fx-bg-muted: oklch(0.95 0 0);
+    --fx-bg-emphasis: oklch(0.9 0 0);
+    --fx-overlay-bg: oklch(1 0 0);
+    --fx-backdrop: oklch(0 0 0 / 0.6);
+    --fx-fg: oklch(0.15 0 0);
+    --fx-fg-muted: oklch(0.38 0 0);
+    --fx-fg-subtle: oklch(0.5 0 0);
+    --fx-border: oklch(0.45 0 0);
+    --fx-border-strong: oklch(0.15 0 0);
+
+    --fx-radius: 0;
+    --fx-radius-sm: 0;
+    --fx-radius-lg: 0;
+    --fx-ring-width: 4px;
+    --fx-shadow: none;
+    --fx-shadow-lg: none;
+
+    --fx-ring-color: var(--fx-primary);
+    --fx-control-bg: var(--fx-bg);
+    --fx-control-border: var(--fx-border-strong);
+    --fx-control-disabled-bg: var(--fx-bg-muted);
+    --fx-sunken-bg: oklch(0.93 0 0);
+
+    /* Typography (inherited by dark scopes) */
+    --fx-heading-weight: 700;
+    --fx-label-weight: 700;
+  }
+
+  /* Dark */
+  :is(
+    [data-fx-theme='sharp']:is(.dark, [data-theme='dark']),
+    :is(.dark, [data-theme='dark']) [data-fx-theme='sharp']:not(.light, [data-theme='light']),
+    [data-fx-theme='sharp'] :is(.dark, [data-theme='dark'])
+  ) {
+    --fx-primary: oklch(0.78 0.14 262);
+    --fx-primary-contrast: oklch(0.15 0.03 264);
+    --fx-secondary: oklch(0.8 0.02 264);
+    --fx-secondary-contrast: oklch(0.15 0.02 264);
+    --fx-success: oklch(0.78 0.15 155);
+    --fx-success-contrast: oklch(0.15 0.04 155);
+    --fx-info: oklch(0.78 0.12 235);
+    --fx-info-contrast: oklch(0.15 0.04 235);
+    --fx-warn: oklch(0.82 0.15 70);
+    --fx-warn-text: oklch(0.88 0.12 70);
+    --fx-warn-contrast: oklch(0.2 0.05 60);
+    --fx-warn-shade: oklch(1 0 0);
+    --fx-danger: oklch(0.72 0.19 25);
+    --fx-danger-contrast: oklch(0.15 0.05 25);
+
+    --fx-page-bg: oklch(0.1 0 0);
+    --fx-bg: oklch(0.15 0 0);
+    --fx-bg-muted: oklch(0.2 0 0);
+    --fx-bg-emphasis: oklch(0.28 0 0);
+    --fx-overlay-bg: oklch(0.15 0 0);
+    --fx-backdrop: oklch(0 0 0 / 0.7);
+    --fx-fg: oklch(0.98 0 0);
+    --fx-fg-muted: oklch(0.82 0 0);
+    --fx-fg-subtle: oklch(0.68 0 0);
+    --fx-border: oklch(0.6 0 0);
+    --fx-border-strong: oklch(0.9 0 0);
+
+    --fx-ring-color: var(--fx-primary);
+    --fx-control-bg: var(--fx-bg);
+    --fx-control-border: var(--fx-border-strong);
+    --fx-control-disabled-bg: var(--fx-bg-muted);
+    --fx-sunken-bg: oklch(0.2 0 0);
+  }
+}
