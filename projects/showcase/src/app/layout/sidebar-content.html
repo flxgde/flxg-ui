@@ -1,7 +1,9 @@
 <a routerLink="/" class="text-lg font-bold text-fx-fg no-underline">
   <span class="text-fx-primary">@flxg</span>/ui
 </a>
-<sc-search-button />
+@if (!hideSearch()) {
+  <sc-search-button />
+}
 <nav class="flex flex-col gap-5">
   @for (group of groups; track group.name) {
     <div>

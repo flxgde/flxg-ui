@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, booleanAttribute, inject, input } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { FxToggle } from '@flxg/ui/toggle';
 import { NAV, NavItem } from '../navigation';
@@ -22,6 +22,8 @@ const PRESETS = [
   templateUrl: './sidebar-content.html',
 })
 export class SidebarContent {
+  /** Hide the search button (the phone drawer has it in the top bar). */
+  readonly hideSearch = input(false, { transform: booleanAttribute });
   protected readonly theme = inject(ThemeService);
   protected readonly presets = PRESETS;
   protected readonly groups = Object.entries(
