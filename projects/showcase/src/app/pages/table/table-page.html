@@ -215,6 +215,22 @@
     codeOnly
   />
 
+  <sc-demo
+    title="Scrolling"
+    description="scrollHeight (any CSS length) limits the table to that height: the body scrolls and the header stays sticky. The filter funnels and sorting keep working. Replaces PrimeNG's scrollable + scrollHeight."
+    [code]="code.scroll"
+  >
+    <sc-table-scroll-demo />
+  </sc-demo>
+
+  <sc-demo
+    title="Virtual scroll"
+    description="virtualScroll renders only the visible rows of 10 000 (config mode, needs scrollHeight and rows of a fixed height, virtualScrollItemSize defaults to 42px). It uses the CDK table's native virtual scrolling inside a cdk-virtual-scroll-viewport; the header stays sticky. Not combined with row expansion or template mode. Paging and lazy mode work per page; PrimeNG's lazy loading per scrolled range is not built."
+    [code]="code.virtual"
+  >
+    <sc-table-scroll-demo virtual />
+  </sc-demo>
+
   <sc-demo title="Custom cells" [code]="code.cell">
     <fx-table class="w-full" [value]="users" [columns]="columns">
       <ng-template fxCell="role" let-user>

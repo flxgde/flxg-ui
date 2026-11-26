@@ -27,6 +27,7 @@ import { TABLE_TEMPLATE_CODE } from './table-page-template.examples';
 import { TABLE_PANEL_CODE } from './table-page-panel.examples';
 import { TABLE_LAZY_CODE } from './table-page-lazy.examples';
 import { TableLazyDemo } from './table-lazy-demo';
+import { TableScrollDemo } from './table-scroll-demo';
 import { TableFilterPanelDemo } from './table-filter-panel-demo';
 import { TableTemplateDemo } from './table-template-demo';
 
@@ -53,6 +54,7 @@ interface User {
     FxToggle,
     TableFilterPanelDemo,
     TableLazyDemo,
+    TableScrollDemo,
     TableTemplateDemo,
   ],
   templateUrl: './table-page.html',

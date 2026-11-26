@@ -1,4 +1,5 @@
 import { ApiRow } from '../../shared';
+import { TABLE_SCROLL_API } from './table-page-scroll.api';
 import { TABLE_LAZY_API } from './table-page-lazy.api';
 import { TABLE_PANEL_API } from './table-page-panel.api';
 import { TABLE_SELECTION_API } from './table-page-selection.api';
@@ -123,6 +124,7 @@ export const TABLE_API: ApiRow[] = [
   },
   ...TABLE_PANEL_API,
   ...TABLE_LAZY_API,
+  ...TABLE_SCROLL_API,
   ...TABLE_SELECTION_API,
   ...TABLE_TEMPLATE_API,
   {

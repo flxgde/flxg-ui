@@ -97,7 +97,7 @@ Plan: `docs/plans/M5.md` (scope from the app scan, see below).
 - [x] Selection (single / multiple, `dataKey`, header + row checkbox) (step 4a)
 - [x] Row expansion (`expandedRowKeys`, `fxRowExpansion`) (step 4b)
 - [x] Lazy mode (`lazy`, `lazyLoad`, `totalRecords`) and `stateStorage` (step 6a)
-- [ ] Scroll height + virtual scroll via `@flxg/ui/scrolling` (step 6b)
+- [x] Scroll height + virtual scroll (step 6b; native CDK table virtual scrolling, not `keepIndexInView`)
 - Not needed for now (owner decision): inline editing (7×), column reorder (4×) – see Open TODOs
 - Dropped (1 use each, rebuild in the app): row grouping, resizable columns, frozen columns, `metaKeySelection`
 

@@ -1,4 +1,5 @@
 import { ScCode } from '../../shared';
+import { TABLE_SCROLL_CODE } from './table-page-scroll.examples';
 
 export const TABLE_CODE = {
   basic: {
@@ -138,4 +139,5 @@ protected readonly expanded = signal<Record<string, boolean>>({});`,
     html: `<fx-table [value]="[]" [columns]="columns" />
 <fx-table [value]="[]" [columns]="columns" emptyMessage="No users yet" />`,
   },
+  ...TABLE_SCROLL_CODE,
 } satisfies Record<string, ScCode>;

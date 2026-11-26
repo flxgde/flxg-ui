@@ -10,6 +10,7 @@ import {
   numberAttribute,
 } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
+import { CdkFixedSizeVirtualScroll, CdkVirtualScrollViewport } from '@angular/cdk/scrolling';
 import {
   CdkCell,
   CdkCellDef,
@@ -34,9 +35,8 @@ import { FxTableFilterContext } from './table-filter-template';
 import { resolveField } from './table-field';
 import { FxTableExpandToggle } from './table-expand-toggle';
 import { FX_TABLE } from './table-api';
-import { FxTableTemplate } from './table-template';
+import { FxTableScroll } from './table-scroll';
 import { FxTablePaginator } from './table-paginator';
-import { FxSortMeta } from './table-sort';
 import { FxTableSortIcon } from './table-sort-icon';
 import {
   TABLE_ALIGN,
@@ -61,7 +61,8 @@ import {
  * Data table on top of the CDK table. Config mode renders `[value]` with `[columns]`; custom cells
  * are `ng-template[fxCell]`. `selectionMode` + `[(selection)]` select rows (click, Enter / Space, or a column
  * with `type: 'selection'`); `ng-template[fxRowExpansion]` + a column `type: 'expansion'` expands rows.
- * While `loading` and without rows, skeleton rows are shown.
+ * While `loading` and without rows, skeleton rows are shown. `scrollHeight` scrolls the body under a sticky header,
+ * `virtualScroll` renders only the visible rows.
  *
  * ```html
  * <fx-table [value]="users" [columns]="columns" [loading]="loading()" [rows]="10" [rowsPerPageOptions]="[10, 25]" />
@@ -86,6 +87,8 @@ import {
     CdkRowDef,
     CdkRow,
     CdkNoDataRow,
+    CdkVirtualScrollViewport,
+    CdkFixedSizeVirtualScroll,
     FxSkeleton,
     FxTableSortIcon,
     FxTablePaginator,
@@ -99,7 +102,7 @@ import {
   host: { class: TABLE_HOST },
   templateUrl: './table.html',
 })
-export class FxTable<T = unknown> extends FxTableTemplate<T> {
+export class FxTable<T = unknown> extends FxTableScroll<T> {
   protected readonly styles = {
     root: TABLE_ROOT,
     header: TABLE_HEADER_CELL,
@@ -133,7 +136,9 @@ export class FxTable<T = unknown> extends FxTableTemplate<T> {
   protected readonly displayRows = computed<readonly unknown[]>(() =>
     this.skeleton()
       ? Array.from({ length: Math.max(1, this.loadingRows()) || 1 }, () => ({}))
-      : this.withDetails(this.pageRows()),
+      : this.virtual()
+        ? this.pageRows()
+        : this.withDetails(this.pageRows()),
   );
   protected readonly columnNames = computed(() => this.columns().map((column) => column.field));
   private readonly templates = computed(
@@ -156,23 +161,5 @@ export class FxTable<T = unknown> extends FxTableTemplate<T> {
 
   protected context(row: unknown, column: FxTableColumn<T>): FxTableCellContext {
     return { $implicit: row, value: this.cellValue(row, column), column: column as FxTableColumn };
-  }
-
-  protected orderOf(column: FxTableColumn<T>): FxSortMeta['order'] | undefined {
-    return this.sortMeta().find((meta) => meta.field === column.field)?.order;
-  }
-
-  protected ariaSort(column: FxTableColumn<T>): string | null {
-    if (!column.sortable) return null;
-    const order = this.orderOf(column);
-    return order === 1 ? 'ascending' : order === -1 ? 'descending' : 'none';
-  }
-
-  /** 1-based position of the column in a multi sort with more than one column. */
-  protected sortIndex(column: FxTableColumn<T>): number | null {
-    const sort = this.sortMeta();
-    return sort.length > 1
-      ? sort.findIndex((meta) => meta.field === column.field) + 1 || null
-      : null;
   }
 }

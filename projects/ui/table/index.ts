@@ -3,6 +3,7 @@ export * from './table';
 export * from './table-cell';
 export * from './table-column-filter';
 export * from './table-source';
+export * from './table-scroll';
 export * from './table-state-storage';
 export * from './table-data';
 export * from './table-filter';

@@ -15,6 +15,8 @@ import { FxTableEmpty } from './table-empty';
 import { FxTableExpansion } from './table-expansion';
 import { FxTableFilterTemplate } from './table-filter-template';
 import { FxTableHeaderTemplate } from './table-header-template';
+import { FxSortMeta } from './table-sort';
+import { FxTableColumn } from './column';
 import { FxTableRowContext, FxTableRowTemplate } from './table-row-template';
 
 /** Template mode of `FxTable`: the custom templates and the `FxTableApi` handed to the building blocks. */
@@ -99,5 +101,23 @@ export abstract class FxTableTemplate<T> extends FxTableExpansion<T> {
       expanded: this.isExpanded(row),
       columns: this.columns() as FxTableRowContext['columns'],
     };
+  }
+
+  protected orderOf(column: FxTableColumn<T>): FxSortMeta['order'] | undefined {
+    return this.sortMeta().find((meta) => meta.field === column.field)?.order;
+  }
+
+  protected ariaSort(column: FxTableColumn<T>): string | null {
+    if (!column.sortable) return null;
+    const order = this.orderOf(column);
+    return order === 1 ? 'ascending' : order === -1 ? 'descending' : 'none';
+  }
+
+  /** 1-based position of the column in a multi sort with more than one column. */
+  protected sortIndex(column: FxTableColumn<T>): number | null {
+    const sort = this.sortMeta();
+    return sort.length > 1
+      ? sort.findIndex((meta) => meta.field === column.field) + 1 || null
+      : null;
   }
 }
