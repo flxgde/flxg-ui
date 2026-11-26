@@ -64,20 +64,24 @@ source code without building the library.
 
 - `theme.css` declares `@layer fx-base, fx-theme;`. The defaults sit in `fx-base`; a preset file (step 2) puts its
   `--fx-*` values in `fx-theme` under `[data-fx-theme='…']`, so it overrides the defaults and an app's unlayered
-  overrides still win. Presets only set variables, never properties (the layer sits above Tailwind's utilities).
+  overrides still win. This order holds when `@import 'tailwindcss'` comes **before** `@flxg/ui/theme.css` (as in the
+  docs); in the other order our layers would sit below Tailwind's. Presets only set variables, never properties
+  (the layers sit above Tailwind's utilities).
 - Components expose **hooks** whose defaults reproduce today's look exactly (verified with computed styles before /
   after): raised (`--fx-raised-bg-image`, `--fx-raised-shadow`, `--fx-pressed-*`; an image **overlay** on top of the
   severity color, so it works for every severity and hover shade), recessed (`--fx-inset-shadow`, replaced by the focus
   ring), `--fx-sunken-bg` (table / panel header), tabs (`--fx-tab-active-bg|fg`, `--fx-tab-indicator`) and
-  typography (`--fx-heading-font|weight`, `--fx-label-weight|transform|tracking`). The class `fx-heading` / `fx-label`
+  typography (`--fx-heading-font|weight`, `--fx-label-weight`, shared `--fx-text-transform|tracking`). The class `fx-heading` / `fx-label`
   (Tailwind `@utility` in theme.css) applies them.
 - Surface shadows need no extra token: card, dialog, drawer, menu, popover and toast already use `--fx-shadow` /
   `--fx-shadow-lg`, a preset redefines those (and can add a light inner top edge as an `inset` layer).
-- Literal hooks are declared on `:root` only, so a preset on any element (or `.light` / `.dark` island inside it)
-  keeps working. Derived hooks (`--fx-sunken-bg`, `--fx-tab-active-fg`, `--fx-tab-indicator`) are declared on every
-  theme scope next to `--fx-control-*` (same documented trade-off); a preset redeclares them on its scopes.
-- `--fx-heading-font: inherit` on `:root` is effectively unset (a custom property set to `inherit` inherits the
-  parent's value); `fx-heading` uses `var(--fx-heading-font, inherit)`.
+- Hooks with a literal default (raised / pressed / inset shadows and images, `--fx-tab-active-bg`, the two weights)
+  are declared on `:root` only, so a preset on any element (or `.light` / `.dark` island inside it) keeps working.
+  Hooks that would reference a base color (`--fx-sunken-bg`, `--fx-tab-indicator`, `--fx-tab-active-fg`) or inherit
+  (`--fx-heading-font`, `--fx-text-transform`, `--fx-text-tracking`) are **not declared**: components use a per-element
+  fallback (`var(--fx-sunken-bg, var(--fx-bg-muted))`), so scoped overrides of the base colors keep working and
+  the plain look keeps inheriting. A preset sets them literally. Only `--fx-ring-color` and `--fx-control-*` keep the
+  declared-on-every-scope trade-off.
 
 ## Motion
 

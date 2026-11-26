@@ -111,8 +111,8 @@ export const THEME_TOKENS: ThemeTokenGroup[] = [
       token('heading-font', 'other'),
       token('heading-weight', 'other'),
       token('label-weight', 'other'),
-      token('label-transform', 'other'),
-      token('label-tracking', 'other'),
+      token('text-transform', 'other'),
+      token('text-tracking', 'other'),
     ],
   },
 ];

@@ -20,12 +20,12 @@ import {
 import { FxOptionItem, FxOptionTemplate, buildEntries, flattenEntries } from '@flxg/ui/listbox';
 
 const BUTTON =
-  'inline-flex cursor-pointer items-center justify-center gap-2 [text-transform:var(--fx-label-transform)] [letter-spacing:var(--fx-label-tracking)] border border-(--fx-control-border) bg-(--fx-control-bg) px-4 ' +
+  'inline-flex cursor-pointer items-center justify-center gap-2 [text-transform:var(--fx-text-transform,inherit)] [letter-spacing:var(--fx-text-tracking,inherit)] border border-(--fx-control-border) bg-(--fx-control-bg) px-4 ' +
   'text-fx-fg transition-colors duration-fx-fast ease-fx outline-none first:rounded-s-[var(--fx-input-radius,var(--fx-radius))] ' +
   'last:rounded-e-[var(--fx-input-radius,var(--fx-radius))] not-first:-ms-px hover:bg-fx-bg-muted ' +
   'focus-visible:z-10 focus-visible:shadow-[0_0_0_var(--fx-ring-width)_var(--fx-ring-color)] ' +
   '[background-image:var(--fx-raised-bg-image)] [box-shadow:var(--fx-raised-shadow)] ' +
-  'aria-pressed:[background-image:var(--fx-pressed-bg-image)] aria-pressed:[box-shadow:var(--fx-pressed-shadow)] ' +
+  'aria-pressed:[background-image:var(--fx-pressed-bg-image)] aria-pressed:not-focus-visible:[box-shadow:var(--fx-pressed-shadow)] ' +
   'aria-pressed:z-10 aria-pressed:border-fx-primary aria-pressed:bg-fx-primary aria-pressed:text-fx-primary-contrast ' +
   'disabled:cursor-not-allowed disabled:opacity-50';
 

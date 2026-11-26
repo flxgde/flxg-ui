@@ -138,18 +138,21 @@
     --fx-control-bg: var(--fx-bg);
     --fx-control-border: var(--fx-border-strong);
     --fx-control-disabled-bg: var(--fx-bg-muted);
-    --fx-sunken-bg: var(--fx-bg-muted);
-    --fx-tab-active-fg: var(
-      --fx-primary-text,
-      color-mix(in oklab, var(--fx-primary) 65%, var(--fx-text-mix))
-    );
-    --fx-tab-indicator: var(--fx-primary);
   }
 
   /*
    * Surface and typography hooks for theme presets. The defaults reproduce the plain look exactly. Declared on
    * :root only (not on .light / .dark), so a preset set on any element reaches nested theme scopes.
    * Shadows of surfaces (card, dialog, drawer, menu, popover, toast) are --fx-shadow / --fx-shadow-lg.
+   *
+   * Hooks that are NOT declared here (the component falls back per element, so scoped overrides of the base
+   * colors keep working; a preset sets them literally):
+   * hook --fx-sunken-bg: var(--fx-bg-muted)   table / panel header, one level below the content
+   * hook --fx-tab-indicator: var(--fx-primary)   underline of the active tab (transparent hides it)
+   * hook --fx-tab-active-fg: <primary text color>   text of the active tab
+   * hook --fx-heading-font: inherit   font of headings (card, panel, dialog, drawer titles, table header)
+   * hook --fx-text-transform: inherit   headings and labels (button, tab, select-button)
+   * hook --fx-text-tracking: inherit   letter spacing of headings and labels
    */
   :root {
     /* Raised: solid buttons, select-button items, current paginator page. Image = overlay over the color. */
@@ -159,15 +162,11 @@
     --fx-pressed-shadow: none;
     /* Recessed: input, textarea, select, checkbox, radio (a box-shadow list; the focus ring replaces it) */
     --fx-inset-shadow: none;
-    /* Tabs: active tab fill (the underline is --fx-tab-indicator, the text --fx-tab-active-fg) */
+    /* Tabs: active tab fill */
     --fx-tab-active-bg: transparent;
-    /* Headings (card, panel, dialog, drawer, table header): font, weight; labels (button, tab): weight */
-    --fx-heading-font: inherit;
+    /* Font weight of headings and of labels (button, tab) */
     --fx-heading-weight: 600;
     --fx-label-weight: 500;
-    /* Shared by headings and labels */
-    --fx-label-transform: none;
-    --fx-label-tracking: normal;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -264,17 +263,17 @@
   }
 }
 
-/* Typography hooks (see --fx-heading-* / --fx-label-*): headings and labels (buttons, tabs). */
+/* Typography hooks (see --fx-heading-*, --fx-label-*, --fx-text-*): headings and labels (buttons, tabs). */
 @utility fx-heading {
   font-family: var(--fx-heading-font, inherit);
   font-weight: var(--fx-heading-weight);
-  text-transform: var(--fx-label-transform);
-  letter-spacing: var(--fx-label-tracking);
+  text-transform: var(--fx-text-transform, inherit);
+  letter-spacing: var(--fx-text-tracking, inherit);
 }
 @utility fx-label {
   font-weight: var(--fx-label-weight);
-  text-transform: var(--fx-label-transform);
-  letter-spacing: var(--fx-label-tracking);
+  text-transform: var(--fx-text-transform, inherit);
+  letter-spacing: var(--fx-text-tracking, inherit);
 }
 
 /* Indeterminate progress bar: a segment (40% of the track) sweeps from left to right. */

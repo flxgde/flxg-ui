@@ -5,7 +5,7 @@ export const TABLE_ROOT =
 export const TABLE_CELL_PADDING =
   'px-[var(--fx-table-cell-padding-x,0.75rem)] py-[var(--fx-table-cell-padding-y,0.625rem)]';
 export const TABLE_HEADER_CELL =
-  'border-b border-fx-border bg-[var(--fx-table-header-bg,var(--fx-sunken-bg))] fx-heading whitespace-nowrap';
+  'border-b border-fx-border bg-[var(--fx-table-header-bg,var(--fx-sunken-bg,var(--fx-bg-muted)))] fx-heading whitespace-nowrap';
 export const TABLE_CELL = `${TABLE_CELL_PADDING} border-b border-fx-border`;
 export const TABLE_EMPTY = 'px-3 py-8 text-center text-fx-fg-muted';
 
@@ -48,7 +48,7 @@ export const TABLE_DETAIL_CONTENT = TABLE_CELL_PADDING;
 
 /** Template mode: styles the consumer's own `th` / `td` like config mode (`:where` keeps specificity at zero). */
 export const TABLE_TEMPLATE_ROOT =
-  '[:where(&_th)]:border-b [:where(&_th)]:border-fx-border [:where(&_th)]:bg-[var(--fx-table-header-bg,var(--fx-sunken-bg))] ' +
+  '[:where(&_th)]:border-b [:where(&_th)]:border-fx-border [:where(&_th)]:bg-[var(--fx-table-header-bg,var(--fx-sunken-bg,var(--fx-bg-muted)))] ' +
   '[:where(&_th)]:fx-heading [:where(&_th)]:whitespace-nowrap [:where(&_th)]:text-start ' +
   '[:where(&_th)]:px-[var(--fx-table-cell-padding-x,0.75rem)] [:where(&_th)]:py-[var(--fx-table-cell-padding-y,0.625rem)] ' +
   '[:where(&_td)]:border-b [:where(&_td)]:border-fx-border [:where(&_td)]:px-[var(--fx-table-cell-padding-x,0.75rem)] ' +
