@@ -167,6 +167,15 @@ Plan: `docs/plans/M7.md`.
       named after Angular's: `get_best_practices`, `list_components`, `get_component_docs`, `search_documentation`,
       `find_examples`; reads the installed, version-matched files and stays inside the package boundary
 
+## Showcase examples as full files
+
+Plan: `docs/plans/showcase-examples.md` (owner decision 2026-11-26: implement after M7). Every demo becomes one
+self-contained `pages/<page>/examples/<name>.example.ts`; the code tab loads and shows exactly that file.
+
+- [ ] Step 1 – infrastructure + `button` as reference page
+- [ ] Steps 2–5 – form, display/layout, overlay, table pages
+- [ ] Step 6 – wrap-up + browser check
+
 ## Docs search ✅
 
 - [x] Showcase search (gigamenu, `Ctrl/Cmd+K`, `/`, sidebar button) over pages, sections and API members – see
