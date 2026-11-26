@@ -132,16 +132,17 @@ Plan: `docs/plans/M7.md`.
 - [x] ProgressBar + Breadcrumb (step 4)
 - Later (owner decision 2026-11-26, 1 use each): Slider, Inplace, Timeline
 
-## Showcase docs layout (owner request 2026-11-26)
+## Showcase docs layout (owner request 2026-11-26) ✅
 
 The docs are tuned for laptop widths; much of a big screen is wasted and phones are not considered. Plan first
 (`docs/plans/docs-layout.md`), together with the API tab request.
 
-- [ ] Responsive page layout: mobile (sidebar as drawer, TOC hidden or collapsible, demos and code full width),
+- [x] Responsive page layout: mobile (sidebar as drawer, TOC hidden or collapsible, demos and code full width),
       big desktops (wider content, demos/code side by side where useful, no fixed narrow column)
-- [ ] Theme designer: preview next to the token list on wide screens (sticky), stacked on small screens
-- [ ] API as a second tab of each component page (like PrimeNG's "Features | API") and nicer API formatting
-- [ ] Browser check at phone, laptop and wide desktop widths
+- [x] Theme designer: preview next to the token list on wide screens (sticky), stacked on small screens
+- [x] API as a second tab of each component page (like PrimeNG's "Features | API") and nicer API formatting
+- [x] Browser check at phone, laptop and wide desktop widths (scripted sweep of all routes at 390 / 1280 / 1920 px
+      via same-origin iframe; real window resize not possible with the Chrome tools)
 
 ## Versioned docs (owner request 2026-11-26, plan later)
 
