@@ -17,7 +17,7 @@ import {
   input,
   numberAttribute,
 } from '@angular/core';
-import { FxPlacement, fxConnectedPositions } from '@flxg/ui';
+import { FxPlacement, fxConnectedPositions, fxLeaveOverlay } from '@flxg/ui';
 import { FxTooltipPanel } from './tooltip-panel';
 
 const TOOLTIP_VARS = ['--fx-tooltip-bg', '--fx-tooltip-fg', '--fx-tooltip-max-width'];
@@ -47,6 +47,7 @@ export class FxTooltip {
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   private overlayRef?: OverlayRef;
   private timer?: ReturnType<typeof setTimeout>;
+  private cancelLeave?: () => void;
 
   readonly text = input<string | null | undefined>(undefined, { alias: 'fxTooltip' });
   readonly position = input<FxPlacement>('top', { alias: 'tooltipPosition' });
@@ -75,7 +76,14 @@ export class FxTooltip {
 
   hide(): void {
     clearTimeout(this.timer);
-    this.overlayRef?.detach();
+    const ref = this.overlayRef;
+    if (!ref?.hasAttached() || this.cancelLeave) return;
+    const cancel = fxLeaveOverlay(ref, () => {
+      this.cancelLeave = undefined;
+      ref.detach();
+    });
+    // Already finished synchronously (no animation): nothing to cancel later.
+    this.cancelLeave = ref.hasAttached() ? cancel : undefined;
   }
 
   private attach(): void {
@@ -85,6 +93,12 @@ export class FxTooltip {
         .withPush(false),
       scrollStrategy: createRepositionScrollStrategy(this.injector),
     });
+    if (this.cancelLeave) {
+      // Shown again while it was fading out: keep the attached tooltip.
+      this.cancelLeave();
+      this.cancelLeave = undefined;
+      return;
+    }
     if (this.overlayRef.hasAttached()) return;
     this.copyCssVars(this.overlayRef.overlayElement);
     const ref = this.overlayRef.attach(new ComponentPortal(FxTooltipPanel));

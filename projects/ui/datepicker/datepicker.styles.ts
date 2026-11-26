@@ -19,7 +19,7 @@ export const DATEPICKER_ICON_BUTTON =
 
 /** The calendar loses its own frame inside the popup panel. */
 export const DATEPICKER_PANEL =
-  'overflow-hidden transition-[opacity,translate] duration-fx-slow ease-fx-out starting:-translate-y-1 starting:opacity-0 ' +
+  'overflow-hidden transition-[opacity,translate] duration-fx-slow ease-fx-out starting:-translate-y-1 starting:opacity-0 data-leaving:-translate-y-1 data-leaving:opacity-0 ' +
   '[&>fx-calendar]:border-0 [&>fx-calendar]:bg-transparent';
 
 export const DATEPICKER_BUTTON_BAR =

@@ -6,7 +6,7 @@ import {
 } from '@angular/cdk/overlay';
 import { TemplatePortal } from '@angular/cdk/portal';
 import { DestroyRef, Injector, TemplateRef, ViewContainerRef, signal } from '@angular/core';
-import { fxConnectedPositions } from '@flxg/ui';
+import { fxConnectedPositions, fxLeaveOverlay } from '@flxg/ui';
 
 export type FxDropdownCloseReason = 'escape' | 'tab' | 'outside' | 'programmatic';
 
@@ -17,6 +17,7 @@ export type FxDropdownCloseReason = 'escape' | 'tab' | 'outside' | 'programmatic
  */
 export class FxDropdown {
   private ref?: OverlayRef;
+  private leavingRef?: OverlayRef;
   private readonly openState = signal(false);
   readonly isOpen = this.openState.asReadonly();
 
@@ -24,7 +25,10 @@ export class FxDropdown {
     private readonly injector: Injector,
     private readonly onClose: (reason: FxDropdownCloseReason) => void,
   ) {
-    injector.get(DestroyRef).onDestroy(() => this.ref?.dispose());
+    injector.get(DestroyRef).onDestroy(() => {
+      this.ref?.dispose();
+      this.leavingRef?.dispose();
+    });
   }
 
   /** `matchWidth: false` lets the popup take the width of its content instead of the trigger's. */
@@ -56,9 +60,16 @@ export class FxDropdown {
 
   close(reason: FxDropdownCloseReason = 'programmatic'): void {
     if (!this.openState()) return;
-    this.ref?.dispose();
+    const ref = this.ref;
     this.ref = undefined;
     this.openState.set(false);
     this.onClose(reason);
+    if (!ref) return;
+    this.leavingRef?.dispose();
+    this.leavingRef = ref;
+    fxLeaveOverlay(ref, () => {
+      if (this.leavingRef === ref) this.leavingRef = undefined;
+      ref.dispose();
+    });
   }
 }

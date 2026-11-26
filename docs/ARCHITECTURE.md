@@ -67,6 +67,21 @@ source code without building the library.
 - Preferred animated properties: `opacity`, `translate`/`scale`, colors, `box-shadow` and `grid-template-rows`.
   Existing exceptions: progressbar `width`, radio `border-width`, field label `transition-all`, and the indeterminate
   progressbar loop (`1.4s` keyframe animation, `motion-safe` only – a loop, not a transition).
+- Leave animations of overlays: CDK overlays are removed by code, so `fxLeave` / `fxLeaveOverlay` (`@flxg/ui`; building
+  blocks like `FxDropdown`, not part of the documented API) set `data-leaving` + `inert` on the pane and its content
+  root and run the real close (dispose / detach) after `transitionend` or, at the latest, duration + delay + 50 ms;
+  with a 0 ms duration (reduced motion) they close synchronously. Style the leave with `data-leaving:` variants next
+  to the `starting:` ones. The CDK backdrop keeps its own fade.
+  - **State changes when the leave starts, only the DOM disposal is delayed.** `FxDropdown`, popover and tooltip
+    update `isOpen` and restore focus first, then animate. Dialogs (`fxAnimateDialogLeave`, which wraps
+    `DialogRef.close` so the CDK's own Escape/backdrop paths animate too): `FxDialogRef.isOpen`, the template
+    dialogs' `visible` model and `hidden` change at close start, so reopening during the animation opens a fresh
+    dialog; the CDK `closed` event and therefore `FxDialogRef.closed` / `result` resolve after the animation. Focus
+    returns to the opener before the animation starts.
+  - **Menu:** content removed by Angular (`@if`/`@for`, and the template of the CDK menu, which is a view detached by
+    the CDK) uses Angular's built-in `animate.leave` (`animate.leave="opacity-0 -translate-y-1"` on the menu root, the
+    transition itself is on the element). The CDK menu counts as closed at once, so no CDK patching is needed.
+- Plan and remaining steps
 - Plan and remaining steps (leave animations, overlays, expand/collapse): `docs/plans/motion.md`.
 
 ## Forms
