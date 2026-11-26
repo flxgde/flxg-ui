@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { GigamenuComponent } from '@flxgde/gigamenu';
 import { RouterOutlet } from '@angular/router';
 import { Sidebar } from './layout/sidebar';
+import { ScThemeOverrides } from './pages/theme-designer/theme-overrides';
 import { SearchRegistry } from './search/search-registry';
 
 @Component({
@@ -22,5 +23,6 @@ import { SearchRegistry } from './search/search-registry';
 export class App {
   constructor() {
     void inject(SearchRegistry).load();
+    inject(ScThemeOverrides); // applies the stored theme designer overrides
   }
 }

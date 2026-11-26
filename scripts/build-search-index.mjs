@@ -4,6 +4,7 @@ import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { checkExamples } from './check-examples.mjs';
+import { checkThemeTokens } from './check-theme-tokens.mjs';
 import {
   migrationRowsFor,
   nameTerms,
@@ -18,6 +19,7 @@ const read = (file) => readFileSync(file, 'utf8');
 
 const { nav, apiConsts, pages, symbols } = loadShowcase(root);
 checkExamples(root);
+checkThemeTokens(root);
 
 const migration = parseMigration(read(join(root, 'docs/MIGRATION.md')));
 /** PrimeNG names of the migration rows that belong to a page. */

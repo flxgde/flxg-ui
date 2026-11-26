@@ -1,0 +1,29 @@
+/** Overrides of one mode: token name -> raw CSS value. */
+export type ThemeOverrides = Record<string, string>;
+export type ThemeMode = 'light' | 'dark';
+
+/** The selectors of the two token blocks, as in `theme.css`. */
+export const THEME_SELECTORS: Record<ThemeMode, string> = {
+  light: ":root,\n.light,\n[data-theme='light']",
+  dark: ".dark,\n[data-theme='dark']",
+};
+
+const block = (selector: string, overrides: ThemeOverrides, important: boolean): string => {
+  const entries = Object.entries(overrides);
+  if (!entries.length) return '';
+  const end = important ? ' !important;' : ';';
+  return `${selector} {\n${entries.map(([name, value]) => `  ${name}: ${value}${end}`).join('\n')}\n}`;
+};
+
+/**
+ * CSS for the given overrides. `important` is for the live style element only (it has to win against the
+ * inline variables of the showcase sidebar); the export never contains it.
+ */
+export function themeCss(light: ThemeOverrides, dark: ThemeOverrides, important = false): string {
+  return [
+    block(THEME_SELECTORS.light, light, important),
+    block(THEME_SELECTORS.dark, dark, important),
+  ]
+    .filter(Boolean)
+    .join('\n\n');
+}
