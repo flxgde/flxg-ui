@@ -31,7 +31,7 @@ npm run build      # library (dist/ui) + showcase
 - Milestone plans live in `docs/plans/<milestone>.md`, detailed enough for a cheaper model to implement them.
 - Done means: `npm run lint`, `npm test` and `npm run build` pass, the showcase page exists, docs are updated.
 - Commit after each finished, verified step (conventional commit messages, `Co-Authored-By` trailer).
-  The repo is local only (`master`, no remote).
+  Branch `main`, remote `origin` on GitHub; push only when the owner asks.
 - Check claims about Angular APIs against the installed sources (`node_modules/@angular/*`) and angular.dev –
   angular.dev already documents v22, we build on v21 (see ARCHITECTURE.md → Signal Forms).
 - Browser checks of the showcase work via the Chrome extension (`/chrome`, dev server on :4200) when it is
