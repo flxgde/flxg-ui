@@ -6,3 +6,4 @@ export * from './dialog-footer';
 export * from './inline-dialog';
 export * from './template-dialog';
 export * from './dialog-content';
+export * from './dialog.module';

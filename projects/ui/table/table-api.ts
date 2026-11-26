@@ -14,7 +14,7 @@ export interface FxTableAllState {
 
 /**
  * What the building blocks of template mode (`fxSortable`, `fx-table-checkbox`, `fxSelectableRow`, …) need from
- * their parent `fx-table`, provided under `FX_TABLE`. Every method reads signals, so calling it in a template or
+ * their parent `fx-table`, provided under `FX_TABLE_API`. Every method reads signals, so calling it in a template or
  * `computed` is reactive. Not meant to be called by apps; use the table's own API (`filterGlobal`, `[(state)]`).
  */
 export interface FxTableApi {
@@ -57,11 +57,11 @@ export interface FxTableApi {
 }
 
 /** Provided by `fx-table` for everything inside it (header and row templates included). */
-export const FX_TABLE = new InjectionToken<FxTableApi>('FX_TABLE');
+export const FX_TABLE_API = new InjectionToken<FxTableApi>('FX_TABLE_API');
 
 /** The parent table of a building block; fails with a clear error outside an `fx-table`. */
 export function injectTable(): FxTableApi {
-  const table = inject(FX_TABLE, { optional: true });
+  const table = inject(FX_TABLE_API, { optional: true });
   if (!table) {
     throw new Error('@flxg/ui: this building block must be used inside an <fx-table> template.');
   }

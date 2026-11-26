@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
-import { FX_TABLE } from './table-api';
+import { FX_TABLE_API } from './table-api';
 import { FxSortable } from './table-sortable';
 import { FxSortOrder } from './table-sort';
 
@@ -30,7 +30,7 @@ import { FxSortOrder } from './table-sort';
   `,
 })
 export class FxTableSortIcon {
-  private readonly table = inject(FX_TABLE, { optional: true });
+  private readonly table = inject(FX_TABLE_API, { optional: true });
   private readonly sortable = inject(FxSortable, { optional: true });
 
   /** Current order of the column; `undefined` when it is not sorted. */

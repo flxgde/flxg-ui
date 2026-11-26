@@ -9,3 +9,4 @@ export * from './option-group-template';
 export * from './option-list';
 export * from './options-control';
 export * from './option-template';
+export * from './listbox.module';

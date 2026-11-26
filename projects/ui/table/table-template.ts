@@ -57,7 +57,7 @@ export abstract class FxTableTemplate<T> extends FxTableExpansion<T> {
 
   /**
    * What `fxSortable`, `fx-table-checkbox`, `fxSelectableRow` and the other building blocks use (provided as
-   * `FX_TABLE`). Public only so the provider can reach it; not part of the stable API and may change.
+   * `FX_TABLE_API`). Public only so the provider can reach it; not part of the stable API and may change.
    */
   readonly api: FxTableApi = {
     sortOrder: (field) => this.sortMeta().find((meta) => meta.field === field)?.order,

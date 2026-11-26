@@ -37,7 +37,7 @@ import { FxTableFilterToggle } from './table-filter-toggle';
 import { FxTableFilterContext } from './table-filter-template';
 import { resolveField } from './table-field';
 import { FxTableExpandToggle } from './table-expand-toggle';
-import { FX_TABLE } from './table-api';
+import { FX_TABLE_API } from './table-api';
 import { FxTableScroll } from './table-scroll';
 import { FxTablePaginator } from './table-paginator';
 import { FxTableSortIcon } from './table-sort-icon';
@@ -84,7 +84,7 @@ import { TABLE_DETAIL_BODY, TABLE_DETAIL_ENTER, TABLE_HOST, TABLE_STYLES } from 
     FxCheckbox,
     FxTableExpandToggle,
   ],
-  providers: [{ provide: FX_TABLE, useFactory: () => inject(FxTable).api }],
+  providers: [{ provide: FX_TABLE_API, useFactory: () => inject(FxTable).api }],
   host: { class: TABLE_HOST },
   templateUrl: './table.html',
 })

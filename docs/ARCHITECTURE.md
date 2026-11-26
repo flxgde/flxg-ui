@@ -229,7 +229,7 @@ out of the core bundle.
 
 - **Layer chain instead of one big class:** `FxTableSource` (value, state, rows, lazy, state storage) → `FxTableData`
   (filter / sort / page pipeline) → selection / expansion layers → `FxTableTemplate` (template mode, building-block
-  API behind the `FX_TABLE` token) → `FxTableScroll` (`scrollHeight`, virtual scroll) → `FxTable` (inputs of the
+  API behind the `FX_TABLE_API` token) → `FxTableScroll` (`scrollHeight`, virtual scroll) → `FxTable` (inputs of the
   config columns and the template). Each file stays under 150 lines; the building blocks only talk to `FxTableApi`.
 - **Lazy mode:** the table skips filter, sort and paging and returns `value()` as the current page. `lazyLoad` is
   emitted from an `effect()` over the state (plus `first` / `rows`, JSON equality, so unrelated state writes do not

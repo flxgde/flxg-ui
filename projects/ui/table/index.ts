@@ -34,3 +34,4 @@ export * from './table-row-toggler';
 export * from './table-filter-display';
 export * from './table-filter-panel';
 export * from './table-filter-toggle';
+export * from './table.module';
