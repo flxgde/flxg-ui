@@ -12,7 +12,7 @@ Status of @flxg/ui. Tick items off when done (lint + tests + build + showcase pa
 4. ~~M7 (Navigation & layout)~~ done (2026-11-26): inline dialog + drawer, tabs, stepper, progressbar, breadcrumb,
    each reviewed and browser-checked incl. RTL and a narrow width.
 5. ~~Showcase examples as full files~~ done (2026-11-26): every live demo is a self-contained `*.example.ts`.
-6. Next: agent docs (`docs/plans/agent-docs.md`), theme designer (`docs/plans/theme-designer.md`), then the theme
+6. ~~Agent docs (markdown files)~~ done (2026-11-26), MCP server stays a TODO. Next: theme designer (`docs/plans/theme-designer.md`), then the theme
    contrast TODO, then M8. Owner review of `docs/plans/owner-questions.md`.
 
 ## M0 – Workspace ✅
@@ -175,15 +175,15 @@ Plan: `docs/plans/M7.md`.
 - [ ] Signal Forms: switch boolean controls to `checked` / the pure signal contract once Angular 21 support is dropped
 - [ ] Showcase: theme designer – edit every theme token of `theme.css` (colors, radii, sizes, fonts, light + dark)
       live, preview on the showcase components, export the result as a CSS block of `--fx-*` overrides
-- [ ] Agent docs, modelled on Angular (`@angular/core/resources/best-practices.md` + `ng mcp`):
-      `projects/ui/resources/best-practices.md` (how to use @flxg/ui: imports per entry point, signals, forms,
-      theming, PrimeNG mapping hints) and `resources/components/<name>.md` per component (purpose, import,
-      inputs/outputs/models, examples, a11y), shipped in the npm package and announced in its `package.json`
-      (`"flxg": { "bestPractices": { "format": "markdown", "path": … }, "docs": … }`, same shape as Angular's
-      `"angular"` key); generated as far as possible from the showcase `*.api.ts` and `pages/*/examples/*.example.ts`. Then a small MCP
-      server as a separate package (`@flxg/ui-mcp`, stdio, `@modelcontextprotocol/sdk` like `ng mcp`) with tools
-      named after Angular's: `get_best_practices`, `list_components`, `get_component_docs`, `search_documentation`,
-      `find_examples`; reads the installed, version-matched files and stays inside the package boundary
+- [x] Agent docs (markdown): `projects/ui/resources/best-practices.md` (hand-written) plus
+      `resources/components/<name>.md`, `components/index.md` and `guides/<name>.md` generated from the showcase by
+      `scripts/build-agent-docs.mjs` (part of `npm run build:ui`, `npm run agent-docs` alone regenerates them),
+      announced in `package.json` under the `flxg` key (same shape as Angular's `angular` key); plan
+      `docs/plans/agent-docs.md`
+- [ ] Agent docs MCP server as a separate package (`@flxg/ui-mcp`, stdio, `@modelcontextprotocol/sdk` like `ng mcp`)
+      with tools named after Angular's: `get_best_practices`, `list_components`, `get_component_docs`,
+      `search_documentation`, `find_examples`; reads the installed, version-matched markdown files and stays inside
+      the package boundary
 
 ## Showcase examples as full files ✅
 

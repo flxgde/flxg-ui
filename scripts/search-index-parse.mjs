@@ -66,7 +66,7 @@ export function parseApiFields(source) {
 /**
  * Rows of every `export const X_API: ApiRow[] = [ … ];` in the given sources. Spreads (`...OPTION_API`) are
  * resolved against all constants of all sources (and `known`), independent of file or declaration order.
- * Returns `{ NAME: [{ name, description }] }`.
+ * Returns `{ NAME: [{ name, type, default?, description }] }`.
  */
 export function parseApiRowsOf(sources, known = {}) {
   const bodies = {};
@@ -82,7 +82,7 @@ export function parseApiRowsOf(sources, known = {}) {
     resolving.add(constName);
     const rows = [];
     const tokenRe = new RegExp(
-      String.raw`\.\.\.(\w+)|\bname:\s*${str(2)}|\bdescription:\s*${str(4)}`,
+      String.raw`\.\.\.(\w+)|\bname:\s*${str(2)}|\bdescription:\s*${str(4)}|\btype:\s*${str(6)}|\bdefault:\s*${str(8)}`,
       'g',
     );
     for (const m of bodies[constName].matchAll(tokenRe)) {
@@ -91,9 +91,13 @@ export function parseApiRowsOf(sources, known = {}) {
         if (!spread) throw new Error(`${constName}: unknown spread ...${m[1]}`);
         rows.push(...spread);
       } else if (m[2]) {
-        rows.push({ name: unescape(m[3]), description: '' });
-      } else {
+        rows.push({ name: unescape(m[3]), type: '', description: '' });
+      } else if (m[4]) {
         rows[rows.length - 1].description = unescape(m[5]);
+      } else if (m[6]) {
+        rows[rows.length - 1].type = unescape(m[7]);
+      } else {
+        rows[rows.length - 1].default = unescape(m[9]);
       }
     }
     if (!rows.length) throw new Error(`${constName} has no rows`);
@@ -113,4 +117,117 @@ export function parseApiRows(source, known = {}) {
 export function nameTerms(name) {
   const terms = name.split(/\s+\/\s+/).map((t) => t.replace(/^\[\(?|\)?\]$/g, ''));
   return [...new Set([name, ...terms])];
+}
+
+/** Markdown-table rows of `docs/MIGRATION.md`: `{ prime: string[], fx: string, cells: [primeNg, fx, notes] }`. */
+export function parseMigration(markdown) {
+  const primeNames = (cell) => {
+    const found = [
+      ...cell.matchAll(/<(p-[\w-]+)/g),
+      ...cell.matchAll(/\b(p[A-Z]\w+)/g),
+      ...cell.matchAll(/\b([A-Z]\w*(?:Service|Ref|Config))\b/g),
+    ];
+    return [...new Set(found.map((m) => m[1]))];
+  };
+  return markdown
+    .split('\n')
+    .filter((line) => line.startsWith('| `'))
+    .map((line) => line.split(/(?<!\\)\|/).map((cell) => cell.trim()))
+    .map((parts) => ({
+      prime: primeNames(parts[1] ?? ''),
+      fx:
+        /<(fx-[\w-]+)|\b(Fx[A-Z]\w+)|\b(fx[A-Z]\w+)/
+          .exec(parts[2] ?? '')
+          ?.slice(1)
+          .find(Boolean) ?? '',
+      cells: [parts[1] ?? '', parts[2] ?? '', parts[3] ?? ''],
+    }))
+    .filter((row) => row.prime.length && row.fx);
+}
+
+const norm = (s) => s.toLowerCase().replace(/[^a-z0-9]/g, '');
+
+/** Keys a page is known by: its path and the words of its label ("Tag & Badge" -> tag, badge). */
+const pageKeys = (item) => [
+  ...new Set([
+    norm(item.path),
+    ...item.label
+      .split(/\s+/)
+      .map(norm)
+      .filter((w) => w.length >= 3),
+  ]),
+];
+
+/**
+ * Migration rows that belong to a page: the page with the longest key that prefixes the row's first fx token
+ * wins. `nav` is the full navigation (see `parseNav`), `migration` the result of `parseMigration`.
+ */
+export function migrationRowsFor(item, nav, migration) {
+  const keys = pageKeys(item);
+  const best = (token) =>
+    Math.max(
+      0,
+      ...nav.flatMap((i) =>
+        pageKeys(i)
+          .filter((k) => token.startsWith(k))
+          .map((k) => k.length),
+      ),
+    );
+  return migration.filter((row) => {
+    const token = norm(row.fx.replace(/^fx-?/i, ''));
+    const own = Math.max(0, ...keys.filter((k) => token.startsWith(k)).map((k) => k.length));
+    return own > 0 && own === best(token);
+  });
+}
+
+/** Plain text of template markup: `{{ 'x' }}` becomes x, `<code>` backticks; other tags and `{{ }}` go, entities are decoded. */
+export function plainText(html) {
+  return decode(
+    html
+      .replace(/\{\{\s*'([^']*)'\s*\}\}/g, '$1')
+      .replace(/<code\s*>([\s\S]*?)<\/code\s*>/g, '`$1`')
+      .replace(/<[^>]+>/g, '')
+      .replace(/\{\{[\s\S]*?\}\}/g, ''),
+  )
+    .replace(/&#(\d+);/g, (_, n) => String.fromCharCode(Number(n)))
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+/** `<sc-page title importPath symbols>` and the text of its `<span intro>`. */
+export function parsePageHeader(html) {
+  const tag = /<sc-page\b((?:"[^"]*"|'[^']*'|[^>"'])*)>/.exec(html);
+  if (!tag) throw new Error('No <sc-page> found');
+  const attr = (name) => new RegExp(String.raw`(?:^|\s)${name}="([^"]*)"`).exec(tag[1])?.[1];
+  const intro = /<span\s+intro\s*>([\s\S]*?)<\/span\s*>/.exec(html)?.[1];
+  return {
+    title: attr('title') ?? '',
+    importPath: attr('importPath'),
+    symbols: attr('symbols'),
+    intro: intro ? plainText(intro) : '',
+  };
+}
+
+/**
+ * All `<sc-demo>` / `<sc-api>` tags in page order with their attributes:
+ * `{ kind, title, description, example, codeOnly, code, rows }` (`code` / `rows` are the bound field expressions).
+ */
+export function parseBlocks(html) {
+  const tagRe = /<sc-(demo|api)\b((?:"[^"]*"|'[^']*'|[^>"'])*)>/g;
+  return [...html.matchAll(tagRe)].map(([, kind, attrs]) => {
+    const attr = (name) => {
+      const m = new RegExp(String.raw`(?:^|\s)${name}=(?:"([^"]*)"|'([^']*)')`).exec(attrs);
+      return m ? decode(m[1] ?? m[2]) : undefined;
+    };
+    const section = parseSections(`<sc-${kind}${attrs}>`)[0];
+    return {
+      kind,
+      title: section.title,
+      description: attr('description')?.replace(/\s+/g, ' ').trim(),
+      example: attr('example'),
+      codeOnly: /(?:^|\s)codeOnly(?:\s|$)/.test(attrs),
+      code: attr(String.raw`\[code\]`),
+      rows: section.rows,
+    };
+  });
 }

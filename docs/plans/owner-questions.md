@@ -33,6 +33,16 @@ Decisions taken while implementing (steps 1 and 2): the generated guides live in
 best-practices.md leaves out the plan's "a11y: do not add roles" as an absolute rule and states only what the code and
 MIGRATION.md show (components set their own roles; where `aria-label` is needed).
 
+Step 2 decisions: examples first, then all API tables (page order inside each group); live-only demos without source
+(the theming color swatches) are skipped and replaced by a generated "Token reference" (the light and dark blocks of
+`theme.css`, only in the theming guide); the showcase search hint in the getting-started intro is cut; `<code>`
+becomes backticks. Code constants of snippet files are evaluated with the `typescript` devDependency
+(`transpileModule` + `import()`), not parsed by regex. `search-index-parse.mjs` now also returns `type` / `default`
+of API rows and holds the migration parsing; `scripts/showcase-sources.mjs` is the shared loader of both scripts.
+Known gap (shared with the search index): migration rows are matched to a page by the first `fx-` token, so the
+`fx-calendar` row (no page of its own) and the field wrappers (`fx-icon-field`, `fx-input-group`, `fx-float-label`) do
+not show up in "Migrating from PrimeNG" of the datepicker / field page. Alternative: an explicit mapping table.
+
 ## Theme designer
 
 Plan `docs/plans/theme-designer.md` – defaults: showcase page (no library code), token list checked against

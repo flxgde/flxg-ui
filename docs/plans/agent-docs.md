@@ -18,7 +18,7 @@ its `package.json` – the same shape Angular uses (`@angular/core/package.json`
   components with one line each and the import path) and `dist/ui/resources/components/<page>.md`.
   `projects/ui/package.json` gets
   `"flxg": { "bestPractices": { "format": "markdown", "path": "./resources/best-practices.md" }, "docs": { "format":
-  "markdown", "path": "./resources/components" } }`. Verify that ng-packagr keeps the custom key in
+"markdown", "path": "./resources/components" } }`. Verify that ng-packagr keeps the custom key in
   `dist/ui/package.json`.
 - **best-practices.md is hand-written** in `projects/ui/resources/best-practices.md` and copied by ng-packagr
   (`assets` in `projects/ui/ng-package.json`). Content (short, imperative, like Angular's file, ~80–120 lines): one
@@ -62,3 +62,5 @@ None for the markdown content. The generator fails the build on missing sources.
 check in the script (asserts that `components/index.md` lists every nav page).
 
 ## Open questions (fill in while implementing)
+
+See `docs/plans/owner-questions.md` → "Agent docs".

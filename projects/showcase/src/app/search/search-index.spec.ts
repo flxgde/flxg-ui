@@ -33,8 +33,8 @@ export class Page { fooApi = FOO_API; }`,
       base,
     );
     expect(rows['FOO_API']).toEqual([
-      { name: '[(value)]', description: 'The "selected" value, `null` if none.' },
-      { name: 'filter', description: 'Filter input.' },
+      { name: '[(value)]', type: 'unknown', description: 'The "selected" value, `null` if none.' },
+      { name: 'filter', type: 'boolean', description: 'Filter input.' },
     ]);
     expect(parseApiFields('protected readonly fooApi = FOO_API;')).toEqual({ fooApi: 'FOO_API' });
   });
