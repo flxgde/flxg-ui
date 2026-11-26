@@ -14,7 +14,7 @@ interface User {
 }
 
 @Component({
-  selector: 'sc-edit-user-dialog',
+  selector: 'sc-locked-user-dialog',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [FxDialogLayout, FxDialogFooter, FxButton, FxInput],
   template: `
@@ -30,7 +30,7 @@ interface User {
     </fx-dialog>
   `,
 })
-export class EditUserDialog {
+export class LockedUserDialog {
   protected readonly ref = inject<FxDialogRef<User>>(FxDialogRef);
   protected readonly name = signal(injectDialogData<User>().name);
 }
@@ -41,15 +41,19 @@ export class EditUserDialog {
   imports: [FxButton],
   template: `
     <button fxButton variant="outlined" severity="secondary" (click)="edit()">Open</button>
+    <span class="text-sm text-fx-fg-muted">Name: {{ user().name }}</span>
   `,
 })
 export class DialogDisableCloseExample {
   private readonly dialog = inject(FxDialog);
+  protected readonly user = signal<User>({ name: 'Ada Lovelace' });
 
-  protected edit(): void {
-    this.dialog.open<EditUserDialog, User, User>(EditUserDialog, {
-      data: { name: 'Ada Lovelace' },
+  protected async edit(): Promise<void> {
+    const ref = this.dialog.open<LockedUserDialog, User, User>(LockedUserDialog, {
+      data: this.user(),
       disableClose: true,
     });
+    const result = await ref.closed;
+    if (result) this.user.set(result);
   }
 }

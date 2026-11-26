@@ -135,6 +135,10 @@ Plan: `docs/plans/M7.md`.
 
 ## Open TODOs
 
+- [ ] Tooltip: in one browser run a disabled `fxTooltip` ("Tooltip enabled" switched off and on and off again, pointer
+      moved straight from the switch to the target) still showed its text after ~1.5 s; not reproduced when the pointer
+      left the switch first. Check whether a pending show timer survives `disabled` (2026-11-26, showcase check)
+
 - [ ] Theme contrast: in dark mode, text on primary (`--fx-primary-contrast` on `--fx-primary`) is 3.48:1 (progressbar
       label measured; buttons, badges etc. likely the same) – WCAG AA needs 4.5:1 for small text. Fix the dark tokens
       and check all primary surfaces (owner decision 2026-11-26: after M7, theme-wide)
