@@ -1,6 +1,6 @@
 export const root =
   'inline-block w-[var(--fx-calendar-width,19rem)] max-w-full rounded-[var(--fx-calendar-radius,var(--fx-radius-lg))] ' +
-  'border border-fx-border bg-fx-overlay-bg p-3 text-sm text-fx-fg';
+  'border border-fx-surface-border bg-fx-overlay-bg p-3 text-sm text-fx-fg';
 export const header = 'mb-2 flex items-center justify-between gap-1';
 export const title =
   'flex-1 cursor-pointer rounded-[var(--fx-radius)] border-0 bg-transparent px-2 py-1 text-center font-[inherit] font-medium ' +

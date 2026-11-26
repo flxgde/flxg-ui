@@ -15,10 +15,11 @@
  * unlayered overrides still win:
  *   [data-fx-theme='soft'] { --fx-primary: oklch(0.6 0.2 150); }
  *
- * Look: large radius, pill buttons (--fx-button-radius), no borders on surfaces and dividers (soft layered shadows
- * separate them instead), a cool grey page behind white cards, slightly tinted recessed inputs (their border stays,
- * form fields need a visible boundary) and a tinted pill for the active tab. The palette is a calm variant of the
- * default one.
+ * Look: large radius, pill buttons (--fx-button-radius), no visible edge on cards, panels, overlays, drawers and
+ * toasts (--fx-surface-border is transparent, soft layered shadows separate them), but a very light line for
+ * dividers (table rows, tab list, panel header, separators), a cool grey page behind white cards, slightly tinted
+ * recessed inputs (their 3:1 border stays, form fields need a visible boundary) and a tinted fill for the active
+ * tab (the tab itself has no radius). The palette is a calm variant of the default one.
  *
  * --fx-page-bg is the area behind the surfaces (--fx-bg is the surface itself). The preset cannot paint it (it sets
  * no properties), so apply it where your page background is set:
@@ -57,13 +58,14 @@
     --fx-fg: oklch(0.27 0.02 264);
     --fx-fg-muted: oklch(0.5 0.02 264);
     --fx-fg-subtle: oklch(0.62 0.015 264);
-    --fx-border: transparent;
-    --fx-border-strong: oklch(0.72 0.015 264);
+    --fx-border: oklch(0.93 0.008 264);
+    --fx-border-strong: oklch(0.62 0.015 264);
 
     --fx-radius: 0.875rem;
     --fx-radius-sm: 0.625rem;
     --fx-radius-lg: 1.5rem;
     --fx-button-radius: 999px;
+    --fx-surface-border: transparent;
     --fx-shadow:
       0 1px 2px oklch(0.3 0.03 264 / 0.05), 0 4px 14px -2px oklch(0.3 0.03 264 / 0.1),
       0 10px 28px -10px oklch(0.3 0.03 264 / 0.12);
@@ -75,13 +77,13 @@
     --fx-pressed-shadow: inset 0 2px 5px oklch(0 0 0 / 0.2);
     --fx-inset-shadow: inset 0 1px 2px oklch(0.3 0.03 264 / 0.08);
 
-    --fx-ring-color: color-mix(in oklab, var(--fx-primary) 45%, transparent);
+    --fx-ring-color: color-mix(in oklab, var(--fx-primary) 80%, transparent);
     --fx-control-bg: oklch(0.985 0.004 264);
     --fx-control-border: var(--fx-border-strong);
     --fx-control-disabled-bg: var(--fx-bg-muted);
     --fx-sunken-bg: oklch(0.975 0.005 264);
 
-    /* Tabs: tinted pill instead of an underline */
+    /* Tabs: tinted fill instead of an underline */
     --fx-tab-active-bg: oklch(0.94 0.035 262);
     --fx-tab-active-fg: oklch(0.38 0.15 262);
     --fx-tab-indicator: transparent;
@@ -120,8 +122,8 @@
     --fx-fg: oklch(0.95 0.005 264);
     --fx-fg-muted: oklch(0.76 0.015 264);
     --fx-fg-subtle: oklch(0.62 0.015 264);
-    --fx-border: transparent;
-    --fx-border-strong: oklch(0.5 0.015 264);
+    --fx-border: oklch(0.3 0.012 264);
+    --fx-border-strong: oklch(0.56 0.015 264);
 
     --fx-shadow:
       0 1px 2px oklch(0 0 0 / 0.3), 0 4px 14px -2px oklch(0 0 0 / 0.4),
@@ -134,7 +136,7 @@
     --fx-pressed-shadow: inset 0 2px 5px oklch(0 0 0 / 0.4);
     --fx-inset-shadow: inset 0 1px 2px oklch(0 0 0 / 0.3);
 
-    --fx-ring-color: color-mix(in oklab, var(--fx-primary) 45%, transparent);
+    --fx-ring-color: color-mix(in oklab, var(--fx-primary) 80%, transparent);
     --fx-control-bg: oklch(0.19 0.012 264);
     --fx-control-border: var(--fx-border-strong);
     --fx-control-disabled-bg: var(--fx-bg-muted);

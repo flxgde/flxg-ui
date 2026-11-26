@@ -15,7 +15,7 @@ import { injectFxConfig, injectId } from '@flxg/ui';
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     class:
-      'block overflow-hidden rounded-[var(--fx-panel-radius,var(--fx-radius-lg))] border border-fx-border bg-fx-bg text-fx-fg',
+      'block overflow-hidden rounded-[var(--fx-panel-radius,var(--fx-radius-lg))] border border-fx-surface-border bg-fx-bg text-fx-fg',
   },
   templateUrl: './panel.html',
 })

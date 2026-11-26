@@ -56,7 +56,7 @@ export function fxConnectedPositions(placement: FxPlacement): ConnectedPosition[
 
 /** Surface classes shared by floating panels (popover, menu, dialog). */
 export const FX_OVERLAY_PANEL =
-  'rounded-[var(--fx-overlay-radius,var(--fx-radius-lg))] border border-fx-border bg-fx-overlay text-fx-fg shadow-fx-lg';
+  'rounded-[var(--fx-overlay-radius,var(--fx-radius-lg))] border border-fx-surface-border bg-fx-overlay text-fx-fg shadow-fx-lg';
 
 /**
  * Backdrop of modal overlays. The CDK sets its own 400 ms fade (and `prefers-reduced-motion` 1 ms) in CSS that

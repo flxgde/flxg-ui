@@ -101,6 +101,9 @@ export const THEMING_CODE = {
   --fx-inset-shadow: none;
   --fx-checked-shadow: none; /* checked checkbox / radio */
 
+  /* outer border of card, panel, overlays, drawer, toast (default --fx-border; transparent = shadow only) */
+  --fx-surface-border: var(--fx-border);
+
   /* one level below the content: table header, panel header (default --fx-bg-muted) */
   --fx-sunken-bg: var(--fx-bg-muted); /* not declared: components fall back per element */
 

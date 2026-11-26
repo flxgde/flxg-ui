@@ -66,7 +66,7 @@
     --fx-fg-muted: oklch(0.5 0.02 264);
     --fx-fg-subtle: oklch(0.65 0.015 264);
     --fx-border: oklch(0.9 0.008 264);
-    --fx-border-strong: oklch(0.8 0.012 264);
+    --fx-border-strong: oklch(0.64 0.012 264);
 
     /* Shape & effects */
     --fx-radius: 0.375rem;
@@ -118,7 +118,7 @@
     --fx-fg-muted: oklch(0.75 0.015 264);
     --fx-fg-subtle: oklch(0.6 0.015 264);
     --fx-border: oklch(0.3 0.012 264);
-    --fx-border-strong: oklch(0.4 0.015 264);
+    --fx-border-strong: oklch(0.54 0.015 264);
 
     --fx-shadow: 0 1px 2px oklch(0 0 0 / 0.4), 0 1px 3px oklch(0 0 0 / 0.5);
     --fx-shadow-lg: 0 10px 15px -3px oklch(0 0 0 / 0.5), 0 4px 6px -4px oklch(0 0 0 / 0.5);
@@ -134,7 +134,7 @@
   [data-theme='light'],
   .dark,
   [data-theme='dark'] {
-    --fx-ring-color: color-mix(in oklab, var(--fx-primary) 45%, transparent);
+    --fx-ring-color: color-mix(in oklab, var(--fx-primary) 80%, transparent);
     --fx-control-bg: var(--fx-bg);
     --fx-control-border: var(--fx-border-strong);
     --fx-control-disabled-bg: var(--fx-bg-muted);
@@ -148,6 +148,7 @@
    * Hooks that are NOT declared here (the component falls back per element, so scoped overrides of the base
    * colors keep working; a preset sets them literally):
    * hook --fx-checked-shadow: none   extra box-shadow layers on a checked checkbox / radio (e.g. an edge and a highlight)
+   * hook --fx-surface-border: var(--fx-border)   outer border of card, panel, overlay panels, drawer, toast (transparent = shadow only)
    * hook --fx-sunken-bg: var(--fx-bg-muted)   table / panel header, one level below the content
    * hook --fx-page-bg: var(--fx-bg)   area behind the surfaces; apply it where the page background is set (body { background: var(--fx-page-bg, var(--fx-bg)) })
    * hook --fx-tab-indicator: var(--fx-primary)   underline of the active tab (transparent hides it)
@@ -235,6 +236,7 @@
   --color-fx-fg-subtle: var(--fx-fg-subtle);
   --color-fx-border: var(--fx-border);
   --color-fx-border-strong: var(--fx-border-strong);
+  --color-fx-surface-border: var(--fx-surface-border, var(--fx-border));
   --color-fx-ring: var(--fx-ring-color);
 
   --radius-fx: var(--fx-radius);

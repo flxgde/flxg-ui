@@ -104,6 +104,11 @@ source code without building the library.
 - `scripts/check-contrast.mjs` parses every file in `themes/` (light block, dark block over it) and checks the same
   combinations as for the default theme, plus the raised overlay (`--fx-raised-bg-image` stops over the solid and
   hover colors) and the active tab text. Colors in a preset must be plain `oklch(L C H)` values for the check (an unparsable gradient fails the build).
+  Form control borders (`--fx-control-border`, default `--fx-border-strong`) must reach 3:1 on the control, bg, page and
+  sunken surfaces and the focus ring (`--fx-ring-color`, color over bg and page, alpha respected) 3:1 on bg and page, in
+  every theme and mode, no exceptions (WCAG 1.4.11; the default ring is the primary at 80 %, Relief uses its darker
+  `--fx-primary-text`). `--fx-surface-border` (hook, fallback `--fx-border`) is the outer border of card, panel,
+  overlays, drawer and toast; Soft sets it transparent so only shadows show.
   Presets also get `--fx-page-bg` / `--fx-sunken-bg` as surfaces. A documented exception is a marker comment
   `/* contrast-exception: <severity> graphic <light|dark> */` in the preset file (Relief: primary graphic, light);
   the script prints every exception it applies, text rules have none.

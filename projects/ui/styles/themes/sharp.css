@@ -111,6 +111,9 @@
     --fx-border: oklch(0.6 0 0);
     --fx-border-strong: oklch(0.9 0 0);
 
+    --fx-shadow: none;
+    --fx-shadow-lg: none;
+
     --fx-ring-color: var(--fx-primary);
     --fx-control-bg: var(--fx-bg);
     --fx-control-border: var(--fx-border-strong);

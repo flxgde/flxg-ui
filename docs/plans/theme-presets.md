@@ -187,3 +187,17 @@ dark). Values:
   dark block must redeclare `--fx-warn-text` (the light pin would be inherited otherwise).
 - Soft has no extra spacing; "roomier" comes from the radius only (no new hooks).
 - Limitation unchanged (see relief.css). Soft's transparent borders also remove dividers in tables and tab lists.
+
+### Step 3 fixes (2026-11-26)
+
+- Sharp dark block redeclares `--fx-shadow*: none` (a `.dark` island inside Sharp got the default dark shadows). The
+  dark-coverage script reports no other uncovered token (`--fx-text-mix` is set by the `.dark` scope itself).
+- Soft keeps a very light `--fx-border` (dividers, table rows, tab list, separators) and gets the hook
+  `--fx-surface-border` (default `--fx-border`, Tailwind `border-fx-surface-border`) for card, panel, overlay panels
+  (menu, popover, select, datepicker panel), drawer and toast; Soft sets it transparent. Tabs have no radius, so the
+  active tab is a tinted rectangle, not a pill (comments fixed).
+- WCAG 1.4.11 in `check-contrast.mjs` for every theme and mode: control border >= 3 on control-bg, bg, page-bg,
+  sunken-bg; focus ring (alpha composited) >= 3 on bg and page-bg; accent presets are checked for the ring too.
+  Values: default `--fx-border-strong` .8 -> .64 light, .4 -> .54 dark; ring primary 45 % -> 80 %. Relief border-strong
+  .56 -> .52 light, .52 -> .58 dark, ring from `--fx-primary-text` 75 % (light) / primary 60 % (dark). Soft
+  border-strong .72 -> .62 light, .5 -> .56 dark, ring 80 %.

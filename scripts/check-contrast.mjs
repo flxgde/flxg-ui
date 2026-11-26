@@ -39,13 +39,19 @@ function declared(body) {
   );
 }
 
+/** Every declaration of a block body as `raw:--name` -> value, for tokens that reference others (var, color-mix). */
+const rawDeclared = (body) =>
+  Object.fromEntries(
+    [...body.matchAll(/(--fx-[\w-]+)\s*:\s*([^;]+);/g)].map((m) => [`raw:${m[1]}`, m[2].trim()]),
+  );
+
 const stripComments = (css) => css.replace(/\/\*[\s\S]*?\*\//g, '');
 
 /** Declared color tokens of the first block with this selector. */
 function tokensOf(css, selector) {
   const block = stripComments(css).match(new RegExp(`${selector}\\s*\\{([^}]*)\\}`));
   if (!block) throw new Error(`No ${selector} block found in theme.css`);
-  return declared(block[1]);
+  return { ...declared(block[1]), ...rawDeclared(block[1]) };
 }
 
 /**
@@ -81,11 +87,60 @@ function parsePreset(file, css) {
   const [lightStops, darkStops] = [stops(light[1]), stops(dark[1])];
   return {
     name,
-    light: declared(light[1]),
-    dark: declared(dark[1]),
+    light: { ...declared(light[1]), ...rawDeclared(light[1]) },
+    dark: { ...declared(dark[1]), ...rawDeclared(dark[1]) },
     exceptions,
     overlay: { light: lightStops, dark: darkStops.length ? darkStops : lightStops },
   };
+}
+
+/** Color of a token: a plain oklch value, var(--x) or color-mix(in oklab, <ref> N%, <ref>); null when not declared. */
+function resolve(tokens, ref) {
+  const name = ref.match(/^var\((--fx-[\w-]+)\)$/)?.[1] ?? ref;
+  if (name === 'black' || name === 'white' || name.startsWith('oklch(')) return parseColor(name);
+  const value = tokens[name] ?? tokens[`raw:${name}`];
+  if (value === undefined) return null;
+  if (value.startsWith('oklch(') || value === 'black' || value === 'white')
+    return parseColor(value);
+  const m = value.match(
+    /^color-mix\(in oklab,\s*(\S+(?:\([^)]*\))?)\s+(\d+)%,\s*(\S+(?:\([^)]*\))?)\)$/,
+  );
+  if (m) return mix(resolve(tokens, m[1]), Number(m[2]), resolve(tokens, m[3]));
+  const v = value.match(/^var\((--fx-[\w-]+)\)$/);
+  return v ? resolve(tokens, v[1]) : null;
+}
+
+/** WCAG 1.4.11 for form control borders and the focus ring (min 3:1, no exceptions). */
+function measureControls(tokens, mixes) {
+  const surfaces = ['control-bg', 'bg', 'page-bg', 'sunken-bg']
+    .map((n) => [n, resolve(tokens, `--fx-${n}`)])
+    .filter(([, c]) => c);
+  const border = resolve(tokens, '--fx-control-border');
+  const ringRaw = tokens['raw:--fx-ring-color'];
+  const m = ringRaw.match(
+    /^color-mix\(in oklab,\s*var\((--fx-[\w-]+)\)\s+(\d+)%,\s*transparent\)$/,
+  );
+  const [ringRef, alpha] = m
+    ? [m[1], Number(m[2]) / 100]
+    : [ringRaw.match(/var\((--fx-[\w-]+)\)/)[1], 1];
+  // The derived primary text color (no --fx-primary-text pinned) is a mix with --fx-text-mix.
+  const ring =
+    resolve(tokens, ringRef) ??
+    mix(resolve(tokens, '--fx-primary'), mixes.primary, resolve(tokens, '--fx-text-mix'));
+  return [
+    ...surfaces.map(([n, c]) => ({
+      label: `control border on ${n}`,
+      ratio: ratio(border, c),
+      min: MIN_GRAPHIC,
+    })),
+    ...surfaces
+      .filter(([n]) => n === 'bg' || n === 'page-bg')
+      .map(([n, c]) => ({
+        label: `focus ring on ${n}`,
+        ratio: ratio(over(ring, alpha, c), c),
+        min: MIN_GRAPHIC,
+      })),
+  ];
 }
 
 /**
@@ -105,37 +160,40 @@ export function measure(tokens, mixes, overlay = []) {
   // Presets add the page background and the sunken level; graphics are checked on all plain surfaces.
   const plain = ['page-bg', 'sunken-bg'].filter((n) => tokens[`--fx-${n}`]);
   const extra = plain.map((n) => [`on ${n}`, () => get(`--fx-${n}`)]);
-  return SEVERITIES.flatMap((sev) => {
-    const [base, contrast] = [get(`--fx-${sev}`), get(`--fx-${sev}-contrast`)];
-    const text = tokens[`--fx-${sev}-text`]
-      ? get(`--fx-${sev}-text`)
-      : mix(base, mixes[sev], target);
-    const shade = tokens[`--fx-${sev}-shade`] ? get(`--fx-${sev}-shade`) : fg;
-    // Raised overlay: the gradient's lightest and darkest stop over the solid and hover colors.
-    const raised = overlay.flatMap(([color, alpha], i) =>
-      [
-        ['', base],
-        [' hover', mix(base, 85, shade)],
-      ].map(([state, surface]) => [
-        `solid${state} raised stop ${i + 1}`,
-        ratio(contrast, over(parseColor(color), alpha, surface)),
-      ]),
-    );
-    return [
-      ...raised,
-      ['solid', ratio(contrast, base)],
-      ...SOLID_STATES.map(([name, pct]) => [
-        `solid ${name}`,
-        ratio(contrast, mix(base, pct, shade)),
-      ]),
-      ['graphic on bg', ratio(base, bg), MIN_GRAPHIC],
-      ...extra.map(([name, surface]) => [`graphic ${name}`, ratio(base, surface()), MIN_GRAPHIC]),
-      ...[...surfaces, ...extra].map(([name, surface]) => [
-        `text ${name}`,
-        ratio(text, surface(base)),
-      ]),
-    ].map(([label, value, min = MIN]) => ({ label: `${sev} ${label}`, ratio: value, min }));
-  });
+  return [
+    ...measureControls(tokens, mixes),
+    ...SEVERITIES.flatMap((sev) => {
+      const [base, contrast] = [get(`--fx-${sev}`), get(`--fx-${sev}-contrast`)];
+      const text = tokens[`--fx-${sev}-text`]
+        ? get(`--fx-${sev}-text`)
+        : mix(base, mixes[sev], target);
+      const shade = tokens[`--fx-${sev}-shade`] ? get(`--fx-${sev}-shade`) : fg;
+      // Raised overlay: the gradient's lightest and darkest stop over the solid and hover colors.
+      const raised = overlay.flatMap(([color, alpha], i) =>
+        [
+          ['', base],
+          [' hover', mix(base, 85, shade)],
+        ].map(([state, surface]) => [
+          `solid${state} raised stop ${i + 1}`,
+          ratio(contrast, over(parseColor(color), alpha, surface)),
+        ]),
+      );
+      return [
+        ...raised,
+        ['solid', ratio(contrast, base)],
+        ...SOLID_STATES.map(([name, pct]) => [
+          `solid ${name}`,
+          ratio(contrast, mix(base, pct, shade)),
+        ]),
+        ['graphic on bg', ratio(base, bg), MIN_GRAPHIC],
+        ...extra.map(([name, surface]) => [`graphic ${name}`, ratio(base, surface()), MIN_GRAPHIC]),
+        ...[...surfaces, ...extra].map(([name, surface]) => [
+          `text ${name}`,
+          ratio(text, surface(base)),
+        ]),
+      ].map(([label, value, min = MIN]) => ({ label: `${sev} ${label}`, ratio: value, min }));
+    }),
+  ];
 }
 
 const fail = (name) => {
@@ -153,7 +211,11 @@ export function checkContrast(root) {
       return pct ? [sev, pct] : fail(`--color-fx-${sev}-text mix`);
     }),
   );
-  const light = tokensOf(css, ":root,\\s*\\.light,\\s*\\[data-theme='light'\\]");
+  const derived = tokensOf(
+    css,
+    ":root,\\s*\\.light,\\s*\\[data-theme='light'\\],\\s*\\.dark,\\s*\\[data-theme='dark'\\]",
+  );
+  const light = { ...derived, ...tokensOf(css, ":root,\\s*\\.light,\\s*\\[data-theme='light'\\]") };
   // A mode inherits the tokens it does not redeclare from :root.
   const modes = {
     light,
@@ -168,7 +230,7 @@ export function checkContrast(root) {
   const problems = [];
   const run = (mode, label, tokens, only, overlay, allowed = []) => {
     for (const r of measure(tokens, mixes, overlay)) {
-      if (r.ratio < r.min && (!only || r.label.startsWith(only))) {
+      if (r.ratio < r.min && (!only || /^(primary|focus ring)/.test(r.label))) {
         if (allowed.some((a) => a.mode === mode && r.label.startsWith(`${a.sev} graphic`))) {
           console.log(`allowed exception: ${mode} ${label}: ${r.label} is ${r.ratio.toFixed(2)}:1`);
           continue;
