@@ -17,6 +17,7 @@ export const TABLE_PANEL_CODE = {
 ];
 // Filters apply live, the panel is not modal and outside clicks keep it open. Escape closes it.
 // Size: --fx-filter-panel-width (default 20rem), --fx-filter-panel-min-height (default 22rem).
+// The options list scrolls inside the popover (--fx-options-max-h, default 15rem); inside the panel only the panel scrolls.
 protected readonly open = signal(false);`,
   },
 } satisfies Record<string, ScCode>;

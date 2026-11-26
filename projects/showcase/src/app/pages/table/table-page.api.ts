@@ -142,4 +142,10 @@ export const TABLE_API: ApiRow[] = [
     type: 'CSS',
     description: '`font-size`, `cell-padding-x`, `cell-padding-y`, `header-bg`.',
   },
+  {
+    name: '--fx-options-max-h',
+    type: 'CSS',
+    description:
+      'Max height of the options filter list (default `15rem`). Inside the filter panel the list has no own limit and only the panel scrolls; `--fx-filter-panel-width` and `--fx-filter-panel-min-height` size the panel.',
+  },
 ];

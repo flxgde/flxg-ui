@@ -12,7 +12,8 @@ export const FILTER_PANEL =
 export const FILTER_PANEL_HEADER =
   'flex items-center justify-between gap-2 border-b border-fx-border px-4 py-2';
 export const FILTER_PANEL_TITLE = 'm-0 text-base font-semibold';
-export const FILTER_PANEL_BODY = 'flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto p-4';
+export const FILTER_PANEL_BODY =
+  'flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto p-4 [--fx-options-max-h:none]';
 export const FILTER_PANEL_LABEL = 'mb-1.5 block text-sm font-medium';
 export const FILTER_PANEL_FOOTER =
   'flex items-center justify-between gap-2 border-t border-fx-border px-4 py-3';

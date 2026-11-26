@@ -5,22 +5,22 @@ export const BUTTON_BASE =
   'relative inline-flex items-center justify-center gap-2 border font-medium whitespace-nowrap select-none ' +
   'cursor-pointer no-underline transition-[background-color,border-color,color,opacity] duration-150 fx-focus-ring ' +
   'rounded-[var(--fx-button-radius,var(--fx-radius))] ' +
-  'disabled:cursor-not-allowed disabled:opacity-55 aria-disabled:pointer-events-none aria-disabled:opacity-55';
+  'disabled:cursor-not-allowed aria-disabled:pointer-events-none';
 
 export const BUTTON_VARIANTS: Record<FxButtonVariant, string> = {
   solid:
     'border-(--_fx-c) bg-(--_fx-c) text-(--_fx-c-contrast) ' +
     'hover:bg-[color-mix(in_oklab,var(--_fx-c)_85%,var(--fx-fg))] hover:border-[color:color-mix(in_oklab,var(--_fx-c)_85%,var(--fx-fg))] ' +
     'active:bg-[color-mix(in_oklab,var(--_fx-c)_72%,var(--fx-fg))] ' +
-    'disabled:bg-(--_fx-c) disabled:border-(--_fx-c)',
+    'disabled:bg-(--_fx-c) disabled:border-(--_fx-c) disabled:opacity-55 aria-disabled:opacity-55',
   outlined:
     'border-(--_fx-c) bg-transparent text-(--_fx-c) ' +
     'hover:bg-[color-mix(in_oklab,var(--_fx-c)_10%,transparent)] active:bg-[color-mix(in_oklab,var(--_fx-c)_18%,transparent)] ' +
-    'disabled:bg-transparent',
+    'disabled:bg-transparent disabled:opacity-55 aria-disabled:opacity-55',
   text:
     'border-transparent bg-transparent text-(--_fx-c) ' +
     'hover:bg-[color-mix(in_oklab,var(--_fx-c)_10%,transparent)] active:bg-[color-mix(in_oklab,var(--_fx-c)_18%,transparent)] ' +
-    'disabled:bg-transparent',
+    'disabled:bg-transparent disabled:text-fx-fg-muted aria-disabled:text-fx-fg-muted',
 };
 
 export const BUTTON_SIZES: Record<FxSize, string> = {

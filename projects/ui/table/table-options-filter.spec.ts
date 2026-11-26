@@ -157,6 +157,42 @@ describe('options filter', () => {
     expect(t.cells().length).toBe(3);
   });
 
+  it('keeps a selected option that the search hides', async () => {
+    const t = await mount(ConfigHost);
+    t.root.querySelector<HTMLElement>('fx-table-filter-toggle button')!.click();
+    await t.stable();
+    t.box('Letter', 'a').click();
+    const search = t.group('Letter').querySelector<HTMLInputElement>('input[type=search]')!;
+    search.value = 'b';
+    search.dispatchEvent(new Event('input'));
+    await t.stable();
+    t.box('Letter', 'b').click();
+    await t.stable();
+    expect(t.fixture.componentInstance.state()?.filters).toEqual({ letter: ['a', 'b'] });
+
+    search.value = '';
+    search.dispatchEvent(new Event('input'));
+    await t.stable();
+    expect(t.box('Letter', 'a').checked).toBe(true);
+  });
+
+  it('is removed by "Clear all" in the panel', async () => {
+    const t = await mount(ConfigHost);
+    t.root.querySelector<HTMLElement>('fx-table-filter-toggle button')!.click();
+    await t.stable();
+    t.box('Role', 'admin').click();
+    await t.stable();
+    expect(t.cells()).toEqual(['Ada']);
+
+    Array.from(document.querySelectorAll<HTMLButtonElement>('button'))
+      .find((b) => b.textContent!.trim() === 'Clear all')!
+      .click();
+    await t.stable();
+    expect(t.fixture.componentInstance.state()?.filters ?? {}).toEqual({});
+    expect(t.cells().length).toBe(3);
+    expect(t.box('Role', 'admin').checked).toBe(false);
+  });
+
   it('works as type="options" of fx-table-filter in template mode', async () => {
     const t = await mount(TemplateHost);
     t.root.querySelector<HTMLButtonElement>('th button[aria-label="Filter Role"]')!.click();

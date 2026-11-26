@@ -32,6 +32,12 @@ export interface FxTableColumn<T = unknown> {
    * Adds a filter button with a popover to the header: `text` (input), `boolean` (yes / no / all), `options`
    * (checkbox list of `filterOptions`, match mode `in`) or `custom` (an `ng-template[fxFilter="field"]`).
    * The filter value lives in `state.filters[field]`.
+   *
+   * `options`: the cell value is compared with the selected option values via `fxEquals` (`dataKey` only when both
+   * sides are objects), so the cell shape must match the option value (`optionValue: 'id'` needs the id in the cell,
+   * object options need the object). Array cells (e.g. tags) are not supported by `in` – use `custom` with a
+   * `filterFn`. A selected value that is no longer in `filterOptions` keeps filtering but is not shown; "Clear" /
+   * "Clear all" removes it. A restored state whose value is not an array is not a valid options filter.
    */
   filter?: FxFilterType;
   /** How the filter value is compared with the cell value; default `contains` for `text`, `in` for `options`, otherwise `equals`. */
