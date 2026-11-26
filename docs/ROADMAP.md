@@ -126,6 +126,20 @@ Plan: `docs/plans/M7.md`.
 - [x] ProgressBar + Breadcrumb (step 4)
 - Later (owner decision 2026-11-26, 1 use each): Slider, Inplace, Timeline
 
+## Motion – transitions for all components (owner request 2026-11-26)
+
+Short but noticeable transitions everywhere, so the UI feels fluid. Plan first (`docs/plans/motion.md`).
+Starting point: `--fx-transition` (150 ms) exists and is 0 with `prefers-reduced-motion`; overlays already fade/slide
+in via `starting:`; about 20 entry points have some transition, the rest none, and exit animations are missing
+(toast TODO).
+
+- [ ] Inventory per component (enter/leave of overlays, popups, toasts, dialogs, drawer; state changes: hover,
+      focus ring, checked, expanded/collapsed panels and rows, tab/step switch, tag/chip removal, progress, skeleton)
+- [ ] Shared motion tokens (durations, easing) in theme.css, reduced-motion respected everywhere
+- [ ] Exit animations without the animations package (`@starting-style`, `transition-behavior: allow-discrete`, or
+      Angular 21's `animate.leave`) – decide in the plan
+- [ ] Implement per component group, browser check
+
 ## M8 – Trees (rare, large)
 
 - [ ] Tree, TreeTable, TreeSelect, OrganizationChart – decide per component: build, simplify or replace
