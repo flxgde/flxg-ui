@@ -40,7 +40,7 @@
     variant="text"
     size="sm"
     [disabled]="!table.activeFilterCount()"
-    (click)="table.clearFilters()"
+    (click)="clearAll()"
   >
     {{ labels.clearAll }}
   </button>

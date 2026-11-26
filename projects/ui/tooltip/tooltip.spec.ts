@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { FxTooltip } from './tooltip';
 
@@ -86,5 +86,29 @@ describe('FxTooltip', () => {
     TestBed.tick();
     expect(document.querySelector('fx-tooltip-panel')).not.toBeNull();
     document.body.removeEventListener('keydown', outer);
+  });
+
+  it('does not show when tooltipDisabled turns true while the delay is running', () => {
+    vi.useFakeTimers();
+    @Component({
+      imports: [FxTooltip],
+      template: `<button fxTooltip="Hint" tooltipShowDelay="200" [tooltipDisabled]="off()">
+        x
+      </button>`,
+    })
+    class Host {
+      readonly off = signal(false);
+    }
+    const fixture = TestBed.createComponent(Host);
+    fixture.detectChanges();
+    const button: HTMLButtonElement = fixture.nativeElement.querySelector('button');
+
+    button.dispatchEvent(new MouseEvent('mouseenter'));
+    vi.advanceTimersByTime(100);
+    fixture.componentInstance.off.set(true);
+    fixture.detectChanges();
+    vi.advanceTimersByTime(200);
+    TestBed.tick();
+    expect(document.querySelector('fx-tooltip-panel')).toBeNull();
   });
 });

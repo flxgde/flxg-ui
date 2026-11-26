@@ -72,9 +72,7 @@ export class FxTableFilterPanel {
   constructor() {
     afterNextRender(() => {
       if (!this.table.takeFilterFocusRequest()) return;
-      this.body()
-        .nativeElement.querySelector<HTMLElement>('input, button, select, textarea, [tabindex="0"]')
-        ?.focus();
+      this.focusFirst();
     });
     effect((onCleanup) => {
       const text = this.resultsText();
@@ -82,6 +80,18 @@ export class FxTableFilterPanel {
       const timer = setTimeout(() => this.status.set(text), ANNOUNCE_DELAY_MS);
       onCleanup(() => clearTimeout(timer));
     });
+  }
+
+  /** "Clear all" disables itself: focus moves into the panel so Escape keeps working. */
+  protected clearAll(): void {
+    this.table.clearFilters();
+    this.focusFirst();
+  }
+
+  private focusFirst(): void {
+    this.body()
+      .nativeElement.querySelector<HTMLElement>('input, button, select, textarea, [tabindex="0"]')
+      ?.focus();
   }
 
   protected escape(event: Event): void {

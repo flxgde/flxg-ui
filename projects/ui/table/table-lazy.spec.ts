@@ -69,6 +69,17 @@ describe('FxTable lazy mode and stateStorage', () => {
     expect(t.host.events.at(-1)).toMatchObject({ first: 2, rows: 2, sortField: 'name' });
   });
 
+  it('focuses the input of a text filter popover when it opens', async () => {
+    const t = await mount();
+    const funnel = t.root.querySelector<HTMLElement>('th fx-table-column-filter button')!;
+    funnel.focus();
+    funnel.click();
+    await t.stable();
+    const input = document.querySelector<HTMLInputElement>('.cdk-overlay-container input')!;
+    expect(input).not.toBeNull();
+    expect(document.activeElement).toBe(input);
+  });
+
   it('restores a stored state before the first lazyLoad and writes changes back', async () => {
     sessionStorage.setItem(
       'lazy-spec',

@@ -65,6 +65,9 @@ export class FxTooltip {
       describer.describe(this.host, text);
       onCleanup(() => describer.removeDescription(this.host, text));
     });
+    effect(() => {
+      if (this.disabled()) this.hide();
+    });
     inject(DestroyRef).onDestroy(() => {
       clearTimeout(this.timer);
       this.stopEscapeListener();
@@ -92,6 +95,7 @@ export class FxTooltip {
   }
 
   private attach(): void {
+    if (this.disabled() || !this.text()) return;
     this.overlayRef ??= createOverlayRef(this.injector, {
       positionStrategy: createFlexibleConnectedPositionStrategy(this.injector, this.host)
         .withPositions(fxConnectedPositions(this.position()))

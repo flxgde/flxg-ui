@@ -115,6 +115,23 @@ describe('FxTable filter panel', () => {
     expect(t.button('Clear all').disabled).toBe(true);
   });
 
+  it('Escape still closes the panel after "Clear all" disabled itself', async () => {
+    const t = await mount();
+    await t.click(t.toggle());
+    const input = t.panel()!.querySelector('input')!;
+    input.value = 'an';
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+    await t.stable();
+
+    await t.click(t.button('Clear all'));
+    expect(t.panel()!.contains(document.activeElement)).toBe(true);
+    document.activeElement!.dispatchEvent(
+      new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }),
+    );
+    await t.stable();
+    expect(t.panel()).toBeNull();
+  });
+
   it('hides the header funnels in panel mode only', async () => {
     const panelMode = await mount('panel');
     expect(panelMode.root.querySelectorAll('th fx-table-column-filter').length).toBe(0);
