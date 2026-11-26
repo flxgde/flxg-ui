@@ -9,7 +9,9 @@ Status of @flxg/ui. Tick items off when done (lint + tests + build + showcase pa
 2. ~~Refine the app scan~~ done (2026-11-24), results under "App scan results" below.
 3. ~~Owner review of M5 and M6~~ done (2026-11-26): browser check of the table and datepicker pages incl. the date
    filter (Escape order fine in 4 runs); DatePicker marks the control dirty on invalid text; API tables wrap.
-4. ~~Plan M7~~ done: `docs/plans/M7.md` – next: implement it step by step (`milestone-implementer`).
+4. ~~M7 (Navigation & layout)~~ done (2026-11-26): inline dialog + drawer, tabs, stepper, progressbar, breadcrumb,
+   each reviewed and browser-checked incl. RTL and a narrow width.
+5. Next: showcase examples as full files (`docs/plans/showcase-examples.md`), then the theme contrast TODO, then M8.
 
 ## M0 – Workspace ✅
 
@@ -112,7 +114,7 @@ Plan: `docs/plans/M5.md` (scope from the app scan, see below).
 - [x] Table date column filter (single + range) on top of the DatePicker (step 4: `filter: 'date'`)
 - [x] Plan `docs/plans/M6.md`
 
-## M7 – Navigation & layout
+## M7 – Navigation & layout ✅
 
 Plan: `docs/plans/M7.md`.
 
@@ -132,6 +134,12 @@ Plan: `docs/plans/M7.md`.
 - `pAutoFocus` – native `autofocus` / `cdkTrapFocus` auto-capture; a tiny directive only if needed
 
 ## Open TODOs
+
+- [ ] Theme contrast: in dark mode, text on primary (`--fx-primary-contrast` on `--fx-primary`) is 3.48:1 (progressbar
+      label measured; buttons, badges etc. likely the same) – WCAG AA needs 4.5:1 for small text. Fix the dark tokens
+      and check all primary surfaces (owner decision 2026-11-26: after M7, theme-wide)
+- [ ] Not reproducible in the browser check: icon-only breadcrumb items (the showcase loads no icon font; name covered
+      by a unit test) and `prefers-reduced-motion` of the indeterminate progressbar (no emulation in the tools)
 
 - [ ] Table virtual scroll: in one browser run the sticky header scrolled away with a ~170px gap after 5 wheel ticks
       (not reproduced on 2026-11-26 with wheel or `scrollTop`; CDK sets `top: -offset` on the header cells). Re-check

@@ -200,6 +200,13 @@ complex cases (M4).
   backdrop dismissal itself, because the CDK ties both to one flag. `FxDialogRef` is provided through the dialog
   injector, so `fx-dialog` works inside the template; projected `<ng-content>` inside the template renders normally.
   The drawer is a `cdk/dialog` with a global position strategy (edge-pinned, `starting:` slide-in) – no custom overlay.
+- Tabs and Stepper (value-based, PrimeNG 21 structure): the root provides a context token (`FX_TABS` / `FX_STEPPER`)
+  with the `value` model; tabs, steps and panels `inject()` it instead of wiring `contentChildren` between siblings.
+  Lazy content (`fxTabContent` / `fxStepContent`) belongs to its panel through an owner token and the panel filters
+  its query by `owner === this` – a plain descendant query would also match templates of nested tab sets. Ids encode
+  the value injectively (type prefix + `encodeURIComponent`). Panels are a tab stop (`tabindex=0`, APG). Only the
+  list itself scrolls to reveal the active item, never the page, and never on first render. The two entry points
+  stay independent (similar code on purpose, no shared base).
 - BlockUI in `fullScreen` mode is a CDK overlay with a mask; keyboard focus behind it is not trapped (known limitation,
   same as PrimeNG). Region mode uses `inert` on the content.
 - Menus reuse `cdk/menu` (keyboard, typeahead, ARIA) instead of reimplementing it.
