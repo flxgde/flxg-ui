@@ -1,19 +1,16 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
-import { FxInput } from '@flxg/ui/input';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { SC_DOC } from '../../shared';
-import { INPUT_CODE, INPUT_API } from './input-page.examples';
+import { InputBasicExample } from './examples/basic.example';
+import { InputFluidExample } from './examples/fluid.example';
+import { InputSizesExample } from './examples/sizes.example';
+import { InputStatesExample } from './examples/states.example';
+import { INPUT_API } from './input-page.api';
 
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [SC_DOC, FxInput, ReactiveFormsModule],
+  imports: [SC_DOC, InputBasicExample, InputSizesExample, InputFluidExample, InputStatesExample],
   templateUrl: './input-page.html',
 })
 export default class InputPage {
-  protected readonly name = signal('');
-  protected readonly required = new FormControl('', Validators.required);
-
-  protected readonly code = INPUT_CODE;
-
   protected readonly api = INPUT_API;
 }

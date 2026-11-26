@@ -1,0 +1,31 @@
+import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { injectFxConfig } from '@flxg/ui';
+import { FxCalendar, FxDateRange } from '@flxg/ui/datepicker';
+
+@Component({
+  selector: 'sc-datepicker-inline-example',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [FxCalendar],
+  template: `
+    <fx-calendar [(value)]="date" />
+    <span class="text-sm text-fx-fg-muted">Value: {{ show(date()) }}</span>
+  `,
+})
+export class DatepickerInlineExample {
+  private readonly locale = injectFxConfig().locale;
+  protected readonly date = signal<Date | FxDateRange | null>(null);
+
+  protected show(value: Date | FxDateRange | null, withTime = false): string {
+    if (value === null) {
+      return 'none';
+    }
+    const format = (date: Date | null) =>
+      date === null
+        ? '…'
+        : date.toLocaleString(
+            this.locale,
+            withTime ? { dateStyle: 'medium', timeStyle: 'short' } : { dateStyle: 'medium' },
+          );
+    return value instanceof Date ? format(value) : `${format(value.start)} – ${format(value.end)}`;
+  }
+}

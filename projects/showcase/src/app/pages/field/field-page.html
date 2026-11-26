@@ -8,84 +8,27 @@
     labels.
   </span>
 
-  <sc-demo title="Icon field" [code]="code.icon">
-    <fx-icon-field>
-      <fx-input-icon>
-        <svg
-          class="size-4"
-          viewBox="0 0 16 16"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.6"
-        >
-          <circle cx="7" cy="7" r="4.5" />
-          <path d="M10.5 10.5L14 14" stroke-linecap="round" />
-        </svg>
-      </fx-input-icon>
-      <input fxInput placeholder="Search" />
-    </fx-icon-field>
-    <fx-icon-field>
-      <input fxInput placeholder="Amount" />
-      <fx-input-icon position="end">€</fx-input-icon>
-    </fx-icon-field>
-    <fx-icon-field>
-      <fx-input-icon>@</fx-input-icon>
-      <input fxInput placeholder="Both sides" />
-      <fx-input-icon position="end">✓</fx-input-icon>
-    </fx-icon-field>
-  </sc-demo>
+  <sc-demo title="Icon field" example="field/icon"><sc-field-icon-example /></sc-demo>
 
-  <sc-demo title="Input group" [code]="code.group">
-    <fx-input-group>
-      <fx-input-group-addon>https://</fx-input-group-addon>
-      <input fxInput placeholder="example.com" />
-      <button fxButton>Go</button>
-    </fx-input-group>
-    <fx-input-group>
-      <input fxInput placeholder="Price" />
-      <fx-input-group-addon>€</fx-input-group-addon>
-    </fx-input-group>
-  </sc-demo>
+  <sc-demo title="Input group" example="field/group"><sc-field-group-example /></sc-demo>
 
   <sc-demo
     title="Float label"
     description="Variants over, in and on. The third one starts filled."
-    [code]="code.float"
+    example="field/float-label"
   >
-    <div class="flex flex-wrap gap-8 pt-6">
-      @for (v of variants; track v) {
-        <fx-float-label [variant]="v">
-          <input
-            fxInput
-            [id]="'float-' + v"
-            [ngModel]="names()[v]"
-            (ngModelChange)="setName(v, $event)"
-          />
-          <label [for]="'float-' + v">Name ({{ v }})</label>
-        </fx-float-label>
-      }
-    </div>
+    <sc-field-float-label-example />
   </sc-demo>
 
   <sc-demo
     title="Float label with validation"
     description="Required with Signal Forms: focus the field and leave it empty."
-    [code]="code.signalForms"
+    example="field/validation"
   >
-    <div class="pt-2">
-      <fx-float-label variant="on">
-        <input fxInput id="email" [formField]="f.email" />
-        <label for="email">Email</label>
-      </fx-float-label>
-    </div>
+    <sc-field-validation-example />
   </sc-demo>
 
-  <sc-demo title="Ifta label" [code]="code.ifta">
-    <fx-ifta-label>
-      <input fxInput id="city" [ngModel]="city()" (ngModelChange)="city.set($event)" />
-      <label for="city">City</label>
-    </fx-ifta-label>
-  </sc-demo>
+  <sc-demo title="Ifta label" example="field/ifta-label"><sc-field-ifta-label-example /></sc-demo>
 
   <sc-api [rows]="api" />
 </sc-page>

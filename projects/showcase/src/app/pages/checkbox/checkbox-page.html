@@ -1,31 +1,12 @@
 <sc-page title="Checkbox" importPath="@flxg/ui/checkbox" symbols="FxCheckbox">
   <span intro>Styled native checkbox. Projected content becomes the label.</span>
 
-  <sc-demo title="Basic" [code]="code.basic">
-    <fx-checkbox [(value)]="accepted">Accept terms</fx-checkbox>
-    <span class="text-sm text-fx-fg-muted">value: {{ accepted() }}</span>
-  </sc-demo>
+  <sc-demo title="Basic" example="checkbox/basic"><sc-checkbox-basic-example /></sc-demo>
 
-  <sc-demo title="States" [code]="code.states">
-    <fx-checkbox disabled>Disabled</fx-checkbox>
-    <fx-checkbox disabled [value]="true">Disabled checked</fx-checkbox>
-    <fx-checkbox invalid [touched]="true">Invalid</fx-checkbox>
-    <fx-checkbox aria-label="Without visible label" />
-  </sc-demo>
+  <sc-demo title="States" example="checkbox/states"><sc-checkbox-states-example /></sc-demo>
 
-  <sc-demo title="Indeterminate (select all)" [code]="code.indeterminate">
-    <div class="flex flex-col gap-2">
-      <fx-checkbox [value]="all()" [indeterminate]="some()" (valueChange)="setAll($event)">
-        All
-      </fx-checkbox>
-      <div class="flex flex-col gap-2 pl-6">
-        @for (item of items(); track item.label; let i = $index) {
-          <fx-checkbox [value]="item.checked" (valueChange)="setItem(i, $event)">{{
-            item.label
-          }}</fx-checkbox>
-        }
-      </div>
-    </div>
+  <sc-demo title="Indeterminate (select all)" example="checkbox/indeterminate">
+    <sc-checkbox-indeterminate-example />
   </sc-demo>
 
   <sc-api [rows]="api" />

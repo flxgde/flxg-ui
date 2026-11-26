@@ -1,32 +1,15 @@
-import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
-import { FxCheckbox } from '@flxg/ui/checkbox';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { SC_DOC } from '../../shared';
-import { CHECKBOX_CODE, CHECKBOX_API } from './checkbox-page.examples';
+import { CHECKBOX_API } from './checkbox-page.api';
+import { CheckboxBasicExample } from './examples/basic.example';
+import { CheckboxIndeterminateExample } from './examples/indeterminate.example';
+import { CheckboxStatesExample } from './examples/states.example';
 
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [SC_DOC, FxCheckbox],
+  imports: [SC_DOC, CheckboxBasicExample, CheckboxStatesExample, CheckboxIndeterminateExample],
   templateUrl: './checkbox-page.html',
 })
 export default class CheckboxPage {
-  protected readonly accepted = signal(false);
-  protected readonly items = signal([
-    { label: 'Apples', checked: true },
-    { label: 'Pears', checked: false },
-    { label: 'Cherries', checked: false },
-  ]);
-  protected readonly all = computed(() => this.items().every((i) => i.checked));
-  protected readonly some = computed(() => !this.all() && this.items().some((i) => i.checked));
-
-  protected setAll(checked: boolean): void {
-    this.items.update((items) => items.map((i) => ({ ...i, checked })));
-  }
-
-  protected setItem(index: number, checked: boolean): void {
-    this.items.update((items) => items.map((i, n) => (n === index ? { ...i, checked } : i)));
-  }
-
-  protected readonly code = CHECKBOX_CODE;
-
   protected readonly api = CHECKBOX_API;
 }

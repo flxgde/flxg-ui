@@ -4,108 +4,52 @@
     scrolling). The value is an array in the order of the options.
   </span>
 
-  <sc-demo title="Basic" [code]="code.basic">
-    <fx-multiselect
-      [options]="cities"
-      optionLabel="name"
-      dataKey="id"
-      placeholder="Select cities"
-      [(value)]="basic"
-    />
-    <span class="text-sm text-fx-fg-muted">{{ basic().length }} selected</span>
+  <sc-demo title="Basic" example="multiselect/basic">
+    <sc-multiselect-basic-example />
   </sc-demo>
 
-  <sc-demo title="Chips" description="Chips are removed with the × button." [code]="code.chips">
-    <fx-multiselect
-      class="w-80"
-      [options]="cities"
-      optionLabel="name"
-      dataKey="id"
-      display="chip"
-      placeholder="Select cities"
-      [(value)]="chips"
-    />
+  <sc-demo
+    title="Chips"
+    description="Chips are removed with the × button."
+    example="multiselect/chips"
+  >
+    <sc-multiselect-chips-example />
   </sc-demo>
 
-  <sc-demo title="Groups" [code]="code.groups">
-    <fx-multiselect [options]="groups" group placeholder="Select cities" [(value)]="grouped" />
+  <sc-demo title="Groups" example="multiselect/groups">
+    <sc-multiselect-groups-example />
   </sc-demo>
 
   <sc-demo
     title="Filter and toggle all"
     description="The header checkbox applies to the filtered, enabled options."
-    [code]="code.filter"
+    example="multiselect/filter"
   >
-    <fx-multiselect
-      [options]="cities"
-      optionLabel="name"
-      dataKey="id"
-      filter
-      placeholder="Select cities"
-      [(value)]="filtered"
-    />
+    <sc-multiselect-filter-example />
   </sc-demo>
 
   <sc-demo
     title="Selection limit"
     description="Up to two options; the others become disabled."
-    [code]="code.limit"
+    example="multiselect/limit"
   >
-    <fx-multiselect
-      [options]="cities"
-      optionLabel="name"
-      dataKey="id"
-      [selectionLimit]="2"
-      placeholder="Pick two"
-      [(value)]="limited"
-    />
+    <sc-multiselect-limit-example />
   </sc-demo>
 
   <sc-demo
     title="Many selected"
     description="More than maxSelectedLabels options are summarized."
-    [code]="code.summary"
+    example="multiselect/summary"
   >
-    <fx-multiselect
-      [options]="cities"
-      optionLabel="name"
-      dataKey="id"
-      [maxSelectedLabels]="2"
-      selectedItemsLabel="{0} cities"
-      [(value)]="many"
-    />
+    <sc-multiselect-summary-example />
   </sc-demo>
 
-  <sc-demo title="Virtual scroll" description="10 000 options." [code]="code.virtual">
-    <fx-multiselect
-      [options]="items"
-      virtualScroll
-      filter
-      placeholder="Select items"
-      [(value)]="bigSelection"
-    />
-    <span class="text-sm text-fx-fg-muted">{{ bigSelection().length }} selected</span>
+  <sc-demo title="Virtual scroll" description="10 000 options." example="multiselect/virtual">
+    <sc-multiselect-virtual-example />
   </sc-demo>
 
-  <sc-demo title="Invalid, disabled, float label" [code]="code.states">
-    <fx-multiselect
-      [options]="cities"
-      optionLabel="name"
-      invalid
-      [touched]="true"
-      placeholder="Invalid"
-    />
-    <fx-multiselect [options]="cities" optionLabel="name" disabled placeholder="Disabled" />
-    <fx-float-label variant="on">
-      <fx-multiselect
-        inputId="float-cities"
-        [options]="cities"
-        optionLabel="name"
-        dataKey="id"
-        [(value)]="floating"
-      />
-      <label for="float-cities">Cities</label>
-    </fx-float-label>
+  <sc-demo title="Invalid, disabled, float label" example="multiselect/states">
+    <sc-multiselect-states-example />
   </sc-demo>
 
   <sc-api [rows]="api" />

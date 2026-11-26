@@ -14,131 +14,105 @@
   <sc-demo
     title="DatePicker"
     description="Type a date or open the calendar with the button or ArrowDown. Invalid text marks the field invalid until it is corrected."
-    [code]="code.picker"
+    example="datepicker/picker"
   >
-    <fx-datepicker [placeholder]="hint" [(value)]="picked" />
-    <span class="text-sm text-fx-fg-muted">Value: {{ show(picked()) }}</span>
+    <sc-datepicker-picker-example />
   </sc-demo>
 
   <sc-demo
     title="DatePicker range"
     description="The popup closes after the end is picked. Typed ranges look like 01/12/2026 - 01/18/2026."
-    [code]="code.pickerRange"
+    example="datepicker/picker-range"
   >
-    <fx-datepicker selectionMode="range" [placeholder]="hint + ' - ' + hint" [(value)]="period" />
-    <span class="text-sm text-fx-fg-muted">Value: {{ show(period()) }}</span>
+    <sc-datepicker-picker-range-example />
   </sc-demo>
 
   <sc-demo
     title="DatePicker with time"
     description="Hour and minute fields; the popup stays open and the value updates live."
-    [code]="code.pickerTime"
+    example="datepicker/picker-time"
   >
-    <fx-datepicker showTime [placeholder]="hint + ' hh:mm'" [(value)]="appointment" />
-    <span class="text-sm text-fx-fg-muted">Value: {{ show(appointment(), true) }}</span>
+    <sc-datepicker-picker-time-example />
   </sc-demo>
 
   <sc-demo
     title="Custom date format"
     description="PrimeNG tokens for migration: dd, mm, yy (and d, m, y)."
-    [code]="code.pickerFormat"
+    example="datepicker/picker-format"
   >
-    <fx-datepicker dateFormat="dd.mm.yy" placeholder="dd.mm.yyyy" [(value)]="formatted" />
-    <span class="text-sm text-fx-fg-muted">Value: {{ show(formatted()) }}</span>
+    <sc-datepicker-picker-format-example />
   </sc-demo>
 
   <sc-demo
     title="DatePicker min and max"
     description="Allowed from 5 days ago to 20 days ahead. Typed dates outside are invalid."
-    [code]="code.pickerLimits"
+    example="datepicker/picker-limits"
   >
-    <fx-datepicker [minDate]="min()" [maxDate]="max()" [(value)]="bounded" />
-    <span class="text-sm text-fx-fg-muted">Value: {{ show(bounded()) }}</span>
+    <sc-datepicker-picker-limits-example />
   </sc-demo>
 
   <sc-demo
     title="Button bar and clear"
     description="showButtonBar adds Today and Clear below the calendar, showClear a clear button in the input."
-    [code]="code.pickerBar"
+    example="datepicker/picker-bar"
   >
-    <fx-datepicker showClear showButtonBar [(value)]="cleared" />
-    <span class="text-sm text-fx-fg-muted">Value: {{ show(cleared()) }}</span>
+    <sc-datepicker-picker-bar-example />
   </sc-demo>
 
   <sc-demo
     title="DatePicker in forms"
     description="Reactive forms with a required validator: invalid and touched turns the border red (open and close the popup or leave the field). ngModel and Signal Forms work the same (see Forms integration)."
-    [code]="code.pickerForms"
+    example="datepicker/picker-forms"
   >
-    <fx-datepicker [placeholder]="hint" [formControl]="birthday" />
-    <span class="text-sm text-fx-fg-muted"
-      >Value: {{ show(birthday.value) }} · touched: {{ birthday.touched }} · dirty:
-      {{ birthday.dirty }} · valid: {{ birthday.valid }}</span
-    >
+    <sc-datepicker-picker-forms-example />
   </sc-demo>
 
   <sc-demo
     title="Float label"
     description="The label stays up while the popup is open and for typed text."
-    [code]="code.pickerFloat"
+    example="datepicker/picker-float"
   >
-    <fx-float-label variant="on">
-      <fx-datepicker inputId="float-date" [(value)]="floating" />
-      <label for="float-date">Start date</label>
-    </fx-float-label>
+    <sc-datepicker-picker-float-example />
   </sc-demo>
 
   <sc-demo
     title="Inline calendar"
     description="Click the title to switch to the month and year view. Keyboard: arrows move by day / week, Home / End to the week start / end, PageUp / PageDown by month (with Shift by year), Enter or Space selects."
-    [code]="code.single"
+    example="datepicker/inline"
   >
-    <fx-calendar [(value)]="date" />
-    <span class="text-sm text-fx-fg-muted">Value: {{ show(date()) }}</span>
+    <sc-datepicker-inline-example />
   </sc-demo>
 
   <sc-demo
     title="Range"
     description="The value is an FxDateRange; end is null until the second day is picked. A second click before the start swaps both."
-    [code]="code.range"
+    example="datepicker/range"
   >
-    <fx-calendar selectionMode="range" [(value)]="range" />
-    <span class="text-sm text-fx-fg-muted">Value: {{ show(range()) }}</span>
+    <sc-datepicker-range-example />
   </sc-demo>
 
   <sc-demo
     title="Min and max"
     description="Days outside the limits are disabled and the month buttons stop at them."
-    [code]="code.limits"
+    example="datepicker/limits"
   >
-    <fx-calendar [minDate]="min()" [maxDate]="max()" [(value)]="limited" />
-    <span class="text-sm text-fx-fg-muted">Value: {{ show(limited()) }}</span>
+    <sc-datepicker-limits-example />
   </sc-demo>
 
   <sc-demo
     title="With time"
     description="Hour and minute fields (24 h). Arrow keys step and wrap around. Single selection only."
-    [code]="code.time"
+    example="datepicker/time"
   >
-    <fx-calendar showTime [(value)]="dateTime" />
-    <span class="text-sm text-fx-fg-muted">Value: {{ show(dateTime(), true) }}</span>
+    <sc-datepicker-time-example />
   </sc-demo>
 
   <sc-demo
     title="First day of the week"
     description="Default from the locale; override per calendar (0 = Sunday … 6 = Saturday) or globally with FxConfig.firstDayOfWeek."
-    [code]="code.firstDay"
+    example="datepicker/first-day"
   >
-    <div class="flex flex-wrap items-start gap-6">
-      <div class="flex flex-col gap-2">
-        <span class="text-sm font-medium">firstDayOfWeek = 0 (Sunday)</span>
-        <fx-calendar [firstDayOfWeek]="0" [(value)]="sunday" />
-      </div>
-      <div class="flex flex-col gap-2">
-        <span class="text-sm font-medium">firstDayOfWeek = 1 (Monday)</span>
-        <fx-calendar [firstDayOfWeek]="1" [(value)]="monday" />
-      </div>
-    </div>
+    <sc-datepicker-first-day-example />
   </sc-demo>
 
   <sc-api [rows]="api" />

@@ -1,31 +1,16 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { FxRadio, FxRadioGroup } from '@flxg/ui/radio';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { SC_DOC } from '../../shared';
-import { RADIO_CODE, RADIO_GROUP_API, RADIO_API } from './radio-page.examples';
-
-interface Plan {
-  id: number;
-  name: string;
-}
+import { RadioBasicExample } from './examples/basic.example';
+import { RadioObjectsExample } from './examples/objects.example';
+import { RadioStatesExample } from './examples/states.example';
+import { RADIO_API, RADIO_GROUP_API } from './radio-page.api';
 
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [SC_DOC, FxRadioGroup, FxRadio],
+  imports: [SC_DOC, RadioBasicExample, RadioStatesExample, RadioObjectsExample],
   templateUrl: './radio-page.html',
 })
 export default class RadioPage {
-  protected readonly color = signal<string | null>('green');
-  protected readonly plans: Plan[] = [
-    { id: 1, name: 'Free' },
-    { id: 2, name: 'Pro' },
-    { id: 3, name: 'Enterprise' },
-  ];
-  // Copy to demonstrate compareWith (different object reference).
-  protected readonly plan = signal<Plan | null>({ id: 2, name: 'Pro' });
-  protected readonly byId = (a: Plan | null, b: Plan | null) => a?.id === b?.id;
-
-  protected readonly code = RADIO_CODE;
-
   protected readonly groupApi = RADIO_GROUP_API;
   protected readonly radioApi = RADIO_API;
 }

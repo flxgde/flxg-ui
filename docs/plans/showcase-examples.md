@@ -1,6 +1,6 @@
 # Showcase examples as full files: implementation plan
 
-Status: step 1 done (2026-11-26), steps 2–6 open. Implement **after M7** (owner decision, M7 is done). Written for an implementing agent
+Status: steps 1–2 done (2026-11-26), steps 3–6 open. Implement **after M7** (owner decision, M7 is done). Written for an implementing agent
 (`milestone-implementer`, one step per run). Read `CLAUDE.md`, `docs/CONVENTIONS.md`, `docs/TESTING.md` and the
 "How to work" section of `docs/plans/M3.md` first – it applies unchanged (steps in order, one commit per step, only the
 listed tests, browser check when Chrome is connected, stop and report instead of guessing).

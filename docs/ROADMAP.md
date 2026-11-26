@@ -181,7 +181,8 @@ Plan: `docs/plans/showcase-examples.md` (owner decision 2026-11-26: implement af
 self-contained `pages/<page>/examples/<name>.example.ts`; the code tab loads and shows exactly that file.
 
 - [x] Step 1 – infrastructure + `button` as reference page
-- [ ] Steps 2–5 – form, display/layout, overlay, table pages
+- [x] Step 2 – form pages (input … forms integration)
+- [ ] Steps 3–5 – display/layout, overlay, table pages
 - [ ] Step 6 – wrap-up + browser check
 
 ## Docs search ✅

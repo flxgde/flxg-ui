@@ -4,34 +4,14 @@
     navigation comes from the native radios.
   </span>
 
-  <sc-demo title="Basic" [code]="code.basic">
-    <fx-radio-group [(value)]="color" aria-label="Color">
-      <fx-radio value="red">Red</fx-radio>
-      <fx-radio value="green">Green</fx-radio>
-      <fx-radio value="blue">Blue</fx-radio>
-      <fx-radio value="none" disabled>None</fx-radio>
-    </fx-radio-group>
-    <span class="text-sm text-fx-fg-muted">value: {{ color() }}</span>
+  <sc-demo title="Basic" example="radio/basic"><sc-radio-basic-example /></sc-demo>
+
+  <sc-demo title="Disabled / invalid group" example="radio/states">
+    <sc-radio-states-example />
   </sc-demo>
 
-  <sc-demo title="Disabled / invalid group">
-    <fx-radio-group disabled [value]="'a'">
-      <fx-radio value="a">A</fx-radio>
-      <fx-radio value="b">B</fx-radio>
-    </fx-radio-group>
-    <fx-radio-group invalid [touched]="true">
-      <fx-radio value="a">A</fx-radio>
-      <fx-radio value="b">B</fx-radio>
-    </fx-radio-group>
-  </sc-demo>
-
-  <sc-demo title="Vertical with objects & compareWith" [code]="code.objects">
-    <fx-radio-group orientation="vertical" [(value)]="plan" [compareWith]="byId" aria-label="Plan">
-      @for (p of plans; track p.id) {
-        <fx-radio [value]="p">{{ p.name }}</fx-radio>
-      }
-    </fx-radio-group>
-    <span class="text-sm text-fx-fg-muted">value: {{ plan()?.name }}</span>
+  <sc-demo title="Vertical with objects & compareWith" example="radio/objects">
+    <sc-radio-objects-example />
   </sc-demo>
 
   <sc-api title="FxRadioGroup" [rows]="groupApi" />

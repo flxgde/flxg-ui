@@ -77,6 +77,61 @@
                 "glob": "*.example.ts",
                 "input": "projects/showcase/src/app/pages/button/examples",
                 "output": "examples/button"
+              },
+              {
+                "glob": "*.example.ts",
+                "input": "projects/showcase/src/app/pages/input/examples",
+                "output": "examples/input"
+              },
+              {
+                "glob": "*.example.ts",
+                "input": "projects/showcase/src/app/pages/field/examples",
+                "output": "examples/field"
+              },
+              {
+                "glob": "*.example.ts",
+                "input": "projects/showcase/src/app/pages/checkbox/examples",
+                "output": "examples/checkbox"
+              },
+              {
+                "glob": "*.example.ts",
+                "input": "projects/showcase/src/app/pages/radio/examples",
+                "output": "examples/radio"
+              },
+              {
+                "glob": "*.example.ts",
+                "input": "projects/showcase/src/app/pages/select/examples",
+                "output": "examples/select"
+              },
+              {
+                "glob": "*.example.ts",
+                "input": "projects/showcase/src/app/pages/multiselect/examples",
+                "output": "examples/multiselect"
+              },
+              {
+                "glob": "*.example.ts",
+                "input": "projects/showcase/src/app/pages/select-button/examples",
+                "output": "examples/select-button"
+              },
+              {
+                "glob": "*.example.ts",
+                "input": "projects/showcase/src/app/pages/listbox/examples",
+                "output": "examples/listbox"
+              },
+              {
+                "glob": "*.example.ts",
+                "input": "projects/showcase/src/app/pages/toggle/examples",
+                "output": "examples/toggle"
+              },
+              {
+                "glob": "*.example.ts",
+                "input": "projects/showcase/src/app/pages/datepicker/examples",
+                "output": "examples/datepicker"
+              },
+              {
+                "glob": "*.example.ts",
+                "input": "projects/showcase/src/app/pages/forms/examples",
+                "output": "examples/forms"
               }
             ],
             "styles": [

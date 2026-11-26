@@ -3,18 +3,10 @@
     >On/off switch with <code>role="switch"</code> – replaces p-toggleswitch / p-inputSwitch.</span
   >
 
-  <sc-demo title="Basic" [code]="code.basic">
-    <fx-toggle [(value)]="notifications">Notifications</fx-toggle>
-    <span class="text-sm text-fx-fg-muted">value: {{ notifications() }}</span>
-  </sc-demo>
+  <sc-demo title="Basic" example="toggle/basic"><sc-toggle-basic-example /></sc-demo>
 
-  <sc-demo title="States & size via CSS variables" [code]="code.states">
-    <fx-toggle disabled>Disabled</fx-toggle>
-    <fx-toggle disabled [value]="true">Disabled on</fx-toggle>
-    <fx-toggle invalid [touched]="true">Invalid</fx-toggle>
-    <fx-toggle style="--fx-toggle-width: 3rem; --fx-toggle-height: 1.625rem" [value]="true"
-      >Large</fx-toggle
-    >
+  <sc-demo title="States & size via CSS variables" example="toggle/states">
+    <sc-toggle-states-example />
   </sc-demo>
 
   <sc-api [rows]="api" />

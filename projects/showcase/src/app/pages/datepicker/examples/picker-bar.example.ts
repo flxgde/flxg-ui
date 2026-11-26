@@ -1,0 +1,31 @@
+import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { injectFxConfig } from '@flxg/ui';
+import { FxDatePicker, FxDateRange } from '@flxg/ui/datepicker';
+
+@Component({
+  selector: 'sc-datepicker-picker-bar-example',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [FxDatePicker],
+  template: `
+    <fx-datepicker showClear showButtonBar [(value)]="cleared" />
+    <span class="text-sm text-fx-fg-muted">Value: {{ show(cleared()) }}</span>
+  `,
+})
+export class DatepickerPickerBarExample {
+  private readonly locale = injectFxConfig().locale;
+  protected readonly cleared = signal<Date | FxDateRange | null>(null);
+
+  protected show(value: Date | FxDateRange | null, withTime = false): string {
+    if (value === null) {
+      return 'none';
+    }
+    const format = (date: Date | null) =>
+      date === null
+        ? '…'
+        : date.toLocaleString(
+            this.locale,
+            withTime ? { dateStyle: 'medium', timeStyle: 'short' } : { dateStyle: 'medium' },
+          );
+    return value instanceof Date ? format(value) : `${format(value.start)} – ${format(value.end)}`;
+  }
+}
