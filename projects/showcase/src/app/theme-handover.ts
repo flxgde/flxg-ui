@@ -20,11 +20,12 @@ export class ThemeHandover {
 
   /** Returns false when the user keeps the existing designer overrides. */
   async customize(): Promise<boolean> {
-    if (this.overrides.changed()) {
+    const presetDiffers = this.overrides.preset() !== this.theme.preset();
+    if (this.overrides.changed() || presetDiffers) {
       const replace = await this.confirmation.confirm({
         header: 'Replace designer overrides?',
         message:
-          'The theme designer already has edited tokens. They are replaced by the preset, accent and radius selected in the Theme menu.',
+          'The theme designer already has a different base preset or edited tokens. They are replaced by the preset, accent and radius selected in the Theme menu.',
         acceptLabel: 'Replace',
         severity: 'danger',
       });

@@ -157,3 +157,14 @@ Final hook tokens (14 new, all in the theme designer list). Declared on `:root` 
 - **Limitation:** a `.light` island between a dark ancestor and the preset element resolves dark (documented in
   relief.css and ARCHITECTURE). Put `.light` / `.dark` on the preset element or inside it.
 - The showcase radius override applies only after the slider is moved (`null` = preset radius).
+
+### Result of step 5 (2026-11-26)
+
+- The theme designer has its own base preset (`ScThemeOverrides.preset`, persisted with the overrides). It scopes the
+  previews and the token placeholders (probe) and heads the export; the rest of the showcase follows the Theme menu
+  preset.
+- **Limitation:** "Default" as designer base preset under a non-Default menu preset still previews the menu preset,
+  because a preset on `<html>` cannot be switched off inside the page (a layered reset cannot win and many tokens are
+  not declared in `theme.css`). The designer shows a hint in that case.
+- "Customize in Theme designer" asks for confirmation when overrides exist or the designer base preset differs from
+  the menu preset; it replaces all designer overrides.

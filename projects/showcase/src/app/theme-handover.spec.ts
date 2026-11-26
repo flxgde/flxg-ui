@@ -19,8 +19,11 @@ describe('ThemeHandover', () => {
   const navigate = vi.fn(() => Promise.resolve(true));
   const confirm = vi.fn(() => Promise.resolve(true));
 
+  let styles: Set<Element>;
+
   beforeEach(() => {
     stubStorage();
+    styles = new Set(document.head.querySelectorAll('style'));
     navigate.mockClear();
     confirm.mockClear();
     TestBed.configureTestingModule({
@@ -33,6 +36,9 @@ describe('ThemeHandover', () => {
   afterEach(() => {
     document.getElementById('fx-theme-designer')?.remove();
     document.documentElement.removeAttribute('style');
+    document.documentElement.removeAttribute('data-fx-theme');
+    document.documentElement.classList.remove('dark');
+    document.head.querySelectorAll('style').forEach((s) => !styles.has(s) && s.remove());
     vi.unstubAllGlobals();
   });
 
@@ -43,6 +49,7 @@ describe('ThemeHandover', () => {
     theme.primary.set('Green');
     theme.radius.set(10);
     theme.dark.set(true);
+    overrides.setPreset('Relief');
 
     expect(await TestBed.inject(ThemeHandover).customize()).toBe(true);
 
@@ -55,6 +62,16 @@ describe('ThemeHandover', () => {
     expect(theme.radius()).toBeNull();
     expect(confirm).not.toHaveBeenCalled();
     expect(navigate).toHaveBeenCalledWith('/theme-designer');
+  });
+
+  it('asks before replacing a different base preset, even without edited tokens', async () => {
+    TestBed.inject(ScThemeOverrides).setPreset('Sharp');
+    TestBed.inject(ThemeService).preset.set('Relief');
+
+    expect(await TestBed.inject(ThemeHandover).customize()).toBe(true);
+
+    expect(confirm).toHaveBeenCalledOnce();
+    expect(TestBed.inject(ScThemeOverrides).preset()).toBe('Relief');
   });
 
   it('keeps the existing overrides when the replacement is declined', async () => {

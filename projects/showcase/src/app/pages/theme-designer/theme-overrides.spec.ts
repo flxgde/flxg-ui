@@ -46,6 +46,23 @@ describe('ScThemeOverrides', () => {
     expect(styleText()).toContain('--fx-radius: 0');
   });
 
+  it('loads data stored before presets existed with the Default base preset and round-trips a preset', () => {
+    localStorage.setItem(
+      'fx-theme-designer',
+      JSON.stringify({ light: { '--fx-fg': 'black' }, dark: {} }),
+    );
+    const overrides = TestBed.inject(ScThemeOverrides);
+    expect(overrides.preset()).toBe('Default');
+
+    overrides.resetAll();
+    overrides.setPreset('Soft');
+    expect(JSON.parse(localStorage.getItem('fx-theme-designer') ?? 'null')).toMatchObject({
+      preset: 'Soft',
+    });
+    TestBed.resetTestingModule();
+    expect(TestBed.inject(ScThemeOverrides).preset()).toBe('Soft');
+  });
+
   it('ignores stored data that is not a plain object of safe string values', () => {
     localStorage.setItem(
       'fx-theme-designer',

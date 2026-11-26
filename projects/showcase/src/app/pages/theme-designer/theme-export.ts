@@ -26,7 +26,8 @@ import { ScThemeOverrides } from './theme-overrides';
       </button>
     } @else {
       <p class="m-0 text-sm text-fx-fg-muted">
-        Nothing changed yet. Edit a token above; only changed tokens are exported.
+        Nothing changed yet. Edit a token above or pick a base preset; only changed tokens are
+        exported.
       </p>
     }
   `,
@@ -37,9 +38,7 @@ export class ScThemeExport {
   protected readonly label = signal('Copy');
   protected readonly css = computed(() => {
     const css = themeCss(this.overrides.light(), this.overrides.dark());
-    return css
-      ? [presetExportHeader(this.overrides.preset()), css].filter(Boolean).join('\n\n')
-      : '';
+    return [presetExportHeader(this.overrides.preset()), css].filter(Boolean).join('\n\n');
   });
 
   constructor() {

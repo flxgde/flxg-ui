@@ -48,6 +48,12 @@
             Reset all
           </button>
         </div>
+        @if (overrides.preset() === presets[0] && theme.preset() !== presets[0]) {
+          <p class="m-0 text-xs text-fx-fg-muted">
+            Default previews follow the Theme menu preset ({{ theme.preset() }}): a preset on
+            <code>&lt;html&gt;</code> cannot be switched off inside the page.
+          </p>
+        }
         <fx-tabs [value]="overrides.mode()" (valueChange)="overrides.mode.set($any($event))">
           <fx-tablist>
             <fx-tab value="light">Light</fx-tab>
