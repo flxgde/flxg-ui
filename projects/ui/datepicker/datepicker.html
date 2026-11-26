@@ -1,0 +1,101 @@
+<input
+  #field
+  type="text"
+  autocomplete="off"
+  [id]="inputId()"
+  [class]="inputClasses()"
+  [value]="text()"
+  [placeholder]="placeholder() ?? ''"
+  [disabled]="isDisabled()"
+  [attr.aria-invalid]="hasError() || null"
+  [attr.aria-required]="required() || null"
+  [attr.aria-describedby]="parseError() ? errorId : null"
+  (input)="text.set($any($event.target).value)"
+  (keydown)="handleKeydown($event)"
+  (blur)="handleBlur()"
+/>
+@if (parseError()) {
+  <span [id]="errorId" class="sr-only">{{ config.labels.invalidDate }}</span>
+}
+@if (clearVisible()) {
+  <button
+    type="button"
+    [class]="styles.DATEPICKER_ICON_BUTTON + ' end-9'"
+    [attr.aria-label]="config.labels.clear"
+    (click)="clear()"
+  >
+    <svg class="size-3.5" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      <path
+        d="M4 4l8 8M12 4l-8 8"
+        stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linecap="round"
+      />
+    </svg>
+  </button>
+}
+<button
+  type="button"
+  aria-haspopup="dialog"
+  [class]="styles.DATEPICKER_ICON_BUTTON + ' end-1.5'"
+  [disabled]="isDisabled()"
+  [attr.aria-expanded]="isOpen()"
+  [attr.aria-controls]="isOpen() ? dialogId : null"
+  [attr.aria-label]="config.labels.chooseDate"
+  (click)="toggle()"
+>
+  <svg class="size-4" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+    <rect x="2" y="3" width="12" height="11" rx="2" stroke="currentColor" stroke-width="1.4" />
+    <path
+      d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3"
+      stroke="currentColor"
+      stroke-width="1.4"
+      stroke-linecap="round"
+    />
+  </svg>
+</button>
+
+<ng-template #panel>
+  <div
+    role="dialog"
+    aria-modal="false"
+    [id]="dialogId"
+    [attr.aria-label]="config.labels.chooseDate"
+    [class]="panelClass"
+  >
+    <fx-calendar
+      [value]="value()"
+      [selectionMode]="selectionMode()"
+      [minDate]="minDate()"
+      [maxDate]="maxDate()"
+      [firstDayOfWeek]="firstDayOfWeek()"
+      [showTime]="showTime()"
+      (valueChange)="pick($event)"
+      (selected)="selected()"
+    />
+    @if (showButtonBar()) {
+      <div [class]="styles.DATEPICKER_BUTTON_BAR">
+        <button
+          fxButton
+          variant="text"
+          size="sm"
+          type="button"
+          [disabled]="todayDisabled()"
+          (click)="today()"
+        >
+          {{ config.labels.today }}
+        </button>
+        <button
+          fxButton
+          variant="text"
+          size="sm"
+          severity="secondary"
+          type="button"
+          (click)="clear()"
+        >
+          {{ config.labels.clear }}
+        </button>
+      </div>
+    }
+  </div>
+</ng-template>

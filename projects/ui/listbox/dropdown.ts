@@ -11,7 +11,7 @@ import { fxConnectedPositions } from '@flxg/ui';
 export type FxDropdownCloseReason = 'escape' | 'tab' | 'outside' | 'programmatic';
 
 /**
- * Popup below a trigger with the trigger's width: closes on Escape, Tab and clicks outside.
+ * Popup below a trigger (by default with the trigger's width): closes on Escape, Tab and clicks outside.
  * A plain class created by Select / MultiSelect (`new FxDropdown(injector, onClose)`), disposed
  * together with its owner. Building block, not part of the documented API.
  */
@@ -27,14 +27,20 @@ export class FxDropdown {
     injector.get(DestroyRef).onDestroy(() => this.ref?.dispose());
   }
 
-  open(origin: HTMLElement, template: TemplateRef<unknown>, viewContainer: ViewContainerRef): void {
+  /** `matchWidth: false` lets the popup take the width of its content instead of the trigger's. */
+  open(
+    origin: HTMLElement,
+    template: TemplateRef<unknown>,
+    viewContainer: ViewContainerRef,
+    options: { matchWidth?: boolean } = {},
+  ): void {
     if (this.openState()) return;
     const ref = createOverlayRef(this.injector, {
       positionStrategy: createFlexibleConnectedPositionStrategy(this.injector, origin)
         .withPositions(fxConnectedPositions('bottom-start'))
         .withViewportMargin(8),
       scrollStrategy: createRepositionScrollStrategy(this.injector),
-      minWidth: origin.getBoundingClientRect().width,
+      minWidth: options.matchWidth === false ? undefined : origin.getBoundingClientRect().width,
     });
     ref.keydownEvents().subscribe((e) => {
       if (e.key === 'Escape') this.close('escape');

@@ -1,12 +1,15 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { injectFxConfig } from '@flxg/ui';
-import { FxCalendar, FxDateRange } from '@flxg/ui/datepicker';
+import { FxCalendar, FxDatePicker, FxDateRange } from '@flxg/ui/datepicker';
+import { FxFloatLabel } from '@flxg/ui/field';
 import { SC_DOC } from '../../shared';
-import { DATEPICKER_API, DATEPICKER_CODE } from './datepicker-page.examples';
+import { DATEPICKER_API } from './datepicker-page.api';
+import { DATEPICKER_CODE } from './datepicker-page.examples';
 
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [SC_DOC, FxCalendar],
+  imports: [SC_DOC, FxCalendar, FxDatePicker, FxFloatLabel, ReactiveFormsModule],
   templateUrl: './datepicker-page.html',
 })
 export default class DatepickerPage {
@@ -19,6 +22,14 @@ export default class DatepickerPage {
   protected readonly dateTime = signal<Date | FxDateRange | null>(null);
   protected readonly sunday = signal<Date | FxDateRange | null>(null);
   protected readonly monday = signal<Date | FxDateRange | null>(null);
+  protected readonly picked = signal<Date | FxDateRange | null>(null);
+  protected readonly period = signal<Date | FxDateRange | null>(null);
+  protected readonly appointment = signal<Date | FxDateRange | null>(null);
+  protected readonly formatted = signal<Date | FxDateRange | null>(null);
+  protected readonly bounded = signal<Date | FxDateRange | null>(null);
+  protected readonly cleared = signal<Date | FxDateRange | null>(null);
+  protected readonly floating = signal<Date | FxDateRange | null>(null);
+  protected readonly birthday = new FormControl<Date | null>(null);
   private readonly locale = injectFxConfig().locale;
 
   /** Allowed from 5 days ago to 20 days ahead, so the limits are visible in any month. */

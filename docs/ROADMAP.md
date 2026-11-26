@@ -106,7 +106,7 @@ Plan: `docs/plans/M5.md` (scope from the app scan, see below).
 6 files in the app. Modes needed: **single and range** (`selectionMode`), `showTime` (1×), `dateFormat` (1×),
 `appendTo` (1×, our overlay covers it). Not used: inline, month/year view, multiple, `timeOnly`.
 
-- [ ] Calendar grid, Intl localization, single + range selection, optional time, date format (step 1 done: helpers, format / parse, week start; `FxConfig.firstDayOfWeek`; step 2 done: inline `fx-calendar`)
+- [ ] Calendar grid, Intl localization, single + range selection, optional time, date format (step 1 done: helpers, format / parse, week start; `FxConfig.firstDayOfWeek`; step 2 done: inline `fx-calendar`; step 3 done: `fx-datepicker` with input and popup)
 - [ ] Table date column filter (single + range) on top of the DatePicker
 - [ ] Plan `docs/plans/M6.md` after M5
 

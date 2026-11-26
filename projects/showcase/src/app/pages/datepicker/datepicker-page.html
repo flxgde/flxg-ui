@@ -1,10 +1,89 @@
-<sc-page title="DatePicker" importPath="@flxg/ui/datepicker" symbols="FxCalendar, FxDateRange">
+<sc-page
+  title="DatePicker"
+  importPath="@flxg/ui/datepicker"
+  symbols="FxDatePicker, FxCalendar, FxDateRange"
+>
   <span intro>
-    Dates and date ranges. This page starts with the inline calendar (<code>fx-calendar</code>); the
-    input with a popup follows. Month and weekday names, the first day of the week and the date
-    format come from the locale (<code>provideFxUi({{ '{' }} locale {{ '}' }})</code>). Dates are
-    local dates, no time zones.
+    Dates and date ranges: <code>fx-datepicker</code> is an input with a calendar popup,
+    <code>fx-calendar</code> the same calendar inline. Month and weekday names, the first day of the
+    week and the date format come from the locale (<code
+      >provideFxUi({{ '{' }} locale {{ '}' }})</code
+    >). Dates are local dates, no time zones.
   </span>
+
+  <sc-demo
+    title="DatePicker"
+    description="Type a date or open the calendar with the button or ArrowDown. Invalid text marks the field invalid until it is corrected."
+    [code]="code.picker"
+  >
+    <fx-datepicker placeholder="Date" [(value)]="picked" />
+    <span class="text-sm text-fx-fg-muted">Value: {{ show(picked()) }}</span>
+  </sc-demo>
+
+  <sc-demo
+    title="DatePicker range"
+    description="The popup closes after the end is picked. Typed ranges look like 01/12/2026 - 01/18/2026."
+    [code]="code.pickerRange"
+  >
+    <fx-datepicker selectionMode="range" placeholder="Period" [(value)]="period" />
+    <span class="text-sm text-fx-fg-muted">Value: {{ show(period()) }}</span>
+  </sc-demo>
+
+  <sc-demo
+    title="DatePicker with time"
+    description="Hour and minute fields; the popup stays open and the value updates live."
+    [code]="code.pickerTime"
+  >
+    <fx-datepicker showTime placeholder="Appointment" [(value)]="appointment" />
+    <span class="text-sm text-fx-fg-muted">Value: {{ show(appointment(), true) }}</span>
+  </sc-demo>
+
+  <sc-demo
+    title="Custom date format"
+    description="PrimeNG tokens for migration: dd, mm, yy (and d, m, y)."
+    [code]="code.pickerFormat"
+  >
+    <fx-datepicker dateFormat="dd.mm.yy" placeholder="dd.mm.yyyy" [(value)]="formatted" />
+    <span class="text-sm text-fx-fg-muted">Value: {{ show(formatted()) }}</span>
+  </sc-demo>
+
+  <sc-demo
+    title="DatePicker min and max"
+    description="Allowed from 5 days ago to 20 days ahead. Typed dates outside are invalid."
+    [code]="code.pickerLimits"
+  >
+    <fx-datepicker [minDate]="min()" [maxDate]="max()" [(value)]="bounded" />
+    <span class="text-sm text-fx-fg-muted">Value: {{ show(bounded()) }}</span>
+  </sc-demo>
+
+  <sc-demo
+    title="Button bar and clear"
+    description="showButtonBar adds Today and Clear below the calendar, showClear a clear button in the input."
+    [code]="code.pickerBar"
+  >
+    <fx-datepicker showClear showButtonBar [(value)]="cleared" />
+    <span class="text-sm text-fx-fg-muted">Value: {{ show(cleared()) }}</span>
+  </sc-demo>
+
+  <sc-demo
+    title="DatePicker in forms"
+    description="Reactive forms shown here; ngModel and Signal Forms work the same (see Forms integration)."
+    [code]="code.pickerForms"
+  >
+    <fx-datepicker [formControl]="birthday" />
+    <span class="text-sm text-fx-fg-muted">Value: {{ show(birthday.value) }}</span>
+  </sc-demo>
+
+  <sc-demo
+    title="Float label"
+    description="The label stays up while the popup is open and for typed text."
+    [code]="code.pickerFloat"
+  >
+    <fx-float-label variant="on">
+      <fx-datepicker inputId="float-date" [(value)]="floating" />
+      <label for="float-date">Start date</label>
+    </fx-float-label>
+  </sc-demo>
 
   <sc-demo
     title="Inline calendar"
