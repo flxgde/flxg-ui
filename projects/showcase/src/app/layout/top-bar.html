@@ -1,0 +1,51 @@
+<button
+  type="button"
+  class="-ms-1.5 cursor-pointer rounded-fx border-0 bg-transparent p-2 text-fx-fg fx-focus-ring hover:bg-fx-bg-emphasis md:hidden"
+  aria-label="Open navigation"
+  aria-haspopup="dialog"
+  [attr.aria-expanded]="open()"
+  (click)="show()"
+>
+  <svg class="block size-5" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+    <path
+      d="M3 5h14M3 10h14M3 15h14"
+      stroke="currentColor"
+      stroke-width="1.6"
+      stroke-linecap="round"
+    />
+  </svg>
+</button>
+<a routerLink="/" class="text-lg font-bold text-fx-fg no-underline md:w-52">
+  <span class="text-fx-primary-text">@flxg</span>/ui
+</a>
+<div class="max-md:hidden md:w-72 lg:w-96"><sc-search-button /></div>
+<div class="md:hidden"><sc-search-button compact /></div>
+<div class="flex-1"></div>
+<button
+  #themeButton
+  type="button"
+  class="flex cursor-pointer items-center gap-2 rounded-fx border border-fx-control-border bg-fx-control-bg px-3 text-sm text-fx-fg-muted transition-colors hover:border-fx-fg-subtle hover:text-fx-fg fx-focus-ring"
+  style="height: var(--fx-control-height-sm)"
+  aria-haspopup="dialog"
+  [attr.aria-expanded]="themeMenu.isOpen()"
+  (click)="themeMenu.toggle(themeButton)"
+>
+  <svg
+    viewBox="0 0 16 16"
+    class="size-4 shrink-0"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.5"
+    aria-hidden="true"
+  >
+    <circle cx="8" cy="8" r="5.5" />
+    <path d="M8 2.5a5.5 5.5 0 0 1 0 11z" fill="currentColor" stroke="none" />
+  </svg>
+  Theme
+</button>
+@defer (when themeMenu.requested()) {
+  <sc-theme-menu />
+}
+@defer (when drawerRequested()) {
+  <sc-mobile-drawer [(open)]="open" />
+}

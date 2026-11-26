@@ -1,0 +1,51 @@
+<fx-popover aria-label="Theme" position="bottom-end" (closed)="state.isOpen.set(false)">
+  <div class="flex w-[min(20rem,calc(100vw-3rem))] flex-col gap-4 text-sm">
+    <div class="flex flex-col gap-1.5">
+      <span class="text-fx-fg-muted">Preset</span>
+      <fx-select-button
+        size="sm"
+        fluid
+        aria-label="Theme preset"
+        [options]="themePresets"
+        [allowEmpty]="false"
+        [value]="theme.preset()"
+        (valueChange)="theme.preset.set($any($event))"
+      />
+    </div>
+    <fx-toggle [value]="theme.dark()" (valueChange)="theme.dark.set($event)">Dark Mode</fx-toggle>
+    <div class="flex flex-col gap-1.5">
+      <span class="text-fx-fg-muted">Accent</span>
+      <fx-select-button
+        size="sm"
+        fluid
+        aria-label="Accent color"
+        [options]="accents"
+        optionLabel="label"
+        optionValue="label"
+        [allowEmpty]="false"
+        [value]="theme.primary()"
+        (valueChange)="theme.primary.set($any($event))"
+      >
+        <ng-template fxOption let-accent>
+          <span
+            class="size-3.5 rounded-full border border-white/80"
+            aria-hidden="true"
+            [style.background]="swatch(accent.label)"
+          ></span>
+          <span class="sr-only">{{ accent.label }}</span>
+        </ng-template>
+      </fx-select-button>
+    </div>
+    <label class="flex flex-col gap-1.5">
+      <span class="text-fx-fg-muted">Radius: {{ theme.radius() }}px</span>
+      <input
+        type="range"
+        min="0"
+        max="16"
+        class="accent-(--fx-primary)"
+        [value]="theme.radius()"
+        (input)="theme.radius.set(+$any($event.target).value)"
+      />
+    </label>
+  </div>
+</fx-popover>

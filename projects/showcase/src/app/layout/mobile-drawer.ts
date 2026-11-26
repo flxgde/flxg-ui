@@ -10,7 +10,7 @@ import { SidebarContent } from './sidebar-content';
   template: `
     <fx-drawer [(visible)]="open" aria-label="Navigation" position="left" size="18rem">
       @if (open()) {
-        <sc-sidebar-content hideSearch />
+        <sc-sidebar-content />
       }
     </fx-drawer>
   `,

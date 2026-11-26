@@ -25,3 +25,15 @@ export function primaryPresetCss(label: string): string {
   if (!preset || preset === PRIMARY_PRESETS[0]) return '';
   return `${THEME_SELECTORS.light}{--fx-primary:${preset.light}}${THEME_SELECTORS.dark}{--fx-primary:${preset.dark}}`;
 }
+
+/**
+ * Library theme presets (`data-fx-theme` on `<html>`). The CSS of each preset ships with `@flxg/ui` and is imported
+ * in `styles.css`; selecting one whose CSS is not imported (yet) changes nothing. The first entry is the default.
+ */
+export const THEME_PRESETS = ['Default', 'Relief', 'Soft', 'Sharp'] as const;
+export type ThemePreset = (typeof THEME_PRESETS)[number];
+
+/** Attribute value of a preset, or `null` for the default (no attribute, nothing is overridden). */
+export function themePresetAttribute(preset: ThemePreset): string | null {
+  return preset === THEME_PRESETS[0] ? null : preset.toLowerCase();
+}

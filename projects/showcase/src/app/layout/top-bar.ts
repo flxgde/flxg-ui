@@ -5,22 +5,29 @@ import { GigamenuService } from '@flxgde/gigamenu';
 import { filter } from 'rxjs';
 import { SearchButton } from '../search/search-button';
 import { MobileDrawer } from './mobile-drawer';
+import { ThemeMenu } from './theme-menu';
+import { ThemeMenuState } from './theme-menu-state';
 
-/** Sticky top bar with a menu button that opens the navigation as a drawer; phones only (`< md`). */
+/**
+ * Sticky top bar on all widths: navigation button (phones), logo, search and the Theme menu. The drawer and the
+ * menu are loaded lazily on first use to keep them out of the initial bundle (so this class must only list
+ * `ThemeMenu` in `imports`, never reference it in code).
+ */
 @Component({
-  selector: 'sc-mobile-nav',
+  selector: 'sc-top-bar',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterLink, SearchButton, MobileDrawer],
+  imports: [RouterLink, SearchButton, MobileDrawer, ThemeMenu],
   host: {
     class:
-      'sticky top-0 z-10 flex items-center gap-3 border-b border-fx-border bg-fx-bg-muted px-4 py-2 md:hidden',
+      'sticky top-0 z-10 flex h-14 shrink-0 items-center gap-3 border-b border-fx-border bg-fx-bg-muted px-4 md:px-5',
   },
-  templateUrl: './mobile-nav.html',
+  templateUrl: './top-bar.html',
 })
-export class MobileNav {
+export class TopBar {
+  protected readonly themeMenu = inject(ThemeMenuState);
   protected readonly open = signal(false);
   /** Becomes true on the first open and loads the drawer chunk. */
-  protected readonly requested = signal(false);
+  protected readonly drawerRequested = signal(false);
 
   constructor() {
     inject(Router)
@@ -39,7 +46,7 @@ export class MobileNav {
   }
 
   protected show(): void {
-    this.requested.set(true);
+    this.drawerRequested.set(true);
     this.open.set(true);
   }
 }

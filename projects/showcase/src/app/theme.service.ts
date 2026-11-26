@@ -1,9 +1,20 @@
 import { DOCUMENT, Injectable, effect, inject, signal } from '@angular/core';
-import { PRIMARY_PRESETS, primaryPresetCss } from './theme-presets';
+import {
+  PRIMARY_PRESETS,
+  THEME_PRESETS,
+  ThemePreset,
+  primaryPresetCss,
+  themePresetAttribute,
+} from './theme-presets';
 
 function storedPreset(): string {
   const label = localStorage.getItem('sc-primary');
   return PRIMARY_PRESETS.find((p) => p.label === label)?.label ?? PRIMARY_PRESETS[0].label;
+}
+
+function storedTheme(): ThemePreset {
+  const label = localStorage.getItem('sc-theme');
+  return THEME_PRESETS.find((p) => p === label) ?? THEME_PRESETS[0];
 }
 
 /** Showcase-only: demonstrates overriding @flxg/ui tokens at runtime. */
@@ -13,6 +24,8 @@ export class ThemeService {
   private readonly root = this.doc.documentElement;
 
   readonly dark = signal(localStorage.getItem('sc-dark') === '1');
+  /** Library theme preset, applied as `data-fx-theme` on `<html>`. */
+  readonly preset = signal<ThemePreset>(storedTheme());
   /** Label of the selected accent preset; unknown stored values (older versions saved a color) mean Default. */
   readonly primary = signal(storedPreset());
   readonly radius = signal(Number(localStorage.getItem('sc-radius') ?? 6));
@@ -22,6 +35,13 @@ export class ThemeService {
       const dark = this.dark();
       this.root.classList.toggle('dark', dark);
       localStorage.setItem('sc-dark', dark ? '1' : '0');
+    });
+    effect(() => {
+      const preset = this.preset();
+      const attribute = themePresetAttribute(preset);
+      if (attribute) this.root.setAttribute('data-fx-theme', attribute);
+      else this.root.removeAttribute('data-fx-theme');
+      localStorage.setItem('sc-theme', preset);
     });
     const style = this.doc.createElement('style');
     this.doc.head.appendChild(style);
