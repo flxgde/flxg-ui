@@ -96,6 +96,13 @@ accent preset, radius); the **theme designer** gets a preset selector and starts
 5. **Theme designer:** preset selector at the top; the designer's light/dark previews use the selected preset
    (scope attribute on the preview containers), token placeholders show the preset values where known, export notes
    the base preset (`/* based on: relief */` + the needed `@import`).
+   **Owner request 2026-11-26:** the top-bar Theme menu gets an action "Customize in Theme designer" that takes the
+   current selection over into the designer: the designer's preset selector is set to the chosen preset, and the
+   accent preset (light + dark `--fx-primary` values) and the radius (`--fx-radius`, `-sm`, `-lg`) become designer
+   overrides (so they show up as edited rows and in the export); dark mode only decides which designer tab (Light /
+   Dark) is opened. Then navigate to `/theme-designer`. If the designer already has overrides, ask before replacing
+   them (our own `FxConfirm`). Afterwards the accent/radius controls in the menu are reset to Default so the designer
+   overrides are the single source (say so in the menu, e.g. a short hint under the action).
 6. **Docs + wrap-up:** theming page section "Theme presets" (how to import/activate, scoped example, overriding a
    preset token), MIGRATION note (none needed unless PrimeNG themes map), agent docs, browser check of all pages in
    each preset (light/dark) by `showcase-reviewer`; ROADMAP ticks by the main session.
