@@ -7,7 +7,9 @@ Status of @flxg/ui. Tick items off when done (lint + tests + build + showcase pa
 1. Owner review of M3 and M4 (open questions at the end of `docs/plans/M3.md` and `docs/plans/M4.md`). The M4 pages
    (Select, MultiSelect, Listbox, SelectButton, Forms integration) were **not** checked in a browser yet.
 2. ~~Refine the app scan~~ done (2026-11-24), results under "App scan results" below.
-3. M5 (Table) is implemented; owner review of `docs/plans/M5.md` (open questions at its end) and a browser check of the table demos (scrolling, virtual scroll, lazy) are pending. Plan M6 (DatePicker) afterwards.
+3. Owner review of M5 (`docs/plans/M5.md`, open questions at its end; browser check of the table demos: scrolling,
+   virtual scroll, lazy) and M6 (`docs/plans/M6.md`; browser check of the datepicker page and the table date filter).
+4. Then plan M7 (Navigation & layout).
 
 ## M0 – Workspace ✅
 
@@ -91,7 +93,7 @@ Plan: `docs/plans/M5.md` (scope from the app scan, see below).
 - [x] Config mode: `[columns]`, `fxCell` overrides (step 1)
 - [x] Template mode: `fxTableHeader` / `fxTableRow` / caption / empty / colgroup with `fxSortable`, `fx-table-filter`, `fxSelectableRow`, checkboxes, `fxRowToggler` (step 5)
 - [x] Sorting (single + `multiSortMeta`, `customSort`) (step 2)
-- [x] Column filters (42× in the app): text, boolean, custom (`fxFilter` template), global filter (step 3b); date filter: see M6
+- [x] Column filters (42× in the app): text, boolean, custom (`fxFilter` template), global filter (step 3b); date filter (M6)
 - [x] Paginator (`rows`, `rowsPerPageOptions`, `[(rows)]`, report template) (step 3a)
 - [x] Loading + empty templates (Skeleton) (step 1)
 - [x] Selection (single / multiple, `dataKey`, header + row checkbox) (step 4a)
@@ -101,14 +103,14 @@ Plan: `docs/plans/M5.md` (scope from the app scan, see below).
 - Not needed for now (owner decision): inline editing (7×), column reorder (4×) – see Open TODOs
 - Dropped (1 use each, rebuild in the app): row grouping, resizable columns, frozen columns, `metaKeySelection`
 
-## M6 – DatePicker
+## M6 – DatePicker ✅
 
 6 files in the app. Modes needed: **single and range** (`selectionMode`), `showTime` (1×), `dateFormat` (1×),
 `appendTo` (1×, our overlay covers it). Not used: inline, month/year view, multiple, `timeOnly`.
 
-- [ ] Calendar grid, Intl localization, single + range selection, optional time, date format (step 1 done: helpers, format / parse, week start; `FxConfig.firstDayOfWeek`; step 2 done: inline `fx-calendar`; step 3 done: `fx-datepicker` with input and popup)
+- [x] Calendar grid, Intl localization, single + range selection, optional time, date format (helpers, format / parse, week start, `FxConfig.firstDayOfWeek`, inline `fx-calendar`, `fx-datepicker` with input and popup)
 - [x] Table date column filter (single + range) on top of the DatePicker (step 4: `filter: 'date'`)
-- [ ] Plan `docs/plans/M6.md` after M5
+- [x] Plan `docs/plans/M6.md`
 
 ## M7 – Navigation & layout
 

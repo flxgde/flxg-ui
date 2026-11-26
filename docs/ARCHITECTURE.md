@@ -152,6 +152,25 @@ out of the core bundle.
   mode or row expansion (the CDK rejects conditional row defs inside the viewport, so the detail row def and the
   toggle are not rendered). Needs `scrollHeight` and a fixed row height (`virtualScrollItemSize`).
 
+## Dates and the DatePicker (M6)
+
+- **No date library.** Pure `Date` + `Intl`. Dates are **local dates** (no time zones, no UTC handling); without
+  `showTime` a value is a `Date` at local midnight. Comparisons go through small helpers (`sameDay`, `addMonths`
+  with end-of-month clamping, by-day `isBefore` / `isAfter`).
+- **Format and parse** (`date-pattern.ts`, `date-format.ts`): the default pattern comes from `Intl.DateTimeFormat#formatToParts`
+  of the locale; `dateFormat` accepts PrimeNG tokens (`d`, `dd`, `m`, `mm`, `y`, `yy`, `yyyy`; names are not
+  supported). Parsing needs the exact number of digit groups, accepts any non-digit separator, 1- or 2-digit day /
+  month, 2-digit years as 20xx, rejects impossible dates and letters. Time is 24 h only.
+- **Range value is an object** `FxDateRange { start, end }` (`end` is `null` while picking, no value is `null`), not an array.
+- **First day of the week:** input `firstDayOfWeek`, then `FxConfig.firstDayOfWeek`, then `Intl.Locale#getWeekInfo`
+  (fallback Monday); PrimeNG numbering (0 = Sunday).
+- **Popup:** `FxDatePicker` reuses `FxDropdown` from `@flxg/ui/listbox` (outside click, Escape, Tab) with
+  `matchWidth: false`; the host (input + buttons) is the overlay origin. Moving `FxDropdown` to a shared place is open.
+- **Table date filter:** matching is by day (time ignored) for `Date`, ISO string (date-only = local day) and
+  timestamp cells; a filter value of the wrong shape is no filter (not active, does not filter), see `dateFilterValue`.
+- **Signal Forms echo:** `[formField]` writes every changed value back through `writeValue`; the datepicker ignores
+  the echo of the `null` it emitted for unparsable text, otherwise the text and the invalid state would vanish.
+
 ## Bundle coupling of the table date filter
 
 `fx-table-filter-field` imports the date filter statically, so every table bundles `@flxg/ui/datepicker` (calendar,
