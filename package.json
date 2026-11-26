@@ -6,7 +6,7 @@
     "search-index": "node scripts/build-search-index.mjs",
     "prestart": "npm run search-index",
     "start": "ng serve showcase",
-    "prebuild": "npm run search-index",
+    "prebuild": "npm run search-index && node scripts/check-contrast.mjs",
     "build": "npm run build:ui && ng build showcase",
     "build:ui": "ng build ui && node scripts/build-agent-docs.mjs",
     "agent-docs": "node scripts/build-agent-docs.mjs",
