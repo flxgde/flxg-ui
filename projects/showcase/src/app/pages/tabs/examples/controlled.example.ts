@@ -1,11 +1,11 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { FxButton } from '@flxg/ui/button';
-import { FxTab, FxTabpanel, FxTabpanels, FxTablist, FxTabs } from '@flxg/ui/tabs';
+import { FX_TABS } from '@flxg/ui/tabs';
 
 @Component({
   selector: 'sc-tabs-controlled-example',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [FxTabs, FxTablist, FxTab, FxTabpanels, FxTabpanel, FxButton],
+  imports: [FX_TABS, FxButton],
   template: `
     <div class="flex w-full flex-col gap-3">
       <div class="flex gap-2">

@@ -39,3 +39,10 @@ than one template-facing directive/component gets **both**:
    modules for NgModule-based apps.
 
 ## Open questions (fill in while implementing)
+
+- `FX_TABLE` already existed as the table's injection token; renamed it to `FX_TABLE_API` so the bundle gets the
+  planned name. Similarly the field bundle is `FX_FIELDS` / `FxFieldsModule` because the root core exports an
+  `FX_FIELD` token. Confirm or choose other names.
+- `datepicker` (`FxDatePicker`, `FxCalendar`) got no bundle: independent controls, rarely used together.
+- Table bundle excludes internal blocks (paginator, filter panel/toggle/field, column/date/options filter);
+  `FxListbox` bundle excludes `FxOptionList`.

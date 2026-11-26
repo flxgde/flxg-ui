@@ -1,23 +1,7 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { FxInput } from '@flxg/ui/input';
 import { FxTag } from '@flxg/ui/tag';
-import {
-  FxRowExpansion,
-  FxRowToggler,
-  FxSelectableRow,
-  FxSortable,
-  FxTable,
-  FxTableCaption,
-  FxTableCheckbox,
-  FxTableColgroup,
-  FxTableEmpty,
-  FxTableFilter,
-  FxTableHeaderCheckbox,
-  FxTableHeaderTemplate,
-  FxTableRowTemplate,
-  FxTableSortIcon,
-  FxTableState,
-} from '@flxg/ui/table';
+import { FX_TABLE, FxTableState } from '@flxg/ui/table';
 
 interface Member {
   id: number;
@@ -31,24 +15,7 @@ interface Member {
 @Component({
   selector: 'sc-table-template-example',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [
-    FxInput,
-    FxTag,
-    FxTable,
-    FxTableCaption,
-    FxTableColgroup,
-    FxTableHeaderTemplate,
-    FxTableRowTemplate,
-    FxTableEmpty,
-    FxRowExpansion,
-    FxSortable,
-    FxTableSortIcon,
-    FxTableFilter,
-    FxSelectableRow,
-    FxTableCheckbox,
-    FxTableHeaderCheckbox,
-    FxRowToggler,
-  ],
+  imports: [FxInput, FxTag, FX_TABLE],
   template: `
     <div class="flex w-full flex-col gap-2">
       <fx-table

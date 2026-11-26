@@ -26,7 +26,11 @@ built on Angular CDK and Tailwind CSS 4. It replaces PrimeNG. Follow these rules
   `import { FxButton } from '@flxg/ui/button';`.
 - The root `@flxg/ui` only holds shared core pieces, e.g. `provideFxUi`, `injectFxConfig`, `FxConfig`, `FxLabels`,
   `FxFormControl` and shared types such as `FxSeverity`, `FxSize`, `FxPlacement`.
-- Standalone components: add the classes to `imports`. Do not use NgModules.
+- Standalone components: add the classes to `imports`. Entry points with several declarables (table, tabs, stepper,
+  card, panel, dialog, drawer, menu, popover, radio, select, listbox, field, badge) ship a readonly array that holds
+  all of them: `imports: [FX_TABS]`. Prefer it over listing every class.
+- NgModule-based apps import the matching module instead (`FxTabsModule`, `FxTableModule`, ...). Do not write your own
+  NgModules for standalone code.
 - Entry points and their symbols are listed in `node_modules/@flxg/ui/resources/components/index.md`. Do not guess names.
 
 ## Components and signals

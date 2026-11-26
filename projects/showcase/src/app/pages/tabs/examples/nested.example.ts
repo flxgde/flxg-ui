@@ -1,10 +1,10 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { FxTab, FxTabContent, FxTabpanel, FxTabpanels, FxTablist, FxTabs } from '@flxg/ui/tabs';
+import { FX_TABS } from '@flxg/ui/tabs';
 
 @Component({
   selector: 'sc-tabs-nested-example',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [FxTabs, FxTablist, FxTab, FxTabpanels, FxTabpanel, FxTabContent],
+  imports: [FX_TABS],
   template: `
     <fx-tabs value="o1" class="w-full">
       <fx-tablist>

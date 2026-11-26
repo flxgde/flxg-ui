@@ -38,6 +38,8 @@ projects/ui/
 - **Signals only:** `input()`, `model()`, `output()`, `computed()`, `viewChild()`, `contentChildren()`.
   No `@Input`/`@Output`/`@HostBinding`/`@HostListener`/`@ViewChild` (lint error). Use `host: {}`.
 - Boolean inputs use `transform: booleanAttribute` so `<fx-x disabled>` works.
+- `NgModule` is allowed only for the bundle modules (`<entry>.module.ts`, see the checklist); everything else stays
+  standalone.
 - Selectors: components `fx-…`, directives `fx…`. Attribute components on native elements
   (`button[fxButton]`) are allowed when it keeps native behavior.
 - Prefer native elements for semantics and keyboard support (native checkbox/radio, `role="switch"` button).
@@ -125,6 +127,10 @@ in page order. New section types extend `ScSection` and provide themselves under
 1. Entry point folder in `projects/ui/<name>/` (see layout above) – no registration needed, ng-packagr finds it.
 2. Implementation following the rules above, JSDoc with example + CSS variables.
 3. Tests per `docs/TESTING.md` (only if there is logic).
-4. Showcase page + entry in `navigation.ts` and `app.routes.ts`.
-5. Row in `docs/MIGRATION.md`, tick it off in `docs/ROADMAP.md`.
-6. `npm run lint && npm test && npm run build`.
+4. If the entry point has more than one template-facing declarable, add `<entry>.module.ts` with the readonly array
+   `FX_<ENTRY>` and `Fx<Entry>Module` (only components, directives and pipes users put in templates; no internal
+   building blocks, services or tokens) and export it from `index.ts`. Examples use the array when it replaces
+   three or more imports; list it in the page's `symbols`.
+5. Showcase page + entry in `navigation.ts` and `app.routes.ts`.
+6. Row in `docs/MIGRATION.md`, tick it off in `docs/ROADMAP.md`.
+7. `npm run lint && npm test && npm run build`.

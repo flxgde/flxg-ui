@@ -1,18 +1,11 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { FxButton } from '@flxg/ui/button';
-import {
-  FxStep,
-  FxStepContent,
-  FxStepList,
-  FxStepPanel,
-  FxStepPanels,
-  FxStepper,
-} from '@flxg/ui/stepper';
+import { FX_STEPPER } from '@flxg/ui/stepper';
 
 @Component({
   selector: 'sc-stepper-many-example',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [FxButton, FxStepper, FxStepList, FxStep, FxStepPanels, FxStepPanel, FxStepContent],
+  imports: [FxButton, FX_STEPPER],
   template: `
     <fx-stepper [(value)]="many" class="w-full max-w-sm">
       <fx-step-list>

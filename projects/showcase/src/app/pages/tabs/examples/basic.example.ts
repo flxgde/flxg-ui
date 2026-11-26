@@ -1,10 +1,10 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { FxTab, FxTabpanel, FxTabpanels, FxTablist, FxTabs } from '@flxg/ui/tabs';
+import { FX_TABS } from '@flxg/ui/tabs';
 
 @Component({
   selector: 'sc-tabs-basic-example',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [FxTabs, FxTablist, FxTab, FxTabpanels, FxTabpanel],
+  imports: [FX_TABS],
   template: `
     <fx-tabs value="profile" class="w-full">
       <fx-tablist>

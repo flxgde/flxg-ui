@@ -26,6 +26,13 @@ Each component is its own entry point (`@flxg/ui/button`, `@flxg/ui/checkbox`, â
 holds the shared core (`types`, `config`, `FxFormControl`, `injectId`). Apps only bundle what they import and
 entry points can depend on each other (`button` â†’ `spinner`).
 
+Entry points with several template-facing declarables also export a bundle in `<entry>.module.ts`, modelled on
+`CdkMenuModule`: a readonly array (`FX_TABS`, used as `imports: [FX_TABS]`) and an `NgModule` (`FxTabsModule`) that
+imports and exports it, which eases the PrimeNG module migration. Internal building blocks (e.g. the table's filter
+panel, `FxOptionList`) stay out. Two names differ from the plain pattern because the entry already exports an
+injection token of that name: the table token is `FX_TABLE_API`, the field bundle is `FX_FIELDS` (`FX_FIELD` is the
+core token). `datepicker` has no bundle (`FxDatePicker` and `FxCalendar` are independent controls).
+
 In the workspace, `tsconfig.json` `paths` map `@flxg/ui/*` to the sources, so the showcase runs against
 source code without building the library.
 

@@ -1,12 +1,12 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { FxButton } from '@flxg/ui/button';
-import { FxCard, FxCardFooter, FxCardHeader } from '@flxg/ui/card';
+import { FX_CARD } from '@flxg/ui/card';
 import { FxTag } from '@flxg/ui/tag';
 
 @Component({
   selector: 'sc-card-basic-example',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [FxCard, FxCardHeader, FxCardFooter, FxButton, FxTag],
+  imports: [FX_CARD, FxButton, FxTag],
   template: `
     <fx-card header="Profile" subheader="Personal details" class="w-80">
       <p class="m-0 text-sm">Card content. Anything goes.</p>

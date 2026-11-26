@@ -1,12 +1,12 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { FxButton } from '@flxg/ui/button';
-import { FxDialogContent, FxDialogFooter, FxInlineDialog } from '@flxg/ui/dialog';
+import { FX_DIALOG } from '@flxg/ui/dialog';
 import { FxInput } from '@flxg/ui/input';
 
 @Component({
   selector: 'sc-dialog-inline-example',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [FxInlineDialog, FxDialogContent, FxDialogFooter, FxButton, FxInput],
+  imports: [FX_DIALOG, FxButton, FxInput],
   template: `
     <button fxButton variant="outlined" (click)="open.set(true)">Open inline dialog</button>
     <span class="text-sm text-fx-fg-muted">visible: {{ open() }}</span>

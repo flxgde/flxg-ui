@@ -1,28 +1,12 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { FxButton } from '@flxg/ui/button';
 import { FxInput } from '@flxg/ui/input';
-import {
-  FxStep,
-  FxStepContent,
-  FxStepList,
-  FxStepPanel,
-  FxStepPanels,
-  FxStepper,
-} from '@flxg/ui/stepper';
+import { FX_STEPPER } from '@flxg/ui/stepper';
 
 @Component({
   selector: 'sc-stepper-wizard-example',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [
-    FxButton,
-    FxInput,
-    FxStepper,
-    FxStepList,
-    FxStep,
-    FxStepPanels,
-    FxStepPanel,
-    FxStepContent,
-  ],
+  imports: [FxButton, FxInput, FX_STEPPER],
   template: `
     <fx-stepper [(value)]="wizard" class="w-full">
       <fx-step-list>
