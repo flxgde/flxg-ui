@@ -102,6 +102,7 @@ describe('FxTabs', () => {
     expect(tab('Gamma').tabIndex).toBe(-1);
   });
 
+  // selectOnFocus is the one input that changes what the arrow keys do, so it needs its own check.
   it('selects the focused tab with selectOnFocus', async () => {
     const { fixture, tab, press, host } = await setup();
     host.selectOnFocus.set(true);
@@ -120,5 +121,108 @@ describe('FxTabs', () => {
     tab('Alpha').click();
     await fixture.whenStable();
     expect(root.textContent).toContain('Lazy D');
+  });
+
+  it('makes the first enabled tab the tab stop without a matching or with a disabled selection', async () => {
+    const { fixture, tab, host } = await setup();
+    host.value.set(undefined);
+    await fixture.whenStable();
+    expect(tab('Alpha').tabIndex).toBe(0);
+    expect(tab('Gamma').tabIndex).toBe(-1);
+    expect(tab('Alpha').getAttribute('aria-selected')).toBe('false');
+
+    host.value.set('b'); // disabled
+    await fixture.whenStable();
+    expect(tab('Alpha').tabIndex).toBe(0);
+    expect(tab('Beta').tabIndex).toBe(-1);
+  });
+
+  it('gives tabs with similar values different ids that point at their own panels', async () => {
+    @Component({
+      imports: [FxTabs, FxTablist, FxTab, FxTabpanels, FxTabpanel],
+      template: `
+        <fx-tabs value="a-b">
+          <fx-tablist>
+            @for (v of values; track v) {
+              <fx-tab [value]="v">{{ label(v) }}</fx-tab>
+            }
+          </fx-tablist>
+          <fx-tabpanels>
+            @for (v of values; track v) {
+              <fx-tabpanel [value]="v">{{ label(v) }}</fx-tabpanel>
+            }
+          </fx-tabpanels>
+        </fx-tabs>
+      `,
+    })
+    class Ids {
+      values = ['ä', 'ö', 'a-b', 'a_b', 1, '1'];
+      label = (v: string | number) => `${typeof v}:${v}`;
+    }
+    const fixture = TestBed.createComponent(Ids);
+    await fixture.whenStable();
+    const root: HTMLElement = fixture.nativeElement;
+    const tabs = Array.from(root.querySelectorAll<HTMLElement>('[role="tab"]'));
+    const panels = Array.from(root.querySelectorAll<HTMLElement>('[role="tabpanel"]'));
+    expect(new Set(tabs.map((t) => t.id)).size).toBe(6);
+    expect(new Set(panels.map((p) => p.id)).size).toBe(6);
+    tabs.forEach((t, i) => {
+      expect(panels[i].getAttribute('aria-labelledby')).toBe(t.id);
+      expect(t.getAttribute('aria-controls')).toBe(panels[i].id);
+    });
+  });
+
+  it('keeps nested tab sets apart: lazy content once, outer keys stay on the outer tabs', async () => {
+    @Component({
+      imports: [FxTabs, FxTablist, FxTab, FxTabpanels, FxTabpanel, FxTabContent],
+      template: `
+        <fx-tabs value="o1">
+          <fx-tablist>
+            <fx-tab value="o1">Outer one</fx-tab>
+            <fx-tab value="o2">Outer two</fx-tab>
+          </fx-tablist>
+          <fx-tabpanels>
+            <fx-tabpanel value="o1">
+              <fx-tabs value="i1">
+                <fx-tablist>
+                  <fx-tab value="i1">Inner one</fx-tab>
+                  <fx-tab value="i2">Inner two</fx-tab>
+                </fx-tablist>
+                <fx-tabpanels>
+                  <fx-tabpanel value="i1">Inner panel one</fx-tabpanel>
+                  <fx-tabpanel value="i2">
+                    <ng-template fxTabContent>Inner lazy</ng-template>
+                  </fx-tabpanel>
+                </fx-tabpanels>
+              </fx-tabs>
+            </fx-tabpanel>
+            <fx-tabpanel value="o2">Outer panel two</fx-tabpanel>
+          </fx-tabpanels>
+        </fx-tabs>
+      `,
+    })
+    class Nested {}
+    const fixture = TestBed.createComponent(Nested);
+    await fixture.whenStable();
+    const root: HTMLElement = fixture.nativeElement;
+    const tab = (name: string) =>
+      Array.from(root.querySelectorAll<HTMLElement>('[role="tab"]')).find(
+        (t) => t.textContent?.trim() === name,
+      )!;
+    const count = () => (root.textContent?.match(/Inner lazy/g) ?? []).length;
+    expect(count()).toBe(0);
+    tab('Inner two').click();
+    await fixture.whenStable();
+    expect(count()).toBe(1);
+
+    // The outer tablist wraps over its own two tabs only.
+    tab('Outer one').focus();
+    for (const key of ['ArrowRight', 'ArrowRight']) {
+      document.activeElement!.dispatchEvent(
+        new KeyboardEvent('keydown', { key, keyCode: 39, bubbles: true, cancelable: true }),
+      );
+      await fixture.whenStable();
+    }
+    expect(document.activeElement).toBe(tab('Outer one'));
   });
 });

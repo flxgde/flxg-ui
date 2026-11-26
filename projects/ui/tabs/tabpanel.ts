@@ -3,14 +3,14 @@ import {
   ChangeDetectionStrategy,
   Component,
   computed,
-  contentChild,
+  contentChildren,
   effect,
   inject,
   input,
   signal,
 } from '@angular/core';
 import { FxTabContent } from './tab-content';
-import { FX_TABS, FxTabValue } from './tabs.tokens';
+import { FX_TABPANEL, FX_TABS, FxTabValue } from './tabs.tokens';
 
 /**
  * Content of the tab with the same `value`. Inactive panels are `hidden` (their content stays alive).
@@ -20,6 +20,7 @@ import { FX_TABS, FxTabValue } from './tabs.tokens';
   selector: 'fx-tabpanel',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [NgTemplateOutlet],
+  providers: [{ provide: FX_TABPANEL, useExisting: FxTabpanel }],
   host: {
     role: 'tabpanel',
     tabindex: '0',
@@ -40,7 +41,8 @@ import { FX_TABS, FxTabValue } from './tabs.tokens';
 })
 export class FxTabpanel {
   protected readonly tabs = inject(FX_TABS);
-  protected readonly lazy = contentChild(FxTabContent);
+  private readonly contents = contentChildren(FxTabContent, { descendants: true });
+  protected readonly lazy = computed(() => this.contents().find((c) => c.owner === this));
 
   /** Value of the tab this panel belongs to. */
   readonly value = input.required<FxTabValue>();

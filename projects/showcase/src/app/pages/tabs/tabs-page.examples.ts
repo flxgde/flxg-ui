@@ -26,13 +26,23 @@ export const TABS_CODE = {
     ts: `imports: [FxTabContent, …],`,
   },
   scrollable: {
-    html: `<fx-tabs value="Tab 1" scrollable>
+    html: `<fx-tabs value="Tab 1">
   <fx-tablist>
     @for (t of tabs; track t) {
       <fx-tab [value]="t">{{ t }}</fx-tab>
     }
   </fx-tablist>
   …
+</fx-tabs>`,
+  },
+  nested: {
+    html: `<fx-tabs value="outer-1">
+  <fx-tablist>…</fx-tablist>
+  <fx-tabpanels>
+    <fx-tabpanel value="outer-1">
+      <fx-tabs value="inner-1">…</fx-tabs>
+    </fx-tabpanel>
+  </fx-tabpanels>
 </fx-tabs>`,
   },
   controlled: {
@@ -49,7 +59,8 @@ export const TABS_API: ApiRow[] = [
   {
     name: '[(value)]',
     type: 'string | number | undefined',
-    description: 'Value of the active tab, two-way. Without a match no panel is shown.',
+    description:
+      'Value of the active tab, two-way. Required: without a matching value no panel is shown.',
   },
   {
     name: 'selectOnFocus',
@@ -61,8 +72,8 @@ export const TABS_API: ApiRow[] = [
   {
     name: 'scrollable',
     type: 'boolean',
-    default: 'false',
-    description: 'Tabs that do not fit scroll horizontally; the active tab is scrolled into view.',
+    description:
+      'No effect, kept for migration: the tab bar always scrolls horizontally when it overflows.',
   },
   {
     name: 'fx-tab [value]',

@@ -23,7 +23,8 @@ import { FX_TABLIST, FX_TABS, FxTablistContext } from './tabs.tokens';
   host: {
     role: 'tablist',
     'aria-orientation': 'horizontal',
-    '[class]': 'tabs.scrollable() ? scrollClasses : baseClasses',
+    class:
+      'flex gap-(--fx-tabs-gap,0) overflow-x-auto overflow-y-hidden border-b border-fx-border [scrollbar-width:thin]',
     '(keydown)': 'onKeydown($event)',
   },
   template: '<ng-content />',
@@ -36,20 +37,17 @@ export class FxTablist implements FxTablistContext {
     .withWrap()
     .withHomeAndEnd();
 
-  protected readonly baseClasses = 'flex gap-(--fx-tabs-gap,0) border-b border-fx-border';
-  protected readonly scrollClasses = this.baseClasses + ' overflow-x-auto overflow-y-hidden';
-
   /** The tab that is reachable with Tab: the selected one, else the first enabled one. */
   readonly stop = computed(() => {
     const items = this.items();
-    const selected = items.find((t) => t.value() === this.tabs.value() && !t.disabled);
-    return (selected ?? items.find((t) => !t.disabled))?.value();
+    const selected = items.find((t) => t.currentValue() === this.tabs.value() && !t.disabled);
+    return (selected ?? items.find((t) => !t.disabled))?.currentValue();
   });
 
   constructor() {
     this.manager.change.pipe(takeUntilDestroyed()).subscribe((index) => {
       const tab = this.items()[index];
-      if (tab && this.tabs.selectOnFocus()) this.tabs.select(tab.value());
+      if (tab && this.tabs.selectOnFocus()) this.tabs.select(tab.currentValue()!);
     });
   }
 

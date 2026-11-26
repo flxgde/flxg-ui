@@ -5,7 +5,6 @@ import {
   ElementRef,
   booleanAttribute,
   computed,
-  effect,
   inject,
   input,
 } from '@angular/core';
@@ -29,6 +28,7 @@ import { FX_TABLIST, FX_TABS, FxTabValue } from './tabs.tokens';
     '[attr.aria-disabled]': 'isDisabled() || null',
     '[attr.tabindex]': 'tabStop() ? 0 : -1',
     '(click)': 'select()',
+    '(focus)': 'reveal()',
     '(keydown.enter)': 'onKey($event)',
     '(keydown.space)': 'onKey($event)',
   },
@@ -45,16 +45,17 @@ export class FxTab implements FocusableOption {
   /** A disabled tab cannot be selected and is skipped by the arrow keys. */
   readonly isDisabled = input(false, { alias: 'disabled', transform: booleanAttribute });
 
+  /** `value()`, or `undefined` while the required input is not set yet (tablist reads siblings early). */
+  readonly currentValue = computed<FxTabValue | undefined>(() => {
+    try {
+      return this.value();
+    } catch {
+      return undefined;
+    }
+  });
+
   protected readonly selected = computed(() => this.tabs.value() === this.value());
   protected readonly tabStop = computed(() => this.tablist.stop() === this.value());
-
-  constructor() {
-    effect(() => {
-      if (this.selected() && this.tabs.scrollable()) {
-        this.host.nativeElement.scrollIntoView?.({ block: 'nearest', inline: 'nearest' });
-      }
-    });
-  }
 
   /** For the CDK key manager (`FocusableOption`). */
   get disabled(): boolean {
@@ -66,7 +67,20 @@ export class FxTab implements FocusableOption {
   }
 
   protected select(): void {
-    if (!this.isDisabled()) this.tabs.select(this.value());
+    if (this.isDisabled()) return;
+    this.tabs.select(this.value());
+    this.reveal();
+  }
+
+  /** Scrolls the tablist (only it, never the page) so the tab is fully visible. Runs on user actions only. */
+  protected reveal(): void {
+    const tab = this.host.nativeElement;
+    const list = tab.parentElement;
+    if (!list) return;
+    const t = tab.getBoundingClientRect();
+    const l = list.getBoundingClientRect();
+    if (t.left < l.left) list.scrollLeft -= l.left - t.left;
+    else if (t.right > l.right) list.scrollLeft += t.right - l.right;
   }
 
   protected onKey(event: Event): void {

@@ -7,7 +7,6 @@ export type FxTabValue = string | number;
 export interface FxTabsContext {
   readonly value: ModelSignal<FxTabValue | undefined>;
   readonly selectOnFocus: Signal<boolean>;
-  readonly scrollable: Signal<boolean>;
   select(value: FxTabValue): void;
   tabId(value: FxTabValue): string;
   panelId(value: FxTabValue): string;
@@ -19,5 +18,8 @@ export const FX_TABS = new InjectionToken<FxTabsContext>('FX_TABS');
 export interface FxTablistContext {
   readonly stop: Signal<FxTabValue | undefined>;
 }
+
+/** Marks the nearest `fx-tabpanel`, so lazy content can tell which panel it belongs to (nested tabs). */
+export const FX_TABPANEL = new InjectionToken<object>('FX_TABPANEL');
 
 export const FX_TABLIST = new InjectionToken<FxTablistContext>('FX_TABLIST');

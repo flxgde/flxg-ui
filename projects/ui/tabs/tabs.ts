@@ -20,6 +20,8 @@ import { FX_TABS, FxTabValue, FxTabsContext } from './tabs.tokens';
  * ```
  *
  * Arrow keys move the focus, Enter / Space (or a click) select. With `selectOnFocus` the focus selects.
+ * `value` is required in practice: without a matching `[(value)]` no panel is shown (nothing is selected
+ * automatically). An overflowing tab bar scrolls horizontally.
  *
  * CSS variables: `--fx-tabs-gap`.
  */
@@ -37,7 +39,10 @@ export class FxTabs implements FxTabsContext {
   readonly value = model<FxTabValue | undefined>(undefined);
   /** Arrow keys select the focused tab (default: manual activation, Enter / Space select). */
   readonly selectOnFocus = input(false, { transform: booleanAttribute });
-  /** Tabs that do not fit scroll horizontally; the active tab is scrolled into view. */
+  /**
+   * No effect: the tab bar always scrolls horizontally when it overflows.
+   * @deprecated Kept so `<p-tabs scrollable>` migrates unchanged (PrimeNG deprecated it too).
+   */
   readonly scrollable = input(false, { transform: booleanAttribute });
 
   select(value: FxTabValue): void {
@@ -53,6 +58,11 @@ export class FxTabs implements FxTabsContext {
   }
 }
 
+/**
+ * Injective id fragment: the type is part of it (`1` vs `'1'`) and every character other than
+ * `[A-Za-z0-9-.!~*'()]` becomes `_` + hex (a literal `_` is escaped too), so different values never collide.
+ */
 function sanitize(value: FxTabValue): string {
-  return String(value).replace(/\W/g, '_');
+  const encoded = encodeURIComponent(String(value)).replace(/_/g, '%5F').replace(/%/g, '_');
+  return `${typeof value === 'number' ? 'n' : 's'}-${encoded}`;
 }
