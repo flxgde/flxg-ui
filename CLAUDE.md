@@ -30,6 +30,15 @@ npm run build      # library (dist/ui) + showcase
 - Plan bigger steps first (milestones in ROADMAP.md), then implement one milestone, then let the owner review.
 - Milestone plans live in `docs/plans/<milestone>.md`, detailed enough for a cheaper model to implement them.
 - Done means: `npm run lint`, `npm test` and `npm run build` pass, the showcase page exists, docs are updated.
+- Per step: `milestone-implementer` → `milestone-reviewer` (code) + `showcase-reviewer` (browser) → fix commit for the
+  findings. After any agent run or amend, re-run lint, test and build yourself before reporting.
+- Ask the owner for decisions with the AskUserQuestion prompt (concrete options, recommended first), never as a
+  text list. When the owner is away: take the simplest recommended option, implement it and record it in
+  `docs/plans/owner-questions.md` for later review.
+- Infrastructure around the library (agent docs, MCP, package metadata) mirrors Angular's own structure and naming –
+  check `node_modules/@angular/*` before inventing a format.
+- If the owner's dev server on :4200 cannot be restarted (new `angular.json` assets), run a second one on another
+  port (e.g. `npx ng serve showcase --port 4041`) for browser checks; never restart the owner's server.
 - Commit after each finished, verified step (conventional commit messages, `Co-Authored-By` trailer).
   Branch `main`, remote `origin` on GitHub; push only when the owner asks.
 - Check claims about Angular APIs against the installed sources (`node_modules/@angular/*`) and angular.dev –
