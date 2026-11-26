@@ -1,0 +1,108 @@
+# Theme presets (Relief, Soft, Sharp): implementation plan
+
+Status: planned (2026-11-26). Written for `milestone-implementer` (one step per run, one commit per step). Read
+`CLAUDE.md`, `docs/CONVENTIONS.md`, `docs/TESTING.md`, the "Theming" and "Motion" sections of `docs/ARCHITECTURE.md`
+and `docs/plans/theme-contrast.md` (the contrast rules and `scripts/check-contrast.mjs` apply to every preset).
+
+## Goal (owner request 2026-11-26)
+
+Optional **theme presets** on top of the default theme. The default stays exactly as it is. First preset: **Relief**
+– tactile, layered surfaces:
+
+- buttons look **raised** (light-to-dark vertical gradient over the button color, a light inner top edge, a small
+  drop shadow) and **sink in** when pressed (inset shadow, no gradient);
+- surfaces are separated by **grey levels and edges**: page background slightly darker than cards/panels, cards and
+  panels have a light top/inner edge and a darker outer border, so they sit one level higher; inputs, selects and
+  checkboxes look **recessed** (inset shadow, slightly darker field background); table headers and toolbars are a
+  level below the content;
+- small radius (≈ 2 px), crisp 1 px borders, strong **active tab** (filled dark tab with light text instead of an
+  underline);
+- **typography:** headings, active tabs, table column headers and button labels in bold uppercase with a little
+  letter spacing (the font itself is the app's choice – no font ships with the package; the preset exposes a
+  `--fx-heading-font` hook for a condensed font);
+- an amber primary with dark text fits the look (owner's reference); all other severities keep their hues but get
+  the raised treatment.
+
+Two more presets validate that the mechanism is generic: **Soft** (large radius, no borders on surfaces, soft large
+shadows, pill buttons, slightly larger spacing) and **Sharp** (radius 0, flat, no shadows, 1 px borders everywhere,
+high-contrast outlines). Light and dark for all three.
+
+Showcase: theme controls move out of the sidebar into a **sticky top bar** with a "Theme" menu (preset, dark mode,
+accent preset, radius); the **theme designer** gets a preset selector and starts from the chosen preset.
+
+## Decisions (owner, 2026-11-26)
+
+- Name **Relief**; further presets **Soft** and **Sharp** (names from the planning proposal – owner may rename).
+- Delivery: one CSS file per preset in the package, **`@import '@flxg/ui/themes/relief.css'`**, activated with
+  **`data-fx-theme="relief"`** on `<html>` or any container (scoped like dark mode). Without the attribute nothing
+  changes. Light + dark in the same file (`.dark` / `[data-theme='dark']` combine with the attribute, both on the same
+  element and on an ancestor).
+- Typography is part of Relief (hooks only, no font file).
+- Showcase: sticky top bar with a Theme menu replaces the sidebar theme block (desktop and phone); presets are
+  selectable in the theme designer.
+
+## Design (binding for the implementer)
+
+- **Cascade:** `theme.css` declares the layer order `@layer fx-base, fx-theme;`. Preset files put everything in
+  `@layer fx-theme`, so a preset overrides the defaults, and an app's unlayered overrides still win over the preset.
+  Selectors: `[data-fx-theme='relief']` (light) and
+  `:is([data-fx-theme='relief'].dark, [data-fx-theme='relief'][data-theme='dark'], .dark [data-fx-theme='relief'],
+[data-theme='dark'] [data-fx-theme='relief'], [data-fx-theme='relief'] .dark, [data-fx-theme='relief'] [data-theme='dark'])`
+  (dark) – check that a `.light` island inside works the same way the default theme handles it, and that derived
+  tokens (`--fx-ring-color`, `--fx-control-*`, `--fx-text-mix`) are redeclared on the preset scopes like in theme.css.
+- **New surface tokens (step 1) – defaults reproduce today's look exactly** (no visual change, verify with computed
+  styles before/after on a few pages):
+  - Raised elements (solid/secondary buttons, select-button items, paginator buttons, toggle knob if it fits):
+    `--fx-raised-bg-image` (default `none`; Relief e.g. `linear-gradient(rgb(255 255 255 / .28), rgb(0 0 0 / .08))`
+    as an **overlay** on top of the existing background color, so it works for every severity and hover/active shade),
+    `--fx-raised-shadow` (default `none`), `--fx-pressed-shadow` (default `none`, used on `:active` and
+    `aria-pressed`).
+  - Recessed controls (input, textarea, select/multiselect/datepicker trigger, checkbox, radio):
+    `--fx-inset-shadow` (default `none`), `--fx-control-bg` already exists.
+  - Surfaces (card, panel, dialog, drawer, popover/menu/overlay panels, table container, message boxed variants):
+    `--fx-surface-shadow` (default = today's value per component, e.g. `--fx-shadow` for cards), `--fx-surface-edge`
+    (default `transparent`; Relief: a light inner top edge via `inset 0 1px 0 …` combined into the shadow – or simply
+    let `--fx-surface-shadow` carry both), `--fx-page-bg` for the area behind surfaces if a component needs it.
+  - Level below content (table header row, panel header, toolbar, tab list): `--fx-sunken-bg` (default = today's
+    value, e.g. `--fx-bg-muted`).
+  - Tabs: `--fx-tab-active-bg` (default `transparent`), `--fx-tab-active-fg` (default primary text color),
+    `--fx-tab-indicator` (default today's underline; Relief `transparent`).
+  - Typography: `--fx-heading-font` (default `inherit`), `--fx-heading-transform` (default `none`),
+    `--fx-heading-weight` (default today's), `--fx-heading-tracking` (default `normal`), applied to component headings
+    (card/panel/dialog/drawer titles), active/inactive tab labels, table column headers; and `--fx-button-transform` /
+    `--fx-button-tracking` / `--fx-button-weight` for button labels.
+  - Use the existing component-knob pattern `var(--fx-<component>-<prop>, var(--fx-<global>))` where a per-component
+    override is useful; keep the number of new global tokens small – if one token can cover two of the above, merge.
+  - All new tokens go into the theme designer token list (`theme-tokens.ts`, the build's token check demands it) and
+    the theming page token reference.
+- **Contrast:** `check-contrast.mjs` runs for the default theme **and every preset** (light and dark), including the
+  gradient overlay on raised buttons (check the text against the lightest and darkest stop of the overlaid color).
+- **Package:** preset files live in `projects/ui/styles/themes/*.css` and are shipped like `theme.css` (check
+  `ng-package.json` assets and `package.json` `exports`; mirror how `theme.css` is exported). Agent docs/best
+  practices get a "Theme presets" section.
+- **No new runtime dependencies**, no JS in the library for presets (CSS only).
+
+## Steps (one commit each; lint incl. prettier, test, build green; browser check where visual)
+
+1. **Surface/typography hooks in the components** with defaults that change nothing; layer order in theme.css; token
+   list + theming page reference; ARCHITECTURE "Theme presets" section (mechanism). Verify "no visual change" with
+   computed-style samples (button, input, card, panel, tabs, table header) before/after.
+2. **Preset mechanism + Relief light/dark** (`themes/relief.css`, package export, contrast check per preset).
+3. **Soft and Sharp** presets.
+4. **Showcase top bar + Theme menu:** sticky top bar on all widths (phone: existing top bar extended), Theme menu
+   built with our own components (`fx-menu`/`fx-popover`, select-button, toggle) containing preset, dark mode, accent
+   preset, radius; remove the sidebar theme block; `ThemeService` gets `preset` (localStorage `sc-theme`) and sets
+   `data-fx-theme` on `<html>`.
+5. **Theme designer:** preset selector at the top; the designer's light/dark previews use the selected preset
+   (scope attribute on the preview containers), token placeholders show the preset values where known, export notes
+   the base preset (`/* based on: relief */` + the needed `@import`).
+6. **Docs + wrap-up:** theming page section "Theme presets" (how to import/activate, scoped example, overriding a
+   preset token), MIGRATION note (none needed unless PrimeNG themes map), agent docs, browser check of all pages in
+   each preset (light/dark) by `showcase-reviewer`; ROADMAP ticks by the main session.
+
+## Tests
+
+No visual unit tests. One behaviour test for the showcase `ThemeService` preset attribute is optional. The contrast
+script is the regression guard for colors.
+
+## Open questions (fill in while implementing)

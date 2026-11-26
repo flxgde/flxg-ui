@@ -24,7 +24,8 @@ Status of @flxg/ui. Tick items off when done (lint + tests + build + showcase pa
 8. ~~Open owner questions~~ decided (2026-11-26): toast default life 8 s, reduced motion stays instant, prettier in
    `npm run lint`, contrast fix via darker success/info + `--fx-warn-text`.
 9. ~~Theme contrast~~ done (2026-11-26); tooltip Escape fixed; content width grows on >= 1920 / 2560 px screens.
-10. **Next:** owner review of motion (and the contrast colors) in the browser, then M8 (plan first).
+10. **Next:** theme presets Relief / Soft / Sharp + showcase top bar with a Theme menu (owner request 2026-11-26,
+    `docs/plans/theme-presets.md`); owner review of motion and the contrast colors in the browser; then M8.
 
 ## M0 – Workspace ✅
 
@@ -172,6 +173,17 @@ in via `starting:`; about 20 entry points have some transition, the rest none, a
       Angular 21's `animate.leave`) – decide in the plan
 - [x] Implement per component group, browser check (computed-style measurements per step; reduced motion could
       not be emulated with the Chrome tools – only verified via the 0 ms tokens)
+
+## Theme presets (owner request 2026-11-26)
+
+Optional presets on top of the unchanged default theme, CSS only, `@import '@flxg/ui/themes/<name>.css'` +
+`data-fx-theme="<name>"` (global or scoped). Plan: `docs/plans/theme-presets.md`.
+
+- [ ] Surface/typography hooks in the components (defaults = today's look)
+- [ ] Relief (raised buttons, layered surfaces, recessed controls, uppercase headings) – light + dark
+- [ ] Soft and Sharp presets
+- [ ] Showcase: sticky top bar with a Theme menu (preset, dark mode, accent, radius); theme designer preset selector
+- [ ] Docs, contrast check per preset, browser check
 
 ## M8 – Trees (rare, large)
 
