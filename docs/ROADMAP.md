@@ -148,7 +148,7 @@ Plan: `docs/plans/M7.md`.
 - [ ] Table virtual scroll: in one browser run the sticky header scrolled away with a ~170px gap after 5 wheel ticks
       (not reproduced on 2026-11-26 with wheel or `scrollTop`; CDK sets `top: -offset` on the header cells). Re-check
       when the table is used with `virtualScroll` in an app.
-- [ ] Showcase: live demos for table `stateStorage` and a custom `fxFilter` template (only code snippets so far)
+- [x] Showcase: live demos for table `stateStorage` and a custom `fxFilter` template
 
 - [x] Table filter panel (all filters in one panel over the left edge of the table, not off canvas): plan `docs/plans/table-filter-panel.md` (steps 1-3 and 3b done, browser check 2026-11-26)
 - [x] Table filter panel step 3b: built-in `filter: 'options'` (checkbox list from `filterOptions`, match mode `in`, search from 8 options)
@@ -188,7 +188,7 @@ self-contained `pages/<page>/examples/<name>.example.ts`; the code tab loads and
 - [x] Step 2 – form pages (input … forms integration)
 - [x] Step 3 – display and layout pages (tag … block-ui)
 - [x] Step 4 – overlay pages (toast … menu)
-- [ ] Step 5 – table page
+- [x] Step 5 – table page
 - [ ] Step 6 – wrap-up + browser check
 
 ## Docs search ✅

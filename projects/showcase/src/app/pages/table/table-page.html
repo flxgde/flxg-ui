@@ -4,258 +4,135 @@
     <code>[columns]</code>. Template mode (custom header and row markup) is the last demo.
   </span>
 
-  <sc-demo title="Basic" description="Fields can be dotted paths." [code]="code.basic">
-    <fx-table class="w-full" [value]="users" [columns]="columns" label="Users" />
+  <sc-demo title="Basic" description="Fields can be dotted paths." example="table/basic">
+    <sc-table-basic-example />
   </sc-demo>
 
   <sc-demo
     title="Sorting"
     description="Mark columns as sortable; click the header to cycle ascending, descending, ascending. Empty values (Grace has no age) come first when ascending and last when descending, like PrimeNG; add emptyLast to keep them last in both directions. Strings are compared with the configured locale."
-    [code]="code.sort"
+    example="table/sorting"
   >
-    <div class="flex w-full flex-col gap-2">
-      <fx-table [value]="users" [columns]="sortableColumns" [(state)]="sortState" label="Users" />
-      <code class="text-xs text-fx-fg-muted">{{ sortState() | json }}</code>
-    </div>
+    <sc-table-sorting-example />
   </sc-demo>
 
   <sc-demo
     title="Multi sort"
     description="Click sorts by one column, ctrl / meta click adds columns as tie-breakers. removableSort makes a third click remove the sort."
-    [code]="code.multi"
+    example="table/multi-sort"
   >
-    <div class="flex w-full flex-col gap-2">
-      <fx-table
-        [value]="users"
-        [columns]="sortableColumns"
-        [(state)]="multiState"
-        sortMode="multiple"
-        removableSort
-        label="Users"
-      />
-      <code class="text-xs text-fx-fg-muted">{{ multiState() | json }}</code>
-    </div>
+    <sc-table-multi-sort-example />
   </sc-demo>
 
   <sc-demo
     title="Paginator"
     description="Setting rows turns paging on. The pipeline is filter, sort, then page: sorting starts over on the first page and the page is clamped when the result shrinks. [(rows)] follows the rows-per-page select, first and rows are part of the state."
-    [code]="code.paginator"
+    example="table/paginator"
   >
-    <div class="flex w-full flex-col gap-2">
-      <fx-table
-        [value]="manyUsers"
-        [columns]="sortableColumns"
-        [(state)]="pageState"
-        [(rows)]="pageRows"
-        [rowsPerPageOptions]="[5, 10, 20]"
-        label="Users"
-      />
-      <code class="text-xs text-fx-fg-muted">rows: {{ pageRows() }}, {{ pageState() | json }}</code>
-    </div>
+    <sc-table-paginator-example />
   </sc-demo>
 
   <sc-demo
     title="Filters"
     description="A filter adds a funnel button with a popover to the header: text (contains, case-insensitive), boolean (yes / no / neither), options, date and custom. Options is a checkbox list built from filterOptions (strings or objects with optionLabel / optionValue / dataKey, like the select); the filter value is the array of checked values, matchMode defaults to in, and an empty selection removes the filter. From 8 options on the list gets a search field. A custom filter (see the API) is an ng-template[fxFilter] that receives the current value and a filter(value) callback; matching uses matchMode (contains, equals, in, dateIs, dateBefore, dateAfter, between) or filterFn. The team column is an options filter; a date filter shows a datepicker (a range picker with matchMode between; the joined column is one; dateIs, the default, dateBefore and dateAfter use a single date) and compares by day, so the cells may be Dates, ISO strings or timestamps; the calendar opens above the popover and Escape closes it first. Sorting and filtering start over on the first page. The global filter searches globalFilterFields (default: all columns); call filterGlobal(text) from your own input."
-    [code]="code.filter"
+    example="table/filters"
   >
-    <div class="flex w-full flex-col gap-2">
-      <input
-        fxInput
-        #search
-        placeholder="Search all columns"
-        aria-label="Search all columns"
-        (input)="dt.filterGlobal(search.value)"
-      />
-      <fx-table
-        #dt
-        [value]="members"
-        [columns]="filterColumns"
-        [(state)]="filterState"
-        [rows]="4"
-        label="Members"
-      >
-        <ng-template fxCell="active" let-row>
-          <fx-tag [severity]="row.active ? 'success' : 'secondary'">{{
-            row.active ? 'Yes' : 'No'
-          }}</fx-tag>
-        </ng-template>
-      </fx-table>
-      <code class="text-xs text-fx-fg-muted">{{ filterState() | json }}</code>
-    </div>
+    <sc-table-filters-example />
   </sc-demo>
 
   <sc-demo
     title="Selection"
     description="selectionMode turns on selection; [(selection)] holds the row (single) or an array (multiple). A click toggles a row (Enter / Space on the focused row too); controls inside a row such as buttons, links, inputs, selects and toggles never toggle it, and neither does selecting text. Without a selection column rows are focusable (Tab), with one the checkbox is the only tab stop. A column with type selection adds row checkboxes and, in multiple mode, a select-all checkbox: it covers the whole filtered result on all pages and shows an indeterminate state. dataKey compares rows by id, so re-fetched objects stay selected; the selection persists across pages, sorting and filters. selectOnRowClick off leaves the checkboxes as the only way to select."
-    [code]="code.selection"
+    example="table/selection"
   >
-    <div class="flex w-full flex-col gap-4">
-      <div class="flex flex-col gap-2">
-        <fx-table
-          [value]="members"
-          [columns]="selectionColumns"
-          [(selection)]="multiSelection"
-          [(state)]="selectionState"
-          [rows]="4"
-          selectionMode="multiple"
-          dataKey="id"
-          label="Members (multiple selection)"
-        >
-          <ng-template fxCell="actions" let-member>
-            <div class="flex items-center gap-3">
-              <button
-                fxButton
-                variant="outlined"
-                size="sm"
-                (click)="lastAction.set('details ' + member.id)"
-              >
-                Details
-              </button>
-              <fx-toggle
-                [aria-label]="'Watch ' + member.name"
-                [value]="!!watched()[member.id]"
-                (valueChange)="setWatched(member.id, $event)"
-              />
-            </div>
-          </ng-template>
-        </fx-table>
-        <code class="text-xs text-fx-fg-muted"
-          >{{ multiSelection().length }} selected, last action: {{ lastAction() }}</code
-        >
-      </div>
-      <div class="flex flex-col gap-2">
-        <fx-table
-          [value]="members"
-          [columns]="memberColumns"
-          [(selection)]="singleSelection"
-          selectionMode="single"
-          dataKey="id"
-          label="Members (single selection)"
-        />
-        <code class="text-xs text-fx-fg-muted">{{ singleSelection()?.name ?? 'none' }}</code>
-      </div>
-    </div>
+    <sc-table-selection-example />
   </sc-demo>
 
   <sc-demo
     title="Row expansion"
     description="An ng-template[fxRowExpansion] defines the content of an expanded row, rendered in an extra full-width row below it. A column with type expansion adds the toggle button (aria-expanded, aria-controls). Expanded rows live in [(expandedRowKeys)] as { [dataKey value]: true } like PrimeNG, so they follow sorting, filtering and paging and survive re-fetched data. dataKey is required. Clicks inside the expanded content do not select the row above."
-    [code]="code.expansion"
+    example="table/expansion"
   >
-    <div class="flex w-full flex-col gap-2">
-      <fx-table
-        [value]="members"
-        [columns]="expansionColumns"
-        [(expandedRowKeys)]="expandedKeys"
-        [rows]="3"
-        dataKey="id"
-        label="Members with details"
-      >
-        <ng-template fxRowExpansion let-member>
-          <div class="flex items-center gap-3">
-            <p class="m-0 text-sm">
-              {{ member.name }} joined the {{ member.team }} team on {{ member.joined }}.
-            </p>
-            <button
-              fxButton
-              variant="outlined"
-              size="sm"
-              (click)="lastAction.set('message ' + member.id)"
-            >
-              Message
-            </button>
-          </div>
-        </ng-template>
-      </fx-table>
-      <code class="text-xs text-fx-fg-muted"
-        >{{ expandedKeys() | json }}, last action: {{ lastAction() }}</code
-      >
-    </div>
+    <sc-table-expansion-example />
   </sc-demo>
 
   <sc-demo
     title="Template mode"
     description="Write the header and body rows yourself, like pTemplate header and body in PrimeNG, and keep sorting, filtering, selection and expansion. th[fxSortable] sorts (whole cell, aria-sort, ctrl / meta click for multi sort) and fx-table-sort-icon shows the direction; fx-table-filter is the column filter button; tr[fxSelectableRow] makes a row selectable with the same rules as config mode; fx-table-checkbox and fx-table-header-checkbox select rows (the header one covers the filtered result); [fxRowToggler] expands a row (needs dataKey and fxRowExpansion). fxTableCaption holds a search input calling filterGlobal, fxTableColgroup sets the column widths and fxTableEmpty replaces the empty text. Columns stay empty, so the global filter searches all primitive properties of a row (object values are skipped) unless globalFilterFields is set. The row toggler has no styling of its own: give the button a real hit area and contrast, e.g. size-8 rounded bg-transparent text-fx-fg hover:bg-fx-bg-muted. Set scope=col on your header cells yourself."
-    [code]="templateCode.template"
+    example="table/template"
   >
-    <sc-table-template-demo />
+    <sc-table-template-example />
   </sc-demo>
 
   <sc-demo
     title="Filter panel"
     description='filterDisplay="panel" replaces the funnels with one Filters button and one panel over the left edge of the table, like the filter column of a web shop. The team and country columns are built-in options filters (the country list is long enough for a search field). Filters apply live, the badge counts the active ones and the button at the bottom shows the number of results. The panel is not modal: the table and its paginator stay usable, only Escape, the close button and the bottom button close it.'
-    [code]="panelCode.panel"
+    example="table/filter-panel"
   >
-    <sc-table-filter-panel-demo />
+    <sc-table-filter-panel-example />
   </sc-demo>
 
   <sc-demo
     title="Lazy loading"
     description="lazy makes value the current page: the table stops filtering, sorting and paging and emits lazyLoad (on init and on every sort, filter or page change) so you can fetch the page. Pass totalRecords for the paginator and drive loading yourself. This demo uses a fake server with a 400 ms delay, ignores outdated answers, and has stateStorage on, so reload the page to see sort, filter and page restored (and the first lazyLoad already carries them)."
-    [code]="lazyCode.lazy"
+    example="table/lazy"
   >
-    <sc-table-lazy-demo />
+    <sc-table-lazy-example />
   </sc-demo>
 
   <sc-demo
     title="State storage"
     description="stateStorage with a stateKey keeps the state (sort, filters, global filter, page) in sessionStorage or localStorage and restores it on init. Selection and expanded rows are not stored. Stored as JSON, so Date filter values come back as ISO strings."
-    [code]="lazyCode.storage"
+    [code]="storageCode"
     codeOnly
   />
 
   <sc-demo
+    title="State storage live"
+    description="Sort, filter or change the page, then reload the page: the table restores its state from sessionStorage under its stateKey."
+    example="table/state-storage"
+  >
+    <sc-table-state-storage-example />
+  </sc-demo>
+
+  <sc-demo
+    title="Custom filter"
+    description="A column with filter custom shows the funnel; the filter control is your own ng-template[fxFilter] that receives the current value and a filter(value) callback. This one uses a select with a clear button; the default match mode is equals."
+    example="table/custom-filter"
+  >
+    <sc-table-custom-filter-example />
+  </sc-demo>
+
+  <sc-demo
     title="Scrolling"
     description="scrollHeight (any CSS length) limits the table to that height: the body scrolls and the header stays sticky. The filter funnels and sorting keep working. Replaces PrimeNG's scrollable + scrollHeight."
-    [code]="code.scroll"
+    example="table/scroll"
   >
-    <sc-table-scroll-demo />
+    <sc-table-scroll-example />
   </sc-demo>
 
   <sc-demo
     title="Virtual scroll"
     description="virtualScroll renders only the visible rows of 10 000 (config mode, needs scrollHeight and rows of a fixed height, virtualScrollItemSize defaults to 42px). It uses the CDK table's native virtual scrolling inside a cdk-virtual-scroll-viewport; the header stays sticky. Not combined with row expansion or template mode. Paging and lazy mode work per page; PrimeNG's lazy loading per scrolled range is not built."
-    [code]="code.virtual"
+    example="table/virtual-scroll"
   >
-    <sc-table-scroll-demo virtual />
+    <sc-table-virtual-scroll-example />
   </sc-demo>
 
-  <sc-demo title="Custom cells" [code]="code.cell">
-    <fx-table class="w-full" [value]="users" [columns]="columns">
-      <ng-template fxCell="role" let-user>
-        <fx-tag [severity]="user.role === 'Admin' ? 'info' : 'secondary'">{{ user.role }}</fx-tag>
-      </ng-template>
-    </fx-table>
+  <sc-demo title="Custom cells" example="table/custom-cells">
+    <sc-table-custom-cells-example />
   </sc-demo>
 
   <sc-demo
     title="Loading"
     description="Skeleton rows while there is no data yet; dimmed rows when data is refreshed."
-    [code]="code.loading"
+    example="table/loading"
   >
-    <div class="flex w-full flex-col gap-3">
-      <div>
-        <button fxButton variant="outlined" size="sm" (click)="toggleLoading()">
-          {{ loading() ? 'Finish loading' : 'Load again' }}
-        </button>
-      </div>
-      <fx-table
-        [value]="loaded()"
-        [columns]="columns"
-        [loading]="loading()"
-        [loadingRows]="3"
-        label="Users"
-      />
-    </div>
+    <sc-table-loading-example />
   </sc-demo>
 
-  <sc-demo title="Empty state" [code]="code.empty">
-    <div class="flex w-full flex-col gap-3">
-      <fx-table [value]="[]" [columns]="columns" />
-      <fx-table [value]="[]" [columns]="columns" emptyMessage="No users yet" />
-    </div>
+  <sc-demo title="Empty state" example="table/empty">
+    <sc-table-empty-example />
   </sc-demo>
 
   <sc-api [rows]="api" />

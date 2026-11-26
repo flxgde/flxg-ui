@@ -215,6 +215,11 @@
               },
               {
                 "glob": "*.example.ts",
+                "input": "projects/showcase/src/app/pages/table/examples",
+                "output": "examples/table"
+              },
+              {
+                "glob": "*.example.ts",
                 "input": "projects/showcase/src/app/pages/dialog/examples",
                 "output": "examples/dialog"
               },
