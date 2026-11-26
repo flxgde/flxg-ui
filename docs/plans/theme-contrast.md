@@ -57,3 +57,39 @@ Dark: all combinations already ≥ 5.0 – unchanged.
 No unit tests for colors (TESTING.md); the build script in step 2 is the regression guard.
 
 ## Open questions (fill in while implementing)
+
+## Follow-up after review (owner decisions 2026-11-26)
+
+Review findings: severity **text on tinted surfaces** fails in light (button outlined/text hover 10 % tint 4.19–4.42,
+active 18 % tint 3.76–3.96; menu danger item on `--fx-bg-emphasis` 3.88; showcase active sidebar link
+primary-on-primary-subtle 4.30; calendar today on hover 4.62 default / 4.42 green preset). Warn as a **graphic**
+(status icon, borders, toast accent) is 2.29:1 on white (WCAG 1.4.11 needs 3:1). The designer's dark preview ignores
+the accent preset.
+
+Decisions:
+
+- **Text color for every severity, derived, theme-aware:** the default text color of a severity becomes
+  `color-mix(in oklab, var(--fx-<sev>) P%, var(--fx-fg))` – darker in light (fg is dark), lighter in dark (fg is
+  light), and it follows overrides and the showcase presets automatically. Pick one P (start ~80 %) so that every
+  severity, the showcase presets and the default reach ≥ 4.5:1 on `--fx-bg`, on the 10 %/18 % hover/active tints,
+  on the 12–14 % subtle tints and on `--fx-bg-emphasis`, in light and dark. An explicit `--fx-<sev>-text` still wins
+  (`var(--fx-<sev>-text, <mix>)`); keep `--fx-warn-text` light only if the mix cannot reach AA for warn, and **remove
+  the dark `--fx-warn-text`** (review F4: it blocks `--fx-warn` overrides in dark).
+- Expose it as Tailwind colors (`text-fx-primary-text`, `text-fx-danger-text`, …) in `@theme inline` and switch
+  **all text uses** of severity colors: `text-fx-primary` / `text-fx-danger` in menu, field labels, tabs, calendar,
+  listbox, stepper, column filter, showcase sidebar active link + brand, and `--_fx-c-text` in `FX_SEVERITY_VARS`.
+  Icons, borders and backgrounds keep the base color.
+- **Warn base darker in light:** `--fx-warn: oklch(0.65 0.16 70)` (3.33:1 on white as a graphic, 4.85:1 with the dark
+  contrast text). Re-check solid warn and the toast accent.
+- **check-contrast.mjs** additionally checks: text on hover (10 %) and active (18 %) tints, on `--fx-bg-emphasis`,
+  and non-text 3:1 for the base colors on `--fx-bg` (both modes). Read the mix percentages from one shared place if
+  that is simple (otherwise keep them as constants with a comment naming the source files).
+- **Presets reach scoped previews:** `primaryPresetCss` also writes the value for `.light` / `[data-theme='light']`
+  and `.dark` / `[data-theme='dark']` scopes (review F8/F9), so the theme designer previews and the theming sample
+  follow the selected accent; the designer's own overrides still win.
+- Small review items: stale comment in `theme-designer/theme-css.ts:23` (no inline variables any more); MIGRATION and
+  the theme.css header: overriding a severity base changes its text color too (derived), `--fx-<sev>-text` pins it.
+
+Steps: 5. derived text colors + all text users switched + warn base; 6. check-contrast extended; 7. presets in scopes
+
+- small items; 8. browser check (main session / showcase-reviewer).
