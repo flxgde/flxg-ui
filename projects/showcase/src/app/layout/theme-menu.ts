@@ -5,10 +5,12 @@ import {
   inject,
   viewChild,
 } from '@angular/core';
+import { FxButton } from '@flxg/ui/button';
 import { FxOptionTemplate } from '@flxg/ui/listbox';
 import { FxPopover } from '@flxg/ui/popover';
 import { FxSelectButton } from '@flxg/ui/select-button';
 import { FxToggle } from '@flxg/ui/toggle';
+import { ThemeHandover } from '../theme-handover';
 import { PRIMARY_PRESETS, THEME_PRESETS } from '../theme-presets';
 import { ThemeService } from '../theme.service';
 import { ThemeMenuState } from './theme-menu-state';
@@ -17,7 +19,7 @@ import { ThemeMenuState } from './theme-menu-state';
 @Component({
   selector: 'sc-theme-menu',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [FxPopover, FxSelectButton, FxOptionTemplate, FxToggle],
+  imports: [FxButton, FxPopover, FxSelectButton, FxOptionTemplate, FxToggle],
   templateUrl: './theme-menu.html',
 })
 export class ThemeMenu {
@@ -25,6 +27,7 @@ export class ThemeMenu {
   protected readonly state = inject(ThemeMenuState);
   protected readonly themePresets = THEME_PRESETS;
   protected readonly accents = PRIMARY_PRESETS;
+  private readonly handover = inject(ThemeHandover);
   private readonly popover = viewChild.required(FxPopover);
 
   constructor() {
@@ -34,5 +37,10 @@ export class ThemeMenu {
   protected swatch(label: string): string {
     const p = PRIMARY_PRESETS.find((x) => x.label === label);
     return (this.theme.dark() ? p?.dark : p?.light) ?? 'transparent';
+  }
+
+  protected async customize(): Promise<void> {
+    this.popover().close();
+    await this.handover.customize();
   }
 }

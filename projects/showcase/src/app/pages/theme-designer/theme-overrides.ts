@@ -1,4 +1,5 @@
 import { DOCUMENT, Injectable, computed, inject, signal } from '@angular/core';
+import { THEME_PRESETS, ThemePreset } from '../../theme-presets';
 import { ThemeMode, ThemeOverrides, themeCss } from './theme-css';
 import { isSafeValue } from './theme-validate';
 
@@ -34,9 +35,27 @@ export class ScThemeOverrides {
   readonly changed = computed(
     () => Object.keys(this.light()).length + Object.keys(this.dark()).length > 0,
   );
+  /** Base preset of the designer: scopes the previews and token placeholders and heads the export. */
+  readonly preset = signal<ThemePreset>(THEME_PRESETS[0]);
+  /** Mode tab (Light / Dark) shown by the designer page. */
+  readonly mode = signal<ThemeMode>('light');
 
   constructor() {
     this.load();
+    this.apply();
+  }
+
+  /** Replaces all overrides and the base preset at once (hand-over from the Theme menu). */
+  replaceAll(preset: ThemePreset, light: ThemeOverrides, dark: ThemeOverrides): void {
+    this.preset.set(preset);
+    this.light.set(light);
+    this.dark.set(dark);
+    this.apply();
+  }
+
+  /** Changes the base preset (persisted with the overrides). */
+  setPreset(preset: ThemePreset): void {
+    this.preset.set(preset);
     this.apply();
   }
 
@@ -74,7 +93,9 @@ export class ScThemeOverrides {
       this.style.textContent = css;
     }
     try {
-      if (css) localStorage.setItem(STORAGE_KEY, JSON.stringify({ light, dark }));
+      const preset = this.preset();
+      if (css || preset !== THEME_PRESETS[0])
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({ light, dark, preset }));
       else localStorage.removeItem(STORAGE_KEY);
     } catch {
       // storage unavailable: the overrides only live until the reload
@@ -87,6 +108,7 @@ export class ScThemeOverrides {
       if (!isRecord(stored)) return;
       this.light.set(sanitize(stored['light']));
       this.dark.set(sanitize(stored['dark']));
+      this.preset.set(THEME_PRESETS.find((p) => p === stored['preset']) ?? THEME_PRESETS[0]);
     } catch {
       // corrupt or unavailable: start without overrides
     }
