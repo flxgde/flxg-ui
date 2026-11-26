@@ -240,6 +240,9 @@ export function measure(tokens, mixes, overlay = []) {
   ];
 }
 
+/** The accent that is a preset's own primary (mirrors `presetAccent` in theme-presets.ts). */
+const ownAccent = (name) => (name === 'theme relief' ? 'Amber' : 'Blue');
+
 /** Accents that are below 3:1 as a graphic on light surfaces by design (the bright amber, see relief.css). */
 const ACCENT_EXCEPTIONS = [{ accent: 'Amber', sev: 'primary', mode: 'light' }];
 
@@ -342,6 +345,7 @@ export function checkContrast(root) {
         problems.push(`${mode} ${ctx.name}: active tab text is below ${MIN}:1`);
       // Every accent over this context: it replaces the primary, its contrast, shade and text (no pinned text left).
       for (const accent of accents) {
+        if (accent.label === ownAccent(ctx.name)) continue; // writes nothing: checked as the theme itself
         const t = accent[mode];
         const over = { ...tokens, '--fx-primary': t.primary, '--fx-primary-contrast': t.contrast };
         over['--fx-primary-shade'] = t.shade;

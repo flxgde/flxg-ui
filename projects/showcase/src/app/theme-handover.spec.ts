@@ -129,6 +129,22 @@ describe('ThemeService menu choices', () => {
     expect(theme.primary()).toBe('Blue');
   });
 
+  it('writes no accent override for the preset own accent, only for another one', () => {
+    const css = () =>
+      [...document.head.querySelectorAll('style')].some((s) =>
+        s.textContent?.includes('--fx-primary:'),
+      );
+    const theme = TestBed.inject(ThemeService);
+
+    theme.choosePreset('Relief');
+    TestBed.tick();
+    expect(css()).toBe(false);
+
+    theme.chooseAccent('Blue');
+    TestBed.tick();
+    expect(css()).toBe(true);
+  });
+
   it('changing the radius removes the designer radius overrides only', () => {
     const overrides = TestBed.inject(ScThemeOverrides);
     overrides.set('light', '--fx-radius-lg', '9px');

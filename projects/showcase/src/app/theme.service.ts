@@ -90,7 +90,7 @@ export class ThemeService {
     this.doc.head.appendChild(style);
     effect(() => {
       const primary = this.primary();
-      style.textContent = primaryPresetCss(primary);
+      style.textContent = primaryPresetCss(primary, this.preset());
       localStorage.setItem('sc-primary', primary);
     });
     effect(() => {

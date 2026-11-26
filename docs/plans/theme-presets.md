@@ -261,13 +261,12 @@ designer". Tests in `theme-handover.spec.ts`. Checked on :4200 incl. 390 px (not
 ### Accent "Blue" replaces "Default" (2026-11-26)
 
 The first swatch was "the active preset's own primary" and looked identical to Amber under Relief. Now **Blue** is a
-real accent (always blue, written over every preset), and `ThemeService.choosePreset` (used by the menu) selects the
-preset's own accent: Relief -> Amber, Default/Soft/Sharp -> Blue (Soft/Sharp get no accent of their own; Blue is close
-to their primaries but not identical, so switching to them shows the Blue values). Stored `sc-primary` "Default" (or
-anything unknown) resolves to the preset's accent. Blue is not the library default exactly: light primary `L .47`
-(default theme `.55`) because Relief's gradient overlay needs 4.5:1 for the raised stop; dark keeps `.68` and pins
-`--fx-ring-color` to the (lighter) derived text color (dark Relief ring was 2.7:1). `check-contrast.mjs` now checks every accent
-including Blue over every preset; `PRESET_PRIMARY` is only used for the drift guard. The designer hand-over skips the
-accent when it equals the preset's own one.
-Open question: give Soft/Sharp their own accent entries (their exact primaries) so they keep their look on preset
-switch?
+real accent and `ThemeService.choosePreset` (menu) selects the preset's own accent (`presetAccent`): Relief -> Amber,
+Default/Soft/Sharp -> Blue. **The preset's own accent writes no override** (`primaryPresetCss(label, preset)` returns
+''), so Default shows the exact library blue (`oklch(.55 .2 262)`), Soft/Sharp their exact own primaries with "Blue"
+selected (no extra accent entries needed). Only a non-own accent writes tokens: Blue over Relief, Amber over the
+others. Stored `sc-primary` "Default" (or unknown) resolves to the preset's accent. The Blue override values differ from
+the library default because Relief's gradient overlay needs 4.5:1 for the raised stop: light primary `L .47`; dark keeps
+`.68` and pins `--fx-ring-color` to the (lighter) derived text color (dark Relief ring was 2.7:1). `check-contrast.mjs`
+checks every non-own accent over every preset; `PRESET_PRIMARY` is only the drift guard. The designer hand-over skips
+the accent when it is the preset's own one.

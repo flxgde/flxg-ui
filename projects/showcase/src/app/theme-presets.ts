@@ -24,8 +24,9 @@ export interface PrimaryPreset {
 const DERIVED_TEXT = 'color-mix(in oklab, var(--fx-primary) 65%, var(--fx-text-mix))';
 
 /**
- * Every accent is a real override written over any theme preset. Blue is the default theme's primary, Amber the one
- * of the Relief preset (`presetAccent`).
+ * Every accent that is not the active preset's own (`presetAccent`) is written as an override. Blue is the default
+ * theme's primary (its values here are tuned for Relief's gradient: light L .47 instead of .55), Amber the one of the
+ * Relief preset.
  * scripts/check-contrast.mjs parses this list and checks every accent over every theme preset, light and dark.
  */
 export const PRIMARY_PRESETS: PrimaryPreset[] = [
@@ -140,11 +141,11 @@ export function accentTokens(accent: PrimaryPreset, mode: ThemeMode): Record<str
 
 /**
  * CSS applying an accent in both modes, including nested `.light` / `.dark` / `[data-theme]` scopes (theme designer
- * previews, theming sample).
+ * previews, theming sample). The preset's own accent writes nothing: the preset's own primary applies.
  */
-export function primaryPresetCss(label: string): string {
+export function primaryPresetCss(label: string, theme: ThemePreset): string {
   const preset = PRIMARY_PRESETS.find((p) => p.label === label);
-  if (!preset) return '';
+  if (!preset || label === presetAccent(theme)) return '';
   const block = (mode: ThemeMode) =>
     `${THEME_SELECTORS[mode]}{${Object.entries(accentTokens(preset, mode))
       .map(([name, value]) => `${name}:${value}`)
