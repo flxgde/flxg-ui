@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 
-/** Loads the source of an example file (`pages/<page>/examples/<name>.example.ts`, copied as an asset) on demand. */
+/** Loads the source of an example file (`examples/<page>/<name>.example.ts`, copied as an asset) on demand. */
 @Injectable({ providedIn: 'root' })
 export class ScExampleSource {
   private readonly cache = new Map<string, Promise<string>>();
@@ -17,10 +17,11 @@ export class ScExampleSource {
   }
 
   private async fetch(path: string): Promise<string> {
-    // The asset glob keeps the folder structure: pages/button/examples/x.example.ts -> examples/button/examples/x.example.ts
-    const [page, name] = path.split('/');
-    const response = await fetch(`examples/${page}/examples/${name}.example.ts`);
-    if (!response.ok) throw new Error(`Example ${path}: HTTP ${response.status}`);
+    const response = await fetch(`examples/${path}.example.ts`);
+    // A missing asset is answered with index.html (SPA fallback) and status 200 by some servers.
+    if (!response.ok || response.headers.get('content-type')?.includes('text/html')) {
+      throw new Error(`Example ${path} could not be loaded (HTTP ${response.status})`);
+    }
     return response.text();
   }
 }

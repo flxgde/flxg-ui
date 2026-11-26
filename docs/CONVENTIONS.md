@@ -76,7 +76,9 @@ selector `sc-<page>-<name>-example`). The page renders it and the demo's code ta
 - Standalone, OnPush, **inline `template`** (the file must be complete; the "inline up to ~15 lines" rule does not
   apply), signals for state. The 150-line rule applies – shrink data or generate it with `Array.from`.
 - One class per file, **except** the content component of a dialog example (same file, scoped to `*.example.ts`).
-- The files are copied as assets (`examples/<page>/examples/<name>.example.ts`) and fetched when the `TS` tab is opened (`ScExampleSource`).
+- The preview wrapper applies `display: contents` to the example host, so an example must not rely on its own host
+  layout (put layout classes on elements inside the template).
+- The files are copied as assets (`examples/<page>/<name>.example.ts`, one `angular.json` asset entry per page) and fetched when the `TS` tab is opened (`ScExampleSource`).
   `scripts/check-examples.mjs` (part of the search index script) fails on an `example="…"` without file and on an
   unreferenced example file.
 - No hand-written code excerpts any more. The `code` input (`ScCode` objects split by language) remains only for

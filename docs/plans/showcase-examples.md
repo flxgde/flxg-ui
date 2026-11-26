@@ -1,6 +1,6 @@
 # Showcase examples as full files: implementation plan
 
-Status: planned (2026-11-26), implement **after M7** (owner decision). Written for an implementing agent
+Status: step 1 done (2026-11-26), steps 2–6 open. Implement **after M7** (owner decision, M7 is done). Written for an implementing agent
 (`milestone-implementer`, one step per run). Read `CLAUDE.md`, `docs/CONVENTIONS.md`, `docs/TESTING.md` and the
 "How to work" section of `docs/plans/M3.md` first – it applies unchanged (steps in order, one commit per step, only the
 listed tests, browser check when Chrome is connected, stop and report instead of guessing).
@@ -14,8 +14,10 @@ shows **exactly that file** – what you see is what runs (like PrimeNG's docs).
 
 ## Decisions (owner, 2026-11-26 – do not change without asking)
 
-- **Source via asset, loaded on demand.** `angular.json` copies `projects/showcase/src/app/pages/**/*.example.ts` as
-  assets to `examples/`; the demo fetches the file when its code tab is opened. No generation script, cannot drift.
+- **Source via asset, loaded on demand.** `angular.json` has **one asset entry per page** that copies
+  `pages/<page>/examples/*.example.ts` to `examples/<page>/` (served as `examples/<page>/<name>.example.ts`; owner
+  decision 2026-11-26, a single `**` glob would keep the `examples/` folder in the path and a copy script into
+  `public/` would go stale in the dev server); the demo fetches the file when its code tab is opened. No generation script, cannot drift.
 - **The code tab shows only the full file** (one tab, label `TS`); no extracted template tab.
 - **Examples are self-contained:** own data (city lists etc.) inside the file, only `@angular/*` and `@flxg/ui/*`
   imports – never showcase-internal imports (`../../shared`, page files). Copy, paste, runs. Duplicated data is fine.
@@ -32,7 +34,7 @@ shows **exactly that file** – what you see is what runs (like PrimeNG's docs).
   `example` path is relative to `pages/` without `.example.ts`. The page component only imports the example classes;
   the page's own fields for demos disappear.
 - **`ScDemo`:** new input `example?: string`. Tabs: `Preview` + `TS` when `example` is set. On first activation of
-  the `TS` tab it loads `examples/<example>.example.ts` through a small `ScExampleSource` service (`fetch`, cached per
+  the `TS` tab it loads `examples/<example>.example.ts` (`<example>` = `page/name`) through a small `ScExampleSource` service (`fetch`, cached per
   path in a `Map<string, Promise<string>>`, error → the code block shows "Source could not be loaded."). Copy button
   copies the loaded source. The existing `code` input (`ScCode`) stays for `codeOnly` demos (getting started,
   theming tokens, shell / CSS snippets) and for demos without a live preview – nothing else uses it afterwards.
@@ -53,9 +55,11 @@ shows **exactly that file** – what you see is what runs (like PrimeNG's docs).
 
 ### Step 1 – Infrastructure + reference page
 
-- `angular.json` (showcase build options → `assets`): add
-  `{ "glob": "**/*.example.ts", "input": "projects/showcase/src/app/pages", "output": "examples" }`. Verify with
-  `npm start` that `http://localhost:4200/examples/button/basic.example.ts` is served, and with `npm run build` that
+- `angular.json` (showcase build options → `assets`): add per converted page
+  `{ "glob": "*.example.ts", "input": "projects/showcase/src/app/pages/<page>/examples", "output": "examples/<page>" }`
+  (**every new page folder with examples needs its entry and a dev server restart**; `scripts/check-examples.mjs`
+  fails the build with the exact line to add when it is missing). Verify with
+  `npm start` that `http://localhost:4200/examples/button/sizes.example.ts` is served, and with `npm run build` that
   `dist/showcase/browser/examples/…` exists.
 - `ScExampleSource` (`shared/example-source.ts`) and the `example` input of `ScDemo` as described above (keep
   `demo.ts` under 150 lines; the loading logic belongs in the service).
@@ -111,3 +115,10 @@ Only the updated `shared/demo.spec.ts` (step 1). The build-time check replaces t
 No tests for example components themselves (they are demos, covered by the library tests and the browser check).
 
 ## Open questions (fill in while implementing)
+
+Decided (owner, 2026-11-26):
+
+- Served path is flat, `examples/<page>/<name>.example.ts`, via one asset entry per page (see decisions).
+- The copy button is only shown when the real source is loaded; loading and error texts are never copied.
+- A response with `content-type: text/html` (SPA fallback) counts as an error.
+- Examples must not rely on their own host layout: the preview wrapper applies `display: contents` to the example host.

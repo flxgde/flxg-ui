@@ -3,7 +3,7 @@
     class="flex flex-wrap items-center gap-3 border-b border-fx-border bg-fx-bg-muted px-4 py-2"
   >
     <h2 class="m-0 flex-1 text-sm font-semibold">{{ title() }}</h2>
-    @if (activeCode()) {
+    @if (activeCode()?.ready) {
       <button
         type="button"
         class="cursor-pointer rounded-fx border-0 bg-transparent px-2 py-1 text-xs text-fx-fg-muted fx-focus-ring hover:bg-fx-bg-emphasis"

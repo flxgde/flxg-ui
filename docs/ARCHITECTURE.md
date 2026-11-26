@@ -245,12 +245,13 @@ Known limitations:
 
 ## Showcase examples
 
-Each demo is one self-contained `*.example.ts` component. `angular.json` copies these files as assets to `examples/` (folder structure kept: `examples/button/examples/basic.example.ts`),
-and `ScDemo` fetches the file when its `TS` tab is opened (`ScExampleSource`, cached per path). The code shown is the
-file that runs, so it cannot drift, and nothing is generated or bundled into the app. The examples stay out of the
-main bundle because the page imports them but the source text is only an asset. `scripts/check-examples.mjs` checks
-at build time that page templates and example files match. Note: a change of the `assets` config needs a dev server
-restart.
+Each demo is one self-contained `*.example.ts` component. The page imports the component class (it is part of the
+page's lazy chunk); only the **source text** is an asset. `angular.json` has one asset entry per page that copies
+`pages/<page>/examples/*.example.ts` to `examples/<page>/`, and `ScDemo` fetches the file when its `TS` tab is opened
+(`ScExampleSource`, cached per path). The code shown is the file that runs, so it cannot drift, and nothing is
+generated. Asset entries (instead of a copy script into `public/`) keep live updates in the dev server; the price is
+one entry per page and a dev server restart when one is added. `scripts/check-examples.mjs` checks at build time that
+page templates, example files and asset entries match.
 
 ## Global config
 

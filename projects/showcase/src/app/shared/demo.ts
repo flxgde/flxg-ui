@@ -8,6 +8,7 @@ import {
   input,
   linkedSignal,
   signal,
+  untracked,
 } from '@angular/core';
 import { SC_LANGS, SC_LANG_LABELS, ScCode, ScLang } from './code';
 import { ScCodeBlock } from './code-block';
@@ -42,25 +43,26 @@ export class ScDemo extends ScSection {
   readonly id = computed(() => slugify(this.title()));
   protected readonly labels = SC_LANG_LABELS;
   private readonly exampleSource = inject(ScExampleSource);
-  private readonly loaded = signal<{ path: string; source: string } | null>(null);
+  private readonly loaded = signal<{ path: string; source: string; ok: boolean } | null>(null);
   protected readonly tabs = computed<Tab[]>(() => [
     ...(this.codeOnly() ? [] : (['preview'] as const)),
     ...(this.example() ? (['ts'] as const) : SC_LANGS.filter((lang) => this.code()?.[lang])),
   ]);
   protected readonly active = linkedSignal<Tab>(() => this.tabs()[0]);
-  /** Language and source of the selected code tab, `null` while the preview is shown. */
+  /**
+   * Language and source of the selected code tab, `null` while the preview is shown.
+   * `ready` is false for placeholder texts (loading, error), which must not be copied.
+   */
   protected readonly activeCode = computed(() => {
     const lang = this.active();
+    if (lang === 'preview') return null;
     const example = this.example();
-    const source =
-      lang === 'preview'
-        ? undefined
-        : example
-          ? this.loaded()?.path === example
-            ? this.loaded()?.source
-            : '// Loading…'
-          : this.code()?.[lang];
-    return lang !== 'preview' && source ? { lang, source } : null;
+    if (!example) {
+      const source = this.code()?.[lang];
+      return source ? { lang, source, ready: true } : null;
+    }
+    const loaded = this.loaded()?.path === example ? this.loaded() : null;
+    return { lang, source: loaded?.source ?? '// Loading…', ready: !!loaded?.ok };
   });
   protected readonly copied = signal(false);
 
@@ -69,10 +71,13 @@ export class ScDemo extends ScSection {
     effect(() => {
       const path = this.example();
       if (!path || this.active() !== 'ts') return;
-      void this.exampleSource
+      // Reopening after an error retries: show the loading text instead of the stale error.
+      if (untracked(() => this.loaded())?.ok === false) this.loaded.set(null);
+      this.exampleSource
         .load(path)
-        .catch(() => 'Source could not be loaded.')
-        .then((source) => this.loaded.set({ path, source }));
+        .then((source) => ({ path, source, ok: true }))
+        .catch(() => ({ path, source: 'Source could not be loaded.', ok: false }))
+        .then((result) => this.loaded.set(result));
     });
   }
 
@@ -91,7 +96,9 @@ export class ScDemo extends ScSection {
   }
 
   protected async copy(): Promise<void> {
-    await navigator.clipboard.writeText(this.activeCode()?.source ?? '');
+    const code = this.activeCode();
+    if (!code?.ready) return;
+    await navigator.clipboard.writeText(code.source);
     this.copied.set(true);
     setTimeout(() => this.copied.set(false), 1500);
   }

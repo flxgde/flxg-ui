@@ -19,7 +19,7 @@ const read = (file) => readFileSync(file, 'utf8');
 const norm = (s) => s.toLowerCase().replace(/[^a-z0-9]/g, '');
 
 const nav = parseNav(read(join(app, 'navigation.ts')));
-checkExamples(join(app, 'pages'));
+checkExamples(root);
 
 // API constants of all page sources and shared/option-api.ts (spreads resolve across files).
 const sourceFiles = (dir) =>
