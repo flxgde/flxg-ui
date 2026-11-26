@@ -32,7 +32,7 @@ const ANNOUNCE_DELAY_MS = 500;
  * a section per filterable column, "Clear all" and a footer button with the live number of results.
  * `fx-table` renders it while `filterPanelOpen` is true (panel mode); Escape closes it and focus returns to the
  * toggle button, unless an overlay inside the panel (select, popover) is open: that one consumes Escape first.
- * Focus moves into the panel only when a user action opened it.
+ * Focus moves into the panel only when a user action opened it, and after "Clear all" (which disables itself).
  *
  * CSS variables: `--fx-filter-panel-width` (default `20rem`), `--fx-filter-panel-min-height` (default `22rem`).
  */

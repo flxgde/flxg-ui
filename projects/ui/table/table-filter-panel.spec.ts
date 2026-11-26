@@ -115,7 +115,9 @@ describe('FxTable filter panel', () => {
     expect(t.button('Clear all').disabled).toBe(true);
   });
 
-  it('Escape still closes the panel after "Clear all" disabled itself', async () => {
+  // Browsers drop focus to <body> when the focused "Clear all" disables itself (jsdom does not), so Escape on the
+  // panel would no longer fire: the focus has to move off the button, onto a control inside the panel.
+  it('moves focus from "Clear all" into the panel when it disables itself', async () => {
     const t = await mount();
     await t.click(t.toggle());
     const input = t.panel()!.querySelector('input')!;
@@ -123,13 +125,12 @@ describe('FxTable filter panel', () => {
     input.dispatchEvent(new Event('input', { bubbles: true }));
     await t.stable();
 
-    await t.click(t.button('Clear all'));
+    const clear = t.button('Clear all');
+    clear.focus();
+    await t.click(clear);
+    expect(clear.disabled).toBe(true);
+    expect(document.activeElement).not.toBe(clear);
     expect(t.panel()!.contains(document.activeElement)).toBe(true);
-    document.activeElement!.dispatchEvent(
-      new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }),
-    );
-    await t.stable();
-    expect(t.panel()).toBeNull();
   });
 
   it('hides the header funnels in panel mode only', async () => {

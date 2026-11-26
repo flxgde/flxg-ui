@@ -63,3 +63,10 @@ within the first frame and stayed there (sampled every 50-60 ms for 0.5 s); the 
 also passes without any code change. No popover/table fix was made; the test stays as a regression guard. The
 earlier observation was probably an artefact of the earlier browser check (e.g. a click while a tooltip or a
 previous popover still held focus). Reopen if the owner sees it again, with exact steps.
+
+Review fixes: the "Clear all" test now asserts that focus leaves the disabled button for a control in the panel
+(jsdom does not blur a focused element that becomes disabled, so Escape itself is not testable there); a second
+tooltip test covers the `disabled` effect (visible tooltip hides). Both tests fail without their fix. The browser
+check confirmed 1a and 1c with real input. It also reported focus on `<body>` after Escape in the lazy filter
+popover; the main session could not reproduce that (real click + real Escape: focus back on "Filter Name"), so it
+is treated like 1b.

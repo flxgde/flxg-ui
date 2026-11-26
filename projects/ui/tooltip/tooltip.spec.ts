@@ -111,4 +111,27 @@ describe('FxTooltip', () => {
     TestBed.tick();
     expect(document.querySelector('fx-tooltip-panel')).toBeNull();
   });
+
+  it('hides a visible tooltip when tooltipDisabled turns true', () => {
+    vi.useFakeTimers();
+    @Component({
+      imports: [FxTooltip],
+      template: `<button fxTooltip="Hint" tooltipShowDelay="0" [tooltipDisabled]="off()">
+        x
+      </button>`,
+    })
+    class Host {
+      readonly off = signal(false);
+    }
+    const fixture = TestBed.createComponent(Host);
+    fixture.detectChanges();
+    fixture.nativeElement.querySelector('button').dispatchEvent(new MouseEvent('mouseenter'));
+    vi.advanceTimersByTime(0);
+    TestBed.tick();
+    expect(document.querySelector('fx-tooltip-panel')).not.toBeNull();
+
+    fixture.componentInstance.off.set(true);
+    fixture.detectChanges();
+    expect(document.querySelector('fx-tooltip-panel')).toBeNull();
+  });
 });

@@ -26,7 +26,8 @@ Status of @flxg/ui. Tick items off when done (lint + tests + build + showcase pa
 9. ~~Theme contrast~~ done (2026-11-26); tooltip Escape fixed; content width grows on >= 1920 / 2560 px screens.
 10. ~~Theme presets Relief / Soft / Sharp + top bar Theme menu~~ done (2026-11-26); component bundles done; all
     themes reach 3:1 for control borders and the focus ring.
-11. **Next:** owner review in the browser (presets, motion, colors), then M8 (plan first).
+11. **Next:** owner review in the browser (presets, motion, colors), then M8 (plan first). Filter panel + tooltip
+    TODOs fixed (2026-11-26). The M8 plan needs a scan of the apps' tree usage – waiting for the app repo path.
 
 ## M0 – Workspace ✅
 
@@ -197,15 +198,14 @@ Optional presets on top of the unchanged default theme, CSS only, `@import '@flx
 
 ## Open TODOs
 
-- [ ] Table filter panel: after "Clear all" Escape does not close the panel (focus probably lands on body when the
-      button state changes); Escape works with focus inside the panel. Lazy table: the text filter popover does not
-      focus its input on open (the client-side Filters demo does) (2026-11-26, table browser check)
+- [x] Table filter panel: after "Clear all" Escape does not close the panel – fixed 2026-11-26 (focus moves into the
+      panel, `docs/plans/filter-tooltip-fixes.md`). Lazy table text filter focus (on open, and back to the trigger on
+      Escape): not reproducible, regression test added; reopen with exact steps if seen again.
 
 - [x] Tooltip: Escape does not dismiss a hover tooltip while the pointer stays on the trigger (WCAG 1.4.13 asks for
       dismissal without moving pointer or focus) – found in the motion step 2 browser check (2026-11-26).
-- [ ] Tooltip: in one browser run a disabled `fxTooltip` ("Tooltip enabled" switched off and on and off again, pointer
-      moved straight from the switch to the target) still showed its text after ~1.5 s; not reproduced when the pointer
-      left the switch first. Check whether a pending show timer survives `disabled` (2026-11-26, showcase check)
+- [x] Tooltip: a pending show timer survived `tooltipDisabled` – fixed 2026-11-26 (`attach()` re-checks, disabling
+      hides a visible tooltip).
 
 - [x] Theme contrast (WCAG AA) done 2026-11-26 (`docs/plans/theme-contrast.md`): darker light success/info/warn,
       derived severity text colors (`--fx-<sev>-text`, 75 % mix with black/white), solid hover/active shade token,
