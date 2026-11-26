@@ -11,7 +11,8 @@ allow 21–22. Plan: migrate the apps from PrimeNG to @flxg/ui first, then upgra
 ```bash
 npm start          # showcase dev server (http://localhost:4200)
 npm test           # Vitest: library (ng test ui) + showcase (ng test showcase)
-npm run lint       # ESLint – must pass
+npm run lint       # ESLint + prettier --check – must pass
+npm run format     # prettier --write .
 npm run build      # library (dist/ui) + showcase
 ```
 

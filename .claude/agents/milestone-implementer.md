@@ -58,7 +58,7 @@ but everything in the repo (code, comments, docs, showcase texts) is **English**
 
 `npm run lint`, `npm test` and `npm run build` all pass (run them, read the output, fix failures – check each exit
 code, a failing step in a `&&`-less chain is easy to miss; `npm run build` also runs the agent-docs and theme-token
-checks). `npm run lint` does **not** run prettier: run `npx prettier --check` on every file you changed. Then commit
+checks). `npm run lint` runs ESLint and `prettier --check .` – fix formatting with `npm run format`. Then commit
 with a conventional message (`feat(table): …`) and the `Co-Authored-By` trailer from the session. Never push.
 If you amend, re-run all checks.
 

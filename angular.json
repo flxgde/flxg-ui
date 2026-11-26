@@ -36,18 +36,13 @@
           "builder": "@angular/build:unit-test",
           "options": {
             "tsConfig": "projects/ui/tsconfig.spec.json",
-            "include": [
-              "**/*.spec.ts"
-            ]
+            "include": ["**/*.spec.ts"]
           }
         },
         "lint": {
           "builder": "@angular-eslint/builder:lint",
           "options": {
-            "lintFilePatterns": [
-              "projects/ui/**/*.ts",
-              "projects/ui/**/*.html"
-            ]
+            "lintFilePatterns": ["projects/ui/**/*.ts", "projects/ui/**/*.html"]
           }
         }
       }
@@ -244,9 +239,7 @@
                 "output": "examples/menu"
               }
             ],
-            "styles": [
-              "projects/showcase/src/styles.css"
-            ]
+            "styles": ["projects/showcase/src/styles.css"]
           },
           "configurations": {
             "production": {
@@ -293,10 +286,7 @@
         "lint": {
           "builder": "@angular-eslint/builder:lint",
           "options": {
-            "lintFilePatterns": [
-              "projects/showcase/**/*.ts",
-              "projects/showcase/**/*.html"
-            ]
+            "lintFilePatterns": ["projects/showcase/**/*.ts", "projects/showcase/**/*.html"]
           }
         }
       }

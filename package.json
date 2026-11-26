@@ -13,7 +13,8 @@
     "watch:ui": "ng build ui --watch --configuration development",
     "test": "ng test ui --watch=false && ng test showcase --watch=false",
     "test:watch": "ng test ui",
-    "lint": "ng lint"
+    "lint": "ng lint && prettier --check .",
+    "format": "prettier --write ."
   },
   "private": true,
   "packageManager": "npm@12.2.0",

@@ -24,12 +24,12 @@ whether `registerPage` accepts a URL fragment (`/select#virtual-scroll`), and wh
 
 ## Comparison
 
-| | A: use gigamenu | B: build our own (showcase only) |
-|---|---|---|
-| Effort | small: wiring + index | medium: dialog + input + option list + ranking |
-| Dogfooding | the owner's own library, finds its gaps | uses `@flxg/ui` (FxDialog, fxInput, listbox) |
-| Fit | frecency, shortcuts, breadcrumbs are overkill but harmless | exactly what the docs need, uses our theme tokens |
-| Risk | pre-1.0 API, own styling, extra devDependency | more code to maintain |
+|            | A: use gigamenu                                            | B: build our own (showcase only)                  |
+| ---------- | ---------------------------------------------------------- | ------------------------------------------------- |
+| Effort     | small: wiring + index                                      | medium: dialog + input + option list + ranking    |
+| Dogfooding | the owner's own library, finds its gaps                    | uses `@flxg/ui` (FxDialog, fxInput, listbox)      |
+| Fit        | frecency, shortcuts, breadcrumbs are overkill but harmless | exactly what the docs need, uses our theme tokens |
+| Risk       | pre-1.0 API, own styling, extra devDependency              | more code to maintain                             |
 
 **Recommendation: A, time-boxed.** Step 1 is a spike with a decision gate; fall back to B only if gigamenu cannot
 deep-link to sections or cannot be styled to match the theme (use `gmItem` / `gmPanel` first).

@@ -14,6 +14,7 @@ its own scrollbar. Inside the filter panel the panel body (`FILTER_PANEL_BODY`) 
 scrolls inside a scrolling panel, and the wheel chains from the list to the panel and then to the page.
 
 Fix:
+
 - `OPTIONS_LIST`: replace `max-h-60` with `max-h-[var(--fx-options-max-h,15rem)]` and add `overscroll-contain`
   (in the popover the list keeps its 15rem limit and the wheel no longer scrolls the page behind it).
 - `FILTER_PANEL_BODY` (`table-filter-panel.styles.ts`): add `[--fx-options-max-h:none]`, so inside the panel the
@@ -27,6 +28,7 @@ Problem: a disabled `variant="text"` button ("Clear all" in the panel, "Clear" i
 at 55 % opacity: light purple on white in light mode, looks washed out.
 
 Fix in `projects/ui/button/button.styles.ts` (library-wide for the text variant, intended):
+
 - Move `disabled:opacity-55` and `aria-disabled:opacity-55` from `BUTTON_BASE` into the `solid` and `outlined`
   variants (keep their behavior exactly as now). Do not put conflicting opacity utilities on one element – the
   generated CSS order of two `disabled:opacity-*` classes is not under our control.
@@ -48,6 +50,7 @@ Keep them short; no more tests than these two.
 
 In the `filterOptions` / `filter` JSDoc of `projects/ui/table/column.ts` and in the options-filter row/note of
 `docs/MIGRATION.md`:
+
 - **Cell shape must match the option value:** the cell value is compared with the selected option values via
   `fxEquals` (`dataKey` is used only when both sides are objects). With `optionValue: 'id'` the cell must hold the id;
   with object options the cell must hold the object. Cells that are arrays (e.g. tags) are not supported by `in`

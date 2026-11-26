@@ -1,6 +1,6 @@
 # Conventions
 
-Enforced by ESLint where possible (`npm run lint`). Everything else is reviewed by hand.
+Enforced by ESLint and Prettier where possible (`npm run lint`; `npm run format` fixes formatting). Everything else is reviewed by hand.
 
 ## Language
 

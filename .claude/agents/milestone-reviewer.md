@@ -13,8 +13,7 @@ quote code and identifiers as they are.
 1. Read `CLAUDE.md`, `docs/CONVENTIONS.md`, `docs/TESTING.md`, `docs/ARCHITECTURE.md` and the plan file you are given
    (decisions + the reviewed step).
 2. Look at the change: `git status`, `git log -3 --stat`, `git diff HEAD~1` (or the range you are given).
-3. Run `npm run lint`, `npm test` and `npm run build`, plus `npx prettier --check` on the changed files (lint does
-   not run prettier). Report failures verbatim (short excerpt, not the full log). Write logs to the session
+3. Run `npm run lint` (ESLint + Prettier check), `npm test` and `npm run build`. Report failures verbatim (short excerpt, not the full log). Write logs to the session
    scratchpad you are given, not to `/tmp`. If you are given a worktree path, run everything there.
 4. Check against the rules:
    - English only (code, comments, docs, showcase texts, demo data).
