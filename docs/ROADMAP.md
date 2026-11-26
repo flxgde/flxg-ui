@@ -181,6 +181,8 @@ in via `starting:`; about 20 entry points have some transition, the rest none, a
       button state changes); Escape works with focus inside the panel. Lazy table: the text filter popover does not
       focus its input on open (the client-side Filters demo does) (2026-11-26, table browser check)
 
+- [ ] Tooltip: Escape does not dismiss a hover tooltip while the pointer stays on the trigger (WCAG 1.4.13 asks for
+      dismissal without moving pointer or focus) – found in the motion step 2 browser check (2026-11-26).
 - [ ] Tooltip: in one browser run a disabled `fxTooltip` ("Tooltip enabled" switched off and on and off again, pointer
       moved straight from the switch to the target) still showed its text after ~1.5 s; not reproduced when the pointer
       left the switch first. Check whether a pending show timer survives `disabled` (2026-11-26, showcase check)
