@@ -13,7 +13,9 @@ quote code and identifiers as they are.
 1. Read `CLAUDE.md`, `docs/CONVENTIONS.md`, `docs/TESTING.md`, `docs/ARCHITECTURE.md` and the plan file you are given
    (decisions + the reviewed step).
 2. Look at the change: `git status`, `git log -3 --stat`, `git diff HEAD~1` (or the range you are given).
-3. Run `npm run lint`, `npm test` and `npm run build`. Report failures verbatim (short excerpt, not the full log).
+3. Run `npm run lint`, `npm test` and `npm run build`, plus `npx prettier --check` on the changed files (lint does
+   not run prettier). Report failures verbatim (short excerpt, not the full log). Write logs to the session
+   scratchpad you are given, not to `/tmp`. If you are given a worktree path, run everything there.
 4. Check against the rules:
    - English only (code, comments, docs, showcase texts, demo data).
    - One class per file, max 150 lines per `.ts` file, signals only, no `@Input`/`@HostBinding`/…, OnPush.
@@ -24,6 +26,12 @@ quote code and identifiers as they are.
    - Angular/CDK APIs exist in `node_modules` (grep the `.d.ts` for anything suspicious).
    - Accessibility: roles, `aria-*` state, keyboard handling, focus.
 5. Look for real bugs (null handling, signal misuse, effects that write signals, leaks, off-by-one in paging/sorting).
+6. Styling changes: for every new state/leave class (`animate.leave`, `data-leaving:`, `data-[x]:`, `starting:`)
+   that sets the same property as a base class, check the order in the built CSS
+   (`dist/showcase/browser/styles-*.css`) – equal specificity means the later rule wins; this silently broke leave
+   animations twice. Also check that nothing animates on first paint.
+7. Docs that describe behaviour (ARCHITECTURE, JSDoc, MIGRATION notes for behaviour visible to app code) match the
+   code.
 
 ## Report
 
