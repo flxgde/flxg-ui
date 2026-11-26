@@ -242,6 +242,12 @@ describe('FxDatePicker', () => {
     control.reset();
     await fixture.whenStable();
     expect(input.value).toBe('');
+    input.value = 'nope';
+    input.dispatchEvent(new Event('input'));
+    input.dispatchEvent(new Event('blur'));
+    await fixture.whenStable();
+    expect(control.dirty).toBe(true);
+    expect(control.value).toBeNull();
     control.disable();
     await fixture.whenStable();
     expect(input.disabled).toBe(true);

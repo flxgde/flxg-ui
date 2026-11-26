@@ -158,8 +158,8 @@ export class FxDatePicker extends FxDatePickerInputs {
         // Signal Forms writes the new `null` back (async, with the next render); that must not reset the text.
         this.echoPending = true;
         afterNextRender(() => (this.echoPending = false), { injector: this.injector });
-        this.updateValue(null);
       }
+      this.updateValue(null); // also when it was null already: typing counts as a change (dirty)
     }
   }
 

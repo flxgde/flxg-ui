@@ -7,8 +7,8 @@ Status of @flxg/ui. Tick items off when done (lint + tests + build + showcase pa
 1. ~~Owner review of M3 and M4~~ done (2026-11-26): open questions decided, M4 pages checked in the browser and the
    findings fixed (see the decisions at the end of `docs/plans/M3.md` and `docs/plans/M4.md`).
 2. ~~Refine the app scan~~ done (2026-11-24), results under "App scan results" below.
-3. Owner review of M5 (`docs/plans/M5.md`, open questions at its end; browser check of the table demos: scrolling,
-   virtual scroll, lazy) and M6 (`docs/plans/M6.md`; browser check of the datepicker page and the table date filter).
+3. ~~Owner review of M5 and M6~~ done (2026-11-26): browser check of the table and datepicker pages incl. the date
+   filter (Escape order fine in 4 runs); DatePicker marks the control dirty on invalid text; API tables wrap.
 4. Then plan M7 (Navigation & layout).
 
 ## M0 – Workspace ✅
@@ -129,9 +129,10 @@ Plan: `docs/plans/M5.md` (scope from the app scan, see below).
 
 ## Open TODOs
 
-- [ ] Table date filter: re-check the Escape order once more – in one browser run a single Escape with the calendar
-      open closed the calendar and the column popover together (not reproduced; the second run and the test show
-      calendar first, then popover)
+- [ ] Table virtual scroll: in one browser run the sticky header scrolled away with a ~170px gap after 5 wheel ticks
+      (not reproduced on 2026-11-26 with wheel or `scrollTop`; CDK sets `top: -offset` on the header cells). Re-check
+      when the table is used with `virtualScroll` in an app.
+- [ ] Showcase: live demos for table `stateStorage` and a custom `fxFilter` template (only code snippets so far)
 
 - [x] Table filter panel (all filters in one panel over the left edge of the table, not off canvas): plan `docs/plans/table-filter-panel.md` (steps 1-3 and 3b done, browser check 2026-11-26)
 - [x] Table filter panel step 3b: built-in `filter: 'options'` (checkbox list from `filterOptions`, match mode `in`, search from 8 options)
@@ -143,7 +144,7 @@ Plan: `docs/plans/M5.md` (scope from the app scan, see below).
 - [x] Verify the Signal Forms `[formField]` integration (contract test + showcase example)
 - [ ] Precompiled CSS build for apps without Tailwind (optional)
 - [ ] Register npm scope `@flxg`, first publish (`0.x`) – name `@flxg/ui` was still free on npm
-- [ ] Visual check of the remaining showcase pages in a browser (checked so far: tooltip, menu, all M3 and M4
+- [ ] Visual check of the remaining showcase pages in a browser (checked so far: tooltip, menu, all M3–M6
       pages incl. the Forms integration page and virtual scroll; the older pages from M0–M2 are unchecked)
 - [ ] Float label for textareas and later for DatePicker (currently single-line fields; Select / MultiSelect work)
 - [ ] Menu: submenus, `routerLink` items, context menu trigger

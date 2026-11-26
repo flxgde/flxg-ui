@@ -12,14 +12,22 @@
     <tbody>
       @for (row of rows(); track row.name) {
         <tr class="border-t border-fx-border align-top">
-          <td class="px-4 py-2 font-mono text-[0.8125rem] whitespace-nowrap text-fx-primary">
+          <td
+            class="max-w-60 min-w-36 px-4 py-2 font-mono text-[0.8125rem] [overflow-wrap:anywhere] text-fx-primary"
+          >
             {{ row.name }}
           </td>
-          <td class="px-4 py-2 font-mono text-[0.8125rem] text-fx-fg-muted">{{ row.type }}</td>
-          <td class="px-4 py-2 font-mono text-[0.8125rem] whitespace-nowrap text-fx-fg-muted">
+          <td
+            class="max-w-56 min-w-28 px-4 py-2 font-mono text-[0.8125rem] [overflow-wrap:anywhere] text-fx-fg-muted"
+          >
+            {{ row.type }}
+          </td>
+          <td
+            class="max-w-36 min-w-16 px-4 py-2 font-mono text-[0.8125rem] [overflow-wrap:anywhere] text-fx-fg-muted"
+          >
             {{ row.default ?? '–' }}
           </td>
-          <td class="px-4 py-2">{{ row.description }}</td>
+          <td class="min-w-60 px-4 py-2">{{ row.description }}</td>
         </tr>
       }
     </tbody>
