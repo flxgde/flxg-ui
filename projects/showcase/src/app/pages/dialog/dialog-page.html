@@ -35,7 +35,28 @@
     <button fxButton variant="outlined" severity="secondary" (click)="edit(true)">Open</button>
   </sc-demo>
 
+  <sc-demo
+    title="Inline dialog (discouraged)"
+    description="Prefer a component opened with FxDialog: typed data and result, no dialog markup in the parent's template, content only created when opened. Use fx-inline-dialog (the p-dialog replacement) only when moving the content out is not worth it – its content is created together with the parent, even while closed."
+    [code]="code.inline"
+  >
+    <button fxButton variant="outlined" (click)="inlineOpen.set(true)">Open inline dialog</button>
+    <span class="text-sm text-fx-fg-muted">visible: {{ inlineOpen() }}</span>
+    <fx-inline-dialog [(visible)]="inlineOpen" header="Edit user" width="28rem">
+      <label class="flex flex-col gap-1.5 text-sm">
+        Name
+        <input fxInput fluid [value]="user().name" />
+      </label>
+      <div fxDialogFooter>
+        <button fxButton variant="text" severity="secondary" (click)="inlineOpen.set(false)">
+          Close
+        </button>
+      </div>
+    </fx-inline-dialog>
+  </sc-demo>
+
   <sc-api title="FxDialog.open(component, config)" [rows]="dialogApi" />
   <sc-api title="FxDialogRef & fx-dialog" [rows]="refApi" />
+  <sc-api title="fx-inline-dialog" [rows]="inlineApi" />
   <sc-api title="FxConfirm.confirm(options)" [rows]="confirmApi" />
 </sc-page>

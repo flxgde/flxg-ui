@@ -4,13 +4,7 @@ import { FxButton } from '@flxg/ui/button';
 import { FxInput } from '@flxg/ui/input';
 import { FxTag } from '@flxg/ui/tag';
 import { FxToggle } from '@flxg/ui/toggle';
-import {
-  FxTable,
-  FxRowExpansion,
-  FxTableCell,
-  FxTableColumn,
-  FxTableState,
-} from '@flxg/ui/table';
+import { FxTable, FxRowExpansion, FxTableCell, FxTableColumn, FxTableState } from '@flxg/ui/table';
 import { SC_DOC } from '../../shared';
 import {
   EXPANSION_COLUMNS,

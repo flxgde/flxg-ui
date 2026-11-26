@@ -11,11 +11,7 @@
     </fx-chip>
   </sc-demo>
 
-  <sc-demo
-    title="Removable"
-    description="Click the × to remove a chip."
-    [code]="code.removable"
-  >
+  <sc-demo title="Removable" description="Click the × to remove a chip." [code]="code.removable">
     @for (tag of tags(); track tag) {
       <fx-chip [label]="tag" removable (removed)="remove(tag)" />
     } @empty {

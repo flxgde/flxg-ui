@@ -1,0 +1,97 @@
+import { Dialog, DialogConfig, DialogRef } from '@angular/cdk/dialog';
+import {
+  DestroyRef,
+  Injector,
+  ModelSignal,
+  Signal,
+  TemplateRef,
+  effect,
+  untracked,
+} from '@angular/core';
+import { FxDialogRef } from './dialog-ref';
+
+/** CDK dialog options plus the dismiss behavior `FxTemplateDialog` implements itself. */
+export interface FxTemplateDialogConfig extends Partial<DialogConfig<unknown, DialogRef>> {
+  /** Escape closes the dialog (default `true`). */
+  closeOnEscape?: boolean;
+  /** A click on the backdrop closes the dialog (default `false`). */
+  closeOnBackdrop?: boolean;
+}
+
+/** Callbacks fired after the dialog was opened / closed. */
+export interface FxTemplateDialogHooks {
+  shown?: () => void;
+  hidden?: () => void;
+}
+
+/**
+ * Internal helper behind `fx-inline-dialog` and `fx-drawer`: opens a template as CDK dialog while a
+ * `visible` model is `true` and writes `false` back when the CDK closes it (two-way `[(visible)]`).
+ * Create it in the host's constructor: `new FxTemplateDialog(inject(Injector))`.
+ */
+export class FxTemplateDialog {
+  private readonly dialog: Dialog;
+  private ref: DialogRef | null = null;
+  private destroyed = false;
+
+  constructor(private readonly injector: Injector) {
+    this.dialog = injector.get(Dialog);
+    injector.get(DestroyRef).onDestroy(() => {
+      this.destroyed = true;
+      this.ref?.close();
+    });
+  }
+
+  /** Keeps the dialog in sync with `visible`; `config` is read each time the dialog opens. */
+  sync(
+    visible: ModelSignal<boolean>,
+    template: Signal<TemplateRef<unknown> | undefined>,
+    config: () => FxTemplateDialogConfig,
+    hooks: FxTemplateDialogHooks = {},
+  ): void {
+    effect(
+      () => {
+        const show = visible();
+        const tpl = template();
+        untracked(() => {
+          if (!show) this.ref?.close();
+          else if (tpl && !this.ref) this.open(visible, tpl, config(), hooks);
+        });
+      },
+      { injector: this.injector },
+    );
+  }
+
+  private open(
+    visible: ModelSignal<boolean>,
+    template: TemplateRef<unknown>,
+    config: FxTemplateDialogConfig,
+    hooks: FxTemplateDialogHooks,
+  ): void {
+    const { closeOnEscape = true, closeOnBackdrop = false, ...cdkConfig } = config;
+    const ref = this.dialog.open(template, {
+      ariaModal: true,
+      ...cdkConfig,
+      // Escape and backdrop are handled below: the CDK ties both to one flag.
+      disableClose: true,
+      injector: this.injector,
+      providers: (cdkRef) => [{ provide: FxDialogRef, useValue: new FxDialogRef(cdkRef) }],
+    });
+    this.ref = ref;
+    if (closeOnEscape) {
+      ref.keydownEvents.subscribe((event) => {
+        if (event.key !== 'Escape' || event.altKey || event.ctrlKey || event.metaKey) return;
+        event.preventDefault();
+        ref.close();
+      });
+    }
+    if (closeOnBackdrop) ref.backdropClick.subscribe(() => ref.close());
+    ref.closed.subscribe(() => {
+      this.ref = null;
+      if (this.destroyed) return;
+      if (visible()) visible.set(false);
+      hooks.hidden?.();
+    });
+    hooks.shown?.();
+  }
+}

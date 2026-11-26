@@ -86,7 +86,7 @@ export const TABLE_API: ApiRow[] = [
     name: 'column.filter',
     type: "'text' | 'boolean' | 'options' | 'date' | 'custom'",
     description:
-      'Adds a filter popover to the header. `options` renders a checkbox list of `filterOptions` (value: array of checked option values). `date` renders a datepicker (a range picker with `matchMode: \'between\'`; value `Date` / `FxDateRange`, ISO strings after a `stateStorage` restore are accepted). `custom` needs an `ng-template[fxFilter="field"]`. The value is stored in `state.filters[field]`; empty values (`null`, `\'\'`, `[]`) remove the filter, `false` is a filter.',
+      "Adds a filter popover to the header. `options` renders a checkbox list of `filterOptions` (value: array of checked option values). `date` renders a datepicker (a range picker with `matchMode: 'between'`; value `Date` / `FxDateRange`, ISO strings after a `stateStorage` restore are accepted). `custom` needs an `ng-template[fxFilter=\"field\"]`. The value is stored in `state.filters[field]`; empty values (`null`, `''`, `[]`) remove the filter, `false` is a filter.",
   },
   {
     name: 'column.matchMode',

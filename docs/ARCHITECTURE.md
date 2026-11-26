@@ -192,6 +192,12 @@ complex cases (M4).
 - Dialogs: the visual surface is applied as `panelClass` (works for any component), `fx-dialog` only adds layout.
   The header id is pushed to the CDK container _and_ set directly, because the container's host binding already ran
   and zoneless apps may not trigger another change detection.
+- Template dialogs: `fx-inline-dialog` and `fx-drawer` open an `ng-template` through the internal helper
+  `FxTemplateDialog` (`@flxg/ui/dialog`), which keeps a `visible` model and a cdk `Dialog` in sync (one effect;
+  the CDK's `closed` writes `false` back). It always sets the CDK's `disableClose` and implements Escape /
+  backdrop dismissal itself, because the CDK ties both to one flag. `FxDialogRef` is provided through the dialog
+  injector, so `fx-dialog` works inside the template; projected `<ng-content>` inside the template renders normally.
+  The drawer is a `cdk/dialog` with a global position strategy (edge-pinned, `starting:` slide-in) – no custom overlay.
 - BlockUI in `fullScreen` mode is a CDK overlay with a mask; keyboard focus behind it is not trapped (known limitation,
   same as PrimeNG). Region mode uses `inert` on the content.
 - Menus reuse `cdk/menu` (keyboard, typeahead, ARIA) instead of reimplementing it.
@@ -223,6 +229,7 @@ registered with gigamenu as commands. PrimeNG names from `docs/MIGRATION.md` are
 Gigamenu is themed through its `--gm-*` variables, mapped to our `--fx-*` tokens.
 
 Known limitations:
+
 - API hits jump to the API section of the page, not to the row.
 - Sections have no category of their own (they share the list with pages and API members).
 - `ng serve` run directly does not regenerate the index; run `npm run search-index` first.

@@ -1,14 +1,21 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { FxButton } from '@flxg/ui/button';
 import { FxConfirm } from '@flxg/ui/confirm';
-import { FxDialog } from '@flxg/ui/dialog';
+import { FxDialog, FxDialogFooter, FxInlineDialog } from '@flxg/ui/dialog';
+import { FxInput } from '@flxg/ui/input';
 import { SC_DOC } from '../../shared';
-import { DIALOG_CODE, DIALOG_API, CONFIRM_API, DIALOG_REF_API } from './dialog-page.examples';
+import {
+  DIALOG_CODE,
+  DIALOG_API,
+  CONFIRM_API,
+  DIALOG_REF_API,
+  INLINE_DIALOG_API,
+} from './dialog-page.examples';
 import { EditUserDialog, User } from './edit-user-dialog';
 
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [SC_DOC, FxButton],
+  imports: [SC_DOC, FxButton, FxInlineDialog, FxDialogFooter, FxInput],
   templateUrl: './dialog-page.html',
 })
 export default class DialogPage {
@@ -16,6 +23,8 @@ export default class DialogPage {
   private readonly confirmService = inject(FxConfirm);
 
   protected readonly user = signal<User>({ name: 'Ada Lovelace' });
+  protected readonly inlineOpen = signal(false);
+  protected readonly inlineApi = INLINE_DIALOG_API;
   protected readonly lastAnswer = signal<string>('–');
   protected readonly code = DIALOG_CODE;
   protected readonly dialogApi = DIALOG_API;

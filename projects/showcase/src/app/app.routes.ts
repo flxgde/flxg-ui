@@ -36,6 +36,7 @@ export const routes: Routes = [
   { path: 'toast', loadComponent: () => import('./pages/toast/toast-page') },
   { path: 'block-ui', loadComponent: () => import('./pages/block-ui/block-ui-page') },
   { path: 'dialog', loadComponent: () => import('./pages/dialog/dialog-page') },
+  { path: 'drawer', loadComponent: () => import('./pages/drawer/drawer-page') },
   { path: 'tooltip', loadComponent: () => import('./pages/tooltip/tooltip-page') },
   { path: 'popover', loadComponent: () => import('./pages/popover/popover-page') },
   { path: 'menu', loadComponent: () => import('./pages/menu/menu-page') },

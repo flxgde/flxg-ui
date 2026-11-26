@@ -1,0 +1,36 @@
+<ng-template #drawer>
+  <div class="flex min-h-0 min-w-0 flex-1 flex-col">
+    @if (header() || showCloseIcon()) {
+      <header
+        class="flex items-center gap-3 px-[var(--fx-drawer-padding,1.25rem)] pt-[var(--fx-drawer-padding,1.25rem)]"
+      >
+        <h2 class="m-0 min-w-0 flex-1 text-lg font-semibold" [id]="headerId">{{ header() }}</h2>
+        @if (showCloseIcon()) {
+          <button
+            type="button"
+            class="-m-1 cursor-pointer rounded-fx border-0 bg-transparent p-1.5 text-fx-fg-muted fx-focus-ring hover:bg-fx-bg-emphasis hover:text-fx-fg"
+            [attr.aria-label]="config.labels.close"
+            (click)="visible.set(false)"
+          >
+            <svg class="block size-4" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path
+                d="M4 4l8 8M12 4l-8 8"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+              />
+            </svg>
+          </button>
+        }
+      </header>
+    }
+    <div class="min-h-0 flex-1 overflow-y-auto p-[var(--fx-drawer-padding,1.25rem)]">
+      <ng-content />
+    </div>
+    <div
+      class="px-[var(--fx-drawer-padding,1.25rem)] pb-[var(--fx-drawer-padding,1.25rem)] empty:hidden"
+    >
+      <ng-content select="[fxDrawerFooter]" />
+    </div>
+  </div>
+</ng-template>

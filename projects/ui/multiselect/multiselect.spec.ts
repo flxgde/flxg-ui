@@ -3,14 +3,6 @@ import { TestBed } from '@angular/core/testing';
 import { FormsModule } from '@angular/forms';
 import { FxMultiSelect } from './multiselect';
 
-const KEY_CODES: Record<string, number> = { ArrowDown: 40 };
-
-function press(element: Element, key: string): void {
-  element.dispatchEvent(
-    new KeyboardEvent('keydown', { key, keyCode: KEY_CODES[key], bubbles: true, cancelable: true }),
-  );
-}
-
 function mount<T>(host: new () => T) {
   const fixture = TestBed.createComponent(host);
   const root: HTMLElement = fixture.nativeElement;
