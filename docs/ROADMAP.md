@@ -129,6 +129,10 @@ Plan: `docs/plans/M5.md` (scope from the app scan, see below).
 
 ## Open TODOs
 
+- [ ] Table date filter: re-check the Escape order once more – in one browser run a single Escape with the calendar
+      open closed the calendar and the column popover together (not reproduced; the second run and the test show
+      calendar first, then popover)
+
 - [x] Table filter panel (all filters in one panel over the left edge of the table, not off canvas): plan `docs/plans/table-filter-panel.md` (steps 1-3 and 3b done, browser check 2026-11-26)
 - [x] Table filter panel step 3b: built-in `filter: 'options'` (checkbox list from `filterOptions`, match mode `in`, search from 8 options)
 - [ ] Table: removable chips of the active filters above the table (later, owner decision)
