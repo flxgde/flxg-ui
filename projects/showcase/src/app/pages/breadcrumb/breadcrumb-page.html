@@ -5,7 +5,8 @@
 >
   <span intro>
     A navigation trail (<code>p-breadcrumb</code>). The last item is the current page and not a
-    link. Router links need <code>provideRouter</code>; without it they render as plain links.
+    link. The breadcrumb needs the router (<code>provideRouter</code>) because router items use
+    <code>RouterLink</code>.
   </span>
 
   <sc-demo title="Basic" [code]="code.basic">

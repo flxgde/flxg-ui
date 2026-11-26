@@ -1,0 +1,16 @@
+@if (determinate()) {
+  <div
+    class="flex h-full items-center justify-center overflow-hidden rounded-full bg-[var(--fx-progressbar-color,var(--fx-primary))] text-xs font-medium whitespace-nowrap text-fx-primary-contrast transition-[width] duration-300 motion-reduce:transition-none"
+    [style.width.%]="clamped()"
+    [style.background-color]="color()"
+  >
+    @if (showValue() && clamped() > 0) {
+      {{ text() }}
+    }
+  </div>
+} @else {
+  <div
+    class="h-full w-2/5 rounded-full bg-[var(--fx-progressbar-color,var(--fx-primary))] motion-safe:animate-[fx-progress-indeterminate_1.4s_ease-in-out_infinite] motion-reduce:ml-[30%]"
+    [style.background-color]="color()"
+  ></div>
+}

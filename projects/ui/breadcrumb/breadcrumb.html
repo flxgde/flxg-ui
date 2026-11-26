@@ -5,11 +5,18 @@
     @for (item of items(); track $index; let last = $last) {
       <li class="inline-flex items-center gap-2">
         @if (last) {
-          <span aria-current="page" class="inline-flex items-center gap-1.5 font-medium text-fx-fg">
+          <span
+            aria-current="page"
+            class="inline-flex items-center gap-1.5 font-medium text-fx-fg"
+            [attr.aria-label]="item.label ? null : item.ariaLabel"
+          >
             <ng-container *ngTemplateOutlet="content; context: { $implicit: item }" />
           </span>
         } @else if (item.disabled) {
-          <span aria-disabled="true" class="inline-flex items-center gap-1.5 opacity-50">
+          <span
+            class="inline-flex items-center gap-1.5 opacity-50"
+            [attr.aria-label]="item.label ? null : item.ariaLabel"
+          >
             <ng-container *ngTemplateOutlet="content; context: { $implicit: item }" />
           </span>
         } @else if (item.command) {
@@ -17,10 +24,11 @@
             type="button"
             class="fx-focus-ring inline-flex cursor-pointer items-center gap-1.5 rounded-fx-sm bg-transparent p-0 text-inherit hover:text-fx-fg"
             (click)="item.command()"
+            [attr.aria-label]="item.label ? null : item.ariaLabel"
           >
             <ng-container *ngTemplateOutlet="content; context: { $implicit: item }" />
           </button>
-        } @else if (item.routerLink !== undefined && route) {
+        } @else if (item.routerLink !== undefined) {
           <a
             class="fx-focus-ring inline-flex items-center gap-1.5 rounded-fx-sm hover:text-fx-fg"
             [routerLink]="item.routerLink"
@@ -29,10 +37,10 @@
           >
             <ng-container *ngTemplateOutlet="content; context: { $implicit: item }" />
           </a>
-        } @else if (href(item) !== null) {
+        } @else if (item.url) {
           <a
             class="fx-focus-ring inline-flex items-center gap-1.5 rounded-fx-sm hover:text-fx-fg"
-            [attr.href]="href(item)"
+            [href]="item.url"
             [attr.target]="item.target"
             [attr.aria-label]="item.label ? null : item.ariaLabel"
           >

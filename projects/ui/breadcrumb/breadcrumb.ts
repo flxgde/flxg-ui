@@ -1,12 +1,13 @@
 import { NgTemplateOutlet } from '@angular/common';
-import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
-import { ActivatedRoute, RouterLink } from '@angular/router';
+import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { injectFxConfig } from '@flxg/ui';
 import { FxBreadcrumbItem } from './breadcrumb.types';
 
 /**
  * Navigation trail. The last item is the current page (`aria-current="page"`, not a link).
- * Items with `command` render a button, items with `routerLink` / `url` a link.
+ * Items with `command` render a button, items with `routerLink` a router link and items with `url`
+ * a plain link. **Requires the router** (`provideRouter`) in the app.
  *
  * ```html
  * <fx-breadcrumb [home]="{ icon: 'pi pi-home', routerLink: '/', ariaLabel: 'Home' }"
@@ -24,12 +25,8 @@ import { FxBreadcrumbItem } from './breadcrumb.types';
 })
 export class FxBreadcrumb {
   protected readonly config = injectFxConfig();
-  /**
-   * `RouterLink` needs `ActivatedRoute`, which only exists with `provideRouter`. (`Router` itself is
-   * `providedIn: 'root'`, so it cannot tell.) Without it links fall back to a plain `href`.
-   */
-  protected readonly route = inject(ActivatedRoute, { optional: true });
 
+  /** Items in order; the last one is the current page. */
   readonly model = input<FxBreadcrumbItem[]>([]);
   /** First item, rendered before `model` (usually an icon). */
   readonly home = input<FxBreadcrumbItem>();
@@ -38,10 +35,4 @@ export class FxBreadcrumb {
     const home = this.home();
     return home ? [home, ...this.model()] : this.model();
   });
-
-  protected href(item: FxBreadcrumbItem): string | null {
-    const link = item.routerLink;
-    if (link === undefined) return item.url ?? null;
-    return Array.isArray(link) ? link.join('/') : link;
-  }
 }

@@ -5,7 +5,7 @@ export interface FxBreadcrumbItem {
   icon?: string;
   /** Accessible name for items without a visible `label` (e.g. an icon-only home item). */
   ariaLabel?: string;
-  /** Router link; needs `@angular/router` and a router provider in the app. Without a router it is joined into an `href`. */
+  /** Router link (`RouterLink`); `fx-breadcrumb` requires `provideRouter`. */
   routerLink?: string | unknown[];
   /** Plain link. */
   url?: string;

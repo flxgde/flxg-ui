@@ -29,10 +29,5 @@
       "style": "./styles/theme.css",
       "default": "./styles/theme.css"
     }
-  },
-  "peerDependenciesMeta": {
-    "@angular/router": {
-      "optional": true
-    }
   }
 }
