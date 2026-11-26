@@ -300,6 +300,20 @@ generated. Asset entries (instead of a copy script into `public/`) keep live upd
 one entry per page and a dev server restart when one is added. `scripts/check-examples.mjs` checks at build time that
 page templates, example files and asset entries match.
 
+## Showcase layout
+
+Decisions behind the responsive docs (details in `docs/CONVENTIONS.md` → Showcase):
+
+- **Page tabs are links** (`?tab=api`), not `role=tab`: the state lives in the URL, search can target it, and there is
+  no tab widget to keep in sync. Inactive sections hide with `display: none` instead of `@if`, so demo state (open
+  code tab, form values) survives a tab switch.
+- **Split view uses `matchMedia`** (`min-width: 96rem`) instead of CSS only, because the code tabs differ in split
+  mode (no Preview tab) and the code is fetched right away.
+- **The API grid reacts to its container** (container query), not the viewport: the same markup is a stacked card
+  in narrow cards and a grid row in wide ones, independent of sidebar and TOC widths.
+- **Sticky columns sit outside `sc-demo`**: the demo card has `overflow-hidden`, which would become the sticky
+  scroll container (theme designer preview).
+
 ## Agent docs
 
 The npm package ships markdown for AI agents, announced in `projects/ui/package.json` under the `flxg` key

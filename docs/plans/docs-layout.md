@@ -1,6 +1,6 @@
 # Showcase docs layout: implementation plan
 
-Status: decided (2026-11-26), in progress. Written for an implementing agent (`milestone-implementer`, one step per
+Status: done (2026-11-26). Written for an implementing agent (`milestone-implementer`, one step per
 run). Read `CLAUDE.md`, `docs/CONVENTIONS.md`, `docs/TESTING.md` and "How to work" in `docs/plans/M3.md` (applies
 unchanged). Showcase only – no library change unless a component turns out to be broken on small screens (then stop
 and report).
@@ -49,23 +49,23 @@ with tabs, preview (`flex flex-wrap gap-3 p-5`), code block; `sc-api` = one tabl
 
 ## Steps (one commit each; lint, test, build green; browser check at 390 px, 1280 px and 1920 px)
 
-1. **App shell responsive:** top bar + drawer sidebar on phone, padding, wide max width. Browser check: navigation on
-   a phone width (drawer opens/closes, closes on navigation, focus returns), no horizontal page scroll anywhere.
-   Window resizing may not work in the Chrome tools – then check with a temporary `max-width` wrapper or the device
-   toolbar and say so.
-2. **Demos and API on small screens:** demo header wrap, preview padding, code scroll; API cards on phone.
-3. **Split view on wide screens** for demos with code (opt-out for wide previews: all table demos, the theme
-   designer preview if it is a demo, forms integration if it does not fit) – decide per page and list the opt-outs.
-4. **Page tabs "Examples | API"** in `sc-page`, query param, TOC per tab, search links to the API tab. Test (one):
-   switching to the API tab shows the API sections and hides the demos, `?tab=api` opens it directly.
-5. **Nicer API formatting** (card per section, binding badges, inline code in descriptions).
-   Since step 2 the API markup exists twice in `api-table.html` (phone `<dl>` + `md` table): merge it into **one**
-   structure first (e.g. one row element that is a stacked card on phone and a grid row from `md`, or an
-   `sc-api-row` sub-component), with the section heading inside the card. Keep name and type distinguishable for
-   screen readers (type not inside the `dt`).
-6. **Theme designer two-column layout** with the sticky preview.
-7. **Wrap-up:** ROADMAP ticks, CONVENTIONS → Showcase (split opt-out, API tab), browser check of all pages at the three
-   widths with `showcase-reviewer`.
+1. [x] **App shell responsive:** top bar + drawer sidebar on phone, padding, wide max width. Browser check: navigation on
+       a phone width (drawer opens/closes, closes on navigation, focus returns), no horizontal page scroll anywhere.
+       Window resizing may not work in the Chrome tools – then check with a temporary `max-width` wrapper or the device
+       toolbar and say so.
+2. [x] **Demos and API on small screens:** demo header wrap, preview padding, code scroll; API cards on phone.
+3. [x] **Split view on wide screens** for demos with code (opt-out for wide previews: all table demos, the theme
+       designer preview if it is a demo, forms integration if it does not fit) – decide per page and list the opt-outs.
+4. [x] **Page tabs "Examples | API"** in `sc-page`, query param, TOC per tab, search links to the API tab. Test (one):
+       switching to the API tab shows the API sections and hides the demos, `?tab=api` opens it directly.
+5. [x] **Nicer API formatting** (card per section, binding badges, inline code in descriptions).
+       Since step 2 the API markup exists twice in `api-table.html` (phone `<dl>` + `md` table): merge it into **one**
+       structure first (e.g. one row element that is a stacked card on phone and a grid row from `md`, or an
+       `sc-api-row` sub-component), with the section heading inside the card. Keep name and type distinguishable for
+       screen readers (type not inside the `dt`).
+6. [x] **Theme designer two-column layout** with the sticky preview.
+7. [x] **Wrap-up:** ROADMAP ticks, CONVENTIONS → Showcase (split opt-out, API tab), browser check of all pages at the three
+       widths with `showcase-reviewer`.
 
 ## Tests
 
@@ -85,3 +85,5 @@ Runs in parallel with `docs/plans/motion.md` in its own worktree/branch. Do not 
 
 - Step 3: `[split]="false"` opt-outs: all demos on the Table page (wide previews). Every other demo with code splits on `2xl`; no page was visibly too narrow at 1920 px (preview column about 640 px). Split is decided with `matchMedia` (min-width 96rem), so the tab buttons disappear in split mode and only the code-language tabs remain.
 - Step 4: tabs are plain links (`?tab=api`, query param kept); sections hide themselves via `ScPageTab` (display none), so demo state survives tab switches. `ScApi` registers with the page, tabs only appear when the page has an API. The search index API hits now navigate to `?tab=api#<section>` (only verified in code, not via the palette).
+- Step 6: the theme designer drops the page TOC (`[toc]="false"`, new `sc-page` input) and uses a `22rem` preview column (`18rem` clipped the samples). The sticky wrapper sits outside `sc-demo` (its `overflow-hidden` would break sticky). Resolved.
+- Step 7: all routes swept at 390 / 1280 / 1920 px (see the commit message of the wrap-up); the search palette link to `?tab=api` is still only verified in code. Still open: row-level jump from API search hits.
