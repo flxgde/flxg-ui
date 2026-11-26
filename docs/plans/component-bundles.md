@@ -1,6 +1,6 @@
 # One import per component (array + NgModule): implementation plan
 
-Status: decided (2026-11-26), not started. Written for `milestone-implementer`. Read `CLAUDE.md`,
+Status: done (2026-11-26), reviewed and merged.
 `docs/CONVENTIONS.md`, `docs/TESTING.md`; check how `@angular/cdk` ships its modules next to standalone directives
 (e.g. `node_modules/@angular/cdk/fesm2022/menu.mjs` → `CdkMenuModule`, `table` → `CdkTableModule`) before writing.
 
