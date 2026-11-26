@@ -1,0 +1,6 @@
+export const TAB_CLASSES =
+  '-mb-px inline-flex shrink-0 cursor-pointer items-center gap-2 whitespace-nowrap border-b-2 border-transparent ' +
+  'px-(--fx-tab-padding,1rem) py-2.5 text-sm font-medium text-fx-fg-muted outline-none transition-colors duration-150 ' +
+  'hover:text-fx-fg focus-visible:shadow-[inset_0_0_0_var(--fx-ring-width)_var(--fx-ring-color)] ' +
+  'aria-selected:border-fx-primary aria-selected:text-fx-primary ' +
+  'aria-disabled:cursor-not-allowed aria-disabled:opacity-50 aria-disabled:hover:text-fx-fg-muted';

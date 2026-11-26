@@ -1,0 +1,112 @@
+<sc-page
+  title="Tabs"
+  importPath="@flxg/ui/tabs"
+  symbols="FxTabs, FxTablist, FxTab, FxTabpanels, FxTabpanel, FxTabContent"
+>
+  <span intro>
+    Tab set with the structure of PrimeNG's <code>p-tabs</code> and value-based selection: the
+    migration is a rename. Arrow keys, Home and End move the focus, Enter, Space or a click select.
+  </span>
+
+  <sc-demo title="Basic" [code]="code.basic">
+    <fx-tabs value="profile" class="w-full">
+      <fx-tablist>
+        <fx-tab value="profile">Profile</fx-tab>
+        <fx-tab value="security">Security</fx-tab>
+        <fx-tab value="billing">Billing</fx-tab>
+      </fx-tablist>
+      <fx-tabpanels>
+        <fx-tabpanel value="profile"><p class="m-0 text-sm">Name, avatar and bio.</p></fx-tabpanel>
+        <fx-tabpanel value="security"
+          ><p class="m-0 text-sm">Password and sessions.</p></fx-tabpanel
+        >
+        <fx-tabpanel value="billing"><p class="m-0 text-sm">Plan and invoices.</p></fx-tabpanel>
+      </fx-tabpanels>
+    </fx-tabs>
+  </sc-demo>
+
+  <sc-demo title="Disabled tab" [code]="code.disabled">
+    <fx-tabs value="a" class="w-full">
+      <fx-tablist>
+        <fx-tab value="a">Available</fx-tab>
+        <fx-tab value="b" disabled>Disabled</fx-tab>
+        <fx-tab value="c">Also available</fx-tab>
+      </fx-tablist>
+      <fx-tabpanels>
+        <fx-tabpanel value="a"
+          ><p class="m-0 text-sm">The arrow keys skip the disabled tab.</p></fx-tabpanel
+        >
+        <fx-tabpanel value="b"><p class="m-0 text-sm">Never shown.</p></fx-tabpanel>
+        <fx-tabpanel value="c"
+          ><p class="m-0 text-sm">Reached from "Available" with one arrow key.</p></fx-tabpanel
+        >
+      </fx-tabpanels>
+    </fx-tabs>
+  </sc-demo>
+
+  <sc-demo title="Lazy content" [code]="code.lazy">
+    <fx-tabs value="first" class="w-full">
+      <fx-tablist>
+        <fx-tab value="first">First</fx-tab>
+        <fx-tab value="second">Second (lazy)</fx-tab>
+      </fx-tablist>
+      <fx-tabpanels>
+        <fx-tabpanel value="first">
+          <p class="m-0 text-sm">Select the second tab to create its content.</p>
+        </fx-tabpanel>
+        <fx-tabpanel value="second">
+          <ng-template fxTabContent>
+            <p class="m-0 text-sm">Created when this tab was first selected, kept afterwards.</p>
+          </ng-template>
+        </fx-tabpanel>
+      </fx-tabpanels>
+    </fx-tabs>
+  </sc-demo>
+
+  <sc-demo title="Scrollable" [code]="code.scrollable">
+    <fx-tabs value="Tab 1" scrollable class="w-full max-w-lg">
+      <fx-tablist>
+        @for (t of manyTabs; track t) {
+          <fx-tab [value]="t">{{ t }}</fx-tab>
+        }
+      </fx-tablist>
+      <fx-tabpanels>
+        @for (t of manyTabs; track t) {
+          <fx-tabpanel [value]="t"
+            ><p class="m-0 text-sm">Content of {{ t }}.</p></fx-tabpanel
+          >
+        }
+      </fx-tabpanels>
+    </fx-tabs>
+  </sc-demo>
+
+  <sc-demo title="Controlled value" [code]="code.controlled">
+    <div class="flex w-full flex-col gap-3">
+      <div class="flex gap-2">
+        <button fxButton size="sm" variant="outlined" (click)="controlled.set('profile')">
+          Show profile
+        </button>
+        <button fxButton size="sm" variant="outlined" (click)="controlled.set('security')">
+          Show security
+        </button>
+        <span class="self-center text-sm text-fx-fg-muted">value: {{ controlled() }}</span>
+      </div>
+      <fx-tabs [(value)]="controlled" selectOnFocus>
+        <fx-tablist>
+          <fx-tab value="profile">Profile</fx-tab>
+          <fx-tab value="security">Security</fx-tab>
+        </fx-tablist>
+        <fx-tabpanels>
+          <fx-tabpanel value="profile"
+            ><p class="m-0 text-sm">
+              Profile panel. This set uses <code>selectOnFocus</code>.
+            </p></fx-tabpanel
+          >
+          <fx-tabpanel value="security"><p class="m-0 text-sm">Security panel.</p></fx-tabpanel>
+        </fx-tabpanels>
+      </fx-tabs>
+    </div>
+  </sc-demo>
+
+  <sc-api [rows]="api" />
+</sc-page>

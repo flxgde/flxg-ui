@@ -117,7 +117,7 @@ Plan: `docs/plans/M5.md` (scope from the app scan, see below).
 Plan: `docs/plans/M7.md`.
 
 - [x] Inline dialog (`fx-inline-dialog`, built but discouraged) + Drawer (step 1)
-- [ ] Tabs (step 2)
+- [x] Tabs (step 2)
 - [ ] Stepper (step 3)
 - [ ] ProgressBar + Breadcrumb (step 4)
 - Later (owner decision 2026-11-26, 1 use each): Slider, Inplace, Timeline

@@ -31,6 +31,7 @@ export const NAV: NavItem[] = [
   { path: 'card', label: 'Card', group: 'Layout' },
   { path: 'panel', label: 'Panel', group: 'Layout' },
   { path: 'divider', label: 'Divider', group: 'Layout' },
+  { path: 'tabs', label: 'Tabs', group: 'Layout' },
   { path: 'toast', label: 'Toast', group: 'Overlay' },
   { path: 'block-ui', label: 'Block UI', group: 'Overlay' },
   { path: 'dialog', label: 'Dialog & Confirm', group: 'Overlay' },

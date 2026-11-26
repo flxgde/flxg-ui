@@ -33,6 +33,7 @@ export const routes: Routes = [
   { path: 'divider', loadComponent: () => import('./pages/divider/divider-page') },
   { path: 'card', loadComponent: () => import('./pages/card/card-page') },
   { path: 'panel', loadComponent: () => import('./pages/panel/panel-page') },
+  { path: 'tabs', loadComponent: () => import('./pages/tabs/tabs-page') },
   { path: 'toast', loadComponent: () => import('./pages/toast/toast-page') },
   { path: 'block-ui', loadComponent: () => import('./pages/block-ui/block-ui-page') },
   { path: 'dialog', loadComponent: () => import('./pages/dialog/dialog-page') },
