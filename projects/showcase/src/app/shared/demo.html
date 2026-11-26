@@ -2,7 +2,7 @@
   <header
     class="flex flex-wrap items-center gap-3 border-b border-fx-border bg-fx-bg-muted px-4 py-2"
   >
-    <h2 class="m-0 flex-1 text-sm font-semibold">{{ title() }}</h2>
+    <h2 class="m-0 min-w-0 basis-full text-sm font-semibold sm:flex-1 sm:basis-0">{{ title() }}</h2>
     @if (activeCode()?.ready) {
       <button
         type="button"
@@ -43,12 +43,12 @@
     }
   </header>
   @if (description()) {
-    <p class="m-0 px-5 pt-4 text-sm text-fx-fg-muted">{{ description() }}</p>
+    <p class="m-0 px-4 pt-4 text-sm md:px-5 text-fx-fg-muted">{{ description() }}</p>
   }
   <div role="tabpanel" [id]="id() + '-panel'">
     <!-- [hidden] instead of @if: keeps the preview's state while looking at the code -->
     <div
-      class="flex flex-wrap items-center gap-3 p-5 empty:hidden"
+      class="flex flex-wrap items-center gap-3 p-4 empty:hidden md:p-5"
       [class]="example() ? '[&>*]:contents' : ''"
       [hidden]="active() !== 'preview'"
     >

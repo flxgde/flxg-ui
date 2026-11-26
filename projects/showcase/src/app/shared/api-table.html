@@ -1,5 +1,21 @@
 <h2 class="mt-0 mb-3 text-lg font-semibold">{{ title() }}</h2>
-<div class="overflow-x-auto rounded-fx-lg border border-fx-border">
+<dl class="m-0 flex flex-col overflow-hidden rounded-fx-lg border border-fx-border text-sm md:hidden">
+  @for (row of rows(); track row.name) {
+    <div class="flex flex-col gap-1 border-t border-fx-border px-4 py-3 first:border-t-0">
+      <dt class="flex flex-wrap items-baseline gap-x-3 gap-y-0.5 font-mono text-[0.8125rem]">
+        <span class="[overflow-wrap:anywhere] text-fx-primary">{{ row.name }}</span>
+        <span class="[overflow-wrap:anywhere] text-fx-fg-muted">{{ row.type }}</span>
+      </dt>
+      @if (row.default) {
+        <dd class="m-0 font-mono text-[0.8125rem] [overflow-wrap:anywhere] text-fx-fg-subtle">
+          Default: {{ row.default }}
+        </dd>
+      }
+      <dd class="m-0">{{ row.description }}</dd>
+    </div>
+  }
+</dl>
+<div class="hidden overflow-x-auto rounded-fx-lg border border-fx-border md:block">
   <table class="w-full border-collapse text-left text-sm">
     <thead class="bg-fx-bg-muted text-fx-fg-muted">
       <tr>
