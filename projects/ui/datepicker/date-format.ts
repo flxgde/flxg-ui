@@ -27,10 +27,12 @@ export function formatDate(date: Date, tokens: readonly FxDateToken[]): string {
 
 /**
  * Parses typed text with the token order. Day, month, hour and minute take 1 or 2 digits, a year 2 digits
- * (read as 20xx) or 4; any non-digit sequence separates the numbers. Returns `null` for impossible dates.
+ * (read as 20xx) or 4; any non-digit sequence separates the numbers (surrounding whitespace is ignored,
+ * other leading or trailing separators are rejected). Returns `null` for impossible dates.
  */
 export function parseDate(text: string, tokens: readonly FxDateToken[]): Date | null {
-  if (/\p{L}/u.test(text)) {
+  text = text.trim();
+  if (/\p{L}/u.test(text) || !/^\d(.*\d)?$/s.test(text)) {
     return null;
   }
   const numbers = text.match(/\d+/g) ?? [];
@@ -62,5 +64,6 @@ export function parseDate(text: string, tokens: readonly FxDateToken[]): Date | 
   }
   const result = new Date(2000, month - 1, day, hour, minute);
   result.setFullYear(year);
-  return result;
+  // A time inside a DST gap rolls forward; treat it as invalid.
+  return result.getHours() === hour && result.getMinutes() === minute ? result : null;
 }

@@ -1,7 +1,7 @@
 import { calendarDays } from './calendar-days';
 import { formatDate, parseDate } from './date-format';
 import { resolveDatePattern } from './date-pattern';
-import { addMonths } from './date-utils';
+import { addDays, addMonths } from './date-utils';
 import { localeFirstDayOfWeek, resolveFirstDayOfWeek } from './week-start';
 
 describe('date format and parse', () => {
@@ -11,6 +11,7 @@ describe('date format and parse', () => {
     ['de-DE', undefined, '31.01.2026'],
     ['en-US', undefined, '01/31/2026'],
     ['en-US', 'dd.mm.yy', '31.01.2026'],
+    ['en-US', 'dd.mm.yyyy', '31.01.2026'],
     ['en-US', 'mm/dd/yy', '01/31/2026'],
     ['en-US', 'd.m.y', '31.1.2026'],
   ])('round trips %s with format %s', (locale, dateFormat, expected) => {
@@ -31,6 +32,7 @@ describe('date format and parse', () => {
     const tokens = resolveDatePattern({ locale: 'de-DE' });
     expect(parseDate('1.2.26', tokens)).toEqual(new Date(2026, 1, 1));
     expect(parseDate('01-02-2026', tokens)).toEqual(new Date(2026, 1, 1));
+    expect(parseDate(' 1.2.2026 ', tokens)).toEqual(new Date(2026, 1, 1));
   });
 
   it('rejects impossible and malformed dates', () => {
@@ -44,6 +46,8 @@ describe('date format and parse', () => {
       'abc',
       '1.1',
       '',
+      '-1.1.2026',
+      '.1.1.2026.',
     ]) {
       expect(parseDate(text, tokens)).toBeNull();
     }
@@ -81,5 +85,36 @@ describe('week start', () => {
     expect(resolveFirstDayOfWeek(6, 2, 'de-DE')).toBe(6);
     expect(resolveFirstDayOfWeek(null, 2, 'de-DE')).toBe(2);
     expect(resolveFirstDayOfWeek(undefined, undefined, 'de-DE')).toBe(1);
+  });
+
+  it('never returns a time that does not exist on that day', () => {
+    const tokens = resolveDatePattern({ locale: 'de-DE', showTime: true });
+    for (let hour = 0; hour < 24; hour++) {
+      const parsed = parseDate(`29.03.2026 ${hour}:30`, tokens);
+      expect(parsed === null || parsed.getHours() === hour).toBe(true);
+    }
+  });
+
+  it('keeps midnight and consecutive days across DST changes', () => {
+    for (const [year, month, day] of [
+      [2026, 2, 28],
+      [2026, 9, 24],
+    ]) {
+      let date = new Date(year, month, day);
+      for (let i = 1; i <= 4; i++) {
+        date = addDays(date, 1);
+        expect(date.getHours()).toBe(0);
+        expect(date.getDate()).toBe(day + i <= 31 ? day + i : day + i - 31);
+      }
+      const next = addMonths(new Date(year, month - 1, day), 1);
+      expect([next.getHours(), next.getDate()]).toEqual([0, day]);
+    }
+    const days = calendarDays(2026, 2, 1).flat();
+    days.forEach((d, i) => {
+      expect(d.getHours()).toBe(0);
+      expect(d.getTime()).toBe(
+        new Date(days[0].getFullYear(), days[0].getMonth(), days[0].getDate() + i).getTime(),
+      );
+    });
   });
 });

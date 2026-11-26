@@ -6,7 +6,7 @@ export type FxDateToken =
   | { type: 'literal'; text: string };
 
 export interface FxDatePatternOptions {
-  /** PrimeNG style tokens: `d`, `dd`, `m`, `mm`, `y` (2 digits), `yy` (4 digits). Default: the locale's format. */
+  /** PrimeNG style tokens: `d`, `dd`, `m`, `mm`, `y` / `yy` / `yyyy` (year). Default: the locale's format. */
   dateFormat?: string | null;
   /** Appends the time (24 h, `HH:mm`). */
   showTime?: boolean;
@@ -40,7 +40,7 @@ function parseDateFormat(format: string): FxDateToken[] {
   };
   for (let i = 0; i < format.length;) {
     const rest = format.slice(i);
-    const match = /^(dd?|mm?|yy?)/.exec(rest);
+    const match = /^(dd?|mm?|yyyy|yy?)/.exec(rest);
     if (match) {
       const token = match[1];
       tokens.push(
@@ -61,12 +61,18 @@ function parseDateFormat(format: string): FxDateToken[] {
 }
 
 function localePattern(locale: string | undefined, showTime: boolean): FxDateToken[] {
-  const formatter = new Intl.DateTimeFormat(locale, {
+  const options: Intl.DateTimeFormatOptions = {
     day: '2-digit',
     month: '2-digit',
     year: 'numeric',
     ...(showTime ? { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' as const } : {}),
-  });
+  };
+  let formatter: Intl.DateTimeFormat;
+  try {
+    formatter = new Intl.DateTimeFormat(locale, options);
+  } catch {
+    formatter = new Intl.DateTimeFormat(undefined, options); // invalid locale tag
+  }
   const tokens: FxDateToken[] = [];
   for (const part of formatter.formatToParts(new Date(2000, 0, 1, 0, 0))) {
     switch (part.type) {
