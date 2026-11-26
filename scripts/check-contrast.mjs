@@ -15,6 +15,7 @@ const PRESETS = 'projects/showcase/src/app/theme-presets.ts';
 const THEMES_DIR = 'projects/ui/styles/themes';
 const SEVERITIES = ['primary', 'secondary', 'success', 'info', 'warn', 'danger'];
 const [MIN, MIN_GRAPHIC] = [4.5, 3];
+const GRAPHIC_SEVERITIES = ['primary', 'danger'];
 /** Opaque oklab mixes with --fx-bg: [label, severity %]. */
 const TINTS = [
   ['tag tint', 14],
@@ -217,8 +218,19 @@ export function measure(tokens, mixes, overlay = []) {
           `solid ${name}`,
           ratio(contrast, mix(base, pct, shade)),
         ]),
-        ['graphic on bg', ratio(base, bg), MIN_GRAPHIC],
-        ...extra.map(([name, surface]) => [`graphic ${name}`, ratio(base, surface()), MIN_GRAPHIC]),
+        // Standalone graphics in the plain base color (checked checkbox/radio/toggle, progress bar, invalid border)
+        // exist for primary and danger only. Outlined borders and status icons use the text color (4.5:1 below),
+        // everything else carries text or is redundant (toast stripe).
+        ...(GRAPHIC_SEVERITIES.includes(sev)
+          ? [
+              ['graphic on bg', ratio(base, bg), MIN_GRAPHIC],
+              ...extra.map(([name, surface]) => [
+                `graphic ${name}`,
+                ratio(base, surface()),
+                MIN_GRAPHIC,
+              ]),
+            ]
+          : []),
         ...[...surfaces, ...extra].map(([name, surface]) => [
           `text ${name}`,
           ratio(text, surface(base)),

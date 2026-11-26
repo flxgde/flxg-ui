@@ -25,21 +25,14 @@
  * no properties), so apply it where your page background is set:
  *   body { background: var(--fx-page-bg, var(--fx-bg)); }
  *
- * Contrast exception (owner decision): the bright light amber primary is below 3:1 as a graphic (icons, outlines,
- * borders) on the light surfaces. The secondary is a light grey raised button (like the select-button items) with
- * dark text in light mode and a mid-dark grey with light text in dark mode: as a graphic (outlined border, icon) it
- * is far below 3:1 on the surfaces in both modes (documented exceptions "secondary graphic light" / "dark"; its
- * outlined and text variants stay readable through the pinned --fx-secondary-text). Text rules stay at 4.5:1 (solid
- * buttons and the derived/pinned text colors pass). The markers below are read by scripts/check-contrast.mjs, which
- * reports them on every run.
- *
- * Derived tokens (--fx-ring-color, --fx-control-*, --fx-sunken-bg) are redeclared on every scope, like in theme.css,
- * so nested light/dark islands inside the preset get their own values. Tokens declared once here (typography,
- * tab-indicator) are inherited. scripts/check-contrast.mjs checks the colors below, including the raised overlay.
+ * Contrast exception (owner decision): the bright light amber primary is below 3:1 as a graphic (checked
+ * checkbox/radio/toggle, progress bar) on the light surfaces. The secondary is a light grey raised button (like the select-button items) with
+ * dark text in light mode and a mid-dark grey with light text in dark mode; its outlined and text variants use the
+ * pinned --fx-secondary-text (outlined borders use the text color of every severity, so no exception is needed for
+ * the secondary). Text rules stay at 4.5:1 (solid buttons and the derived/pinned text colors pass). The marker below
+ * is read by scripts/check-contrast.mjs, which reports it on every run.
  */
 /* contrast-exception: primary graphic light */
-/* contrast-exception: secondary graphic light */
-/* contrast-exception: secondary graphic dark */
 @layer fx-base, fx-theme;
 
 @layer fx-theme {

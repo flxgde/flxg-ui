@@ -234,3 +234,18 @@ dark). Values:
    (marker list `ACCENT_EXCEPTIONS`).
 4. **Radius key versioned:** `sc-radius-v2` (old `sc-radius` is removed on load), so nothing chosen in this version
    means the preset radius.
+
+### Owner decisions on the open questions (2026-11-26)
+
+- **Outlined borders use the severity text color** (`--_fx-c-text`) in button, tag and message (`outlined`), so the
+  outlined secondary and Amber stay visible without exceptions. Default theme delta (light, computed border color):
+  primary `L .55` to `.41`, secondary `.55` to `.41`, success `.53` to `.40`, info `.53` to `.40`, warn `.65` to `.49`,
+  danger `.58` to `.44` (the 75 % text mix toward black; in dark it moves toward white by the same rule): borders become
+  slightly darker/stronger, not a visible change in kind.
+- **Graphic checks** in `check-contrast.mjs` now cover primary and danger only (checked checkbox/radio/toggle, progress
+  bar, stepper connector, invalid and focus borders). Outlined borders and status icons use the text color (already
+  4.5:1), solid fills carry contrast text, the toast stripe is redundant to the status icon. The Relief secondary
+  exceptions are gone. **Remaining exceptions:** `primary graphic light` (Relief amber: 1.78/1.24/1.46:1 on surface/page/
+  sunken) and the Amber accent as light graphic over Default/Soft/Sharp (2.03:1 and below) and over Relief.
+- **Drift guard:** `check-contrast.mjs` fails when the showcase `PRESET_PRIMARY` copy differs from a theme's own light/dark
+  `--fx-primary`.

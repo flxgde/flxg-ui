@@ -9,7 +9,7 @@ export const MESSAGE_BASE =
 export const MESSAGE_VARIANTS: Record<FxMessageVariant, string> = {
   subtle:
     'border border-[color-mix(in_oklab,var(--_fx-c)_30%,transparent)] bg-[color-mix(in_oklab,var(--_fx-c)_12%,var(--fx-bg))]',
-  outlined: 'border border-(--_fx-c) bg-transparent',
+  outlined: 'border border-(--_fx-c-text) bg-transparent',
   simple: 'border-0 bg-transparent',
 };
 

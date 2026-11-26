@@ -16,7 +16,7 @@ export const BUTTON_VARIANTS: Record<FxButtonVariant, string> = {
     'active:bg-[color-mix(in_oklab,var(--_fx-c)_72%,var(--_fx-c-shade))] ' +
     'disabled:bg-(--_fx-c) disabled:border-(--_fx-c) disabled:opacity-55 aria-disabled:opacity-55',
   outlined:
-    'border-(--_fx-c) bg-transparent text-(--_fx-c-text) ' +
+    'border-(--_fx-c-text) bg-transparent text-(--_fx-c-text) ' +
     'hover:bg-[color-mix(in_oklab,var(--_fx-c)_10%,transparent)] active:bg-[color-mix(in_oklab,var(--_fx-c)_18%,transparent)] ' +
     'disabled:bg-transparent disabled:opacity-55 aria-disabled:opacity-55',
   text:
