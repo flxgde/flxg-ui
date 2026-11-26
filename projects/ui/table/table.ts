@@ -28,6 +28,7 @@ import {
 } from '@angular/cdk/table';
 import { FxCheckbox } from '@flxg/ui/checkbox';
 import { FxSkeleton } from '@flxg/ui/skeleton';
+import { fxDetailLeave } from './table-detail-leave';
 import { FxTableColumn } from './column';
 import { FxTableCell, FxTableCellContext } from './table-cell';
 import { FxTableColumnFilter } from './table-column-filter';
@@ -89,6 +90,7 @@ import { TABLE_DETAIL_BODY, TABLE_DETAIL_ENTER, TABLE_HOST, TABLE_STYLES } from 
 })
 export class FxTable<T = unknown> extends FxTableScroll<T> {
   protected readonly styles = TABLE_STYLES;
+  protected readonly detailLeave = fxDetailLeave;
   private readonly ready = signal(false);
   protected readonly detailBody = computed(() =>
     this.ready() ? `${TABLE_DETAIL_BODY} ${TABLE_DETAIL_ENTER}` : TABLE_DETAIL_BODY,

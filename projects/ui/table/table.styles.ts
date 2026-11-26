@@ -39,6 +39,10 @@ export const TABLE_DETAIL_BODY =
   'grid grid-rows-[1fr] transition-[grid-template-rows] duration-fx-slow ease-fx-out';
 /** Added after the first render only, so initially expanded rows do not animate on first paint. */
 export const TABLE_DETAIL_ENTER = 'starting:grid-rows-[0fr]';
+/** Detail row: the leave is `data-leaving:` (set by `fxDetailLeave`): fade out and collapse the grid rows. */
+export const TABLE_DETAIL_ROW =
+  'transition-opacity duration-fx-slow ease-fx-in data-leaving:opacity-0 ' +
+  'data-leaving:[&>td>div]:grid-rows-[0fr]! data-leaving:[&>td>div]:ease-fx-in!';
 export const TABLE_DETAIL_INNER = `min-h-0 overflow-hidden`;
 export const TABLE_DETAIL_CONTENT = TABLE_CELL_PADDING;
 
@@ -65,6 +69,7 @@ export const TABLE_STYLES = {
   headerInner: TABLE_HEADER_INNER,
   cell: TABLE_CELL,
   detail: TABLE_DETAIL,
+  detailRow: TABLE_DETAIL_ROW,
   detailInner: TABLE_DETAIL_INNER,
   detailContent: TABLE_DETAIL_CONTENT,
   empty: TABLE_EMPTY,

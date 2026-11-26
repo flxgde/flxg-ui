@@ -4,7 +4,10 @@ import { FxSeverity } from '@flxg/ui';
 import { FxMessage } from './message';
 
 describe('FxMessage', () => {
-  afterEach(() => vi.useRealTimers());
+  afterEach(() => {
+    vi.useRealTimers();
+    document.querySelector('#fx-message-test-host')?.remove();
+  });
 
   it('is announced as alert for warn and danger, otherwise as status', async () => {
     @Component({
@@ -68,6 +71,7 @@ describe('FxMessage', () => {
     })
     class Host {}
     const fixture = TestBed.createComponent(Host);
+    fixture.nativeElement.id = 'fx-message-test-host';
     document.body.append(fixture.nativeElement);
     fixture.detectChanges();
     const close = fixture.nativeElement.querySelector('fx-message button') as HTMLButtonElement;
@@ -76,6 +80,5 @@ describe('FxMessage', () => {
     fixture.detectChanges();
 
     expect(document.activeElement).toBe(fixture.nativeElement.querySelector('#after'));
-    fixture.nativeElement.remove();
   });
 });

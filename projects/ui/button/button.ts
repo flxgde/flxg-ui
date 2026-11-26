@@ -47,7 +47,7 @@ import {
     @if (loading()) {
       <fx-spinner
         class="transition-[opacity,width,margin] duration-fx ease-fx-out starting:opacity-0"
-        animate.leave="opacity-0 w-0! -me-2!"
+        animate.leave="opacity-0 w-0! -me-2! overflow-hidden"
       />
     }
     <ng-content />

@@ -82,7 +82,11 @@ source code without building the library.
     (`life: 0`) remain the way to avoid a time limit.
   - **Message:** closing fades the message out (`fxLeave` with `inert: false`, focus moves to the next focusable element
     first); `hidden` is set and `closed` emitted after the fade. Chips cannot remove themselves: consumers add
-    `[animate.leave]="FX_CHIP_LEAVE"` in their `@for`, otherwise the chip disappears instantly.
+    `protected readonly chipLeave = FX_CHIP_LEAVE` and `[animate.leave]="chipLeave"` in their `@for`, otherwise the chip disappears instantly.
+  - **Panel / table rows:** panel expand/collapse and table detail rows animate `grid-template-rows` (0fr ↔ 1fr, inner
+    `overflow-hidden`); the detail row leaves via `(animate.leave)="fxDetailLeave"` (drops its `id`, plays `data-leaving:`).
+  - **Tabs / stepper:** panel content fades in on switch, enabled after the first render (`afterNextRender`).
+    **Sort icon:** the active arrow fades (opacity), no rotation.
   - **Block UI:** the mask uses `animate.leave` (inline mask and the CDK overlay of `fullScreen`).
   - **State changes when the leave starts, only the DOM disposal is delayed.** `FxDropdown`, popover and tooltip
     update `isOpen` and restore focus first, then animate. Dialogs (`fxAnimateDialogLeave`, which wraps
