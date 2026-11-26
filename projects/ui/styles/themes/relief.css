@@ -96,6 +96,7 @@
     /* Tabs: filled dark active tab */
     --fx-tab-active-bg: oklch(0.3 0.01 80);
     --fx-tab-active-fg: oklch(0.96 0.004 80);
+    --fx-tab-active-ring: var(--fx-tab-active-fg);
     --fx-tab-indicator: transparent;
 
     /* Typography (inherited by dark scopes) */
@@ -160,5 +161,6 @@
 
     --fx-tab-active-bg: oklch(0.4 0.01 80);
     --fx-tab-active-fg: oklch(0.97 0.004 80);
+    --fx-tab-active-ring: var(--fx-tab-active-fg);
   }
 }

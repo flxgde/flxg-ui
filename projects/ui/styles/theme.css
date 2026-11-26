@@ -153,6 +153,7 @@
    * hook --fx-page-bg: var(--fx-bg)   area behind the surfaces; apply it where the page background is set (body { background: var(--fx-page-bg, var(--fx-bg)) })
    * hook --fx-tab-indicator: var(--fx-primary)   underline of the active tab (transparent hides it)
    * hook --fx-tab-active-fg: <primary text color>   text of the active tab
+   * hook --fx-tab-active-ring: var(--fx-ring-color)   focus ring of the active tab (set it when the active tab is filled)
    * hook --fx-heading-font: inherit   font of headings (card, panel, dialog, drawer titles, table header)
    * hook --fx-text-transform: inherit   headings and labels (button, tab, select-button)
    * hook --fx-text-tracking: inherit   letter spacing of headings and labels

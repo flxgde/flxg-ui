@@ -77,7 +77,7 @@ source code without building the library.
   after): raised (`--fx-raised-bg-image`, `--fx-raised-shadow`, `--fx-pressed-*`; an image **overlay** on top of the
   severity color, so it works for every severity and hover shade), recessed (`--fx-inset-shadow`, replaced by the focus
   ring), `--fx-checked-shadow` (checked checkbox / radio extra layers, not declared), `--fx-surface-border` (outer
-  border of card, panel, overlays, drawer, toast, not declared), `--fx-sunken-bg` (table / panel header), tabs (`--fx-tab-active-bg|fg`, `--fx-tab-indicator`) and
+  border of card, panel, overlays, drawer, toast, not declared), `--fx-sunken-bg` (table / panel header), tabs (`--fx-tab-active-bg|fg|ring`, `--fx-tab-indicator`) and
   typography (`--fx-heading-font|weight`, `--fx-label-weight`, shared `--fx-text-transform|tracking`). The class `fx-heading` / `fx-label`
   (Tailwind `@utility` in theme.css) applies them.
 - Surface shadows need no extra token: card, dialog, drawer, menu, popover and toast already use `--fx-shadow` /
@@ -107,8 +107,8 @@ source code without building the library.
   hover colors) and the active tab text. Colors in a preset must be plain `oklch(L C H)` values for the check (an unparsable gradient fails the build).
   Form control borders (`--fx-control-border`, default `--fx-border-strong`) must reach 3:1 on the control, bg, page and
   sunken surfaces and the focus ring (`--fx-ring-color`, color over bg and page, alpha respected) 3:1 on bg and page, in
-  every theme and mode, no exceptions (WCAG 1.4.11; the default ring is the primary at 80 %, Relief uses its darker
-  `--fx-primary-text`). `--fx-surface-border` (hook, fallback `--fx-border`) is the outer border of card, panel,
+  every theme and mode, no exceptions (WCAG 1.4.11; the default ring is the primary at 80 %, Relief Light uses
+  `--fx-primary-text`, Relief Dark the primary at 60 %; the focus ring of a filled active tab is `--fx-tab-active-ring`). `--fx-surface-border` (hook, fallback `--fx-border`) is the outer border of card, panel,
   overlays, drawer and toast; Soft sets it transparent so only shadows show.
   Presets also get `--fx-page-bg` / `--fx-sunken-bg` as surfaces. A documented exception is a marker comment
   `/* contrast-exception: <severity> graphic <light|dark> */` in the preset file (Relief: primary graphic, light);

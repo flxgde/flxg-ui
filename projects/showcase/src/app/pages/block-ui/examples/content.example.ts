@@ -9,7 +9,7 @@ import { FxInput } from '@flxg/ui/input';
   imports: [FxBlockUi, FxButton, FxInput],
   template: `
     <fx-block-ui class="w-full max-w-sm" [blocked]="saving()">
-      <div class="flex flex-col gap-3 rounded-fx-lg border border-fx-border p-4">
+      <div class="flex flex-col gap-3 rounded-fx-lg border border-fx-surface-border p-4">
         <input fxInput fluid placeholder="Name" />
         <button fxButton (click)="run()">Save (2 s)</button>
       </div>

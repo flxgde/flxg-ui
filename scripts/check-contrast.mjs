@@ -1,4 +1,5 @@
-// Build-time WCAG AA check of the default theme and the showcase accent presets, light and dark. Per severity:
+// Build-time WCAG check of the default theme, the showcase accent presets and the theme presets (themes/*.css), light
+// and dark, including the 1.4.11 checks (control borders and focus rings, 3:1). Per severity:
 // contrast text on the base color and on its solid hover/active shades, the derived text color on the page, muted and
 // emphasis surfaces, hover/active tints and subtle tints (4.5:1), the base color as graphic on the page (3:1).
 // Mix percentages are the ones of the components (tag.ts 14 %, message.styles.ts 12 %, button.styles.ts hover 85 % /
@@ -110,19 +111,49 @@ function resolve(tokens, ref) {
   return v ? resolve(tokens, v[1]) : null;
 }
 
+/** Focus ring over the selected table row tint (primary-subtle) and over a filled active tab (own ring hook). */
+function onFilled(tokens, ring, alpha) {
+  const [primary, bg] = [resolve(tokens, '--fx-primary'), resolve(tokens, '--fx-bg')];
+  const tabBg = resolve(tokens, '--fx-tab-active-bg');
+  const tabRing = tokens['raw:--fx-tab-active-ring']
+    ? resolve(tokens, '--fx-tab-active-ring')
+    : null;
+  return [
+    {
+      label: 'focus ring on selected row',
+      ratio: ratio(over(ring, alpha, mix(primary, 12, bg)), mix(primary, 12, bg)),
+      min: MIN_GRAPHIC,
+    },
+    ...(tabBg
+      ? [
+          {
+            label: 'focus ring on active tab',
+            ratio: ratio(tabRing ? over(tabRing, 1, tabBg) : over(ring, alpha, tabBg), tabBg),
+            min: MIN_GRAPHIC,
+          },
+        ]
+      : []),
+  ];
+}
+
 /** WCAG 1.4.11 for form control borders and the focus ring (min 3:1, no exceptions). */
 function measureControls(tokens, mixes) {
+  // The sunken level falls back to bg-muted (sortable table headers).
   const surfaces = ['control-bg', 'bg', 'page-bg', 'sunken-bg']
-    .map((n) => [n, resolve(tokens, `--fx-${n}`)])
+    .map((n) => [
+      n,
+      resolve(tokens, `--fx-${n}`) ?? (n === 'sunken-bg' ? resolve(tokens, '--fx-bg-muted') : null),
+    ])
     .filter(([, c]) => c);
   const border = resolve(tokens, '--fx-control-border');
   const ringRaw = tokens['raw:--fx-ring-color'];
+  if (!ringRaw) fail('--fx-ring-color');
   const m = ringRaw.match(
     /^color-mix\(in oklab,\s*var\((--fx-[\w-]+)\)\s+(\d+)%,\s*transparent\)$/,
   );
   const [ringRef, alpha] = m
     ? [m[1], Number(m[2]) / 100]
-    : [ringRaw.match(/var\((--fx-[\w-]+)\)/)[1], 1];
+    : [(ringRaw.match(/var\((--fx-[\w-]+)\)/) ?? fail('--fx-ring-color value'))[1], 1];
   // The derived primary text color (no --fx-primary-text pinned) is a mix with --fx-text-mix.
   const ring =
     resolve(tokens, ringRef) ??
@@ -134,12 +165,13 @@ function measureControls(tokens, mixes) {
       min: MIN_GRAPHIC,
     })),
     ...surfaces
-      .filter(([n]) => n === 'bg' || n === 'page-bg')
+      .filter(([n]) => n !== 'control-bg')
       .map(([n, c]) => ({
         label: `focus ring on ${n}`,
         ratio: ratio(over(ring, alpha, c), c),
         min: MIN_GRAPHIC,
       })),
+    ...onFilled(tokens, ring, alpha),
   ];
 }
 
@@ -230,7 +262,7 @@ export function checkContrast(root) {
   const problems = [];
   const run = (mode, label, tokens, only, overlay, allowed = []) => {
     for (const r of measure(tokens, mixes, overlay)) {
-      if (r.ratio < r.min && (!only || /^(primary|focus ring)/.test(r.label))) {
+      if (r.ratio < r.min && (!only || only.some((o) => r.label.startsWith(o)))) {
         if (allowed.some((a) => a.mode === mode && r.label.startsWith(`${a.sev} graphic`))) {
           console.log(`allowed exception: ${mode} ${label}: ${r.label} is ${r.ratio.toFixed(2)}:1`);
           continue;
@@ -242,12 +274,10 @@ export function checkContrast(root) {
   for (const [mode, tokens] of Object.entries(modes)) {
     run(mode, 'default', tokens);
     for (const [, label, l, d] of presets)
-      run(
-        mode,
-        `preset ${label}`,
-        { ...tokens, '--fx-primary': mode === 'light' ? l : d },
+      run(mode, `preset ${label}`, { ...tokens, '--fx-primary': mode === 'light' ? l : d }, [
         'primary',
-      );
+        'focus ring',
+      ]);
   }
   // Theme presets: a mode is the default theme with the preset's blocks on top (light block, then dark block).
   const themes = readdirSync(join(root, THEMES_DIR)).filter((f) => f.endsWith('.css'));

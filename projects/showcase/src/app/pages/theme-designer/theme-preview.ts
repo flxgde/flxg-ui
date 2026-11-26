@@ -17,7 +17,7 @@ import { ScThemeOverrides } from './theme-overrides';
     '[class]': 'mode()',
     '[attr.data-fx-theme]': 'presetAttribute()',
     class:
-      'flex flex-col gap-3 rounded-fx-lg border border-fx-border bg-fx-bg-muted p-4 text-fx-fg',
+      'flex flex-col gap-3 rounded-fx-lg border border-fx-surface-border bg-fx-bg-muted p-4 text-fx-fg',
   },
   template: `
     <strong class="capitalize">{{ mode() }}</strong>

@@ -105,6 +105,7 @@ export const THEME_TOKENS: ThemeTokenGroup[] = [
       token('page-bg', 'color'),
       token('tab-active-bg', 'color'),
       token('tab-active-fg', 'color'),
+      token('tab-active-ring', 'color'),
       token('tab-indicator', 'color'),
     ],
   },

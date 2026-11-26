@@ -11,7 +11,8 @@ import { FxToggle } from '@flxg/ui/toggle';
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [FxButton, FxCheckbox, FxInput, FxTag, FxToggle],
   host: {
-    class: 'flex flex-col gap-3 rounded-fx-lg border border-fx-border bg-fx-bg p-4 text-fx-fg',
+    class:
+      'flex flex-col gap-3 rounded-fx-lg border border-fx-surface-border bg-fx-bg p-4 text-fx-fg',
   },
   template: `
     <div class="flex items-center gap-2">

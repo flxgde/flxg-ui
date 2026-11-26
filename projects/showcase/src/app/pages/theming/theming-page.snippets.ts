@@ -42,7 +42,7 @@ export const THEMING_CODE = {
   --fx-radius-lg: 0.75rem;
 
   /* focus ring */
-  --fx-ring-color: color-mix(in oklab, var(--fx-primary) 45%, transparent);
+  --fx-ring-color: color-mix(in oklab, var(--fx-primary) 80%, transparent);
   --fx-ring-width: 3px;
 
   /* effects */
@@ -113,6 +113,7 @@ export const THEMING_CODE = {
   /* tabs: filled active tab instead of the underline */
   --fx-tab-active-bg: transparent;
   --fx-tab-active-fg: oklch(0.45 0.15 262); /* default: primary text color */
+  --fx-tab-active-ring: var(--fx-ring-color); /* set it for a filled active tab */
   --fx-tab-indicator: var(--fx-primary); /* underline color, transparent hides it */
 
   /* typography: headings (card, panel, dialog, drawer titles, table header), labels (button, tab) */
