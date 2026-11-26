@@ -12,8 +12,12 @@ Status of @flxg/ui. Tick items off when done (lint + tests + build + showcase pa
 4. ~~M7 (Navigation & layout)~~ done (2026-11-26): inline dialog + drawer, tabs, stepper, progressbar, breadcrumb,
    each reviewed and browser-checked incl. RTL and a narrow width.
 5. ~~Showcase examples as full files~~ done (2026-11-26): every live demo is a self-contained `*.example.ts`.
-6. ~~Agent docs (markdown files)~~ done (2026-11-26), MCP server stays a TODO. Theme designer done (2026-11-26). Next: the theme
-   contrast TODO, then M8. Owner review of `docs/plans/owner-questions.md`.
+6. ~~Agent docs (markdown files)~~ and ~~theme designer~~ done (2026-11-26), both reviewed; MCP server stays a TODO.
+7. **Next (owner, 2026-11-26):** nothing is implemented until the owner has reviewed
+   - `docs/plans/owner-questions.md` (decisions taken while the owner was away),
+   - the open questions in `docs/plans/docs-layout.md` (responsive docs, API tab, theme designer side-by-side) and
+     `docs/plans/motion.md` (transitions in all components).
+     Then implement docs layout and motion (order to be decided), then the theme contrast TODO, then M8.
 
 ## M0 – Workspace ✅
 
