@@ -77,4 +77,21 @@ overrides applied app-wide via one `<style>` element and kept in localStorage, e
 contrast hint per `*-contrast` pair. Not built: importing a pasted CSS block, a "custom theme active" banner on other
 pages.
 
+Decisions taken while implementing (all in `projects/showcase/src/app/pages/theme-designer/`):
+
+- **Sidebar controls vs. designer** – the sidebar's primary/radius controls set inline variables on `<html>`, which
+  would beat the designer's `:root` rules. Taken: the live `<style>` uses `!important` (the export does not). So a
+  designer override wins over the sidebar presets. Alternative: remove the sidebar controls.
+- **Agent docs** – the page is a tool without code or API rows. Taken: `build-agent-docs.mjs` skips it (also in its
+  index check). Alternative: generate a short guide.
+- **Preview** – reuses `theming/theme-sample.ts` plus select, tags, two messages and a 3-row table, in a `light` and
+  a `dark` scope side by side. Known library behavior: in a scoped `.dark` subtree the control background
+  (`--fx-control-bg: var(--fx-bg)`) stays light, because it is resolved at `:root`; the dark preview therefore shows
+  white inputs. Alternative: redefine derived tokens in the `.dark` block (library change, not done).
+- **Color picker** drops alpha (`#rrggbb` only); tokens with alpha (backdrop, ring) keep the typed text value.
+- **Contrast hint** is shown on the `*-contrast` rows only; for the dark primary pair it reads 6.40:1, not the 3.48:1
+  of the ROADMAP TODO (that value probably belongs to another surface).
+- **Layout** – preview first, then the token tabs (Light / Dark, all rows rendered), then export. "Reset all" sits
+  above the tabs. Text input applies on every keystroke.
+
 ## Other

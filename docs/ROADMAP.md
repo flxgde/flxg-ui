@@ -12,7 +12,7 @@ Status of @flxg/ui. Tick items off when done (lint + tests + build + showcase pa
 4. ~~M7 (Navigation & layout)~~ done (2026-11-26): inline dialog + drawer, tabs, stepper, progressbar, breadcrumb,
    each reviewed and browser-checked incl. RTL and a narrow width.
 5. ~~Showcase examples as full files~~ done (2026-11-26): every live demo is a self-contained `*.example.ts`.
-6. ~~Agent docs (markdown files)~~ done (2026-11-26), MCP server stays a TODO. Next: theme designer (`docs/plans/theme-designer.md`), then the theme
+6. ~~Agent docs (markdown files)~~ done (2026-11-26), MCP server stays a TODO. Theme designer done (2026-11-26). Next: the theme
    contrast TODO, then M8. Owner review of `docs/plans/owner-questions.md`.
 
 ## M0 – Workspace ✅
@@ -147,7 +147,8 @@ Plan: `docs/plans/M7.md`.
 
 - [ ] Theme contrast: in dark mode, text on primary (`--fx-primary-contrast` on `--fx-primary`) is 3.48:1 (progressbar
       label measured; buttons, badges etc. likely the same) – WCAG AA needs 4.5:1 for small text. Fix the dark tokens
-      and check all primary surfaces (owner decision 2026-11-26: after M7, theme-wide)
+      and check all primary surfaces (the theme designer shows 6.40:1 for the token pair itself, so the measured 3.48:1
+      probably comes from a different surface, e.g. the progressbar label) (owner decision 2026-11-26: after M7, theme-wide)
 - [ ] Not reproducible in the browser check: icon-only breadcrumb items (the showcase loads no icon font; name covered
       by a unit test) and `prefers-reduced-motion` of the indeterminate progressbar (no emulation in the tools)
 
@@ -173,7 +174,7 @@ Plan: `docs/plans/M7.md`.
 - [ ] Toast: exit animation, pause on hover, custom content template
 - [ ] Optional facade service bundling toast/confirm/dialog (`inject(FxOverlay)`) – only if it proves useful
 - [ ] Signal Forms: switch boolean controls to `checked` / the pure signal contract once Angular 21 support is dropped
-- [ ] Showcase: theme designer – edit every theme token of `theme.css` (colors, radii, sizes, fonts, light + dark)
+- [x] Showcase: theme designer (2026-11-26, page `theme-designer`, plan `docs/plans/theme-designer.md`) – edit every theme token of `theme.css` (colors, radii, sizes, fonts, light + dark)
       live, preview on the showcase components, export the result as a CSS block of `--fx-*` overrides
 - [x] Agent docs (markdown): `projects/ui/resources/best-practices.md` (hand-written) plus
       `resources/components/<name>.md`, `components/index.md` and `guides/<name>.md` generated from the showcase by

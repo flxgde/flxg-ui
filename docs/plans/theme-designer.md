@@ -1,6 +1,6 @@
 # Showcase theme designer: implementation plan
 
-Status: planned (2026-11-26), owner gave a free hand ("simplest recommended way, collect questions" –
+Status: implemented (2026-11-26), owner gave a free hand ("simplest recommended way, collect questions" –
 `docs/plans/owner-questions.md`). Implement after `docs/plans/agent-docs.md`. Written for an implementing agent;
 "How to work" of `docs/plans/M3.md` applies.
 
@@ -54,4 +54,6 @@ showcase components, export the result as a CSS block of `--fx-*` overrides.
 
 Only the `ScThemeOverrides` test (step 1). The page is a tool, checked in the browser.
 
-## Open questions (fill in while implementing)
+## Open questions
+
+All decisions taken while implementing are in `docs/plans/owner-questions.md` → Theme designer.

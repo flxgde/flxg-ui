@@ -260,6 +260,14 @@ The npm package ships markdown for AI agents, announced in `projects/ui/package.
 and copied by the ng-package `assets`. Component and guide pages are generated at build time from the showcase into
 `dist/ui/resources/` and not committed, see `docs/plans/agent-docs.md`.
 
+## Theme designer (showcase only)
+
+`pages/theme-designer` edits the `--fx-*` tokens live; no library code. Overrides live in one
+`<style id="fx-theme-designer">` element (written with `!important`, so it beats the sidebar's inline variables) and in
+`localStorage`. Defaults are read with `getComputedStyle` from hidden `light` / `dark` probe elements, only the token
+list (`THEME_TOKENS`) is a copy; `scripts/check-theme-tokens.mjs` fails the build when it and `theme.css` differ.
+The page is skipped by the agent docs generator.
+
 ## Global config
 
 `provideFxUi()` sets defaults (control size, locale, UI labels). Everything works without it.
