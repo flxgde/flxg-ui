@@ -1,6 +1,6 @@
 # Motion – transitions for all components: implementation plan
 
-Status: decided (2026-11-26), in progress. Written for an implementing agent (`milestone-implementer`, one step per
+Status: decided (2026-11-26), steps 1–6 implemented, in review. Written for an implementing agent (`milestone-implementer`, one step per
 run). Read `CLAUDE.md`, `docs/CONVENTIONS.md`, `docs/TESTING.md`, `docs/ARCHITECTURE.md` and "How to work" in
 `docs/plans/M3.md` (applies unchanged).
 

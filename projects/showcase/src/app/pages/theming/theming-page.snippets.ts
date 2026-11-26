@@ -65,6 +65,26 @@ export const THEMING_CODE = {
 
 /* Tailwind utilities: bg-fx-primary, text-fx-fg-muted, border-fx-border, rounded-fx, shadow-fx, fx-focus-ring … */`,
   },
+  motion: {
+    css: `:root {
+  --fx-duration-fast: 100ms; /* hover, color, focus ring */
+  --fx-duration: 150ms; /* state changes: check, toggle, tab */
+  --fx-duration-slow: 220ms; /* overlay enter / leave, expand / collapse */
+}
+
+/* Slower, calmer motion in one area. Prefers-reduced-motion is only handled for the defaults in :root:
+   zero the durations yourself when you override them. */
+.calm {
+  --fx-duration: 250ms;
+  --fx-duration-slow: 350ms;
+}
+@media (prefers-reduced-motion: reduce) {
+  .calm {
+    --fx-duration: 0ms;
+    --fx-duration-slow: 0ms;
+  }
+}`,
+  },
   dark: {
     ts: `document.documentElement.classList.toggle('dark', isDark);`,
     css: `/* custom dark values */
