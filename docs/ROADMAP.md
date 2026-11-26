@@ -126,6 +126,17 @@ Plan: `docs/plans/M7.md`.
 - [x] ProgressBar + Breadcrumb (step 4)
 - Later (owner decision 2026-11-26, 1 use each): Slider, Inplace, Timeline
 
+## Showcase docs layout (owner request 2026-11-26)
+
+The docs are tuned for laptop widths; much of a big screen is wasted and phones are not considered. Plan first
+(`docs/plans/docs-layout.md`), together with the API tab request.
+
+- [ ] Responsive page layout: mobile (sidebar as drawer, TOC hidden or collapsible, demos and code full width),
+      big desktops (wider content, demos/code side by side where useful, no fixed narrow column)
+- [ ] Theme designer: preview next to the token list on wide screens (sticky), stacked on small screens
+- [ ] API as a second tab of each component page (like PrimeNG's "Features | API") and nicer API formatting
+- [ ] Browser check at phone, laptop and wide desktop widths
+
 ## Motion – transitions for all components (owner request 2026-11-26)
 
 Short but noticeable transitions everywhere, so the UI feels fluid. Plan first (`docs/plans/motion.md`).
@@ -151,8 +162,6 @@ in via `starting:`; about 20 entry points have some transition, the rest none, a
 
 ## Open TODOs
 
-- [ ] Showcase docs pages: the API as a second tab of the page (like PrimeNG's "Features | API"), and nicer API
-      formatting (owner request 2026-11-26, later) – plan first
 
 - [ ] Table filter panel: after "Clear all" Escape does not close the panel (focus probably lands on body when the
       button state changes); Escape works with focus inside the panel. Lazy table: the text filter popover does not
