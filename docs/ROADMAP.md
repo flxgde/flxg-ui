@@ -162,7 +162,6 @@ in via `starting:`; about 20 entry points have some transition, the rest none, a
 
 ## Open TODOs
 
-
 - [ ] Table filter panel: after "Clear all" Escape does not close the panel (focus probably lands on body when the
       button state changes); Escape works with focus inside the panel. Lazy table: the text filter popover does not
       focus its input on open (the client-side Filters demo does) (2026-11-26, table browser check)
