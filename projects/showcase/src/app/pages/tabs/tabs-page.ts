@@ -1,17 +1,26 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { FxButton } from '@flxg/ui/button';
-import { FxTab, FxTabContent, FxTabpanel, FxTabpanels, FxTablist, FxTabs } from '@flxg/ui/tabs';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { SC_DOC } from '../../shared';
-import { TABS_API, TABS_CODE } from './tabs-page.examples';
+import { TABS_API } from './tabs-page.api';
+import { TabsBasicExample } from './examples/basic.example';
+import { TabsControlledExample } from './examples/controlled.example';
+import { TabsDisabledExample } from './examples/disabled.example';
+import { TabsLazyExample } from './examples/lazy.example';
+import { TabsNestedExample } from './examples/nested.example';
+import { TabsScrollableExample } from './examples/scrollable.example';
 
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [SC_DOC, FxButton, FxTabs, FxTablist, FxTab, FxTabpanels, FxTabpanel, FxTabContent],
+  imports: [
+    SC_DOC,
+    TabsBasicExample,
+    TabsDisabledExample,
+    TabsLazyExample,
+    TabsScrollableExample,
+    TabsNestedExample,
+    TabsControlledExample,
+  ],
   templateUrl: './tabs-page.html',
 })
 export default class TabsPage {
-  protected readonly controlled = signal<string | number | undefined>('profile');
-  protected readonly manyTabs = Array.from({ length: 24 }, (_, i) => `Tab ${i + 1}`);
-  protected readonly code = TABS_CODE;
   protected readonly api = TABS_API;
 }

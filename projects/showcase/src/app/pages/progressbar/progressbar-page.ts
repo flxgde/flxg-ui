@@ -1,21 +1,22 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { FxButton } from '@flxg/ui/button';
-import { FxProgressbar } from '@flxg/ui/progressbar';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { SC_DOC } from '../../shared';
-import { PROGRESSBAR_API, PROGRESSBAR_CODE } from './progressbar-page.examples';
+import { PROGRESSBAR_API } from './progressbar-page.api';
+import { ProgressbarBasicExample } from './examples/basic.example';
+import { ProgressbarHeightExample } from './examples/height.example';
+import { ProgressbarIndeterminateExample } from './examples/indeterminate.example';
+import { ProgressbarOptionsExample } from './examples/options.example';
 
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [SC_DOC, FxProgressbar, FxButton],
+  imports: [
+    SC_DOC,
+    ProgressbarBasicExample,
+    ProgressbarIndeterminateExample,
+    ProgressbarOptionsExample,
+    ProgressbarHeightExample,
+  ],
   templateUrl: './progressbar-page.html',
 })
 export default class ProgressbarPage {
-  protected readonly progress = signal(40);
-
-  protected readonly code = PROGRESSBAR_CODE;
   protected readonly api = PROGRESSBAR_API;
-
-  protected add(delta: number): void {
-    this.progress.update((value) => Math.min(100, Math.max(0, value + delta)));
-  }
 }

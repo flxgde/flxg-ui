@@ -1,26 +1,8 @@
 <sc-page title="Card" importPath="@flxg/ui/card" symbols="FxCard, FxCardHeader, FxCardFooter">
   <span intro>Content container with optional header and footer.</span>
 
-  <sc-demo title="Header inputs & footer" [code]="code.basic">
-    <fx-card header="Profile" subheader="Personal details" class="w-80">
-      <p class="m-0 text-sm">Card content. Anything goes.</p>
-      <div fxCardFooter>
-        <button fxButton size="sm">Save</button>
-        <button fxButton size="sm" variant="text" severity="secondary">Cancel</button>
-      </div>
-    </fx-card>
-
-    <fx-card class="w-80">
-      <div fxCardHeader class="flex items-center justify-between">
-        <strong>Custom header</strong>
-        <fx-tag severity="success">new</fx-tag>
-      </div>
-      <p class="m-0 text-sm">Header fully customized.</p>
-    </fx-card>
-
-    <fx-card class="w-80" style="--fx-card-bg: var(--fx-bg-muted); --fx-card-padding: 2rem">
-      <p class="m-0 text-sm">Overridden via CSS variables.</p>
-    </fx-card>
+  <sc-demo title="Header inputs & footer" example="card/basic">
+    <sc-card-basic-example />
   </sc-demo>
 
   <sc-api [rows]="api" />

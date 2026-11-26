@@ -4,33 +4,20 @@
     <code>inert</code>: no clicks, no focus.
   </span>
 
-  <sc-demo title="Block a region" [code]="code.region">
-    <fx-block-ui class="w-full max-w-sm" [blocked]="saving()">
-      <div class="flex flex-col gap-3 rounded-fx-lg border border-fx-border p-4">
-        <input fxInput fluid placeholder="Name" />
-        <input fxInput fluid placeholder="Email" />
-        <button fxButton (click)="run(saving)">Save (2 s)</button>
-      </div>
-    </fx-block-ui>
+  <sc-demo title="Block a region" example="block-ui/region">
+    <sc-block-ui-region-example />
   </sc-demo>
 
-  <sc-demo title="Custom content" [code]="code.content">
-    <fx-block-ui class="w-full max-w-sm" [blocked]="savingText()">
-      <div class="flex flex-col gap-3 rounded-fx-lg border border-fx-border p-4">
-        <input fxInput fluid placeholder="Name" />
-        <button fxButton (click)="run(savingText)">Save (2 s)</button>
-      </div>
-      <span fxBlockUiContent class="text-sm font-semibold">Saving…</span>
-    </fx-block-ui>
+  <sc-demo title="Custom content" example="block-ui/content">
+    <sc-block-ui-content-example />
   </sc-demo>
 
   <sc-demo
     title="Block the page"
     description="Covers everything for 2 seconds. Keyboard focus behind the mask is not trapped."
-    [code]="code.page"
+    example="block-ui/page"
   >
-    <button fxButton variant="outlined" (click)="run(exporting)">Block page</button>
-    <fx-block-ui fullScreen [blocked]="exporting()" />
+    <sc-block-ui-page-example />
   </sc-demo>
 
   <sc-api [rows]="api" />

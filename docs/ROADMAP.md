@@ -182,7 +182,8 @@ self-contained `pages/<page>/examples/<name>.example.ts`; the code tab loads and
 
 - [x] Step 1 – infrastructure + `button` as reference page
 - [x] Step 2 – form pages (input … forms integration)
-- [ ] Steps 3–5 – display/layout, overlay, table pages
+- [x] Step 3 – display and layout pages (tag … block-ui)
+- [ ] Steps 4–5 – overlay, table pages
 - [ ] Step 6 – wrap-up + browser check
 
 ## Docs search ✅

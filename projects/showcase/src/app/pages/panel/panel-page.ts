@@ -1,18 +1,14 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { FxButton } from '@flxg/ui/button';
-import { FxPanel, FxPanelActions, FxPanelHeader } from '@flxg/ui/panel';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { SC_DOC } from '../../shared';
-import { PANEL_CODE, PANEL_API } from './panel-page.examples';
+import { PANEL_API } from './panel-page.api';
+import { PanelCustomExample } from './examples/custom.example';
+import { PanelToggleExample } from './examples/toggle.example';
 
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [SC_DOC, FxPanel, FxPanelHeader, FxPanelActions, FxButton],
+  imports: [SC_DOC, PanelToggleExample, PanelCustomExample],
   templateUrl: './panel-page.html',
 })
 export default class PanelPage {
-  protected readonly collapsed = signal(false);
-
-  protected readonly code = PANEL_CODE;
-
   protected readonly api = PANEL_API;
 }

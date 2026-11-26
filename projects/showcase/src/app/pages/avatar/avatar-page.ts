@@ -1,16 +1,13 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { FxAvatar } from '@flxg/ui/avatar';
 import { SC_DOC } from '../../shared';
-import { AVATAR_API, AVATAR_CODE } from './avatar-page.examples';
+import { AVATAR_API } from './avatar-page.api';
+import { AvatarBasicExample } from './examples/basic.example';
 
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [SC_DOC, FxAvatar],
+  imports: [SC_DOC, AvatarBasicExample],
   templateUrl: './avatar-page.html',
 })
 export default class AvatarPage {
-  protected readonly sizes = ['sm', 'md', 'lg', 'xl'] as const;
-
-  protected readonly code = AVATAR_CODE;
   protected readonly api = AVATAR_API;
 }

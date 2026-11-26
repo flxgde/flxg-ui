@@ -1,28 +1,14 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { FxBreadcrumb, FxBreadcrumbItem } from '@flxg/ui/breadcrumb';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { SC_DOC } from '../../shared';
-import { BREADCRUMB_API, BREADCRUMB_CODE } from './breadcrumb-page.examples';
+import { BREADCRUMB_API } from './breadcrumb-page.api';
+import { BreadcrumbBasicExample } from './examples/basic.example';
+import { BreadcrumbItemsExample } from './examples/items.example';
 
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [SC_DOC, FxBreadcrumb],
+  imports: [SC_DOC, BreadcrumbBasicExample, BreadcrumbItemsExample],
   templateUrl: './breadcrumb-page.html',
 })
 export default class BreadcrumbPage {
-  protected readonly home: FxBreadcrumbItem = { label: 'Home', routerLink: '/getting-started' };
-  protected readonly model: FxBreadcrumbItem[] = [
-    { label: 'Components', routerLink: '/button' },
-    { label: 'Breadcrumb' },
-  ];
-
-  protected readonly clicked = signal('nothing yet');
-  protected readonly modelWithCommand: FxBreadcrumbItem[] = [
-    { label: 'Orders', command: () => this.clicked.set('Orders') },
-    { label: 'Docs', url: 'https://angular.dev', target: '_blank' },
-    { label: 'Archive', disabled: true },
-    { label: 'Order 42' },
-  ];
-
-  protected readonly code = BREADCRUMB_CODE;
   protected readonly api = BREADCRUMB_API;
 }

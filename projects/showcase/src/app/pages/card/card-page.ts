@@ -1,17 +1,13 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { FxButton } from '@flxg/ui/button';
-import { FxCard, FxCardFooter, FxCardHeader } from '@flxg/ui/card';
-import { FxTag } from '@flxg/ui/tag';
 import { SC_DOC } from '../../shared';
-import { CARD_CODE, CARD_API } from './card-page.examples';
+import { CARD_API } from './card-page.api';
+import { CardBasicExample } from './examples/basic.example';
 
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [SC_DOC, FxCard, FxCardHeader, FxCardFooter, FxButton, FxTag],
+  imports: [SC_DOC, CardBasicExample],
   templateUrl: './card-page.html',
 })
 export default class CardPage {
-  protected readonly code = CARD_CODE;
-
   protected readonly api = CARD_API;
 }

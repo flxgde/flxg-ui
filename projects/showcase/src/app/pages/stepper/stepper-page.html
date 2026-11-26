@@ -9,162 +9,32 @@
     PrimeNG's <code>#content</code> template, so Next / Back buttons migrate unchanged.
   </span>
 
-  <sc-demo title="Basic with next and back" [code]="code.basic">
-    <fx-stepper [(value)]="basic" class="w-full">
-      <fx-step-list>
-        <fx-step [value]="1">Header I</fx-step>
-        <fx-step [value]="2">Header II</fx-step>
-        <fx-step [value]="3">Header III</fx-step>
-      </fx-step-list>
-      <fx-step-panels>
-        <fx-step-panel [value]="1">
-          <ng-template fxStepContent let-activateCallback="activateCallback">
-            <p class="mt-0 text-sm">Content I</p>
-            <button fxButton (click)="activateCallback(2)">Next</button>
-          </ng-template>
-        </fx-step-panel>
-        <fx-step-panel [value]="2">
-          <ng-template fxStepContent let-activateCallback="activateCallback">
-            <p class="mt-0 text-sm">Content II</p>
-            <div class="flex gap-2">
-              <button fxButton variant="outlined" (click)="activateCallback(1)">Back</button>
-              <button fxButton (click)="activateCallback(3)">Next</button>
-            </div>
-          </ng-template>
-        </fx-step-panel>
-        <fx-step-panel [value]="3">
-          <ng-template fxStepContent let-activateCallback="activateCallback">
-            <p class="mt-0 text-sm">Content III</p>
-            <button fxButton variant="outlined" (click)="activateCallback(2)">Back</button>
-          </ng-template>
-        </fx-step-panel>
-      </fx-step-panels>
-    </fx-stepper>
+  <sc-demo title="Basic with next and back" example="stepper/basic">
+    <sc-stepper-basic-example />
   </sc-demo>
 
   <sc-demo
     title="Linear"
     description="With linear, steps after the active one cannot be activated by click or keyboard (they are aria-disabled and skipped by the arrow keys). Going back is always allowed; the Next buttons (activateCallback) and [(value)] still move forward."
-    [code]="code.linear"
+    example="stepper/linear"
   >
-    <fx-stepper [(value)]="linear" linear class="w-full">
-      <fx-step-list>
-        <fx-step [value]="1">Account</fx-step>
-        <fx-step [value]="2">Profile</fx-step>
-        <fx-step [value]="3">Done</fx-step>
-      </fx-step-list>
-      <fx-step-panels>
-        <fx-step-panel [value]="1">
-          <ng-template fxStepContent let-activateCallback="activateCallback">
-            <p class="mt-0 text-sm">Create the account, then continue.</p>
-            <button fxButton (click)="activateCallback(2)">Next</button>
-          </ng-template>
-        </fx-step-panel>
-        <fx-step-panel [value]="2">
-          <ng-template fxStepContent let-activateCallback="activateCallback">
-            <p class="mt-0 text-sm">Fill in the profile.</p>
-            <div class="flex gap-2">
-              <button fxButton variant="outlined" (click)="activateCallback(1)">Back</button>
-              <button fxButton (click)="activateCallback(3)">Next</button>
-            </div>
-          </ng-template>
-        </fx-step-panel>
-        <fx-step-panel [value]="3"><p class="m-0 text-sm">All set.</p></fx-step-panel>
-      </fx-step-panels>
-    </fx-stepper>
+    <sc-stepper-linear-example />
   </sc-demo>
 
   <sc-demo
     title="Lazy content with a form per step"
     description="The body of fxStepContent is created when its step is first active and kept afterwards, so typed values survive going back and forth."
-    [code]="code.wizard"
+    example="stepper/wizard"
   >
-    <fx-stepper [(value)]="wizard" class="w-full">
-      <fx-step-list>
-        <fx-step [value]="1">Name</fx-step>
-        <fx-step [value]="2">Email</fx-step>
-        <fx-step [value]="3">Review</fx-step>
-      </fx-step-list>
-      <fx-step-panels>
-        <fx-step-panel [value]="1">
-          <ng-template fxStepContent let-activateCallback="activateCallback">
-            <div class="flex max-w-xs flex-col gap-3">
-              <label class="flex flex-col gap-1.5 text-sm">
-                Name
-                <input
-                  fxInput
-                  fluid
-                  #nameInput
-                  [value]="name()"
-                  (input)="name.set(nameInput.value)"
-                />
-              </label>
-              <button fxButton class="self-start" (click)="activateCallback(2)">Next</button>
-            </div>
-          </ng-template>
-        </fx-step-panel>
-        <fx-step-panel [value]="2">
-          <ng-template fxStepContent let-activateCallback="activateCallback">
-            <div class="flex max-w-xs flex-col gap-3">
-              <label class="flex flex-col gap-1.5 text-sm">
-                Email
-                <input
-                  fxInput
-                  fluid
-                  type="email"
-                  #emailInput
-                  [value]="email()"
-                  (input)="email.set(emailInput.value)"
-                />
-              </label>
-              <div class="flex gap-2">
-                <button fxButton variant="outlined" (click)="activateCallback(1)">Back</button>
-                <button fxButton (click)="activateCallback(3)">Next</button>
-              </div>
-            </div>
-          </ng-template>
-        </fx-step-panel>
-        <fx-step-panel [value]="3">
-          <ng-template fxStepContent let-activateCallback="activateCallback">
-            <p class="mt-0 text-sm">{{ name() || '(no name)' }} – {{ email() || '(no email)' }}</p>
-            <button fxButton variant="outlined" (click)="activateCallback(2)">Back</button>
-          </ng-template>
-        </fx-step-panel>
-      </fx-step-panels>
-    </fx-stepper>
+    <sc-stepper-wizard-example />
   </sc-demo>
 
   <sc-demo
     title="Many steps"
     description="A step list wider than its container scrolls horizontally; changing the active step reveals it inside the list (the page never scrolls)."
-    [code]="code.many"
+    example="stepper/many"
   >
-    <fx-stepper [(value)]="many" class="w-full max-w-sm">
-      <fx-step-list>
-        @for (n of steps; track n) {
-          <fx-step [value]="n">Step {{ n }}</fx-step>
-        }
-      </fx-step-list>
-      <fx-step-panels>
-        @for (n of steps; track n) {
-          <fx-step-panel [value]="n">
-            <ng-template fxStepContent let-activateCallback="activateCallback">
-              <p class="mt-0 text-sm">Content {{ n }}</p>
-              <div class="flex gap-2">
-                @if (n > 1) {
-                  <button fxButton variant="outlined" (click)="activateCallback(n - 1)">
-                    Back
-                  </button>
-                }
-                @if (n < steps.length) {
-                  <button fxButton (click)="activateCallback(n + 1)">Next</button>
-                }
-              </div>
-            </ng-template>
-          </fx-step-panel>
-        }
-      </fx-step-panels>
-    </fx-stepper>
+    <sc-stepper-many-example />
   </sc-demo>
 
   <sc-api [rows]="api" />

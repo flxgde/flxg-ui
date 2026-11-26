@@ -132,6 +132,81 @@
                 "glob": "*.example.ts",
                 "input": "projects/showcase/src/app/pages/forms/examples",
                 "output": "examples/forms"
+              },
+              {
+                "glob": "*.example.ts",
+                "input": "projects/showcase/src/app/pages/tag/examples",
+                "output": "examples/tag"
+              },
+              {
+                "glob": "*.example.ts",
+                "input": "projects/showcase/src/app/pages/spinner/examples",
+                "output": "examples/spinner"
+              },
+              {
+                "glob": "*.example.ts",
+                "input": "projects/showcase/src/app/pages/avatar/examples",
+                "output": "examples/avatar"
+              },
+              {
+                "glob": "*.example.ts",
+                "input": "projects/showcase/src/app/pages/chip/examples",
+                "output": "examples/chip"
+              },
+              {
+                "glob": "*.example.ts",
+                "input": "projects/showcase/src/app/pages/meter-group/examples",
+                "output": "examples/meter-group"
+              },
+              {
+                "glob": "*.example.ts",
+                "input": "projects/showcase/src/app/pages/message/examples",
+                "output": "examples/message"
+              },
+              {
+                "glob": "*.example.ts",
+                "input": "projects/showcase/src/app/pages/skeleton/examples",
+                "output": "examples/skeleton"
+              },
+              {
+                "glob": "*.example.ts",
+                "input": "projects/showcase/src/app/pages/divider/examples",
+                "output": "examples/divider"
+              },
+              {
+                "glob": "*.example.ts",
+                "input": "projects/showcase/src/app/pages/card/examples",
+                "output": "examples/card"
+              },
+              {
+                "glob": "*.example.ts",
+                "input": "projects/showcase/src/app/pages/panel/examples",
+                "output": "examples/panel"
+              },
+              {
+                "glob": "*.example.ts",
+                "input": "projects/showcase/src/app/pages/tabs/examples",
+                "output": "examples/tabs"
+              },
+              {
+                "glob": "*.example.ts",
+                "input": "projects/showcase/src/app/pages/stepper/examples",
+                "output": "examples/stepper"
+              },
+              {
+                "glob": "*.example.ts",
+                "input": "projects/showcase/src/app/pages/progressbar/examples",
+                "output": "examples/progressbar"
+              },
+              {
+                "glob": "*.example.ts",
+                "input": "projects/showcase/src/app/pages/breadcrumb/examples",
+                "output": "examples/breadcrumb"
+              },
+              {
+                "glob": "*.example.ts",
+                "input": "projects/showcase/src/app/pages/block-ui/examples",
+                "output": "examples/block-ui"
               }
             ],
             "styles": [

@@ -1,13 +1,8 @@
 <sc-page title="Spinner" importPath="@flxg/ui/spinner" symbols="FxSpinner">
   <span intro>Loading indicator; inherits text color and font size.</span>
 
-  <sc-demo title="Sizes & colors" [code]="code">
-    <fx-spinner />
-    <fx-spinner size="1.5rem" class="text-fx-primary" />
-    <fx-spinner size="2.5rem" style="--fx-spinner-color: var(--fx-success)" />
-    <span class="inline-flex items-center gap-2 text-sm text-fx-fg-muted"
-      ><fx-spinner /> Loading data…</span
-    >
+  <sc-demo title="Sizes & colors" example="spinner/sizes">
+    <sc-spinner-sizes-example />
   </sc-demo>
 
   <sc-api [rows]="api" />

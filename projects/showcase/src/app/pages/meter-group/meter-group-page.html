@@ -4,15 +4,12 @@
     technology as a <code>meter</code>.
   </span>
 
-  <sc-demo title="Basic" [code]="code.basic">
-    <fx-meter-group class="w-full" [value]="storage" />
+  <sc-demo title="Basic" example="meter-group/basic">
+    <sc-meter-group-basic-example />
   </sc-demo>
 
-  <sc-demo title="Maximum and legend position" [code]="code.options">
-    <div class="flex w-full flex-col gap-6">
-      <fx-meter-group [value]="storage" [max]="200" labelPosition="start" />
-      <fx-meter-group [value]="storage" labelPosition="none" />
-    </div>
+  <sc-demo title="Maximum and legend position" example="meter-group/options">
+    <sc-meter-group-options-example />
   </sc-demo>
 
   <sc-api [rows]="api" />

@@ -1,25 +1,15 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { FxBlockUi } from '@flxg/ui/block-ui';
-import { FxButton } from '@flxg/ui/button';
-import { FxInput } from '@flxg/ui/input';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { SC_DOC } from '../../shared';
-import { BLOCK_UI_API, BLOCK_UI_CODE } from './block-ui-page.examples';
+import { BLOCK_UI_API } from './block-ui-page.api';
+import { BlockUiContentExample } from './examples/content.example';
+import { BlockUiPageExample } from './examples/page.example';
+import { BlockUiRegionExample } from './examples/region.example';
 
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [SC_DOC, FxBlockUi, FxButton, FxInput],
+  imports: [SC_DOC, BlockUiRegionExample, BlockUiContentExample, BlockUiPageExample],
   templateUrl: './block-ui-page.html',
 })
 export default class BlockUiPage {
-  protected readonly saving = signal(false);
-  protected readonly savingText = signal(false);
-  protected readonly exporting = signal(false);
-
-  protected readonly code = BLOCK_UI_CODE;
   protected readonly api = BLOCK_UI_API;
-
-  protected run(flag: { set(value: boolean): void }, ms = 2000): void {
-    flag.set(true);
-    setTimeout(() => flag.set(false), ms);
-  }
 }
