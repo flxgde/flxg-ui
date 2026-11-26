@@ -27,7 +27,7 @@ Status of @flxg/ui. Tick items off when done (lint + tests + build + showcase pa
 10. ~~Theme presets Relief / Soft / Sharp + top bar Theme menu~~ done (2026-11-26); component bundles done; all
     themes reach 3:1 for control borders and the focus ring.
 11. **Next:** owner review in the browser (presets, motion, colors), then M8 (plan first). Filter panel + tooltip
-    TODOs fixed (2026-11-26). The M8 plan needs a scan of the apps' tree usage – waiting for the app repo path.
+    TODOs fixed (2026-11-26). M8 planned without an app scan (`docs/plans/M8.md`), steps 1–6 next.
 
 ## M0 – Workspace ✅
 
@@ -189,7 +189,14 @@ Optional presets on top of the unchanged default theme, CSS only, `@import '@flx
 
 ## M8 – Trees (rare, large)
 
-- [ ] Tree, TreeTable, TreeSelect, OrganizationChart – decide per component: build, simplify or replace
+Plan: `docs/plans/M8.md` (no detailed app scan – PrimeNG core only; owner decisions 2026-11-26: `expandedKeys`
+model, lenient filter, slim TreeTable, simple OrganizationChart).
+
+- [ ] Core tree model (flatten, expandedKeys, checkbox propagation, filter)
+- [ ] Tree
+- [ ] TreeSelect
+- [ ] TreeTable (slim `fx-tree-table`)
+- [ ] OrganizationChart
 
 ## Not planned
 
