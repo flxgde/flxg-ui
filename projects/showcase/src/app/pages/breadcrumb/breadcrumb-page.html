@@ -1,0 +1,23 @@
+<sc-page
+  title="Breadcrumb"
+  importPath="@flxg/ui/breadcrumb"
+  symbols="FxBreadcrumb, FxBreadcrumbItem"
+>
+  <span intro>
+    A navigation trail (<code>p-breadcrumb</code>). The last item is the current page and not a
+    link. Router links need <code>provideRouter</code>; without it they render as plain links.
+  </span>
+
+  <sc-demo title="Basic" [code]="code.basic">
+    <fx-breadcrumb [home]="home" [model]="model" />
+  </sc-demo>
+
+  <sc-demo title="Commands, links and disabled items" [code]="code.items">
+    <div class="flex flex-col gap-2">
+      <fx-breadcrumb [model]="modelWithCommand" />
+      <p class="m-0 text-sm text-fx-fg-muted">Last command: {{ clicked() }}</p>
+    </div>
+  </sc-demo>
+
+  <sc-api [rows]="api" />
+</sc-page>

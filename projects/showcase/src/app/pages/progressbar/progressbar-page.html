@@ -1,0 +1,42 @@
+<sc-page title="ProgressBar" importPath="@flxg/ui/progressbar" symbols="FxProgressbar">
+  <span intro>
+    A bar for determinate or indeterminate progress (<code>p-progressbar</code>). It is display
+    only: give it an accessible name with <code>aria-label</code>.
+  </span>
+
+  <sc-demo title="Determinate" [code]="code.basic">
+    <div class="flex w-full flex-col gap-4">
+      <fx-progressbar [value]="progress()" aria-label="Upload" />
+      <div class="flex gap-2">
+        <button fxButton variant="outlined" (click)="add(-10)">-10</button>
+        <button fxButton variant="outlined" (click)="add(10)">+10</button>
+      </div>
+    </div>
+  </sc-demo>
+
+  <sc-demo title="Indeterminate" [code]="code.indeterminate">
+    <fx-progressbar class="w-full" mode="indeterminate" aria-label="Loading data" />
+  </sc-demo>
+
+  <sc-demo title="Without value, unit and color" [code]="code.options">
+    <div class="flex w-full flex-col gap-4">
+      <fx-progressbar [value]="60" [showValue]="false" aria-label="Storage used" />
+      <fx-progressbar
+        [value]="70"
+        unit="% of files"
+        color="var(--fx-success)"
+        aria-label="Files"
+      />
+    </div>
+  </sc-demo>
+
+  <sc-demo title="Height" [code]="code.height">
+    <fx-progressbar
+      class="w-full [--fx-progressbar-height:1.75rem]"
+      [value]="75"
+      aria-label="Profile completion"
+    />
+  </sc-demo>
+
+  <sc-api [rows]="api" />
+</sc-page>

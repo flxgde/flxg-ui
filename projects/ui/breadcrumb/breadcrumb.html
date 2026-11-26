@@ -1,0 +1,71 @@
+<nav [attr.aria-label]="config.labels.breadcrumb">
+  <ol
+    class="m-0 flex list-none flex-wrap items-center gap-x-2 gap-y-1 p-0 text-sm text-fx-fg-muted"
+  >
+    @for (item of items(); track $index; let last = $last) {
+      <li class="inline-flex items-center gap-2">
+        @if (last) {
+          <span aria-current="page" class="inline-flex items-center gap-1.5 font-medium text-fx-fg">
+            <ng-container *ngTemplateOutlet="content; context: { $implicit: item }" />
+          </span>
+        } @else if (item.disabled) {
+          <span aria-disabled="true" class="inline-flex items-center gap-1.5 opacity-50">
+            <ng-container *ngTemplateOutlet="content; context: { $implicit: item }" />
+          </span>
+        } @else if (item.command) {
+          <button
+            type="button"
+            class="fx-focus-ring inline-flex cursor-pointer items-center gap-1.5 rounded-fx-sm bg-transparent p-0 text-inherit hover:text-fx-fg"
+            (click)="item.command()"
+          >
+            <ng-container *ngTemplateOutlet="content; context: { $implicit: item }" />
+          </button>
+        } @else if (item.routerLink !== undefined && route) {
+          <a
+            class="fx-focus-ring inline-flex items-center gap-1.5 rounded-fx-sm hover:text-fx-fg"
+            [routerLink]="item.routerLink"
+            [target]="item.target"
+            [attr.aria-label]="item.label ? null : item.ariaLabel"
+          >
+            <ng-container *ngTemplateOutlet="content; context: { $implicit: item }" />
+          </a>
+        } @else if (href(item) !== null) {
+          <a
+            class="fx-focus-ring inline-flex items-center gap-1.5 rounded-fx-sm hover:text-fx-fg"
+            [attr.href]="href(item)"
+            [attr.target]="item.target"
+            [attr.aria-label]="item.label ? null : item.ariaLabel"
+          >
+            <ng-container *ngTemplateOutlet="content; context: { $implicit: item }" />
+          </a>
+        } @else {
+          <span class="inline-flex items-center gap-1.5">
+            <ng-container *ngTemplateOutlet="content; context: { $implicit: item }" />
+          </span>
+        }
+        @if (!last) {
+          <svg
+            aria-hidden="true"
+            class="size-3.5 shrink-0 text-(--fx-breadcrumb-separator-color,var(--fx-fg-subtle)) rtl:rotate-180"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="m9 6 6 6-6 6" />
+          </svg>
+        }
+      </li>
+    }
+  </ol>
+</nav>
+<ng-template #content let-item>
+  @if (item.icon) {
+    <i [class]="item.icon" aria-hidden="true"></i>
+  }
+  @if (item.label) {
+    {{ item.label }}
+  }
+</ng-template>

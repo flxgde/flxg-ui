@@ -9,6 +9,8 @@ import { FxSize, FxToastPosition } from './types';
 /** User-facing texts used inside components (screen reader labels, default buttons …). */
 export interface FxLabels {
   loading: string;
+  /** `aria-label` of the breadcrumb navigation. */
+  breadcrumb: string;
   close: string;
   /** Remove button of chips. */
   remove: string;
@@ -106,6 +108,7 @@ export const FX_DEFAULT_CONFIG: FxConfig = {
   firstDayOfWeek: undefined,
   labels: {
     loading: 'Loading',
+    breadcrumb: 'Breadcrumb',
     close: 'Close',
     remove: 'Remove',
     toggle: 'Toggle',

@@ -156,3 +156,13 @@
     outline-offset: 1px;
   }
 }
+
+/* Indeterminate progress bar: a segment (40% of the track) sweeps from left to right. */
+@keyframes fx-progress-indeterminate {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(250%);
+  }
+}
