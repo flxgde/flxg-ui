@@ -16,7 +16,7 @@
     description="Type a date or open the calendar with the button or ArrowDown. Invalid text marks the field invalid until it is corrected."
     [code]="code.picker"
   >
-    <fx-datepicker placeholder="Date" [(value)]="picked" />
+    <fx-datepicker [placeholder]="hint" [(value)]="picked" />
     <span class="text-sm text-fx-fg-muted">Value: {{ show(picked()) }}</span>
   </sc-demo>
 
@@ -25,7 +25,7 @@
     description="The popup closes after the end is picked. Typed ranges look like 01/12/2026 - 01/18/2026."
     [code]="code.pickerRange"
   >
-    <fx-datepicker selectionMode="range" placeholder="Period" [(value)]="period" />
+    <fx-datepicker selectionMode="range" [placeholder]="hint + ' - ' + hint" [(value)]="period" />
     <span class="text-sm text-fx-fg-muted">Value: {{ show(period()) }}</span>
   </sc-demo>
 
@@ -34,7 +34,7 @@
     description="Hour and minute fields; the popup stays open and the value updates live."
     [code]="code.pickerTime"
   >
-    <fx-datepicker showTime placeholder="Appointment" [(value)]="appointment" />
+    <fx-datepicker showTime [placeholder]="hint + ' hh:mm'" [(value)]="appointment" />
     <span class="text-sm text-fx-fg-muted">Value: {{ show(appointment(), true) }}</span>
   </sc-demo>
 
@@ -67,11 +67,14 @@
 
   <sc-demo
     title="DatePicker in forms"
-    description="Reactive forms shown here; ngModel and Signal Forms work the same (see Forms integration)."
+    description="Reactive forms with a required validator: invalid and touched turns the border red (open and close the popup or leave the field). ngModel and Signal Forms work the same (see Forms integration)."
     [code]="code.pickerForms"
   >
-    <fx-datepicker [formControl]="birthday" />
-    <span class="text-sm text-fx-fg-muted">Value: {{ show(birthday.value) }}</span>
+    <fx-datepicker [placeholder]="hint" [formControl]="birthday" />
+    <span class="text-sm text-fx-fg-muted"
+      >Value: {{ show(birthday.value) }} · touched: {{ birthday.touched }} · dirty:
+      {{ birthday.dirty }} · valid: {{ birthday.valid }}</span
+    >
   </sc-demo>
 
   <sc-demo

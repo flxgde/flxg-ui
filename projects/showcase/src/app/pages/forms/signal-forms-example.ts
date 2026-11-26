@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/c
 import { FormField, form, required, submit } from '@angular/forms/signals';
 import { FxButton } from '@flxg/ui/button';
 import { FxCheckbox } from '@flxg/ui/checkbox';
+import { FxDatePicker } from '@flxg/ui/datepicker';
 import { FxInput } from '@flxg/ui/input';
 import { FxRadio, FxRadioGroup } from '@flxg/ui/radio';
 import { FxMultiSelect } from '@flxg/ui/multiselect';
@@ -16,6 +17,7 @@ interface SignupData {
   plan: 'free' | 'pro';
   tier: string | null;
   interests: string[];
+  birthday: Date | null;
   newsletter: boolean;
   terms: boolean;
 }
@@ -28,6 +30,7 @@ interface SignupData {
     FormField,
     FxButton,
     FxCheckbox,
+    FxDatePicker,
     FxInput,
     FxRadio,
     FxRadioGroup,
@@ -48,6 +51,7 @@ export class ScSignalFormsExample {
     plan: 'free',
     tier: null,
     interests: [],
+    birthday: null,
     newsletter: false,
     terms: false,
   });

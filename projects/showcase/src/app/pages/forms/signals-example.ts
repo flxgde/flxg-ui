@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
 import { FxButton } from '@flxg/ui/button';
 import { FxCheckbox } from '@flxg/ui/checkbox';
+import { FxDatePicker, FxDateRange } from '@flxg/ui/datepicker';
 import { FxInput } from '@flxg/ui/input';
 import { FxRadio, FxRadioGroup } from '@flxg/ui/radio';
 import { FxMultiSelect } from '@flxg/ui/multiselect';
@@ -16,6 +17,7 @@ import { ScFormOutput } from './form-output';
   imports: [
     FxButton,
     FxCheckbox,
+    FxDatePicker,
     FxInput,
     FxRadio,
     FxRadioGroup,
@@ -35,6 +37,7 @@ export class ScSignalsExample {
   protected readonly tiers = FORM_TIERS;
   protected readonly interestOptions = FORM_INTERESTS;
   protected readonly newsletter = signal(false);
+  protected readonly birthday = signal<Date | FxDateRange | null>(null);
   protected readonly terms = signal(false);
 
   protected readonly valid = computed(
@@ -45,6 +48,7 @@ export class ScSignalsExample {
     plan: this.plan(),
     tier: this.tier(),
     interests: this.interests(),
+    birthday: this.birthday(),
     newsletter: this.newsletter(),
     terms: this.terms(),
   }));

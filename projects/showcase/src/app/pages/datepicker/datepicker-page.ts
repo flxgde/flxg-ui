@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
-import { FormControl, ReactiveFormsModule } from '@angular/forms';
+import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 import { injectFxConfig } from '@flxg/ui';
 import { FxCalendar, FxDatePicker, FxDateRange } from '@flxg/ui/datepicker';
 import { FxFloatLabel } from '@flxg/ui/field';
@@ -29,8 +29,13 @@ export default class DatepickerPage {
   protected readonly bounded = signal<Date | FxDateRange | null>(null);
   protected readonly cleared = signal<Date | FxDateRange | null>(null);
   protected readonly floating = signal<Date | FxDateRange | null>(null);
-  protected readonly birthday = new FormControl<Date | null>(null);
+  protected readonly birthday = new FormControl<Date | null>(null, Validators.required);
   private readonly locale = injectFxConfig().locale;
+  /** The expected format of the locale as placeholder, e.g. `mm/dd/yyyy`. */
+  protected readonly hint = new Intl.DateTimeFormat(this.locale)
+    .formatToParts(new Date(2026, 0, 31))
+    .map(({ type, value }) => ({ day: 'dd', month: 'mm', year: 'yyyy' })[type as string] ?? value)
+    .join('');
 
   /** Allowed from 5 days ago to 20 days ahead, so the limits are visible in any month. */
   protected readonly min = computed(() => this.offset(-5));

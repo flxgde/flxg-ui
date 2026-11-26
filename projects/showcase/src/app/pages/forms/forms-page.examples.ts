@@ -6,12 +6,14 @@ export const FORMS_CODE = {
 plan = signal<string | null>('free');
 tier = signal<string | null>(null);
 interests = signal<string[]>([]);
+birthday = signal<Date | FxDateRange | null>(null);
 newsletter = signal(false);
 terms = signal(false);`,
     html: `<input fxInput [value]="name()" (input)="name.set($any($event.target).value)" />
 <fx-radio-group [(value)]="plan">…</fx-radio-group>
 <fx-select [options]="tiers" optionLabel="label" optionValue="id" [(value)]="tier" />
 <fx-multiselect [options]="interestOptions" [(value)]="interests" />
+<fx-datepicker [(value)]="birthday" />
 <fx-toggle [(value)]="newsletter">Newsletter</fx-toggle>
 <fx-checkbox [(value)]="terms">Accept terms</fx-checkbox>`,
   },
@@ -21,6 +23,7 @@ terms = signal(false);`,
   <fx-radio-group name="plan" [(ngModel)]="model.plan">…</fx-radio-group>
   <fx-select name="tier" required [options]="tiers" optionLabel="label" optionValue="id" [(ngModel)]="model.tier" />
   <fx-multiselect name="interests" [options]="interestOptions" [(ngModel)]="model.interests" />
+  <fx-datepicker name="birthday" [(ngModel)]="model.birthday" />
   <fx-toggle name="newsletter" [(ngModel)]="model.newsletter">Newsletter</fx-toggle>
   <fx-checkbox name="terms" [(ngModel)]="model.terms">Accept terms</fx-checkbox>
 </form>`,
@@ -31,6 +34,7 @@ terms = signal(false);`,
   plan: ['free'],
   tier: [null as string | null, Validators.required],
   interests: [[] as string[]],
+  birthday: [null as Date | null],
   newsletter: [false],
   terms: [false, Validators.requiredTrue],
 });`,
@@ -39,6 +43,7 @@ terms = signal(false);`,
   <fx-radio-group formControlName="plan">…</fx-radio-group>
   <fx-select formControlName="tier" [options]="tiers" optionLabel="label" optionValue="id" />
   <fx-multiselect formControlName="interests" [options]="interestOptions" />
+  <fx-datepicker formControlName="birthday" />
   <fx-toggle formControlName="newsletter">Newsletter</fx-toggle>
   <fx-checkbox formControlName="terms">Accept terms</fx-checkbox>
 </form>`,
@@ -48,6 +53,7 @@ terms = signal(false);`,
 import { FormField, form, required, submit } from '@angular/forms/signals';
 import { FxButton } from '@flxg/ui/button';
 import { FxCheckbox } from '@flxg/ui/checkbox';
+import { FxDatePicker } from '@flxg/ui/datepicker';
 import { FxInput } from '@flxg/ui/input';
 import { FxMultiSelect } from '@flxg/ui/multiselect';
 import { FxRadio, FxRadioGroup } from '@flxg/ui/radio';
@@ -59,6 +65,7 @@ interface SignupData {
   plan: 'free' | 'pro';
   tier: string | null;
   interests: string[];
+  birthday: Date | null;
   newsletter: boolean;
   terms: boolean;
 }
@@ -72,6 +79,7 @@ interface SignupData {
     FxRadio,
     FxSelect,
     FxMultiSelect,
+    FxDatePicker,
     FxToggle,
     FxCheckbox,
     FxButton,
@@ -84,6 +92,7 @@ export class Signup {
     plan: 'free',
     tier: null,
     interests: [],
+    birthday: null,
     newsletter: false,
     terms: false,
   });
@@ -126,6 +135,7 @@ export class Signup {
     }
   }
   <fx-multiselect [options]="interestOptions" [formField]="signupForm.interests" />
+  <fx-datepicker [formField]="signupForm.birthday" />
   <fx-toggle [formField]="signupForm.newsletter">Newsletter</fx-toggle>
   <fx-checkbox [formField]="signupForm.terms">Accept terms</fx-checkbox>
   @if (signupForm.terms().touched() && signupForm.terms().invalid()) {

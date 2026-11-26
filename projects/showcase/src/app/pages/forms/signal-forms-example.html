@@ -23,6 +23,12 @@
     aria-label="Interests"
     [formField]="signupForm.interests"
   />
+  <fx-datepicker
+    fluid
+    placeholder="Birthday"
+    aria-label="Birthday"
+    [formField]="signupForm.birthday"
+  />
   <fx-toggle [formField]="signupForm.newsletter">Newsletter</fx-toggle>
   <div class="flex flex-col gap-1.5">
     <fx-checkbox [formField]="signupForm.terms">Accept terms *</fx-checkbox>

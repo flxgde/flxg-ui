@@ -26,11 +26,15 @@ export abstract class FxDatePickerInputs extends FxFormControl<Date | FxDateRang
   /** The typed text is not a valid date (or outside min / max). */
   protected readonly parseError = signal(false);
 
+  /** `Date` for `selectionMode="single"`, `FxDateRange` for `"range"`, `null` without value. */
   readonly value = model<Date | FxDateRange | null>(null);
+  /** One day (`value` is a `Date`) or a range of days (`value` is an `FxDateRange`). */
   readonly selectionMode = input<FxCalendarSelectionMode>('single');
   /** PrimeNG style tokens (`dd.mm.yy`); default is the locale's format. */
   readonly dateFormat = input<string>();
+  /** Earliest selectable day (inclusive, time ignored); typed dates before it are invalid. */
   readonly minDate = input<Date | null>(null);
+  /** Latest selectable day (inclusive, time ignored); typed dates after it are invalid. */
   readonly maxDate = input<Date | null>(null);
   /** Hour and minute fields (single selection only); the popup stays open while picking. */
   readonly showTime = input(false, { transform: booleanAttribute });
@@ -40,8 +44,11 @@ export abstract class FxDatePickerInputs extends FxFormControl<Date | FxDateRang
   readonly showButtonBar = input(false, { transform: booleanAttribute });
   /** `0` = Sunday … `6` = Saturday. Default: `FxConfig.firstDayOfWeek`, then the locale. */
   readonly firstDayOfWeek = input<number | null>(null);
+  /** Placeholder of the text input, e.g. the expected format. */
   readonly placeholder = input<string>();
+  /** Id of the text input, for `<label for>`. */
   readonly inputId = input(injectId('datepicker'));
+  /** Control size; default `FxConfig.size`. */
   readonly size = input<FxSize>();
   /** Full width. */
   readonly fluid = input(false, { transform: booleanAttribute });

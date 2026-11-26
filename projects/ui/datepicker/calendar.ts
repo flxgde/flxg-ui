@@ -1,6 +1,7 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  DestroyRef,
   ElementRef,
   Injector,
   afterNextRender,
@@ -47,7 +48,8 @@ export class FxCalendar {
   private readonly element = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   private readonly injector = inject(Injector);
   private readonly config = injectFxConfig();
-  /** The last value written by this component, so the external-value effect can ignore it. */
+  private destroyed = false; // a pick can close the popup before the focus moves, see `focusActive`
+  /** Last value written by this component; the external-value effect ignores it. */
   private own: unknown = null;
   protected readonly styles = styles;
   protected readonly labels = this.config.labels;
@@ -103,6 +105,7 @@ export class FxCalendar {
   );
 
   constructor() {
+    inject(DestroyRef).onDestroy(() => (this.destroyed = true));
     effect(() => {
       const value = this.value();
       const date = value instanceof Date ? value : (value?.end ?? value?.start ?? null);
@@ -151,9 +154,7 @@ export class FxCalendar {
   }
 
   protected pickDay(date: Date): void {
-    if (!isWithin(date, this.minDate(), this.maxDate())) {
-      return;
-    }
+    if (!isWithin(date, this.minDate(), this.maxDate())) return;
     const time = this.timeVisible() ? this.single() : null;
     const { value, complete } = pickDay(this.selectionMode(), this.range(), date, time);
     this.commit(value, complete);
@@ -180,6 +181,7 @@ export class FxCalendar {
   }
 
   private focusActive(): void {
+    if (this.destroyed) return; // `afterNextRender` throws NG0911 on a destroyed view
     afterNextRender(
       () => this.element.querySelector<HTMLElement>('button[tabindex="0"]')?.focus(),
       { injector: this.injector },

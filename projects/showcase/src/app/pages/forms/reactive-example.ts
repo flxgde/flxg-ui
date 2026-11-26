@@ -3,6 +3,7 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { FxButton } from '@flxg/ui/button';
 import { FxCheckbox } from '@flxg/ui/checkbox';
+import { FxDatePicker } from '@flxg/ui/datepicker';
 import { FxInput } from '@flxg/ui/input';
 import { FxRadio, FxRadioGroup } from '@flxg/ui/radio';
 import { FxMultiSelect } from '@flxg/ui/multiselect';
@@ -19,6 +20,7 @@ import { ScFormOutput } from './form-output';
     ReactiveFormsModule,
     FxButton,
     FxCheckbox,
+    FxDatePicker,
     FxInput,
     FxRadio,
     FxRadioGroup,
@@ -38,6 +40,7 @@ export class ScReactiveExample {
     plan: ['free'],
     tier: [null as string | null, Validators.required],
     interests: [[] as string[]],
+    birthday: [null as Date | null],
     newsletter: [false],
     terms: [false, Validators.requiredTrue],
   });

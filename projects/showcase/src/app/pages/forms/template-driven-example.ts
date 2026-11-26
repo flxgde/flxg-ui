@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { FxButton } from '@flxg/ui/button';
 import { FxCheckbox } from '@flxg/ui/checkbox';
+import { FxDatePicker } from '@flxg/ui/datepicker';
 import { FxInput } from '@flxg/ui/input';
 import { FxRadio, FxRadioGroup } from '@flxg/ui/radio';
 import { FxMultiSelect } from '@flxg/ui/multiselect';
@@ -18,6 +19,7 @@ import { ScFormOutput } from './form-output';
     FormsModule,
     FxButton,
     FxCheckbox,
+    FxDatePicker,
     FxInput,
     FxRadio,
     FxRadioGroup,
@@ -38,6 +40,7 @@ export class ScTemplateDrivenExample {
     tier: null as string | null,
     interests: [] as string[],
     newsletter: false,
+    birthday: null as Date | null,
     terms: false,
   };
 }

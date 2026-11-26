@@ -1,19 +1,15 @@
-import { FxSize } from '@flxg/ui';
+import { INPUT_BASE, INPUT_SIZES } from '@flxg/ui/input';
 
-/** Same look as `fxInput` (copied on purpose, entry points do not share class strings). */
+/**
+ * Same look as `fxInput` (its base classes are reused), but a plain `<input>` inside the host instead of the
+ * `fxInput` directive: the directive would provide a second `FX_FIELD` next to the datepicker's own. The control
+ * is the `fx-datepicker` host, so the form-state border targets the host class (not the input, and not any
+ * ancestor: a form / group with `ng-invalid ng-touched` must not turn a valid datepicker red).
+ */
 export const DATEPICKER_INPUT =
-  'w-full min-w-0 rounded-[var(--fx-input-radius,var(--fx-radius))] border border-(--fx-control-border) ' +
-  'bg-(--fx-control-bg) ps-3 text-fx-fg placeholder:text-fx-fg-subtle ' +
-  'transition-[border-color,box-shadow] duration-150 outline-none hover:border-fx-fg-subtle focus:border-fx-primary ' +
-  'focus:shadow-[0_0_0_var(--fx-ring-width)_var(--fx-ring-color)] ' +
-  'disabled:cursor-not-allowed disabled:bg-(--fx-control-disabled-bg) disabled:text-fx-fg-muted disabled:hover:border-(--fx-control-border) ' +
-  'aria-invalid:border-fx-danger [.ng-invalid.ng-touched_&]:border-fx-danger';
+  INPUT_BASE + ' w-full [fx-datepicker.ng-invalid.ng-touched_&]:border-fx-danger';
 
-export const DATEPICKER_INPUT_SIZES: Record<FxSize, string> = {
-  sm: 'h-(--fx-control-height-sm) text-sm',
-  md: 'h-(--fx-control-height) text-sm',
-  lg: 'h-(--fx-control-height-lg) text-base',
-};
+export const DATEPICKER_INPUT_SIZES = INPUT_SIZES;
 
 /** Icon buttons inside the input (calendar, clear). */
 export const DATEPICKER_ICON_BUTTON =

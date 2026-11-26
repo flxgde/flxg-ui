@@ -28,6 +28,13 @@
     name="interests"
     [(ngModel)]="model.interests"
   />
+  <fx-datepicker
+    fluid
+    placeholder="Birthday"
+    aria-label="Birthday"
+    name="birthday"
+    [(ngModel)]="model.birthday"
+  />
   <fx-toggle name="newsletter" [(ngModel)]="model.newsletter">Newsletter</fx-toggle>
   <fx-checkbox name="terms" [(ngModel)]="model.terms">Accept terms</fx-checkbox>
   <div class="flex gap-2">

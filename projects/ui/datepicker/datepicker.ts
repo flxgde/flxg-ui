@@ -52,6 +52,7 @@ export class FxDatePicker extends FxDatePickerInputs {
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   private readonly panel = viewChild.required<TemplateRef<unknown>>('panel');
   private readonly input = viewChild.required<ElementRef<HTMLInputElement>>('field');
+  private readonly calendarButton = viewChild.required<ElementRef<HTMLButtonElement>>('calendarButton');
   private readonly calendar = viewChild(FxCalendar);
   private readonly dropdown = new FxDropdown(this.injector, (reason) => this.afterClose(reason));
   protected readonly styles = styles;
@@ -72,6 +73,9 @@ export class FxDatePicker extends FxDatePickerInputs {
       const text = formatValue(value, this.tokens());
       // Typed text that is not a date leaves the value `null` and must stay visible.
       untracked(() => (value === null && this.parseError() ? undefined : this.resetText(text)));
+    });
+    effect(() => {
+      if (this.isDisabled()) untracked(() => this.dropdown.close());
     });
   }
 
@@ -139,11 +143,12 @@ export class FxDatePicker extends FxDatePickerInputs {
   /** Takes the typed text over as value (valid), or flags it (invalid). */
   private commitText(): void {
     const raw = this.text().trim();
-    if (raw === formatValue(this.value(), this.tokens())) return;
     if (raw === '') {
-      this.updateValue(null);
+      this.parseError.set(false); // clearing the text also clears the invalid state
+      if (this.value() !== null) this.updateValue(null);
       return;
     }
+    if (raw === formatValue(this.value(), this.tokens())) return;
     const limits = { min: this.minDate(), max: this.maxDate() };
     const parsed = parseValue(raw, this.tokens(), this.selectionMode(), limits);
     if (parsed) {
@@ -161,7 +166,13 @@ export class FxDatePicker extends FxDatePickerInputs {
   }
 
   private afterClose(reason: FxDropdownCloseReason): void {
+    // Like Select, closing marks the control as touched.
     this.markTouched();
-    if (reason !== 'outside') this.input().nativeElement.focus();
+    if (reason === 'tab') {
+      // The native Tab continues from the focused element: the button, so the next stop is the control after us.
+      this.calendarButton().nativeElement.focus();
+    } else if (reason !== 'outside') {
+      this.input().nativeElement.focus();
+    }
   }
 }

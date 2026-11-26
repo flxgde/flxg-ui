@@ -1,6 +1,7 @@
 import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { FormControl, ReactiveFormsModule } from '@angular/forms';
+import { FormControl, FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { FormField, form, required } from '@angular/forms/signals';
 import { provideFxUi } from '@flxg/ui';
 import { FxFloatLabel } from '@flxg/ui/field';
 import { FxDateRange } from './date-range';
@@ -87,6 +88,10 @@ describe('FxDatePicker', () => {
 
     await t.type('');
     expect(t.host.value()).toBeNull();
+
+    await t.type('02/31/2026');
+    await t.type(''); // clearing the text clears the invalid state although the value stays null
+    expect(t.input().getAttribute('aria-invalid')).toBeNull();
   });
 
   it('rejects typed dates before minDate', async () => {
@@ -157,7 +162,62 @@ describe('FxDatePicker', () => {
     expect(t.host.value()).toEqual({ start: new Date(2026, 0, 5), end: new Date(2026, 0, 20) });
   });
 
-  it('keeps a float label active for typed text and works with reactive forms', async () => {
+  it('picks without errors in the console (the popup closes while the calendar moves the focus)', async () => {
+    const error = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const t = await mount();
+    t.button().click();
+    await t.stable();
+    t.day(2026, 0, 20).click();
+    await t.stable();
+    expect(t.dialog()).toBeNull();
+    expect(t.host.value()).toEqual(new Date(2026, 0, 20));
+    expect(error).not.toHaveBeenCalled();
+    error.mockRestore();
+  });
+
+  it('moves the focus to the calendar button on Tab, so the native Tab continues after the control', async () => {
+    const t = await mount();
+    t.button().click();
+    await t.stable();
+    press(document.activeElement!, 'Tab');
+    await t.stable();
+    expect(t.dialog()).toBeNull();
+    expect(document.activeElement).toBe(t.button());
+  });
+
+  it('closes the popup when the control becomes disabled', async () => {
+    @Component({
+      imports: [FxDatePicker, ReactiveFormsModule],
+      template: `<fx-datepicker [formControl]="control" />`,
+    })
+    class FormHost {
+      control = new FormControl<Date | null>(null);
+    }
+    const fixture = TestBed.createComponent(FormHost);
+    await fixture.whenStable();
+    fixture.nativeElement.querySelector('button[aria-haspopup=dialog]').click();
+    await fixture.whenStable();
+    expect(document.querySelector('[role=dialog]')).not.toBeNull();
+    fixture.componentInstance.control.disable();
+    await fixture.whenStable();
+    expect(document.querySelector('[role=dialog]')).toBeNull();
+  });
+
+  it('keeps a float label up for typed text that is not a date and while the popup is open', async () => {
+    const t = await mount();
+    const label = () => t.root.querySelector('fx-float-label')!;
+    expect(label().hasAttribute('data-active')).toBe(false);
+    await t.type('01/');
+    expect(t.host.value()).toBeNull();
+    expect(label().hasAttribute('data-active')).toBe(true);
+    await t.type('');
+    expect(label().hasAttribute('data-active')).toBe(false);
+    t.button().click();
+    await t.stable();
+    expect(label().hasAttribute('data-active')).toBe(true);
+  });
+
+  it('works with reactive forms', async () => {
     @Component({
       imports: [FxDatePicker, ReactiveFormsModule],
       template: `<fx-datepicker [formControl]="control" />`,
@@ -185,5 +245,55 @@ describe('FxDatePicker', () => {
     control.disable();
     await fixture.whenStable();
     expect(input.disabled).toBe(true);
+  });
+
+  it('works with ngModel', async () => {
+    @Component({
+      imports: [FxDatePicker, FormsModule],
+      template: `<fx-datepicker [(ngModel)]="date" />`,
+    })
+    class ModelHost {
+      date: Date | null = new Date(2026, 2, 5);
+    }
+    const fixture = TestBed.createComponent(ModelHost);
+    await fixture.whenStable();
+    await fixture.whenStable(); // ngModel writes its value asynchronously
+    const input = fixture.nativeElement.querySelector('input') as HTMLInputElement;
+    expect(input.value).toBe('03/05/2026');
+    input.value = '03/06/2026';
+    input.dispatchEvent(new Event('input'));
+    input.dispatchEvent(new Event('blur'));
+    await fixture.whenStable();
+    expect(fixture.componentInstance.date).toEqual(new Date(2026, 2, 6));
+  });
+
+  it('works with Signal Forms (value, touched, invalid state)', async () => {
+    @Component({
+      imports: [FxDatePicker, FormField],
+      template: `<fx-datepicker [formField]="f.date" />`,
+    })
+    class SignalHost {
+      readonly model = signal<{ date: Date | null }>({ date: new Date(2026, 2, 5) });
+      readonly f = form(this.model, (p) => required(p.date));
+    }
+    const fixture = TestBed.createComponent(SignalHost);
+    await fixture.whenStable();
+    const host = fixture.componentInstance;
+    const input = fixture.nativeElement.querySelector('input') as HTMLInputElement;
+    expect(input.value).toBe('03/05/2026');
+
+    input.value = '03/06/2026';
+    input.dispatchEvent(new Event('input'));
+    input.dispatchEvent(new Event('blur'));
+    await fixture.whenStable();
+    expect(host.model().date).toEqual(new Date(2026, 2, 6));
+    expect(host.f.date().touched()).toBe(true);
+
+    input.value = '';
+    input.dispatchEvent(new Event('input'));
+    input.dispatchEvent(new Event('blur'));
+    await fixture.whenStable();
+    expect(host.model().date).toBeNull();
+    expect(input.getAttribute('aria-invalid')).toBe('true');
   });
 });
