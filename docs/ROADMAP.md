@@ -265,9 +265,8 @@ self-contained `pages/<page>/examples/<name>.example.ts`; the code tab loads and
 - [x] Showcase search (gigamenu, `Ctrl/Cmd+K`, `/`, sidebar button) over pages, sections and API members – see
       `docs/plans/docs-search.md` and ARCHITECTURE.md → Docs search
 - [ ] One import per component (owner request 2026-11-26): e.g. the table needs ~20 separate imports today. Offer a
-      bundle per entry point like PrimeNG's `TableModule` – options to decide in a short plan: a standalone-friendly
-      array constant (`imports: [FX_TABLE]`, the pattern Angular recommends for standalone) and/or an `NgModule`
-      (`FxTableModule`, like CDK's `CdkTableModule`; also eases the PrimeNG migration). Applies to every entry point
+      bundle per entry point like PrimeNG's `TableModule`. **Owner decision: both** – array constant
+      (`imports: [FX_TABLE]`) and `NgModule` (`FxTableModule`). Plan: `docs/plans/component-bundles.md`. Applies to every entry point
       with more than one directive/component (table, tabs, stepper, dialog, menu, …); update examples and MIGRATION.
 - [ ] Row-level jump for API hits (currently the API section)
 
