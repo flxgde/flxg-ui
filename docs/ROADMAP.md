@@ -118,7 +118,7 @@ Plan: `docs/plans/M7.md`.
 
 - [x] Inline dialog (`fx-inline-dialog`, built but discouraged) + Drawer (step 1)
 - [x] Tabs (step 2)
-- [ ] Stepper (step 3)
+- [x] Stepper (step 3)
 - [ ] ProgressBar + Breadcrumb (step 4)
 - Later (owner decision 2026-11-26, 1 use each): Slider, Inplace, Timeline
 
