@@ -58,29 +58,42 @@ projects/ui/
 projects/showcase/src/app/
   shared/             ScPage, ScDemo, ScApi (import SC_DOC from './shared')
   layout/             app shell parts (sidebar)
-  pages/<name>/       <name>-page.ts, <name>-page.html, <name>-page.examples.ts
+  pages/<name>/       <name>-page.ts, <name>-page.html, <name>-page.api.ts, examples/<demo>.example.ts
   navigation.ts       sidebar entries      app.routes.ts   routes
 ```
 
-`*.examples.ts` holds code snippets and API rows, the template only the demos.
+`*.api.ts` holds the API rows, the template only the demos.
 
-Code snippets are typed `ScCode` objects split by language – `{ html, ts, css, bash }` – never mixed strings.
-`<sc-demo>` renders a tab per language next to "Preview" (highlighted with Shiki, loaded lazily); use
-`codeOnly` for snippets without a live preview (configuration, install steps). Group them with
-`satisfies Record<string, ScCode>`.
+**Every live demo is one example file** `pages/<page>/examples/<name>.example.ts` (class `<Page><Name>Example`,
+selector `sc-<page>-<name>-example`). The page renders it and the demo's code tab shows exactly that file:
+
+```html
+<sc-demo title="Basic" example="tabs/basic"><sc-tabs-basic-example /></sc-demo>
+```
+
+- Self-contained: own data, only `@angular/*` and `@flxg/ui/*` imports (never `../../shared` or page files) –
+  copy, paste, runs. Duplicated data is fine.
+- Standalone, OnPush, **inline `template`** (the file must be complete; the "inline up to ~15 lines" rule does not
+  apply), signals for state. The 150-line rule applies – shrink data or generate it with `Array.from`.
+- One class per file, **except** the content component of a dialog example (same file, scoped to `*.example.ts`).
+- The files are copied as assets (`examples/<page>/examples/<name>.example.ts`) and fetched when the `TS` tab is opened (`ScExampleSource`).
+  `scripts/check-examples.mjs` (part of the search index script) fails on an `example="…"` without file and on an
+  unreferenced example file.
+- No hand-written code excerpts any more. The `code` input (`ScCode` objects split by language) remains only for
+  `codeOnly` snippets (configuration, install steps, CSS) and demos without a live preview.
 
 Showcase rules decided with the owner:
 
 - No grouping or tagging of demos by difficulty (no basic / intermediate / advanced). The table of contents is a
   flat list in page order.
 - Demos show either the live preview or the code (tabs), never both at once.
-- Snippets should be complete and copyable where it matters, following angular.dev's style – e.g. the Signal Forms
+- Examples are complete and copyable, following angular.dev's style – e.g. the Signal Forms
   example shows imports, a data `interface`, the typed model `signal<SignupData>({ … })` (one property per line),
-  the `form()` schema and the submit handler. Live example and snippet use the same names.
+  the `form()` schema and the submit handler. Preview and code are the same file.
 - Every form-related control is shown with all four integrations on the "Forms integration" page
   (signals, template-driven, reactive, Signal Forms).
 
-The docs search index is generated from the `*.examples.ts` files and page templates by
+The docs search index is generated from the `*.api.ts` files and page templates by
 `scripts/build-search-index.mjs`; give demos and `sc-api` blocks meaningful titles and member descriptions, they are
 what users search for.
 

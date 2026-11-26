@@ -3,6 +3,7 @@
 import { readFileSync, readdirSync, writeFileSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { checkExamples } from './check-examples.mjs';
 import {
   nameTerms,
   parseApiFields,
@@ -18,6 +19,7 @@ const read = (file) => readFileSync(file, 'utf8');
 const norm = (s) => s.toLowerCase().replace(/[^a-z0-9]/g, '');
 
 const nav = parseNav(read(join(app, 'navigation.ts')));
+checkExamples(join(app, 'pages'));
 
 // API constants of all page sources and shared/option-api.ts (spreads resolve across files).
 const sourceFiles = (dir) =>

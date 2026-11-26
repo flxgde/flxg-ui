@@ -1,25 +1,4 @@
-import { ApiRow, ScCode } from '../../shared';
-
-export const BUTTON_CODE = {
-  severities: {
-    html: `<button fxButton>Primary</button>
-<button fxButton severity="danger">Delete</button>`,
-  },
-  variants: {
-    html: `<button fxButton variant="outlined" severity="secondary">Cancel</button>
-<button fxButton variant="text">More</button>`,
-  },
-  sizes: {
-    html: `<button fxButton size="sm">Small</button>
-<button fxButton iconOnly aria-label="Add"><i class="pi pi-plus"></i></button>
-<button fxButton fluid>Full width</button>`,
-  },
-  loading: {
-    html: `<button fxButton [loading]="saving()" (click)="save()">Save</button>
-<a fxButton routerLink="/home" variant="text">Home</a>`,
-  },
-  override: { html: `<button fxButton style="--fx-button-radius: 999px">Pill</button>` },
-} satisfies Record<string, ScCode>;
+import { ApiRow } from '../../shared';
 
 export const BUTTON_API: ApiRow[] = [
   {

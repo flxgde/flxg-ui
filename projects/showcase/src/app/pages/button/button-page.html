@@ -4,50 +4,24 @@
     All native attributes, events, <code>routerLink</code> etc. keep working.
   </span>
 
-  <sc-demo title="Severities" [code]="code.severities">
-    @for (s of severities; track s) {
-      <button fxButton [severity]="s">{{ s }}</button>
-    }
+  <sc-demo title="Severities" example="button/severities">
+    <sc-button-severities-example />
   </sc-demo>
 
-  <sc-demo title="Variants" [code]="code.variants">
-    @for (s of severities; track s) {
-      <button fxButton variant="outlined" [severity]="s">{{ s }}</button>
-    }
-    <div class="basis-full"></div>
-    @for (s of severities; track s) {
-      <button fxButton variant="text" [severity]="s">{{ s }}</button>
-    }
+  <sc-demo title="Variants" example="button/variants">
+    <sc-button-variants-example />
   </sc-demo>
 
-  <sc-demo title="Sizes, icon-only, fluid" [code]="code.sizes">
-    <button fxButton size="sm">Small</button>
-    <button fxButton>Normal</button>
-    <button fxButton size="lg">Large</button>
-    <button fxButton iconOnly aria-label="Add">＋</button>
-    <button fxButton iconOnly variant="outlined" severity="secondary" aria-label="Settings">
-      ⚙
-    </button>
-    <button fxButton variant="outlined" severity="secondary">
-      Messages <fx-badge value="3" severity="danger" />
-    </button>
-    <button fxButton fluid variant="outlined">Full width</button>
+  <sc-demo title="Sizes, icon-only, fluid" example="button/sizes">
+    <sc-button-sizes-example />
   </sc-demo>
 
-  <sc-demo title="Loading & Disabled" [code]="code.loading">
-    <button fxButton [loading]="busy()" (click)="simulate()">
-      {{ busy() ? 'Saving…' : 'Save (click me)' }}
-    </button>
-    <button fxButton disabled>Disabled</button>
-    <a fxButton href="https://angular.dev" target="_blank" variant="text">Link button</a>
-    <a fxButton disabled href="#" variant="text">Disabled link</a>
+  <sc-demo title="Loading & Disabled" example="button/loading">
+    <sc-button-loading-example />
   </sc-demo>
 
-  <sc-demo title="Per-instance override via CSS variable" [code]="code.override">
-    <button fxButton style="--fx-button-radius: 999px">Pill</button>
-    <button fxButton severity="success" style="--fx-success: oklch(0.55 0.2 180)">
-      Custom color
-    </button>
+  <sc-demo title="Per-instance override via CSS variable" example="button/override">
+    <sc-button-override-example />
   </sc-demo>
 
   <sc-api [rows]="api" />

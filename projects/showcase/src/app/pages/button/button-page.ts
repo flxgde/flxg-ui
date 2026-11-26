@@ -1,31 +1,24 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { FxBadge } from '@flxg/ui/badge';
-import { FxButton } from '@flxg/ui/button';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { SC_DOC } from '../../shared';
-import { BUTTON_CODE, BUTTON_API } from './button-page.examples';
+import { BUTTON_API } from './button-page.api';
+import { ButtonLoadingExample } from './examples/loading.example';
+import { ButtonOverrideExample } from './examples/override.example';
+import { ButtonSeveritiesExample } from './examples/severities.example';
+import { ButtonSizesExample } from './examples/sizes.example';
+import { ButtonVariantsExample } from './examples/variants.example';
 
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [SC_DOC, FxButton, FxBadge],
+  imports: [
+    SC_DOC,
+    ButtonSeveritiesExample,
+    ButtonVariantsExample,
+    ButtonSizesExample,
+    ButtonLoadingExample,
+    ButtonOverrideExample,
+  ],
   templateUrl: './button-page.html',
 })
 export default class ButtonPage {
-  protected readonly severities = [
-    'primary',
-    'secondary',
-    'success',
-    'info',
-    'warn',
-    'danger',
-  ] as const;
-  protected readonly busy = signal(false);
-
-  protected simulate(): void {
-    this.busy.set(true);
-    setTimeout(() => this.busy.set(false), 1500);
-  }
-
-  protected readonly code = BUTTON_CODE;
-
   protected readonly api = BUTTON_API;
 }

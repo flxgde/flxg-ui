@@ -3,18 +3,23 @@ import {
   Component,
   booleanAttribute,
   computed,
+  effect,
+  inject,
   input,
   linkedSignal,
   signal,
 } from '@angular/core';
 import { SC_LANGS, SC_LANG_LABELS, ScCode, ScLang } from './code';
 import { ScCodeBlock } from './code-block';
+import { ScExampleSource } from './example-source';
 import { ScSection, slugify } from './section';
 
 type Tab = 'preview' | ScLang;
 
 /**
- * A live example with its source. Tabs switch between the preview and one tab per language.
+ * A live example with its source. Tabs switch between the preview and the code.
+ * With `example="page/name"` the code tab shows the whole file `pages/page/examples/name.example.ts`,
+ * fetched when the tab is first opened; `code` holds hand-written snippets for demos without an example file.
  * Appears in the page's table of contents.
  */
 @Component({
@@ -29,23 +34,47 @@ export class ScDemo extends ScSection {
   readonly title = input.required<string>();
   readonly description = input<string>();
   readonly code = input<ScCode>();
+  /** Path of an example file relative to `pages/`, without `.example.ts` (e.g. `button/basic`). */
+  readonly example = input<string>();
   /** No live preview – only the code tabs (e.g. configuration snippets). */
   readonly codeOnly = input(false, { transform: booleanAttribute });
 
   readonly id = computed(() => slugify(this.title()));
   protected readonly labels = SC_LANG_LABELS;
+  private readonly exampleSource = inject(ScExampleSource);
+  private readonly loaded = signal<{ path: string; source: string } | null>(null);
   protected readonly tabs = computed<Tab[]>(() => [
     ...(this.codeOnly() ? [] : (['preview'] as const)),
-    ...SC_LANGS.filter((lang) => this.code()?.[lang]),
+    ...(this.example() ? (['ts'] as const) : SC_LANGS.filter((lang) => this.code()?.[lang])),
   ]);
   protected readonly active = linkedSignal<Tab>(() => this.tabs()[0]);
   /** Language and source of the selected code tab, `null` while the preview is shown. */
   protected readonly activeCode = computed(() => {
     const lang = this.active();
-    const source = lang === 'preview' ? undefined : this.code()?.[lang];
+    const example = this.example();
+    const source =
+      lang === 'preview'
+        ? undefined
+        : example
+          ? this.loaded()?.path === example
+            ? this.loaded()?.source
+            : '// Loading…'
+          : this.code()?.[lang];
     return lang !== 'preview' && source ? { lang, source } : null;
   });
   protected readonly copied = signal(false);
+
+  constructor() {
+    super();
+    effect(() => {
+      const path = this.example();
+      if (!path || this.active() !== 'ts') return;
+      void this.exampleSource
+        .load(path)
+        .catch(() => 'Source could not be loaded.')
+        .then((source) => this.loaded.set({ path, source }));
+    });
+  }
 
   protected select(tab: Tab): void {
     this.active.set(tab);

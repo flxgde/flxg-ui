@@ -170,7 +170,7 @@ Plan: `docs/plans/M7.md`.
       theming, PrimeNG mapping hints) and `resources/components/<name>.md` per component (purpose, import,
       inputs/outputs/models, examples, a11y), shipped in the npm package and announced in its `package.json`
       (`"flxg": { "bestPractices": { "format": "markdown", "path": … }, "docs": … }`, same shape as Angular's
-      `"angular"` key); generated as far as possible from the showcase `*.api.ts` / `*.examples.ts`. Then a small MCP
+      `"angular"` key); generated as far as possible from the showcase `*.api.ts` and `pages/*/examples/*.example.ts`. Then a small MCP
       server as a separate package (`@flxg/ui-mcp`, stdio, `@modelcontextprotocol/sdk` like `ng mcp`) with tools
       named after Angular's: `get_best_practices`, `list_components`, `get_component_docs`, `search_documentation`,
       `find_examples`; reads the installed, version-matched files and stays inside the package boundary
@@ -180,7 +180,7 @@ Plan: `docs/plans/M7.md`.
 Plan: `docs/plans/showcase-examples.md` (owner decision 2026-11-26: implement after M7). Every demo becomes one
 self-contained `pages/<page>/examples/<name>.example.ts`; the code tab loads and shows exactly that file.
 
-- [ ] Step 1 – infrastructure + `button` as reference page
+- [x] Step 1 – infrastructure + `button` as reference page
 - [ ] Steps 2–5 – form, display/layout, overlay, table pages
 - [ ] Step 6 – wrap-up + browser check
 

@@ -72,6 +72,11 @@
               {
                 "glob": "**/*",
                 "input": "projects/showcase/public"
+              },
+              {
+                "glob": "**/*.example.ts",
+                "input": "projects/showcase/src/app/pages",
+                "output": "examples"
               }
             ],
             "styles": [

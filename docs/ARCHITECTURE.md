@@ -243,6 +243,15 @@ Known limitations:
 - Sections have no category of their own (they share the list with pages and API members).
 - `ng serve` run directly does not regenerate the index; run `npm run search-index` first.
 
+## Showcase examples
+
+Each demo is one self-contained `*.example.ts` component. `angular.json` copies these files as assets to `examples/` (folder structure kept: `examples/button/examples/basic.example.ts`),
+and `ScDemo` fetches the file when its `TS` tab is opened (`ScExampleSource`, cached per path). The code shown is the
+file that runs, so it cannot drift, and nothing is generated or bundled into the app. The examples stay out of the
+main bundle because the page imports them but the source text is only an asset. `scripts/check-examples.mjs` checks
+at build time that page templates and example files match. Note: a change of the `assets` config needs a dev server
+restart.
+
 ## Global config
 
 `provideFxUi()` sets defaults (control size, locale, UI labels). Everything works without it.
