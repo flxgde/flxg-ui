@@ -1,6 +1,6 @@
 # Theme contrast (WCAG AA): implementation plan
 
-Status: decided (2026-11-26), not started. Written for `milestone-implementer` (one commit per step). Read
+Status: done (2026-11-26), all steps implemented, reviewed and browser-checked.
 `CLAUDE.md`, `docs/CONVENTIONS.md`, `docs/TESTING.md` and the theming section of `docs/ARCHITECTURE.md` first.
 
 ## Goal

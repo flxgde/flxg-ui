@@ -23,8 +23,8 @@ Status of @flxg/ui. Tick items off when done (lint + tests + build + showcase pa
      "Docs layout + motion".
 8. ~~Open owner questions~~ decided (2026-11-26): toast default life 8 s, reduced motion stays instant, prettier in
    `npm run lint`, contrast fix via darker success/info + `--fx-warn-text`.
-9. **Next:** theme contrast (`docs/plans/theme-contrast.md`), then owner review of docs layout + motion in the
-   browser, then M8.
+9. ~~Theme contrast~~ done (2026-11-26); tooltip Escape fixed; content width grows on >= 1920 / 2560 px screens.
+10. **Next:** owner review of motion (and the contrast colors) in the browser, then M8 (plan first).
 
 ## M0 – Workspace ✅
 
@@ -194,11 +194,10 @@ in via `starting:`; about 20 entry points have some transition, the rest none, a
       moved straight from the switch to the target) still showed its text after ~1.5 s; not reproduced when the pointer
       left the switch first. Check whether a pending show timer survives `disabled` (2026-11-26, showcase check)
 
-- [ ] Theme contrast (WCAG AA 4.5:1 for small text), measured with the theme designer on the default tokens:
-      light `--fx-success-contrast` on `--fx-success` 3.69:1 and `--fx-info-contrast` on `--fx-info` 3.84:1 fail; dark
-      primary is 6.40:1 (fine). The 3.48:1 from the M7 check came from the showcase's purple primary preset, so the
-      showcase presets need a check too. Fix the tokens, then re-check all severity surfaces (owner decision
-      2026-11-26: after M7, theme-wide)
+- [x] Theme contrast (WCAG AA) done 2026-11-26 (`docs/plans/theme-contrast.md`): darker light success/info/warn,
+      derived severity text colors (`--fx-<sev>-text`, 75 % mix with black/white), solid hover/active shade token,
+      status icon on the text color, accent presets per mode; `scripts/check-contrast.mjs` fails the build below
+      4.5:1 (text, incl. hover/active/tints) or 3:1 (graphics).
 - [ ] Not reproducible in the browser check: icon-only breadcrumb items (the showcase loads no icon font; name covered
       by a unit test) and `prefers-reduced-motion` of the indeterminate progressbar (no emulation in the tools)
 
