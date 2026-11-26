@@ -24,4 +24,25 @@ describe('FxToast', () => {
     TestBed.tick();
     expect(toast.messages()).toEqual([]);
   });
+
+  it('does not dismiss a hovered toast and does so after the remaining time once left', () => {
+    vi.useFakeTimers();
+    const toast = TestBed.inject(FxToast);
+    const overlay = () => document.querySelector('.cdk-overlay-container') as HTMLElement;
+    toast.info('Hovered', undefined, { life: 1000 });
+    TestBed.tick();
+    const item = overlay().querySelector('fx-toast-item')!;
+
+    vi.advanceTimersByTime(400);
+    item.dispatchEvent(new MouseEvent('mouseenter'));
+    vi.advanceTimersByTime(5000);
+    TestBed.tick();
+    expect(toast.messages().length).toBe(1);
+
+    item.dispatchEvent(new MouseEvent('mouseleave'));
+    vi.advanceTimersByTime(500);
+    expect(toast.messages().length).toBe(1);
+    vi.advanceTimersByTime(100);
+    expect(toast.messages()).toEqual([]);
+  });
 });

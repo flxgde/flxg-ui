@@ -22,3 +22,11 @@
     </svg>
   </button>
 }
+@if (message().life > 0) {
+  <div
+    class="absolute inset-x-0 bottom-0 h-0.5 origin-left bg-(--_fx-c) opacity-60 motion-reduce:hidden rtl:origin-right animate-[fx-toast-life_linear_forwards]"
+    aria-hidden="true"
+    [style.animation-duration.ms]="message().life"
+    [style.animation-play-state]="held() ? 'paused' : 'running'"
+  ></div>
+}

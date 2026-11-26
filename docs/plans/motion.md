@@ -112,3 +112,10 @@ below.
 - Step 2: the CDK backdrop keeps its own 400 ms fade (CDK CSS); aligning it to the motion tokens belongs to step 3.
 - Step 2 spike result: `animate.leave` on the root of the CDK menu template works (the CDK detaches the view, Angular
   keeps the node until the transition ended), so the `CdkMenuTrigger` monkey-patch was dropped.
+- Step 3: "no translate/scale under motion-reduce, fade only" is **not** implemented separately: under
+  `prefers-reduced-motion` all duration tokens are 0 ms, so nothing moves and nothing fades (enter/leave is instant).
+  A fade-only variant would need a non-zero opacity duration under reduced motion, which contradicts the token
+  decision. Owner to confirm that instant is acceptable.
+- Step 3: toast leave uses a negative `-my-1` margin transition to cancel the stack `gap-2` while the item collapses
+  (the 0fr row alone would leave an 8 px jump at the end).
+- Step 3: MIGRATION.md toast row not touched (no PrimeNG difference verified; the row is a single very long line).

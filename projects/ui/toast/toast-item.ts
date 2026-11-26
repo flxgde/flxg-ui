@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, input, output, signal } from '@angular/core';
 import { FX_SEVERITY_VARS, FxStatusIcon, injectFxConfig } from '@flxg/ui';
 import { TOAST_ITEM } from './toast.styles';
 import { FxToastMessage } from './toast.types';
@@ -8,7 +8,13 @@ import { FxToastMessage } from './toast.types';
   selector: 'fx-toast-item',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [FxStatusIcon],
-  host: { '[class]': 'classes()' },
+  host: {
+    '[class]': 'classes()',
+    '(mouseenter)': 'setHover(true)',
+    '(mouseleave)': 'setHover(false)',
+    '(focusin)': 'setFocus(true)',
+    '(focusout)': 'setFocus(false)',
+  },
   templateUrl: './toast-item.html',
 })
 export class FxToastItem {
@@ -16,8 +22,24 @@ export class FxToastItem {
 
   readonly message = input.required<FxToastMessage>();
   readonly dismiss = output();
+  /** `true` while the pointer is over the toast or focus is inside it: the dismiss timer pauses. */
+  readonly hold = output<boolean>();
+
+  private readonly hovered = signal(false);
+  private readonly focused = signal(false);
+  protected readonly held = computed(() => this.hovered() || this.focused());
 
   protected readonly classes = computed(
     () => `${TOAST_ITEM} ${FX_SEVERITY_VARS[this.message().severity]}`,
   );
+
+  protected setHover(value: boolean): void {
+    this.hovered.set(value);
+    this.hold.emit(this.held());
+  }
+
+  protected setFocus(value: boolean): void {
+    this.focused.set(value);
+    this.hold.emit(this.held());
+  }
 }

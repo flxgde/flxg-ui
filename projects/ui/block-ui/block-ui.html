@@ -6,7 +6,8 @@
 }
 <ng-template #mask>
   <div
-    class="absolute inset-0 z-10 flex items-center justify-center bg-[var(--fx-block-ui-bg,color-mix(in_oklab,var(--fx-bg)_65%,transparent))] text-fx-fg"
+    class="absolute inset-0 z-10 flex items-center justify-center bg-[var(--fx-block-ui-bg,color-mix(in_oklab,var(--fx-bg)_65%,transparent))] text-fx-fg transition-opacity duration-fx-slow ease-fx-out starting:opacity-0"
+    animate.leave="opacity-0 ease-fx-in"
     [class.fixed]="fullScreen()"
   >
     <ng-content select="[fxBlockUiContent]">

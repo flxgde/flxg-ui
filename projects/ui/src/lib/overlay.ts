@@ -57,3 +57,9 @@ export function fxConnectedPositions(placement: FxPlacement): ConnectedPosition[
 /** Surface classes shared by floating panels (popover, menu, dialog). */
 export const FX_OVERLAY_PANEL =
   'rounded-[var(--fx-overlay-radius,var(--fx-radius-lg))] border border-fx-border bg-fx-overlay text-fx-fg shadow-fx-lg';
+
+/**
+ * Backdrop of modal overlays: the CDK's own 400 ms fade lives in a CSS layer, so the motion tokens need `!` to win
+ * (reduced motion zeroes the duration there as well).
+ */
+export const FX_OVERLAY_BACKDROP = ['bg-fx-backdrop', 'duration-fx-slow!', 'ease-fx-out!'];
