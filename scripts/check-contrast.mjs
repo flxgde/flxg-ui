@@ -1,14 +1,22 @@
-// Build-time WCAG AA check of the default theme: every severity must reach 4.5:1 for solid (contrast token on the
-// base color), outlined (text token on --fx-bg) and subtle (tinted text on tinted bg) in light and dark mode.
-// Colors are oklch() literals in theme.css; derived colors use the same color-mix() percentages as the components
-// (tag.ts: 14 % bg, message.styles.ts: 12 % bg); text is the derived --_fx-c-text. No dependencies.
+// Build-time WCAG AA check of the default theme and the showcase accent presets, light and dark: per severity the
+// contrast text on the base color (solid), the derived text color on the page, muted/emphasis surfaces, button
+// hover/active tints and subtle tints (4.5:1), and the base color as graphic on the page (3:1). The mix percentages
+// are the ones of the components (tag.ts 14 %, message.styles.ts 12 %, button.styles.ts 10/18 %); the text mix is
+// read from theme.css. No dependencies.
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 const CSS = 'projects/ui/styles/theme.css';
+const PRESETS = 'projects/showcase/src/app/theme-presets.ts';
 const SEVERITIES = ['primary', 'secondary', 'success', 'info', 'warn', 'danger'];
 const MIN = 4.5;
-/** Subtle variants: [label, background tint %]. The text is the derived text color. */
+const MIN_GRAPHIC = 3;
+/** Button outlined/text hover and active backgrounds (button.styles.ts): severity color over --fx-bg. */
+const INTERACTION_TINTS = [
+  ['hover', 10],
+  ['active', 18],
+];
+/** Subtle variants (tag.ts 14 %, message.styles.ts 12 %): [label, background tint %]. The text is the derived text color. */
 const SUBTLE = [
   ['subtle tag', 14],
   ['subtle message', 12],
@@ -57,22 +65,29 @@ function tokensOf(css, selector) {
   return tokens;
 }
 
-/** All measurements of one mode: `{ label, ratio }[]`. */
+/**
+ * All measurements of one mode: `{ label, ratio, min }[]`. Text (derived or pinned) must reach 4.5:1 on the page,
+ * muted/emphasis surfaces, the button hover/active tints and the subtle tints; the base color as graphic 3:1.
+ */
 export function measure(tokens, textMix) {
   const get = (name) => parseOklch(tokens[name] ?? fail(name));
   const results = [];
   const [bg, fg] = [get('--fx-bg'), get('--fx-fg')];
+  const surfaces = [
+    ['on bg', () => bg],
+    ['on bg-muted', () => get('--fx-bg-muted')],
+    ['on bg-emphasis', () => get('--fx-bg-emphasis')],
+    ...INTERACTION_TINTS.map(([name, pct]) => [`on ${name} tint`, (base) => mix(base, pct, bg)]),
+    ...SUBTLE.map(([name, pct]) => [`on ${name} tint`, (base) => mix(base, pct, bg)]),
+  ];
   for (const sev of SEVERITIES) {
     const base = get(`--fx-${sev}`);
     const text = tokens[`--fx-${sev}-text`] ? get(`--fx-${sev}-text`) : mix(base, textMix, fg);
-    results.push({ label: `${sev} solid`, ratio: ratio(get(`--fx-${sev}-contrast`), base) });
-    results.push({ label: `${sev} outlined`, ratio: ratio(text, bg) });
-    for (const [name, pct] of SUBTLE) {
-      results.push({
-        label: `${sev} ${name}`,
-        ratio: ratio(text, mix(base, pct, bg)),
-      });
-    }
+    const add = (label, value, min = MIN) =>
+      results.push({ label: `${sev} ${label}`, ratio: value, min });
+    add('solid', ratio(get(`--fx-${sev}-contrast`), base));
+    add('graphic on bg', ratio(base, bg), MIN_GRAPHIC);
+    for (const [name, surface] of surfaces) add(`text ${name}`, ratio(text, surface(base)));
   }
   return results;
 }
@@ -92,12 +107,26 @@ export function checkContrast(root) {
     light: tokensOf(css, ":root,\\s*\\.light,\\s*\\[data-theme='light'\\]"),
     dark: tokensOf(css, "\\.dark,\\s*\\[data-theme='dark'\\]"),
   };
+  const presets = readFileSync(join(root, PRESETS), 'utf8');
   const problems = [];
-  for (const [mode, tokens] of Object.entries(modes)) {
-    // Tokens a mode does not redeclare (e.g. an optional --fx-warn-text) are not inherited from light.
+  const run = (mode, label, tokens, only) => {
     for (const r of measure(tokens, textMix)) {
-      if (r.ratio < MIN)
-        problems.push(`${mode}: ${r.label} is ${r.ratio.toFixed(2)}:1 (min ${MIN}:1)`);
+      if (only && !r.label.startsWith(only)) continue;
+      if (r.ratio < r.min)
+        problems.push(`${mode} ${label}: ${r.label} is ${r.ratio.toFixed(2)}:1 (min ${r.min}:1)`);
+    }
+  };
+  for (const [mode, tokens] of Object.entries(modes)) {
+    run(mode, 'default', tokens);
+    for (const [, label, light, dark] of presets.matchAll(
+      /label: '(\w+)', light: '([^']+)', dark: '([^']+)'/g,
+    )) {
+      run(
+        mode,
+        `preset ${label}`,
+        { ...tokens, '--fx-primary': mode === 'light' ? light : dark },
+        'primary',
+      );
     }
   }
   if (problems.length) throw new Error(`Theme contrast below WCAG AA:\n- ${problems.join('\n- ')}`);
