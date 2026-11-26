@@ -6,7 +6,11 @@
  *   @import '@flxg/ui/theme.css';
  *   @import '@flxg/ui/themes/relief.css';
  * Activate it with data-fx-theme="relief" on <html> or on any container (scoped like dark mode). Light and dark
- * follow the usual .dark / [data-theme='dark'] scopes, on the same element, on an ancestor or on a nested island.
+ * follow the usual .dark / [data-theme='dark'] scopes: on the preset element itself, on an ancestor that has no
+ * .light island between it and the preset element, or on an island inside the preset element.
+ * Limitation: CSS cannot find the nearest light/dark scope above the preset element, so a .light island between a
+ * dark ancestor and the preset element (body.dark > .light > [data-fx-theme]) still resolves dark. Put .light / .dark
+ * on the preset element itself or inside it in that case.
  * Without the attribute nothing changes. The preset only sets --fx-* variables, in the fx-theme layer, so your own
  * unlayered overrides still win:
  *   [data-fx-theme='relief'] { --fx-primary: oklch(0.6 0.2 150); }
@@ -14,22 +18,29 @@
  * Look: buttons are raised (light-to-dark overlay over their color, inner top edge, small drop shadow) and sink in
  * when pressed. Cards and panels sit one grey level above the page, inputs are recessed, table and panel headers one
  * level below the content. Radius is 2px, the active tab is a filled dark tab, headings, labels and tabs are bold
- * uppercase. The primary is amber with dark text. The font is your choice: set --fx-heading-font (e.g. a
+ * uppercase. The primary is a bright amber with dark text. The font is your choice: set --fx-heading-font (e.g. a
  * condensed face).
  *
  * --fx-page-bg is the area behind the surfaces (--fx-bg is the surface itself). The preset cannot paint it (it sets
  * no properties), so apply it where your page background is set:
  *   body { background: var(--fx-page-bg, var(--fx-bg)); }
  *
+ * Contrast exception (owner decision): the bright light amber primary is below 3:1 as a graphic (icons, outlines,
+ * borders) on the light surfaces. Text rules stay at 4.5:1 (solid buttons and the derived/pinned text color
+ * --fx-primary-text pass). The marker below is read by scripts/check-contrast.mjs, which reports it on every run.
+ *
  * Derived tokens (--fx-ring-color, --fx-control-*, --fx-sunken-bg) are redeclared on every scope, like in theme.css,
  * so nested light/dark islands inside the preset get their own values. Tokens declared once here (typography,
  * tab-indicator) are inherited. scripts/check-contrast.mjs checks the colors below, including the raised overlay.
  */
+/* contrast-exception: primary graphic light */
+@layer fx-base, fx-theme;
+
 @layer fx-theme {
   /* Light */
   [data-fx-theme='relief'],
   [data-fx-theme='relief'] :is(.light, [data-theme='light']) {
-    --fx-primary: oklch(0.63 0.15 70);
+    --fx-primary: oklch(0.78 0.15 80);
     --fx-primary-shade: oklch(1 0 0);
     --fx-primary-contrast: oklch(0.15 0.03 60);
     --fx-primary-text: oklch(0.45 0.1 65);
@@ -39,10 +50,10 @@
     --fx-success-contrast: oklch(1 0 0);
     --fx-info: oklch(0.43 0.12 235);
     --fx-info-contrast: oklch(1 0 0);
-    --fx-warn: oklch(0.64 0.17 45);
+    --fx-warn: oklch(0.47 0.15 45);
     --fx-warn-text: oklch(0.42 0.1 45);
-    --fx-warn-contrast: oklch(0.15 0.04 50);
-    --fx-warn-shade: oklch(1 0 0);
+    --fx-warn-contrast: oklch(1 0 0);
+    --fx-warn-shade: oklch(0 0 0);
     --fx-danger: oklch(0.5 0.2 25);
     --fx-danger-contrast: oklch(1 0 0);
 
@@ -110,6 +121,7 @@
     --fx-warn: oklch(0.76 0.16 55);
     --fx-warn-text: oklch(0.85 0.12 55);
     --fx-warn-contrast: oklch(0.2 0.05 50);
+    --fx-warn-shade: oklch(1 0 0);
     --fx-danger: oklch(0.68 0.19 25);
     --fx-danger-contrast: oklch(0.18 0.05 25);
 

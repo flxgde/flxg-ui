@@ -95,7 +95,8 @@ accent preset, radius); the **theme designer** gets a preset selector and starts
    `data-fx-theme` on `<html>`.
 5. **Theme designer:** preset selector at the top; the designer's light/dark previews use the selected preset
    (scope attribute on the preview containers), token placeholders show the preset values where known, export notes
-   the base preset (`/* based on: relief */` + the needed `@import`).
+   the base preset (`/* based on: relief */` + the needed `@import`). The showcase radius slider has no way back to
+   "Radius: preset" (`radius = null`) yet: add a reset control in the Theme menu / designer.
    **Owner request 2026-11-26:** the top-bar Theme menu gets an action "Customize in Theme designer" that takes the
    current selection over into the designer: the designer's preset selector is set to the chosen preset, and the
    accent preset (light + dark `--fx-primary` values) and the radius (`--fx-radius`, `-sm`, `-lg`) become designer
@@ -124,8 +125,8 @@ Final hook tokens (14 new, all in the theme designer list). Declared on `:root` 
 `--fx-text-transform`, `--fx-text-tracking` (inherit). Notes for step 2:
 
 - No `--fx-surface-shadow` / `--fx-surface-edge`: surfaces already use `--fx-shadow` / `--fx-shadow-lg` only, so
-  Relief redefines those (inset top edge as an extra layer). No `--fx-page-bg`: the preset sets the background on its
-  scope element if needed.
+  Relief redefines those (inset top edge as an extra layer). `--fx-page-bg` became a proper hook in step 2 (a
+  preset cannot paint properties; the app applies `background: var(--fx-page-bg, var(--fx-bg))`).
 - Headings and labels share transform/tracking (`--fx-text-*`); weights are separate (headings 600, buttons and tabs
   500). Button labels use `fx-label`; select-button items only get transform/tracking (weight stays 400).
 - Preset scoping: the literal hooks live on `:root`, so a preset must also work when set on an inner element, and
@@ -138,3 +139,21 @@ Final hook tokens (14 new, all in the theme designer list). Declared on `:root` 
 - `--fx-sunken-bg` is applied to table header and panel header only; the tablist has no background today.
 - Hooks are not applied yet to: message boxed variant, toggle knob, table container.
 - Chrome blocks port 4045 (`ERR_UNSAFE_PORT`); use another port for browser checks.
+
+### Result of step 2 (2026-11-26)
+
+`projects/ui/styles/themes/relief.css` (light + dark, `@layer fx-base, fx-theme;` repeated at the top), export
+`@flxg/ui/themes/relief.css`, `check-contrast.mjs` parses every preset. Values:
+
+- Light: primary `oklch(.78 .15 80)` (bright amber) with `oklch(.15 .03 60)` text, `--fx-primary-text` `oklch(.45 .1 65)`,
+  white shade; page `.84`, surface `.955`, muted `.91`, emphasis `.85`, sunken `.89`; radius 2px; raised gradient
+  white/.2 to black/.08; warn is a deep orange `oklch(.47 .15 45)` with white text and black shade (so it differs from
+  the amber and passes 3:1 as a graphic); secondary/success/info `.43`, danger `.5`.
+- Dark: primary `oklch(.8 .15 80)`, page `.18`, surface `.28`, muted `.24`, sunken `.22`, border `.15`.
+- **Exception (owner):** primary as a _graphic_ in Relief light is below 3:1 (1.78 on surface, 1.24 on page, 1.46 on
+  sunken). Marker `/* contrast-exception: primary graphic light */` in relief.css; the script prints it on every run.
+  Text, solid, hover, active and the raised stops stay >= 4.5:1. Primary outlines/icons keep the bright amber (using
+  `--fx-primary-text` there would need component changes).
+- **Limitation:** a `.light` island between a dark ancestor and the preset element resolves dark (documented in
+  relief.css and ARCHITECTURE). Put `.light` / `.dark` on the preset element or inside it.
+- The showcase radius override applies only after the slider is moved (`null` = preset radius).

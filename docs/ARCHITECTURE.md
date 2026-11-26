@@ -92,13 +92,21 @@ source code without building the library.
   `exports` in `package.json`). Two blocks inside `@layer fx-theme`: light (`[data-fx-theme='x']` plus a `.light`
   island inside it) and dark (`:is(...)` of the preset element with `.dark`, with a dark ancestor, with a dark
   descendant island; the `:is()` has the highest branch specificity, so dark beats light on the same element).
+  Limitation: a `.light` island **between** a dark ancestor and the preset element (`body.dark > .light >
+[data-fx-theme]`) still resolves dark, CSS cannot find the nearest scope above an element. Put `.light` / `.dark` on
+  the preset element itself or inside it. Each preset file also declares `@layer fx-base, fx-theme;` itself, so the
+  order does not depend on the import order.
   Derived tokens (`--fx-ring-color`, `--fx-control-*`, `--fx-sunken-bg`) are redeclared in both blocks; mode-independent
   hooks (typography, tab indicator) sit in the light block and are inherited.
-- `--fx-page-bg` (preset only) is the area behind the surfaces; a preset cannot paint it, the app applies
+- `--fx-page-bg` is a hook (not declared in `theme.css`, fallback `--fx-bg`, in `THEME_TOKENS`) for the area behind the
+  surfaces; a preset cannot paint it, the app applies
   `background: var(--fx-page-bg, var(--fx-bg))` (the showcase body does).
 - `scripts/check-contrast.mjs` parses every file in `themes/` (light block, dark block over it) and checks the same
   combinations as for the default theme, plus the raised overlay (`--fx-raised-bg-image` stops over the solid and
-  hover colors) and the active tab text. Colors in a preset must be plain `oklch(L C H)` values for the check.
+  hover colors) and the active tab text. Colors in a preset must be plain `oklch(L C H)` values for the check (an unparsable gradient fails the build).
+  Presets also get `--fx-page-bg` / `--fx-sunken-bg` as surfaces. A documented exception is a marker comment
+  `/* contrast-exception: <severity> graphic <light|dark> */` in the preset file (Relief: primary graphic, light);
+  the script prints every exception it applies, text rules have none.
 - The showcase radius slider only overrides the preset radius once moved (`null` = preset value).
 
 ## Motion

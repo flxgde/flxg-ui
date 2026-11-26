@@ -58,24 +58,32 @@ function parsePreset(file, css) {
     m[1].trim().replace(/^@layer fx-theme\s*/, ''),
     m[2],
   ]);
-  const name = css.match(/\[data-fx-theme='([^']+)'\]/)?.[1] ?? fail(`${file} scope`);
+  const name =
+    stripComments(css).match(/\[data-fx-theme='([^']+)'\]/)?.[1] ?? fail(`${file} scope`);
   const [light, dark] = [
     blocks.find(([sel]) => sel.startsWith('[data-fx-theme')),
     blocks.find(([sel]) => sel.startsWith(':is(')),
   ];
   if (!light || !dark) throw new Error(`${file}: expected a light and a dark block`);
   const stops = (body) =>
-    [...body.matchAll(/--fx-raised-bg-image:\s*linear-gradient\(([^;]*)\)\s*;/g)].flatMap((m) =>
-      [...m[1].matchAll(/oklch\(([\d.]+) ([\d.]+) ([\d.]+) \/ ([\d.]+)\)/g)].map((c) => [
-        `oklch(${c[1]} ${c[2]} ${c[3]})`,
-        Number(c[4]),
-      ]),
-    );
+    [...body.matchAll(/--fx-raised-bg-image:\s*linear-gradient\(([^;]*)\)\s*;/g)].flatMap((m) => {
+      const found = [...m[1].matchAll(/oklch\(([\d.]+) ([\d.]+) ([\d.]+) \/ ([\d.]+)\)/g)].map(
+        (c) => [`oklch(${c[1]} ${c[2]} ${c[3]})`, Number(c[4])],
+      );
+      // Stops must be plain `oklch(L C H / alpha)`, otherwise the overlay would silently go unchecked.
+      if (!found.length) throw new Error(`${file}: cannot parse the stops of --fx-raised-bg-image`);
+      return found;
+    });
+  // `/* contrast-exception: <severity> graphic <light|dark> */` allows that severity as a graphic below 3:1.
+  const exceptions = [
+    ...css.matchAll(/\/\*\s*contrast-exception:\s*(\w+) graphic (light|dark)\s*\*\//g),
+  ].map((m) => ({ sev: m[1], mode: m[2] }));
   const [lightStops, darkStops] = [stops(light[1]), stops(dark[1])];
   return {
     name,
     light: declared(light[1]),
     dark: declared(dark[1]),
+    exceptions,
     overlay: { light: lightStops, dark: darkStops.length ? darkStops : lightStops },
   };
 }
@@ -94,6 +102,9 @@ export function measure(tokens, mixes, overlay = []) {
     ...ALPHA_TINTS.map(([name, a]) => [`on ${name}`, (base) => over(base, a, bg)]),
     ...TINTS.map(([name, pct]) => [`on ${name}`, (base) => mix(base, pct, bg)]),
   ];
+  // Presets add the page background and the sunken level; graphics are checked on all plain surfaces.
+  const plain = ['page-bg', 'sunken-bg'].filter((n) => tokens[`--fx-${n}`]);
+  const extra = plain.map((n) => [`on ${n}`, () => get(`--fx-${n}`)]);
   return SEVERITIES.flatMap((sev) => {
     const [base, contrast] = [get(`--fx-${sev}`), get(`--fx-${sev}-contrast`)];
     const text = tokens[`--fx-${sev}-text`]
@@ -118,7 +129,11 @@ export function measure(tokens, mixes, overlay = []) {
         ratio(contrast, mix(base, pct, shade)),
       ]),
       ['graphic on bg', ratio(base, bg), MIN_GRAPHIC],
-      ...surfaces.map(([name, surface]) => [`text ${name}`, ratio(text, surface(base))]),
+      ...extra.map(([name, surface]) => [`graphic ${name}`, ratio(base, surface()), MIN_GRAPHIC]),
+      ...[...surfaces, ...extra].map(([name, surface]) => [
+        `text ${name}`,
+        ratio(text, surface(base)),
+      ]),
     ].map(([label, value, min = MIN]) => ({ label: `${sev} ${label}`, ratio: value, min }));
   });
 }
@@ -151,9 +166,13 @@ export function checkContrast(root) {
   ];
   if (!presets.length) throw new Error(`No accent presets found in ${PRESETS}`);
   const problems = [];
-  const run = (mode, label, tokens, only, overlay) => {
+  const run = (mode, label, tokens, only, overlay, allowed = []) => {
     for (const r of measure(tokens, mixes, overlay)) {
       if (r.ratio < r.min && (!only || r.label.startsWith(only))) {
+        if (allowed.some((a) => a.mode === mode && r.label.startsWith(`${a.sev} graphic`))) {
+          console.log(`allowed exception: ${mode} ${label}: ${r.label} is ${r.ratio.toFixed(2)}:1`);
+          continue;
+        }
         problems.push(`${mode} ${label}: ${r.label} is ${r.ratio.toFixed(2)}:1 (min ${r.min}:1)`);
       }
     }
@@ -175,7 +194,7 @@ export function checkContrast(root) {
     for (const mode of ['light', 'dark']) {
       const tokens = { ...modes[mode], ...preset.light, ...(mode === 'dark' ? preset.dark : {}) };
       const label = `theme ${preset.name}`;
-      run(mode, label, tokens, undefined, preset.overlay[mode]);
+      run(mode, label, tokens, undefined, preset.overlay[mode], preset.exceptions);
       const [tabBg, tabFg] = ['--fx-tab-active-bg', '--fx-tab-active-fg'].map((t) => tokens[t]);
       if (tabBg && tabFg && ratio(parseColor(tabFg), parseColor(tabBg)) < MIN)
         problems.push(`${mode} ${label}: active tab text is below ${MIN}:1`);

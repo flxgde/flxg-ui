@@ -103,6 +103,9 @@ export const THEMING_CODE = {
   /* one level below the content: table header, panel header (default --fx-bg-muted) */
   --fx-sunken-bg: var(--fx-bg-muted); /* not declared: components fall back per element */
 
+  /* area behind the surfaces (default --fx-bg); apply it yourself: body { background: var(--fx-page-bg, var(--fx-bg)) } */
+  --fx-page-bg: var(--fx-bg);
+
   /* tabs: filled active tab instead of the underline */
   --fx-tab-active-bg: transparent;
   --fx-tab-active-fg: oklch(0.45 0.15 262); /* default: primary text color */

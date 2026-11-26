@@ -100,6 +100,7 @@ export const THEME_TOKENS: ThemeTokenGroup[] = [
       token('pressed-shadow', 'shadow'),
       token('inset-shadow', 'shadow'),
       token('sunken-bg', 'color'),
+      token('page-bg', 'color'),
       token('tab-active-bg', 'color'),
       token('tab-active-fg', 'color'),
       token('tab-indicator', 'color'),

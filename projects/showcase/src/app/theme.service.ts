@@ -19,7 +19,8 @@ function storedTheme(): ThemePreset {
 
 function storedRadius(): number | null {
   const value = localStorage.getItem('sc-radius');
-  return value === null ? null : Number(value);
+  const radius = value === null ? NaN : Number(value);
+  return Number.isFinite(radius) ? radius : null;
 }
 
 /** Showcase-only: demonstrates overriding @flxg/ui tokens at runtime. */
