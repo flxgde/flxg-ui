@@ -68,3 +68,9 @@ In the `filterOptions` / `filter` JSDoc of `projects/ui/table/column.ts` and in 
 `npm run lint`, `npm test`, `npm run build` and `npm run search-index` pass; ROADMAP: no new item (this is a fix of
 step 3b); then commit `fix(table): options filter follow-up (no double scrolling, readable disabled text buttons,
 tests, docs)`. Not checked in a browser by the implementer – the reviewer / showcase check does that.
+
+## Follow-up note
+
+- `FILTER_PANEL_BODY` sets only the private `--_fx-options-max-h: none`; `OPTIONS_LIST` reads
+  `var(--_fx-options-max-h, var(--fx-options-max-h, 15rem))`. The public `--fx-options-max-h` is therefore never
+  blocked and stays overridable by consumers on any ancestor (CONVENTIONS: public `--fx-*` vars must not be blocked).
