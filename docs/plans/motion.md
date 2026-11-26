@@ -119,3 +119,7 @@ below.
 - Step 3: toast leave uses a negative `-my-1` margin transition to cancel the stack `gap-2` while the item collapses
   (the 0fr row alone would leave an 8 px jump at the end).
 - Step 3: MIGRATION.md toast row not touched (no PrimeNG difference verified; the row is a single very long line).
+- Step 4: radio, toggle, input, select trigger and select-button already followed the tokens (step 1) and needed no
+  change. Fixed: the float label's `ease-fx` was not prefixed (applied to the field instead of the label), and its
+  `transition-all` is now an explicit list (`top`, `translate`, `font-size`, `color`). No `data-ready` was needed:
+  nothing animates on first paint (transitions do not run for the first style resolution).

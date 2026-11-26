@@ -3,7 +3,7 @@ import { FxButtonVariant } from './button-variant';
 
 export const BUTTON_BASE =
   'relative inline-flex items-center justify-center gap-2 border font-medium whitespace-nowrap select-none ' +
-  'cursor-pointer no-underline transition-[background-color,border-color,color,opacity] duration-fx-fast ease-fx fx-focus-ring ' +
+  'cursor-pointer no-underline transition-[background-color,border-color,color,opacity,scale] duration-fx-fast ease-fx fx-focus-ring motion-safe:active:scale-[0.98] ' +
   'rounded-[var(--fx-button-radius,var(--fx-radius))] ' +
   'disabled:cursor-not-allowed aria-disabled:pointer-events-none';
 

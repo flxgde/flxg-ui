@@ -45,7 +45,10 @@ import {
   },
   template: `
     @if (loading()) {
-      <fx-spinner />
+      <fx-spinner
+        class="transition-opacity duration-fx ease-fx-out starting:opacity-0"
+        animate.leave="opacity-0"
+      />
     }
     <ng-content />
   `,
