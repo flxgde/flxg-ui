@@ -1,0 +1,85 @@
+import { calendarDays } from './calendar-days';
+import { formatDate, parseDate } from './date-format';
+import { resolveDatePattern } from './date-pattern';
+import { addMonths } from './date-utils';
+import { localeFirstDayOfWeek, resolveFirstDayOfWeek } from './week-start';
+
+describe('date format and parse', () => {
+  const date = new Date(2026, 0, 31);
+
+  it.each([
+    ['de-DE', undefined, '31.01.2026'],
+    ['en-US', undefined, '01/31/2026'],
+    ['en-US', 'dd.mm.yy', '31.01.2026'],
+    ['en-US', 'mm/dd/yy', '01/31/2026'],
+    ['en-US', 'd.m.y', '31.1.2026'],
+  ])('round trips %s with format %s', (locale, dateFormat, expected) => {
+    const tokens = resolveDatePattern({ locale, dateFormat });
+    expect(formatDate(date, tokens)).toBe(expected);
+    expect(parseDate(expected, tokens)).toEqual(date);
+  });
+
+  it('round trips the time', () => {
+    const withTime = new Date(2026, 0, 31, 14, 5);
+    for (const options of [{ locale: 'de-DE' }, { locale: 'en-US' }, { dateFormat: 'dd.mm.yy' }]) {
+      const tokens = resolveDatePattern({ ...options, showTime: true });
+      expect(parseDate(formatDate(withTime, tokens), tokens)).toEqual(withTime);
+    }
+  });
+
+  it('is lenient about digits and separators', () => {
+    const tokens = resolveDatePattern({ locale: 'de-DE' });
+    expect(parseDate('1.2.26', tokens)).toEqual(new Date(2026, 1, 1));
+    expect(parseDate('01-02-2026', tokens)).toEqual(new Date(2026, 1, 1));
+  });
+
+  it('rejects impossible and malformed dates', () => {
+    const tokens = resolveDatePattern({ locale: 'de-DE' });
+    for (const text of [
+      '31.02.2026',
+      '29.02.2025',
+      '00.01.2026',
+      '01.13.2026',
+      '1.1.202',
+      'abc',
+      '1.1',
+      '',
+    ]) {
+      expect(parseDate(text, tokens)).toBeNull();
+    }
+    expect(parseDate('29.02.2028', tokens)).toEqual(new Date(2028, 1, 29));
+  });
+});
+
+describe('date helpers', () => {
+  it('addMonths clamps to the end of the month', () => {
+    expect(addMonths(new Date(2026, 0, 31), 1)).toEqual(new Date(2026, 1, 28));
+    expect(addMonths(new Date(2028, 0, 31), 1)).toEqual(new Date(2028, 1, 29));
+    expect(addMonths(new Date(2026, 2, 31), -1)).toEqual(new Date(2026, 1, 28));
+    expect(addMonths(new Date(2026, 11, 15), 1)).toEqual(new Date(2027, 0, 15));
+  });
+
+  it('builds a month matrix that starts on the configured weekday', () => {
+    // 1 Jan 2026 is a Thursday
+    const monday = calendarDays(2026, 0, 1);
+    expect(monday).toHaveLength(6);
+    expect(monday.every((week) => week.length === 7)).toBe(true);
+    expect(monday[0][0]).toEqual(new Date(2025, 11, 29));
+    expect(monday[0][3]).toEqual(new Date(2026, 0, 1));
+    expect(calendarDays(2026, 0, 0)[0][0]).toEqual(new Date(2025, 11, 28));
+    expect(calendarDays(2026, 0, 4)[0][0]).toEqual(new Date(2026, 0, 1));
+  });
+});
+
+describe('week start', () => {
+  it('comes from the locale', () => {
+    expect(localeFirstDayOfWeek('de-DE')).toBe(1);
+    expect(localeFirstDayOfWeek('en-US')).toBe(0);
+  });
+
+  it('prefers the input, then the config, then the locale', () => {
+    expect(resolveFirstDayOfWeek(6, 2, 'de-DE')).toBe(6);
+    expect(resolveFirstDayOfWeek(null, 2, 'de-DE')).toBe(2);
+    expect(resolveFirstDayOfWeek(undefined, undefined, 'de-DE')).toBe(1);
+  });
+});

@@ -78,6 +78,8 @@ export interface FxConfig {
   size: FxSize;
   /** BCP 47 locale for number / date formatting. Defaults to the browser locale. */
   locale: string | undefined;
+  /** First day of the week for calendars, `0` = Sunday … `6` = Saturday. Default: from the locale (`Intl`). */
+  firstDayOfWeek: number | undefined;
   labels: FxLabels;
   toast: FxToastConfig;
 }
@@ -85,6 +87,7 @@ export interface FxConfig {
 export const FX_DEFAULT_CONFIG: FxConfig = {
   size: 'md',
   locale: undefined,
+  firstDayOfWeek: undefined,
   labels: {
     loading: 'Loading',
     close: 'Close',
