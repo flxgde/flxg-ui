@@ -1,6 +1,6 @@
 # Motion – transitions for all components: implementation plan
 
-Status: decided (2026-11-26), in progress. Written for an implementing agent (`milestone-implementer`, one step per
+Status: decided (2026-11-26), steps 1–6 implemented, in review. Written for an implementing agent (`milestone-implementer`, one step per
 run). Read `CLAUDE.md`, `docs/CONVENTIONS.md`, `docs/TESTING.md`, `docs/ARCHITECTURE.md` and "How to work" in
 `docs/plans/M3.md` (applies unchanged).
 
@@ -119,3 +119,25 @@ below.
 - Step 3: toast leave uses a negative `-my-1` margin transition to cancel the stack `gap-2` while the item collapses
   (the 0fr row alone would leave an 8 px jump at the end).
 - Step 3: MIGRATION.md toast row not touched (no PrimeNG difference verified; the row is a single very long line).
+- Step 4: radio, toggle, input, select trigger and select-button already followed the tokens (step 1) and needed no
+  change. Fixed: the float label's `ease-fx` was not prefixed (applied to the field instead of the label), and its
+  `transition-all` is now an explicit list (`top`, `translate`, `font-size`, `color`). No `data-ready` was needed:
+  nothing animates on first paint (transitions do not run for the first style resolution).
+- Step 4 (accepted deviation): the focus ring of `fx-focus-ring` is an `outline` that appears instantly. Making it
+  fade means a base `outline` + `transition` inside the utility, which would override the `transition-*` classes of
+  every component that uses it. Inputs (box-shadow ring) do fade.
+- Step 5: chips are removed by the parent, so the chip cannot animate itself. It carries the transition
+  (`opacity`, `scale`); the consumer adds `animate.leave="opacity-0 scale-90"` in its `@for` (showcase example does).
+  Tags have no removal. The message fades out (`fxLeave`, `closed` is emitted at the start, `hidden` after the fade);
+  no collapse of the height (a 0fr wrapper would need a template change of the consumers' layout).
+- Step 5: the sort icon has two arrows (no rotation), so the active arrow fades (opacity) instead of rotating.
+- Step 5: table row expansion: the detail cell has no padding, a grid-rows wrapper (0fr → 1fr) holds the padded
+  content. Leave: `animate.leave` on the detail `tr` (opacity + `[&>td>div]:grid-rows-[0fr]!`); `animate.leave` on a
+  nested div inside a CDK-managed row was not honored. Expanded rows that are re-created (paging, sorting, initial
+  `expandedRowKeys`) animate open as well (`starting:`).
+- Step 5: tab/step panels fade in on switch; `afterNextRender` enables the transition so the initial panel does not
+  animate on first paint.
+- Step 5 fix: `FxMessage.closed` is emitted after the fade (consumers removing the message on `closed` do not cut the
+  animation); focus moves to the next focusable element (else the previous one) before the fade, no `inert` on the
+  in-flow message. The button spinner leaves by collapsing its width and gap (an `absolute` spinner jumped to the
+  center). Initially expanded table rows do not animate (`starting:` is added after the first render).

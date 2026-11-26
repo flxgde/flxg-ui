@@ -37,6 +37,13 @@
   <sc-demo title="More tokens" codeOnly [code]="code.tokens" />
 
   <sc-demo
+    title="Motion tokens"
+    codeOnly
+    description="Three durations and three easings drive every transition. With prefers-reduced-motion all durations are 0 ms, so enter, leave and state changes are instant. Nothing is longer than 220 ms by default."
+    [code]="code.motion"
+  />
+
+  <sc-demo
     title="Scoped overrides"
     [code]="code.scoped"
     description="Three areas, same components, only different variables."

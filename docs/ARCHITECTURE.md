@@ -80,6 +80,13 @@ source code without building the library.
     `fx-toast-life` with the life as inline duration, hidden under `motion-reduce`. `FxToastStore` owns one
     `FxToastTimer` per message; hover or focus inside the toast pauses timer and bar (remaining time is kept). This only helps with WCAG 2.2.1 (time limits), it does not satisfy it: sticky toasts
     (`life: 0`) remain the way to avoid a time limit.
+  - **Message:** closing fades the message out (`fxLeave` with `inert: false`, focus moves to the next focusable element
+    first); `hidden` is set and `closed` emitted after the fade. Chips cannot remove themselves: consumers add
+    `protected readonly chipLeave = FX_CHIP_LEAVE` and `[animate.leave]="chipLeave"` in their `@for`, otherwise the chip disappears instantly.
+  - **Panel / table rows:** panel expand/collapse and table detail rows animate `grid-template-rows` (0fr ↔ 1fr, inner
+    `overflow-hidden`); the detail row leaves via `(animate.leave)="fxDetailLeave"` (drops its `id`, plays `data-leaving:`).
+  - **Tabs / stepper:** panel content fades in on switch, enabled after the first render (`afterNextRender`).
+    **Sort icon:** the active arrow fades (opacity), no rotation.
   - **Block UI:** the mask uses `animate.leave` (inline mask and the CDK overlay of `fullScreen`).
   - **State changes when the leave starts, only the DOM disposal is delayed.** `FxDropdown`, popover and tooltip
     update `isOpen` and restore focus first, then animate. Dialogs (`fxAnimateDialogLeave`, which wraps
@@ -90,8 +97,11 @@ source code without building the library.
   - **Menu:** content removed by Angular (`@if`/`@for`, and the template of the CDK menu, which is a view detached by
     the CDK) uses Angular's built-in `animate.leave` (`animate.leave="opacity-0 -translate-y-1"` on the menu root, the
     transition itself is on the element). The CDK menu counts as closed at once, so no CDK patching is needed.
-- Plan and remaining steps
-- Plan and remaining steps (leave animations, overlays, expand/collapse): `docs/plans/motion.md`.
+- No animation on first paint: enter transitions that would otherwise run for content that is already there
+  (tab / step panels, table detail rows) are enabled after the first render (`afterNextRender`).
+- Specificity: a state class and the base class of the same property have equal specificity (the later one in the
+  CSS wins) – leave / state classes that override a base value use `!` (`grid-rows-[0fr]!`, `ease-fx-in!`).
+- Plan and decisions: `docs/plans/motion.md`.
 
 ## Forms
 

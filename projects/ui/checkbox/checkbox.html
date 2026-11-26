@@ -20,7 +20,7 @@
       (blur)="markTouched()"
     />
     <svg
-      class="pointer-events-none absolute inset-0 hidden size-full p-[15%] text-fx-primary-contrast peer-checked:block peer-indeterminate:hidden"
+      class="pointer-events-none absolute inset-0 size-full scale-50 p-[15%] text-fx-primary-contrast opacity-0 transition-[opacity,scale] duration-fx ease-fx peer-[:checked:not(:indeterminate)]:scale-100 peer-[:checked:not(:indeterminate)]:opacity-100"
       viewBox="0 0 16 16"
       fill="none"
       aria-hidden="true"
@@ -34,7 +34,7 @@
       />
     </svg>
     <svg
-      class="pointer-events-none absolute inset-0 hidden size-full p-[15%] text-fx-primary-contrast peer-indeterminate:block"
+      class="pointer-events-none absolute inset-0 size-full scale-50 p-[15%] text-fx-primary-contrast opacity-0 transition-[opacity,scale] duration-fx ease-fx peer-indeterminate:scale-100 peer-indeterminate:opacity-100"
       viewBox="0 0 16 16"
       fill="none"
       aria-hidden="true"

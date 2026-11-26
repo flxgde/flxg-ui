@@ -36,12 +36,16 @@
           } @else {
             @for (item of displayRows(); track item) {
               @if (isDetail(0, item)) {
-                <tr [id]="detailId(detailRow(item))">
+                <tr
+                  [class]="styles.detailRow"
+                  (animate.leave)="detailLeave($event)"
+                  [id]="detailId(detailRow(item))"
+                >
                   <td [attr.colspan]="spanCount()" [class]="styles.detail">
                     <ng-container
                       *ngTemplateOutlet="
-                        expansionTemplate() ?? null;
-                        context: { $implicit: detailRow(item) }
+                        detailTpl;
+                        context: { $implicit: expansionTemplate(), row: detailRow(item) }
                       "
                     />
                   </td>
@@ -185,7 +189,9 @@
         [class]="styles.detail"
       >
         @if (expansionTemplate(); as template) {
-          <ng-container *ngTemplateOutlet="template; context: { $implicit: detailRow(detail) }" />
+          <ng-container
+            *ngTemplateOutlet="detailTpl; context: { $implicit: template, row: detailRow(detail) }"
+          />
         }
       </td>
     </ng-container>
@@ -206,6 +212,8 @@
       <tr
         cdk-row
         *cdkRowDef="let detail; columns: ['__fx-detail']; when: isDetail"
+        [class]="styles.detailRow"
+        (animate.leave)="detailLeave($event)"
         [id]="detailId(detailRow(detail))"
       ></tr>
     }
@@ -235,3 +243,13 @@
     />
   }
 }
+
+<ng-template #detailTpl let-template let-row="row">
+  <div [class]="detailBody()">
+    <div [class]="styles.detailInner">
+      <div [class]="styles.detailContent">
+        <ng-container *ngTemplateOutlet="template ?? null; context: { $implicit: row }" />
+      </div>
+    </div>
+  </div>
+</ng-template>

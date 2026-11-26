@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { FxChip } from '@flxg/ui/chip';
+import { FX_CHIP_LEAVE, FxChip } from '@flxg/ui/chip';
 
 @Component({
   selector: 'sc-chip-removable-example',
@@ -7,13 +7,14 @@ import { FxChip } from '@flxg/ui/chip';
   imports: [FxChip],
   template: `
     @for (tag of tags(); track tag) {
-      <fx-chip [label]="tag" removable (removed)="remove(tag)" />
+      <fx-chip [label]="tag" removable [animate.leave]="chipLeave" (removed)="remove(tag)" />
     } @empty {
       <button class="text-sm text-fx-primary underline" (click)="reset()">Reset</button>
     }
   `,
 })
 export class ChipRemovableExample {
+  protected readonly chipLeave = FX_CHIP_LEAVE;
   private readonly initial = ['Angular', 'Signals', 'CDK', 'Tailwind'];
   protected readonly tags = signal(this.initial);
 

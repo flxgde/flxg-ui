@@ -2,12 +2,14 @@ import {
   ChangeDetectionStrategy,
   Component,
   TemplateRef,
+  afterNextRender,
   booleanAttribute,
   computed,
   contentChildren,
   inject,
   input,
   numberAttribute,
+  signal,
 } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
 import { CdkFixedSizeVirtualScroll, CdkVirtualScrollViewport } from '@angular/cdk/scrolling';
@@ -26,6 +28,7 @@ import {
 } from '@angular/cdk/table';
 import { FxCheckbox } from '@flxg/ui/checkbox';
 import { FxSkeleton } from '@flxg/ui/skeleton';
+import { fxDetailLeave } from './table-detail-leave';
 import { FxTableColumn } from './column';
 import { FxTableCell, FxTableCellContext } from './table-cell';
 import { FxTableColumnFilter } from './table-column-filter';
@@ -38,24 +41,7 @@ import { FX_TABLE } from './table-api';
 import { FxTableScroll } from './table-scroll';
 import { FxTablePaginator } from './table-paginator';
 import { FxTableSortIcon } from './table-sort-icon';
-import {
-  TABLE_ALIGN,
-  TABLE_CELL_PADDING,
-  TABLE_SORT_JUSTIFY,
-  TABLE_CELL,
-  TABLE_DETAIL,
-  TABLE_EMPTY,
-  TABLE_HEADER_CELL,
-  TABLE_HEADER_INNER,
-  TABLE_HOST,
-  TABLE_ROOT,
-  TABLE_CAPTION,
-  TABLE_TOOLBAR,
-  TABLE_TEMPLATE_ROOT,
-  TABLE_SCROLL,
-  TABLE_SORT_BUTTON,
-  TABLE_SORT_INDEX,
-} from './table.styles';
+import { TABLE_DETAIL_BODY, TABLE_DETAIL_ENTER, TABLE_HOST, TABLE_STYLES } from './table.styles';
 
 /**
  * Data table on top of the CDK table. Config mode renders `[value]` with `[columns]`; custom cells
@@ -103,23 +89,12 @@ import {
   templateUrl: './table.html',
 })
 export class FxTable<T = unknown> extends FxTableScroll<T> {
-  protected readonly styles = {
-    root: TABLE_ROOT,
-    header: TABLE_HEADER_CELL,
-    headerInner: TABLE_HEADER_INNER,
-    cell: TABLE_CELL,
-    detail: TABLE_DETAIL,
-    empty: TABLE_EMPTY,
-    align: TABLE_ALIGN,
-    padding: TABLE_CELL_PADDING,
-    justify: TABLE_SORT_JUSTIFY,
-    sortButton: TABLE_SORT_BUTTON,
-    sortIndex: TABLE_SORT_INDEX,
-    caption: TABLE_CAPTION,
-    template: TABLE_TEMPLATE_ROOT,
-    scroll: TABLE_SCROLL,
-    toolbar: TABLE_TOOLBAR,
-  };
+  protected readonly styles = TABLE_STYLES;
+  protected readonly detailLeave = fxDetailLeave;
+  private readonly ready = signal(false);
+  protected readonly detailBody = computed(() =>
+    this.ready() ? `${TABLE_DETAIL_BODY} ${TABLE_DETAIL_ENTER}` : TABLE_DETAIL_BODY,
+  );
 
   /** Shows skeleton rows while there are no rows yet, otherwise dims the rows; sets `aria-busy`. */
   readonly loading = input(false, { transform: booleanAttribute });
@@ -144,6 +119,11 @@ export class FxTable<T = unknown> extends FxTableScroll<T> {
   private readonly templates = computed(
     () => new Map(this.cells().map((cell) => [cell.field(), cell.template])),
   );
+
+  constructor() {
+    super();
+    afterNextRender(() => this.ready.set(true));
+  }
 
   protected templateOf(column: FxTableColumn<T>): TemplateRef<FxTableCellContext> | undefined {
     return this.templates().get(column.field);

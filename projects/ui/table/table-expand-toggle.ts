@@ -15,7 +15,7 @@ import { ChangeDetectionStrategy, Component, input, output } from '@angular/core
       (click)="toggled.emit()"
     >
       <svg
-        class="size-4 transition-transform"
+        class="size-4 transition-transform duration-fx ease-fx"
         [class.rotate-90]="expanded()"
         viewBox="0 0 16 16"
         fill="none"

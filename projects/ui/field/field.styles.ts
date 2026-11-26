@@ -36,7 +36,7 @@ const SELECT_IN =
 const FLOAT_LABEL =
   '[&>label]:pointer-events-none [&>label]:absolute [&>label]:start-3 [&>label]:top-1/2 ' +
   '[&>label]:-translate-y-1/2 [&>label]:text-sm [&>label]:leading-none [&>label]:whitespace-nowrap ' +
-  '[&>label]:text-fx-fg-subtle [&>label]:transition-all [&>label]:duration-fx ease-fx ' +
+  '[&>label]:text-fx-fg-subtle [&>label]:transition-[top,translate,font-size,color,inset-inline-start,padding-inline,background-color] [&>label]:duration-fx [&>label]:ease-fx ' +
   '[&:focus-within>label]:text-fx-primary ' +
   '[&:has([aria-invalid=true])>label]:text-fx-danger [&:has(.ng-invalid.ng-touched)>label]:text-fx-danger ' +
   '[&>input]:placeholder:text-transparent [&[data-active]>input]:placeholder:text-fx-fg-subtle ' +

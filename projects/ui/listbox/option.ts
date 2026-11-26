@@ -47,7 +47,7 @@ export class FxOption {
 
   protected readonly classes = computed(
     () =>
-      'mx-1 flex cursor-pointer items-center gap-2 rounded-fx-sm px-3 py-1.5 text-sm text-fx-fg hover:bg-fx-bg-muted ' +
+      'mx-1 flex cursor-pointer items-center gap-2 rounded-fx-sm px-3 py-1.5 text-sm text-fx-fg transition-colors duration-fx-fast ease-fx hover:bg-fx-bg-muted ' +
       'data-[active]:bg-fx-bg-emphasis aria-disabled:cursor-not-allowed aria-disabled:opacity-50 aria-disabled:hover:bg-transparent ' +
       (this.checkbox() ? '' : 'aria-selected:font-medium aria-selected:text-fx-primary'),
   );

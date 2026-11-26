@@ -8,6 +8,7 @@ import {
   effect,
   inject,
   input,
+  afterNextRender,
   signal,
 } from '@angular/core';
 import { FxStepContent } from './step-content';
@@ -30,7 +31,7 @@ import { FX_STEPPER, FX_STEP_PANEL, FxStepContentContext, FxStepValue } from './
     '[attr.aria-labelledby]': 'stepper.stepId(value())',
     '[hidden]': '!active()',
     '[class]':
-      'active() ? "block py-4 outline-none focus-visible:shadow-[0_0_0_var(--fx-ring-width)_var(--fx-ring-color)]" : "hidden"',
+      'active() ? "block py-4 outline-none focus-visible:shadow-[0_0_0_var(--fx-ring-width)_var(--fx-ring-color)] " + fade() : "hidden"',
   },
   template: `
     <ng-content />
@@ -52,6 +53,11 @@ export class FxStepPanel {
 
   protected readonly active = computed(() => this.stepper.value() === this.value());
   protected readonly activated = signal(false);
+  /** Fade-in on switch; only after the first render, so the initial panel does not animate on first paint. */
+  private readonly ready = signal(false);
+  protected readonly fade = computed(() =>
+    this.ready() ? 'transition-opacity duration-fx ease-fx-out starting:opacity-0' : '',
+  );
   protected readonly context = computed<FxStepContentContext>(() => ({
     activateCallback: (value) => this.activate(value),
     value: this.value(),
@@ -71,6 +77,7 @@ export class FxStepPanel {
   }
 
   constructor() {
+    afterNextRender(() => this.ready.set(true));
     effect(() => {
       if (this.active()) this.activated.set(true);
     });

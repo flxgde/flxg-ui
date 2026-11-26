@@ -1,17 +1,23 @@
 import { ChangeDetectionStrategy, Component, booleanAttribute, input, output } from '@angular/core';
 import { injectFxConfig } from '@flxg/ui';
 
+/** Classes for `[animate.leave]` on a chip that the parent removes in `@for` / `@if`. */
+export const FX_CHIP_LEAVE = 'opacity-0 scale-90';
+
 /**
  * Compact element for a value, a filter or a selection. The chip never hides itself – the parent
  * removes the item from its data on `removed`.
  *
- * With `removable` a × button emits `removed` (mouse only, the chip is no tab stop).
+ * With `removable` a × button emits `removed` (mouse only, the chip is no tab stop). Without `[animate.leave]` it disappears
+ * instantly; the chip itself carries the transition.
  *
  * ```html
  * @for (tag of tags(); track tag) {
- *   <fx-chip [label]="tag" removable (removed)="remove(tag)" />
+ *   <fx-chip [label]="tag" removable [animate.leave]="chipLeave" (removed)="remove(tag)" />
  * }
  * ```
+ *
+ * with `protected readonly chipLeave = FX_CHIP_LEAVE;` in the component class.
  *
  * CSS variables: `--fx-chip-radius`.
  */
@@ -20,7 +26,7 @@ import { injectFxConfig } from '@flxg/ui';
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     class:
-      'inline-flex items-center gap-2 rounded-[var(--fx-chip-radius,1rem)] bg-fx-bg-emphasis px-3 py-1 text-sm text-fx-fg align-middle',
+      'inline-flex items-center gap-2 rounded-[var(--fx-chip-radius,1rem)] bg-fx-bg-emphasis px-3 py-1 text-sm text-fx-fg align-middle transition-[opacity,scale] duration-fx ease-fx-in',
   },
   templateUrl: './chip.html',
 })

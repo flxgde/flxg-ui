@@ -4,7 +4,10 @@ import { FxSeverity } from '@flxg/ui';
 import { FxMessage } from './message';
 
 describe('FxMessage', () => {
-  afterEach(() => vi.useRealTimers());
+  afterEach(() => {
+    vi.useRealTimers();
+    document.querySelector('#fx-message-test-host')?.remove();
+  });
 
   it('is announced as alert for warn and danger, otherwise as status', async () => {
     @Component({
@@ -56,5 +59,26 @@ describe('FxMessage', () => {
     fixture.detectChanges();
     expect(el('timed').hidden).toBe(true);
     expect(closed).toHaveBeenCalledTimes(2);
+  });
+
+  it('moves the focus out of the message when its close button is used', async () => {
+    @Component({
+      imports: [FxMessage],
+      template: `
+        <fx-message closable>A</fx-message>
+        <button id="after">After</button>
+      `,
+    })
+    class Host {}
+    const fixture = TestBed.createComponent(Host);
+    fixture.nativeElement.id = 'fx-message-test-host';
+    document.body.append(fixture.nativeElement);
+    fixture.detectChanges();
+    const close = fixture.nativeElement.querySelector('fx-message button') as HTMLButtonElement;
+    close.focus();
+    close.click();
+    fixture.detectChanges();
+
+    expect(document.activeElement).toBe(fixture.nativeElement.querySelector('#after'));
   });
 });
