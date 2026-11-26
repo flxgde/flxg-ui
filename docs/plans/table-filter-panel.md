@@ -1,6 +1,8 @@
 # Table filter panel (overlay on the left edge of the table): plan
 
-Status: steps 1, 2 and 3b implemented (2026-11-24), step 3 reduced to a minimal showcase demo and docs; the owner answered the open questions (see "Decisions from the owner" at the end).
+Status: done. Steps 1, 2 and 3b implemented (2026-11-24), step 3 reduced to a minimal showcase demo and docs; browser
+check done 2026-11-26 (position, short table, 380px table with horizontal scroll: panel full width and not clipped,
+keyboard, wheel, light/dark, console). The owner answered the open questions (see "Decisions from the owner" at the end).
 Written for an implementing agent. Read `CLAUDE.md`, `docs/CONVENTIONS.md`, `docs/TESTING.md`,
 `docs/ARCHITECTURE.md` and `docs/plans/M5.md` first (how the table, its filters and the FX_TABLE injection work).
 
