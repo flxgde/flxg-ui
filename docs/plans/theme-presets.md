@@ -106,3 +106,28 @@ No visual unit tests. One behaviour test for the showcase `ThemeService` preset 
 script is the regression guard for colors.
 
 ## Open questions (fill in while implementing)
+
+### Step 1 result (2026-11-26)
+
+Final hook tokens (14 new, all in the theme designer list). Declared on `:root` in `theme.css`: `--fx-raised-bg-image`,
+`--fx-raised-shadow`, `--fx-pressed-bg-image`, `--fx-pressed-shadow`, `--fx-inset-shadow` (all `none`),
+`--fx-tab-active-bg` (transparent), `--fx-heading-weight` (600), `--fx-label-weight` (500). **Not declared** (marked
+`hook` in the theme.css comment, components fall back per element): `--fx-sunken-bg` (`--fx-bg-muted`),
+`--fx-tab-indicator` (`--fx-primary`), `--fx-tab-active-fg` (primary text mix), `--fx-heading-font`,
+`--fx-text-transform`, `--fx-text-tracking` (inherit). Notes for step 2:
+
+- No `--fx-surface-shadow` / `--fx-surface-edge`: surfaces already use `--fx-shadow` / `--fx-shadow-lg` only, so
+  Relief redefines those (inset top edge as an extra layer). No `--fx-page-bg`: the preset sets the background on its
+  scope element if needed.
+- Headings and labels share transform/tracking (`--fx-text-*`); weights are separate (headings 600, buttons and tabs
+  500). Button labels use `fx-label`; select-button items only get transform/tracking (weight stays 400).
+- Preset scoping: the literal hooks live on `:root`, so a preset must also work when set on an inner element, and
+  `.light` / `.dark` islands inside the preset scope must not reset them (they do not declare hooks). The preset's own
+  derived values (ring color, control bg, shadows that mix colors) must be redeclared on every preset scope + dark
+  selector, like theme.css does for `--fx-control-*`.
+- `--fx-pressed-bg-image` exists because "pressed = no gradient" needs its own value. `--fx-inset-shadow` is replaced
+  by the focus ring (so `none` stays safe). Select-button: the pressed shadow is `aria-pressed:not-focus-visible`
+  so the focus ring always wins.
+- `--fx-sunken-bg` is applied to table header and panel header only; the tablist has no background today.
+- Hooks are not applied yet to: message boxed variant, toggle knob, table container.
+- Chrome blocks port 4045 (`ERR_UNSAFE_PORT`); use another port for browser checks.

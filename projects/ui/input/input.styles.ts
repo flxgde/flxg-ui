@@ -6,7 +6,7 @@ import { FxSize } from '@flxg/ui';
  */
 export const INPUT_BASE =
   'min-w-0 rounded-[var(--fx-input-radius,var(--fx-radius))] border border-(--fx-control-border) ' +
-  'bg-(--fx-control-bg) px-3 text-fx-fg placeholder:text-fx-fg-subtle ' +
+  'bg-(--fx-control-bg) px-3 text-fx-fg placeholder:text-fx-fg-subtle [box-shadow:var(--fx-inset-shadow)] ' +
   'transition-[border-color,box-shadow] duration-fx-fast ease-fx outline-none ' +
   'hover:border-fx-fg-subtle focus:border-fx-primary ' +
   'focus:shadow-[0_0_0_var(--fx-ring-width)_var(--fx-ring-color)] ' +

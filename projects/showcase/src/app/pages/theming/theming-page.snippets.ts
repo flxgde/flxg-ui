@@ -88,6 +88,36 @@ export const THEMING_CODE = {
   }
 }`,
   },
+  hooks: {
+    css: `/* Surface and typography hooks: the defaults change nothing, theme presets and apps set them. */
+:root {
+  /* raised: solid buttons, select-button items, current paginator page (image is an overlay over the color) */
+  --fx-raised-bg-image: none; /* e.g. linear-gradient(rgb(255 255 255 / 0.28), rgb(0 0 0 / 0.08)) */
+  --fx-raised-shadow: none;
+  --fx-pressed-bg-image: none; /* while pressed (:active, aria-pressed) */
+  --fx-pressed-shadow: none;
+
+  /* recessed: input, textarea, select, checkbox, radio (a box-shadow list; the focus ring replaces it) */
+  --fx-inset-shadow: none;
+
+  /* one level below the content: table header, panel header (default --fx-bg-muted) */
+  --fx-sunken-bg: var(--fx-bg-muted); /* not declared: components fall back per element */
+
+  /* tabs: filled active tab instead of the underline */
+  --fx-tab-active-bg: transparent;
+  --fx-tab-active-fg: oklch(0.45 0.15 262); /* default: primary text color */
+  --fx-tab-indicator: var(--fx-primary); /* underline color, transparent hides it */
+
+  /* typography: headings (card, panel, dialog, drawer titles, table header), labels (button, tab) */
+  --fx-heading-font: inherit;
+  --fx-heading-weight: 600;
+  --fx-label-weight: 500;
+  --fx-text-transform: uppercase; /* headings and labels; default inherit */
+  --fx-text-tracking: 0.04em; /* default inherit */
+}
+
+/* Surface shadows (card, dialog, drawer, menu, popover, toast) are --fx-shadow and --fx-shadow-lg. */`,
+  },
   dark: {
     ts: `document.documentElement.classList.toggle('dark', isDark);`,
     css: `/* custom dark values */

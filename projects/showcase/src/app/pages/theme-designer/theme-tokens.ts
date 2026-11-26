@@ -91,4 +91,28 @@ export const THEME_TOKENS: ThemeTokenGroup[] = [
       ...colors('control-bg', 'control-border', 'control-disabled-bg'),
     ],
   },
+  {
+    title: 'Surface hooks (theme presets)',
+    tokens: [
+      token('raised-bg-image', 'other'),
+      token('raised-shadow', 'shadow'),
+      token('pressed-bg-image', 'other'),
+      token('pressed-shadow', 'shadow'),
+      token('inset-shadow', 'shadow'),
+      token('sunken-bg', 'color'),
+      token('tab-active-bg', 'color'),
+      token('tab-active-fg', 'color'),
+      token('tab-indicator', 'color'),
+    ],
+  },
+  {
+    title: 'Typography hooks (theme presets)',
+    tokens: [
+      token('heading-font', 'other'),
+      token('heading-weight', 'other'),
+      token('label-weight', 'other'),
+      token('text-transform', 'other'),
+      token('text-tracking', 'other'),
+    ],
+  },
 ];

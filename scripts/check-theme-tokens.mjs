@@ -9,7 +9,9 @@ const TOKENS = 'projects/showcase/src/app/pages/theme-designer/theme-tokens.ts';
 /** Throws with all problems found. `root` is the repository root. */
 export function checkThemeTokens(root) {
   const css = readFileSync(join(root, CSS), 'utf8');
-  const declared = new Set([...css.matchAll(/^\s*(--fx-[\w-]+)\s*:/gm)].map((m) => m[1]));
+  const declared = new Set(
+    [...css.matchAll(/^\s*(?:\*\s+hook\s+)?(--fx-[\w-]+)\s*:/gm)].map((m) => m[1]),
+  );
 
   // The list is built with helpers: `colors('a', 'b')` -> --fx-a, --fx-b and `token('a', kind)` -> --fx-a.
   const source =

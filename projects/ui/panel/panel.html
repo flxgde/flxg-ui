@@ -1,10 +1,10 @@
 <div
-  class="flex min-h-12 items-center gap-2 bg-[var(--fx-panel-header-bg,var(--fx-bg-muted))] px-[var(--fx-panel-padding,1rem)] py-2"
+  class="flex min-h-12 items-center gap-2 bg-[var(--fx-panel-header-bg,var(--fx-sunken-bg,var(--fx-bg-muted)))] px-[var(--fx-panel-padding,1rem)] py-2"
 >
   @if (toggleable()) {
     <button
       type="button"
-      class="-ml-2 flex min-w-0 flex-1 cursor-pointer items-center gap-2 rounded-fx border-0 bg-transparent px-2 py-1 text-left font-semibold text-inherit fx-focus-ring"
+      class="-ml-2 flex min-w-0 flex-1 cursor-pointer items-center gap-2 rounded-fx border-0 bg-transparent px-2 py-1 text-left fx-heading text-inherit fx-focus-ring"
       [attr.aria-expanded]="!collapsed()"
       [attr.aria-controls]="contentId"
       (click)="toggle()"
@@ -29,7 +29,7 @@
       </span>
     </button>
   } @else {
-    <span class="min-w-0 flex-1 truncate font-semibold" [id]="headerId">
+    <span class="min-w-0 flex-1 truncate fx-heading" [id]="headerId">
       <ng-content select="[fxPanelHeader]">{{ header() }}</ng-content>
     </span>
   }
