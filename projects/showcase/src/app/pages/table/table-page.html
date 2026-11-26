@@ -9,11 +9,17 @@
     mode demo.
   </span>
 
-  <sc-demo title="Basic" description="Fields can be dotted paths." example="table/basic">
+  <sc-demo
+    [split]="false"
+    title="Basic"
+    description="Fields can be dotted paths."
+    example="table/basic"
+  >
     <sc-table-basic-example />
   </sc-demo>
 
   <sc-demo
+    [split]="false"
     title="Sorting"
     description="Mark columns as sortable; click the header to cycle ascending, descending, ascending. Empty values (Grace has no age) come first when ascending and last when descending, like PrimeNG; add emptyLast to keep them last in both directions. Strings are compared with the configured locale."
     example="table/sorting"
@@ -22,6 +28,7 @@
   </sc-demo>
 
   <sc-demo
+    [split]="false"
     title="Multi sort"
     description="Click sorts by one column, ctrl / meta click adds columns as tie-breakers. removableSort makes a third click remove the sort."
     example="table/multi-sort"
@@ -30,6 +37,7 @@
   </sc-demo>
 
   <sc-demo
+    [split]="false"
     title="Paginator"
     description="Setting rows turns paging on. The pipeline is filter, sort, then page: sorting starts over on the first page and the page is clamped when the result shrinks. [(rows)] follows the rows-per-page select, first and rows are part of the state."
     example="table/paginator"
@@ -38,6 +46,7 @@
   </sc-demo>
 
   <sc-demo
+    [split]="false"
     title="Filters"
     description="A filter adds a funnel button with a popover to the header: text (contains, case-insensitive), boolean (yes / no / neither), options, date and custom. Options is a checkbox list built from filterOptions (strings or objects with optionLabel / optionValue / dataKey, like the select); the filter value is the array of checked values, matchMode defaults to in, and an empty selection removes the filter. From 8 options on the list gets a search field. A custom filter (see the API) is an ng-template[fxFilter] that receives the current value and a filter(value) callback; matching uses matchMode (contains, equals, in, dateIs, dateBefore, dateAfter, between) or filterFn. The team column is an options filter; a date filter shows a datepicker (a range picker with matchMode between; the joined column is one; dateIs, the default, dateBefore and dateAfter use a single date) and compares by day, so the cells may be Dates, ISO strings or timestamps; the calendar opens above the popover and Escape closes it first. Sorting and filtering start over on the first page. The global filter searches globalFilterFields (default: all columns); call filterGlobal(text) from your own input."
     example="table/filters"
@@ -46,6 +55,7 @@
   </sc-demo>
 
   <sc-demo
+    [split]="false"
     title="Selection"
     description="selectionMode turns on selection; [(selection)] holds the row (single) or an array (multiple). A click toggles a row (Enter / Space on the focused row too); controls inside a row such as buttons, links, inputs, selects and toggles never toggle it, and neither does selecting text. Without a selection column rows are focusable (Tab), with one the checkbox is the only tab stop. A column with type selection adds row checkboxes and, in multiple mode, a select-all checkbox: it covers the whole filtered result on all pages and shows an indeterminate state. dataKey compares rows by id, so re-fetched objects stay selected; the selection persists across pages, sorting and filters. selectOnRowClick off leaves the checkboxes as the only way to select."
     example="table/selection"
@@ -54,6 +64,7 @@
   </sc-demo>
 
   <sc-demo
+    [split]="false"
     title="Row expansion"
     description="An ng-template[fxRowExpansion] defines the content of an expanded row, rendered in an extra full-width row below it. A column with type expansion adds the toggle button (aria-expanded, aria-controls). Expanded rows live in [(expandedRowKeys)] as { [dataKey value]: true } like PrimeNG, so they follow sorting, filtering and paging and survive re-fetched data. dataKey is required. Clicks inside the expanded content do not select the row above."
     example="table/expansion"
@@ -62,6 +73,7 @@
   </sc-demo>
 
   <sc-demo
+    [split]="false"
     title="Template mode"
     description="Write the header and body rows yourself, like pTemplate header and body in PrimeNG, and keep sorting, filtering, selection and expansion. th[fxSortable] sorts (whole cell, aria-sort, ctrl / meta click for multi sort) and fx-table-sort-icon shows the direction; fx-table-filter is the column filter button; tr[fxSelectableRow] makes a row selectable with the same rules as config mode; fx-table-checkbox and fx-table-header-checkbox select rows (the header one covers the filtered result); [fxRowToggler] expands a row (needs dataKey and fxRowExpansion). fxTableCaption holds a search input calling filterGlobal, fxTableColgroup sets the column widths and fxTableEmpty replaces the empty text. Columns stay empty, so the global filter searches all primitive properties of a row (object values are skipped) unless globalFilterFields is set. The row toggler has no styling of its own: give the button a real hit area and contrast, e.g. size-8 rounded bg-transparent text-fx-fg hover:bg-fx-bg-muted. Set scope=col on your header cells yourself."
     example="table/template"
@@ -70,6 +82,7 @@
   </sc-demo>
 
   <sc-demo
+    [split]="false"
     title="Filter panel"
     description='filterDisplay="panel" replaces the funnels with one Filters button and one panel over the left edge of the table, like the filter column of a web shop. The team and country columns are built-in options filters (the country list is long enough for a search field). Filters apply live, the badge counts the active ones and the button at the bottom shows the number of results. The panel is not modal: the table and its paginator stay usable, only Escape, the close button and the bottom button close it.'
     example="table/filter-panel"
@@ -78,6 +91,7 @@
   </sc-demo>
 
   <sc-demo
+    [split]="false"
     title="Lazy loading"
     description="lazy makes value the current page: the table stops filtering, sorting and paging and emits lazyLoad (on init and on every sort, filter or page change) so you can fetch the page. Pass totalRecords for the paginator and drive loading yourself. This demo uses a fake server with a 400 ms delay, ignores outdated answers, and has stateStorage on, so reload the page to see sort, filter and page restored (and the first lazyLoad already carries them)."
     example="table/lazy"
@@ -86,6 +100,7 @@
   </sc-demo>
 
   <sc-demo
+    [split]="false"
     title="State storage"
     description="stateStorage with a stateKey keeps the state (sort, filters, global filter, page) in sessionStorage or localStorage and restores it on init – works with and without lazy. Selection and expanded rows are not stored. Stored as JSON, so Date filter values come back as ISO strings. Sort, filter or change the page, then reload the page."
     example="table/state-storage"
@@ -94,6 +109,7 @@
   </sc-demo>
 
   <sc-demo
+    [split]="false"
     title="Custom filter"
     description="A column with filter custom shows the funnel; the filter control is your own ng-template[fxFilter] that receives the current value and a filter(value) callback. This one uses a select with a clear button; the default match mode is equals."
     example="table/custom-filter"
@@ -102,6 +118,7 @@
   </sc-demo>
 
   <sc-demo
+    [split]="false"
     title="Scrolling"
     description="scrollHeight (any CSS length) limits the table to that height: the body scrolls and the header stays sticky. The filter funnels and sorting keep working. Replaces PrimeNG's scrollable + scrollHeight."
     example="table/scroll"
@@ -110,6 +127,7 @@
   </sc-demo>
 
   <sc-demo
+    [split]="false"
     title="Virtual scroll"
     description="virtualScroll renders only the visible rows of 10 000 (config mode, needs scrollHeight and rows of a fixed height, virtualScrollItemSize defaults to 42px). It uses the CDK table's native virtual scrolling inside a cdk-virtual-scroll-viewport; the header stays sticky. Not combined with row expansion or template mode. Paging and lazy mode work per page; PrimeNG's lazy loading per scrolled range is not built."
     example="table/virtual-scroll"
@@ -117,11 +135,12 @@
     <sc-table-virtual-scroll-example />
   </sc-demo>
 
-  <sc-demo title="Custom cells" example="table/custom-cells">
+  <sc-demo [split]="false" title="Custom cells" example="table/custom-cells">
     <sc-table-custom-cells-example />
   </sc-demo>
 
   <sc-demo
+    [split]="false"
     title="Loading"
     description="Skeleton rows while there is no data yet; dimmed rows when data is refreshed."
     example="table/loading"
@@ -129,7 +148,7 @@
     <sc-table-loading-example />
   </sc-demo>
 
-  <sc-demo title="Empty state" example="table/empty">
+  <sc-demo [split]="false" title="Empty state" example="table/empty">
     <sc-table-empty-example />
   </sc-demo>
 

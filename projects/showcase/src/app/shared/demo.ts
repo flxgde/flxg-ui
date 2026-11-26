@@ -12,6 +12,7 @@ import {
 } from '@angular/core';
 import { SC_LANGS, SC_LANG_LABELS, ScCode, ScLang } from './code';
 import { ScCodeBlock } from './code-block';
+import { mediaQuery } from './media-query';
 import { ScExampleSource } from './example-source';
 import { ScSection, slugify } from './section';
 
@@ -20,7 +21,7 @@ type Tab = 'preview' | ScLang;
 /**
  * A live example with its source. Tabs switch between the preview and the code.
  * With `example="page/name"` the code tab shows the whole file `pages/page/examples/name.example.ts`,
- * fetched when the tab is first opened; `code` holds hand-written snippets for demos without an example file.
+ * fetched when the tab is first opened (on `2xl` with the split view: right away); `code` holds hand-written snippets for demos without an example file.
  * Appears in the page's table of contents.
  */
 @Component({
@@ -28,10 +29,15 @@ type Tab = 'preview' | ScLang;
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [ScCodeBlock],
   providers: [{ provide: ScSection, useExisting: ScDemo }],
-  host: { class: 'block scroll-mt-6', '[id]': 'id()' },
+  host: {
+    class: 'block scroll-mt-6',
+    '[id]': 'id()',
+    '[style.display]': "inactive() ? 'none' : null",
+  },
   templateUrl: './demo.html',
 })
 export class ScDemo extends ScSection {
+  readonly tabId = 'examples' as const;
   readonly title = input.required<string>();
   readonly description = input<string>();
   readonly code = input<ScCode>();
@@ -39,16 +45,36 @@ export class ScDemo extends ScSection {
   readonly example = input<string>();
   /** No live preview – only the code tabs (e.g. configuration snippets). */
   readonly codeOnly = input(false, { transform: booleanAttribute });
+  /**
+   * Show preview and code side by side on `2xl` screens (tabs below). Set `[split]="false"` for wide previews
+   * such as tables, which keep the tab layout.
+   */
+  readonly split = input(true, { transform: booleanAttribute });
 
   readonly id = computed(() => slugify(this.title()));
   protected readonly labels = SC_LANG_LABELS;
   private readonly exampleSource = inject(ScExampleSource);
   private readonly loaded = signal<{ path: string; source: string; ok: boolean } | null>(null);
+  private readonly wide = mediaQuery('(min-width: 96rem)');
+  private readonly codeTabs = computed<ScLang[]>(() =>
+    this.example() ? ['ts'] : SC_LANGS.filter((lang) => this.code()?.[lang]),
+  );
+  /** Preview and code side by side instead of tabs. */
+  protected readonly isSplit = computed(
+    () => this.split() && this.wide() && !this.codeOnly() && this.codeTabs().length > 0,
+  );
   protected readonly tabs = computed<Tab[]>(() => [
-    ...(this.codeOnly() ? [] : (['preview'] as const)),
-    ...(this.example() ? (['ts'] as const) : SC_LANGS.filter((lang) => this.code()?.[lang])),
+    ...(this.codeOnly() || this.isSplit() ? [] : (['preview'] as const)),
+    ...this.codeTabs(),
   ]);
-  protected readonly active = linkedSignal<Tab>(() => this.tabs()[0]);
+  protected readonly hasTabs = computed(() => this.tabs().length > 1);
+  /** The panel is a `tabpanel` only when the tabs switch it (not in split view). */
+  protected readonly tabbed = computed(() => this.hasTabs() && !this.isSplit());
+  /** Keeps the selection while it is still available (e.g. a chosen language across the split breakpoint). */
+  protected readonly active = linkedSignal<Tab[], Tab>({
+    source: this.tabs,
+    computation: (tabs, prev) => (prev && tabs.includes(prev.value) ? prev.value : tabs[0]),
+  });
   /**
    * Language and source of the selected code tab, `null` while the preview is shown.
    * `ready` is false for placeholder texts (loading, error), which must not be copied.

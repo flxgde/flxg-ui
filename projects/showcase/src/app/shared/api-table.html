@@ -1,53 +1,57 @@
-<h2 class="mt-0 mb-3 text-lg font-semibold">{{ title() }}</h2>
-<dl
-  class="m-0 flex flex-col overflow-hidden rounded-fx-lg border border-fx-border text-sm md:hidden"
+<section
+  class="@container overflow-hidden rounded-fx-lg border border-fx-border"
+  [attr.aria-labelledby]="id() + '-title'"
 >
-  @for (row of rows(); track row.name) {
-    <div class="flex flex-col gap-1 border-t border-fx-border px-4 py-3 first:border-t-0">
-      <dt class="flex flex-wrap items-baseline gap-x-3 gap-y-0.5 font-mono text-[0.8125rem]">
-        <span class="[overflow-wrap:anywhere] text-fx-primary">{{ row.name }}</span>
-        <span class="[overflow-wrap:anywhere] text-fx-fg-muted">{{ row.type }}</span>
-      </dt>
-      @if (row.default) {
-        <dd class="m-0 font-mono text-[0.8125rem] [overflow-wrap:anywhere] text-fx-fg-subtle">
-          Default: {{ row.default }}
-        </dd>
-      }
-      <dd class="m-0">{{ row.description }}</dd>
-    </div>
-  }
-</dl>
-<div class="hidden overflow-x-auto rounded-fx-lg border border-fx-border md:block">
-  <table class="w-full border-collapse text-left text-sm">
-    <thead class="bg-fx-bg-muted text-fx-fg-muted">
-      <tr>
-        <th class="px-4 py-2 font-medium">Name</th>
-        <th class="px-4 py-2 font-medium">Type</th>
-        <th class="px-4 py-2 font-medium">Default</th>
-        <th class="px-4 py-2 font-medium">Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      @for (row of rows(); track row.name) {
-        <tr class="border-t border-fx-border align-top">
-          <td
-            class="max-w-60 min-w-36 px-4 py-2 font-mono text-[0.8125rem] [overflow-wrap:anywhere] text-fx-primary"
+  <header class="border-b border-fx-border bg-fx-bg-muted px-4 py-3">
+    <h2 class="m-0 text-lg font-semibold" [id]="id() + '-title'">{{ title() }}</h2>
+  </header>
+  <div
+    class="hidden gap-4 border-b border-fx-border px-4 py-2 text-sm font-medium text-fx-fg-muted @5xl:grid @5xl:grid-cols-[minmax(9rem,15rem)_minmax(7rem,14rem)_minmax(4rem,9rem)_1fr]"
+    aria-hidden="true"
+  >
+    <span>Name</span><span>Type</span><span>Default</span><span>Description</span>
+  </div>
+  <ul class="m-0 flex list-none flex-col p-0 text-sm" role="list">
+    @for (row of rows(); track row.name) {
+      <li
+        class="flex flex-wrap items-baseline gap-x-3 gap-y-1 border-t border-fx-border px-4 py-3 first:border-t-0 @5xl:grid @5xl:grid-cols-[minmax(9rem,15rem)_minmax(7rem,14rem)_minmax(4rem,9rem)_1fr] @5xl:gap-x-4"
+      >
+        <span class="font-mono text-[0.8125rem] [overflow-wrap:anywhere] text-fx-primary">
+          {{ row.name }}
+          @if (badge(row); as badge) {
+            @if (badge !== row.type) {
+              <span
+                class="ml-1 rounded-fx-sm bg-fx-bg-emphasis px-1.5 py-px font-sans text-[0.6875rem] text-fx-fg-muted"
+                >{{ badge }}</span
+              >
+            }
+          }
+        </span>
+        <span
+          class="w-fit rounded-fx-sm bg-fx-bg-muted px-1.5 py-0.5 font-mono text-[0.8125rem] [overflow-wrap:anywhere] text-fx-fg-muted"
+          ><span class="sr-only">Type: </span>{{ row.type }}</span
+        >
+        @if (row.default) {
+          <span
+            class="font-mono text-[0.8125rem] [overflow-wrap:anywhere] text-fx-fg-subtle @max-5xl:basis-full"
+            ><span class="font-sans @5xl:sr-only">Default: </span>{{ row.default }}</span
           >
-            {{ row.name }}
-          </td>
-          <td
-            class="max-w-56 min-w-28 px-4 py-2 font-mono text-[0.8125rem] [overflow-wrap:anywhere] text-fx-fg-muted"
-          >
-            {{ row.type }}
-          </td>
-          <td
-            class="max-w-36 min-w-16 px-4 py-2 font-mono text-[0.8125rem] [overflow-wrap:anywhere] text-fx-fg-muted"
-          >
-            {{ row.default ?? '–' }}
-          </td>
-          <td class="min-w-60 px-4 py-2">{{ row.description }}</td>
-        </tr>
-      }
-    </tbody>
-  </table>
-</div>
+        } @else {
+          <span class="text-fx-fg-subtle @max-5xl:hidden" aria-hidden="true">–</span>
+        }
+        <span class="@max-5xl:basis-full">
+          <span class="sr-only">Description: </span>
+          @for (part of parts(row.description); track $index) {
+            @if (part.code) {
+              <code class="rounded-fx-sm bg-fx-bg-muted px-1 py-px font-mono text-[0.8125rem]">{{
+                part.text
+              }}</code>
+            } @else {
+              {{ part.text }}
+            }
+          }
+        </span>
+      </li>
+    }
+  </ul>
+</section>
