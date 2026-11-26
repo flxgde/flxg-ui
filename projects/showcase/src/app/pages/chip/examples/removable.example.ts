@@ -7,7 +7,7 @@ import { FxChip } from '@flxg/ui/chip';
   imports: [FxChip],
   template: `
     @for (tag of tags(); track tag) {
-      <fx-chip [label]="tag" removable (removed)="remove(tag)" />
+      <fx-chip [label]="tag" removable animate.leave="opacity-0 scale-90" (removed)="remove(tag)" />
     } @empty {
       <button class="text-sm text-fx-primary underline" (click)="reset()">Reset</button>
     }

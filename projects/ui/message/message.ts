@@ -4,12 +4,21 @@ import {
   booleanAttribute,
   computed,
   effect,
+  inject,
+  ElementRef,
   input,
   numberAttribute,
   output,
   signal,
 } from '@angular/core';
-import { FX_SEVERITY_VARS, FxSeverity, FxSize, FxStatusIcon, injectFxConfig } from '@flxg/ui';
+import {
+  FX_SEVERITY_VARS,
+  fxLeave,
+  FxSeverity,
+  FxSize,
+  FxStatusIcon,
+  injectFxConfig,
+} from '@flxg/ui';
 import {
   FxMessageVariant,
   MESSAGE_BASE,
@@ -58,6 +67,8 @@ export class FxMessage {
   /** Emitted when the message is closed by the button or by `life`. */
   readonly closed = output();
 
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+  private leaving = false;
   protected readonly visible = signal(true);
   protected readonly role = computed(() =>
     this.severity() === 'warn' || this.severity() === 'danger' ? 'alert' : 'status',
@@ -84,8 +95,9 @@ export class FxMessage {
   }
 
   close(): void {
-    if (!this.visible()) return;
-    this.visible.set(false);
+    if (!this.visible() || this.leaving) return;
+    this.leaving = true;
     this.closed.emit();
+    fxLeave([this.host.nativeElement], () => this.visible.set(false));
   }
 }

@@ -33,7 +33,12 @@ export const TABLE_ROW_SELECTABLE =
   'cursor-pointer hover:bg-fx-bg-muted focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-(--fx-ring-color)';
 export const TABLE_ROW_SELECTED =
   'bg-fx-primary-subtle focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-(--fx-ring-color)';
-export const TABLE_DETAIL = `${TABLE_CELL_PADDING} border-b border-fx-border bg-fx-bg-muted/40`;
+export const TABLE_DETAIL = 'border-b border-fx-border bg-fx-bg-muted/40 p-0';
+/** Expansion detail: grid rows 0fr → 1fr (enter via `starting:`, leave via `animate.leave` in the template). */
+export const TABLE_DETAIL_BODY =
+  'grid grid-rows-[1fr] transition-[grid-template-rows] duration-fx-slow ease-fx-out starting:grid-rows-[0fr]';
+export const TABLE_DETAIL_INNER = `min-h-0 overflow-hidden`;
+export const TABLE_DETAIL_CONTENT = TABLE_CELL_PADDING;
 
 /** Template mode: styles the consumer's own `th` / `td` like config mode (`:where` keeps specificity at zero). */
 export const TABLE_TEMPLATE_ROOT =

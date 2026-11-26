@@ -126,3 +126,14 @@ below.
 - Step 4 (accepted deviation): the focus ring of `fx-focus-ring` is an `outline` that appears instantly. Making it
   fade means a base `outline` + `transition` inside the utility, which would override the `transition-*` classes of
   every component that uses it. Inputs (box-shadow ring) do fade.
+- Step 5: chips are removed by the parent, so the chip cannot animate itself. It carries the transition
+  (`opacity`, `scale`); the consumer adds `animate.leave="opacity-0 scale-90"` in its `@for` (showcase example does).
+  Tags have no removal. The message fades out (`fxLeave`, `closed` is emitted at the start, `hidden` after the fade);
+  no collapse of the height (a 0fr wrapper would need a template change of the consumers' layout).
+- Step 5: the sort icon has two arrows (no rotation), so the active arrow fades (opacity) instead of rotating.
+- Step 5: table row expansion: the detail cell has no padding, a grid-rows wrapper (0fr → 1fr) holds the padded
+  content. Leave: `animate.leave` on the detail `tr` (opacity + `[&>td>div]:grid-rows-[0fr]!`); `animate.leave` on a
+  nested div inside a CDK-managed row was not honored. Expanded rows that are re-created (paging, sorting, initial
+  `expandedRowKeys`) animate open as well (`starting:`).
+- Step 5: tab/step panels fade in on switch; `afterNextRender` enables the transition so the initial panel does not
+  animate on first paint.
