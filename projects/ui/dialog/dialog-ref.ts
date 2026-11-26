@@ -14,10 +14,14 @@ export class FxDialogRef<R = unknown> {
   private readonly _result = signal<R | undefined>(undefined);
   private readonly _open = signal(true);
 
-  /** Resolves with the result when the dialog closes (`undefined` if dismissed). */
+  /**
+   * Resolves with the result when the dialog is gone, i.e. after its leave animation (up to ~270 ms after
+   * `close()`). `isOpen` is already `false` while it fades out.
+   */
   readonly closed: Promise<R | undefined>;
   /** Result as signal, `undefined` until closed with a value. */
   readonly result: Signal<R | undefined> = this._result.asReadonly();
+  /** `false` as soon as the dialog starts closing (not when the leave animation ended). */
   readonly isOpen: Signal<boolean> = this._open.asReadonly();
 
   constructor(private readonly cdkRef: Pick<DialogRef<R>, 'closed' | 'close'>) {
@@ -26,6 +30,11 @@ export class FxDialogRef<R = unknown> {
       this._open.set(false);
       return result;
     });
+  }
+
+  /** @internal Called when the leave animation starts. */
+  markClosing(): void {
+    this._open.set(false);
   }
 
   close(result?: R): void {

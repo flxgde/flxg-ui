@@ -8,14 +8,14 @@ function longest(value: string): number {
   return Math.max(0, ...times.filter((time) => !Number.isNaN(time)));
 }
 
-/** Longest `transition-duration + transition-delay` of an element in ms (0 = nothing animates). */
-function transitionTime(element: Element): number {
+/** Longest `transition-duration` of an element in ms (0 = nothing animates) and its longest delay. */
+function transitionTimes(element: Element): { duration: number; delay: number } {
   const style = getComputedStyle(element);
-  return longest(style.transitionDuration) + longest(style.transitionDelay);
+  return { duration: longest(style.transitionDuration), delay: longest(style.transitionDelay) };
 }
 
 /**
- * Leave animation for elements that are removed by code (CDK overlays), not by `@if`/`@for` (use `animate.leave`
+ * Building block, not part of the documented API. Leave animation for elements that are removed by code (CDK overlays), not by `@if`/`@for` (use `animate.leave`
  * there). Sets `data-leaving` on `elements` (style it with `data-leaving:opacity-0` and the like), makes them `inert` (no
  * clicks, no focus) and calls `done` once their transitions ended – or after the longest duration plus 50 ms, whichever comes
  * first. `done` runs synchronously when nothing animates (duration 0, `prefers-reduced-motion`, detached element).
@@ -25,8 +25,10 @@ export function fxLeave(elements: (Element | null | undefined)[], done: () => vo
   const targets = elements.filter(
     (el): el is HTMLElement => el instanceof HTMLElement && el.isConnected,
   );
-  const time = Math.max(0, ...targets.map(transitionTime));
-  if (time === 0) {
+  const times = targets.map(transitionTimes);
+  const duration = Math.max(0, ...times.map((t) => t.duration));
+  const total = Math.max(0, ...times.map((t) => t.duration + t.delay));
+  if (duration === 0) {
     done();
     return () => undefined;
   }
@@ -37,7 +39,7 @@ export function fxLeave(elements: (Element | null | undefined)[], done: () => vo
   };
   const onEnd = (event: Event) => {
     const elapsed = (event as TransitionEvent).elapsedTime * 1000;
-    if (event.target === event.currentTarget && elapsed >= time - 1) finish();
+    if (event.target === event.currentTarget && elapsed >= duration - 1) finish();
   };
   const removeListeners = () => {
     for (const el of targets) el.removeEventListener('transitionend', onEnd);
@@ -47,7 +49,7 @@ export function fxLeave(elements: (Element | null | undefined)[], done: () => vo
     el.inert = true;
     el.addEventListener('transitionend', onEnd);
   }
-  const timer = setTimeout(finish, time + SAFETY_MARGIN_MS);
+  const timer = setTimeout(finish, total + SAFETY_MARGIN_MS);
   return () => {
     clearTimeout(timer);
     removeListeners();
@@ -59,7 +61,7 @@ export function fxLeave(elements: (Element | null | undefined)[], done: () => vo
 }
 
 /**
- * `fxLeave` for an overlay: the pane and its content root leave together (the CDK backdrop has its own 400 ms fade and is left alone), then `finish` runs
+ * Building block, not part of the documented API. `fxLeave` for an overlay: the pane and its content root leave together (the CDK backdrop has its own 400 ms fade and is left alone), then `finish` runs
  * (default: dispose the overlay). Restore focus *before* calling this, it must not wait for the animation.
  */
 export function fxLeaveOverlay(

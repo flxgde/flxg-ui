@@ -92,7 +92,7 @@ the tools allow emulation – otherwise say so)
 - `animate.leave` is stable in the installed Angular 21.2 (`@publicApi 20.2` in `@angular/core/types`) – use it;
   no own fallback helper for `@if`/`@for` content.
 - Toast: **yes, a thin life progress bar** at the bottom of each toast with `life > 0` (shrinks via `transform:
-  scaleX`, CSS animation with the toast's life as duration, mirrored in RTL). Hovering or focusing the toast **pauses**
+scaleX`, CSS animation with the toast's life as duration, mirrored in RTL). Hovering or focusing the toast **pauses**
   both the bar and the dismiss timer (the service timer becomes pausable: remaining time is kept and restarted on
   leave – also helps WCAG 2.2.1). Under `prefers-reduced-motion` the bar is hidden; the timer still pauses on hover.
   Implement in step 3; one behaviour test: the toast is not dismissed while hovered and is after leaving + remaining
@@ -107,9 +107,8 @@ below.
 
 ## Open questions (fill in while implementing)
 
-- Step 2: `FxDialogRef.closed` / the dialog `closed` event now resolve after the leave animation (up to 270 ms). A
-  `[(visible)]` of `fx-inline-dialog` / `fx-drawer` that is set to `true` again during that time is cleared by the late
-  write-back. Acceptable, or should reopening during a leave be supported?
+- Step 2 (answered, fixed): reopening during a leave is supported. State (`isOpen`, `visible`, `hidden`) changes at
+  close start; only `closed` / `FxDialogRef.closed` resolve after the animation.
 - Step 2: the CDK backdrop keeps its own 400 ms fade (CDK CSS); aligning it to the motion tokens belongs to step 3.
-- Step 2: `menu` patches `CdkMenuTrigger.open/close/isOpen` on the instance (and reads its protected `overlayRef`);
-  re-check on CDK updates.
+- Step 2 spike result: `animate.leave` on the root of the CDK menu template works (the CDK detaches the view, Angular
+  keeps the node until the transition ended), so the `CdkMenuTrigger` monkey-patch was dropped.

@@ -71,15 +71,27 @@ export class FxTemplateDialog {
     hooks: FxTemplateDialogHooks,
   ): void {
     const { closeOnEscape = true, closeOnBackdrop = false, ...cdkConfig } = config;
+    let fxRef: FxDialogRef | undefined;
     const ref = this.dialog.open(template, {
       ariaModal: true,
       ...cdkConfig,
       // Escape and backdrop are handled below: the CDK ties both to one flag.
       disableClose: true,
       injector: this.injector,
-      providers: (cdkRef) => [{ provide: FxDialogRef, useValue: new FxDialogRef(cdkRef) }],
+      providers: (cdkRef) => {
+        fxRef = new FxDialogRef(cdkRef);
+        return [{ provide: FxDialogRef, useValue: fxRef }];
+      },
     });
-    this.closeNow = fxAnimateDialogLeave(ref);
+    // The dialog counts as closed when the leave starts: `visible`, `hidden` and `this.ref` are updated then, so
+    // a reopen during the animation opens a fresh dialog. The CDK's `closed` follows after the animation.
+    this.closeNow = fxAnimateDialogLeave(ref, () => {
+      fxRef?.markClosing();
+      if (this.ref === ref) this.ref = null;
+      if (this.destroyed) return;
+      if (visible()) visible.set(false);
+      hooks.hidden?.();
+    });
     this.ref = ref;
     if (closeOnEscape) {
       ref.keydownEvents.subscribe((event) => {
@@ -90,10 +102,7 @@ export class FxTemplateDialog {
     }
     if (closeOnBackdrop) this.dismissOnBackdrop(ref);
     ref.closed.subscribe(() => {
-      this.ref = null;
-      if (this.destroyed) return;
-      if (visible()) visible.set(false);
-      hooks.hidden?.();
+      if (this.ref === ref) this.ref = null;
     });
     hooks.shown?.();
   }

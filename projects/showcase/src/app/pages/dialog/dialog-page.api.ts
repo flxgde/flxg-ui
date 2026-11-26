@@ -27,9 +27,13 @@ export const DIALOG_REF_API: ApiRow[] = [
   {
     name: 'ref.closed',
     type: 'Promise<R | undefined>',
-    description: 'Result when the dialog closes.',
+    description: 'Result once the dialog is gone (after its leave animation).',
   },
-  { name: 'ref.result / ref.isOpen', type: 'Signal', description: 'Result and state as signals.' },
+  {
+    name: 'ref.result / ref.isOpen',
+    type: 'Signal',
+    description: 'Result and state as signals; isOpen is false as soon as closing starts.',
+  },
   { name: 'ref.close(result?)', type: 'method', description: 'Closes the dialog.' },
   {
     name: 'fx-dialog [header]',
@@ -94,7 +98,11 @@ export const INLINE_DIALOG_API: ApiRow[] = [
     default: "'32rem'",
     description: 'CSS width (max. viewport − 2rem).',
   },
-  { name: '(shown) / (hidden)', type: 'output', description: 'After the dialog opened / closed.' },
+  {
+    name: '(shown) / (hidden)',
+    type: 'output',
+    description: 'After the dialog opened / when it starts closing.',
+  },
   { name: '[fxDialogFooter]', type: 'Slot', description: 'Button bar, right-aligned.' },
   {
     name: '<ng-template fxDialogContent>',

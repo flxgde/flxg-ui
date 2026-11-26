@@ -107,4 +107,20 @@ describe('FxInlineDialog', () => {
     await fixture.whenStable();
     expect(fixture.componentInstance.open()).toBe(true);
   });
+  it('stays open when visible is set back to true while the leave animation runs', async () => {
+    const fixture = await setup();
+    fixture.componentInstance.open.set(true);
+    await fixture.whenStable();
+    document.querySelector<HTMLElement>('.cdk-overlay-pane')!.style.transitionDuration = '40ms';
+
+    fixture.componentInstance.open.set(false);
+    await fixture.whenStable();
+    fixture.componentInstance.open.set(true);
+    await fixture.whenStable();
+    await new Promise((resolve) => setTimeout(resolve, 120));
+    await fixture.whenStable();
+
+    expect(fixture.componentInstance.open()).toBe(true);
+    expect(document.querySelectorAll('[role=dialog]')).toHaveLength(1);
+  });
 });

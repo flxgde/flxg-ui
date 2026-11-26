@@ -38,7 +38,7 @@ export class FxDialog {
         return [{ provide: FxDialogRef, useValue: ref }];
       },
     });
-    fxAnimateDialogLeave(cdkRef);
+    fxAnimateDialogLeave(cdkRef, () => ref.markClosing());
     return ref;
   }
 

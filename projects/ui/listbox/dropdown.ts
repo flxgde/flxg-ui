@@ -17,6 +17,7 @@ export type FxDropdownCloseReason = 'escape' | 'tab' | 'outside' | 'programmatic
  */
 export class FxDropdown {
   private ref?: OverlayRef;
+  private leavingRef?: OverlayRef;
   private readonly openState = signal(false);
   readonly isOpen = this.openState.asReadonly();
 
@@ -24,7 +25,10 @@ export class FxDropdown {
     private readonly injector: Injector,
     private readonly onClose: (reason: FxDropdownCloseReason) => void,
   ) {
-    injector.get(DestroyRef).onDestroy(() => this.ref?.dispose());
+    injector.get(DestroyRef).onDestroy(() => {
+      this.ref?.dispose();
+      this.leavingRef?.dispose();
+    });
   }
 
   /** `matchWidth: false` lets the popup take the width of its content instead of the trigger's. */
@@ -60,6 +64,12 @@ export class FxDropdown {
     this.ref = undefined;
     this.openState.set(false);
     this.onClose(reason);
-    if (ref) fxLeaveOverlay(ref);
+    if (!ref) return;
+    this.leavingRef?.dispose();
+    this.leavingRef = ref;
+    fxLeaveOverlay(ref, () => {
+      if (this.leavingRef === ref) this.leavingRef = undefined;
+      ref.dispose();
+    });
   }
 }
