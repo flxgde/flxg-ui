@@ -21,7 +21,7 @@ type Tab = 'preview' | ScLang;
 /**
  * A live example with its source. Tabs switch between the preview and the code.
  * With `example="page/name"` the code tab shows the whole file `pages/page/examples/name.example.ts`,
- * fetched when the tab is first opened; `code` holds hand-written snippets for demos without an example file.
+ * fetched when the tab is first opened (on `2xl` with the split view: right away); `code` holds hand-written snippets for demos without an example file.
  * Appears in the page's table of contents.
  */
 @Component({
@@ -62,7 +62,14 @@ export class ScDemo extends ScSection {
     ...(this.codeOnly() || this.isSplit() ? [] : (['preview'] as const)),
     ...this.codeTabs(),
   ]);
-  protected readonly active = linkedSignal<Tab>(() => this.tabs()[0]);
+  protected readonly hasTabs = computed(() => this.tabs().length > 1);
+  /** The panel is a `tabpanel` only when the tabs switch it (not in split view). */
+  protected readonly tabbed = computed(() => this.hasTabs() && !this.isSplit());
+  /** Keeps the selection while it is still available (e.g. a chosen language across the split breakpoint). */
+  protected readonly active = linkedSignal<Tab[], Tab>({
+    source: this.tabs,
+    computation: (tabs, prev) => (prev && tabs.includes(prev.value) ? prev.value : tabs[0]),
+  });
   /**
    * Language and source of the selected code tab, `null` while the preview is shown.
    * `ready` is false for placeholder texts (loading, error), which must not be copied.

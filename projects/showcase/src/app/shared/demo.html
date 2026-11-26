@@ -12,7 +12,7 @@
         {{ copied() ? 'Copied ✓' : 'Copy' }}
       </button>
     }
-    @if (tabs().length > 1) {
+    @if (hasTabs()) {
       <div
         role="tablist"
         class="flex gap-0.5 rounded-fx bg-fx-bg-emphasis p-0.5"
@@ -30,6 +30,7 @@
             "
             [attr.data-tab]="tab"
             [attr.aria-selected]="active() === tab"
+            [id]="id() + '-tab-' + tab"
             [attr.aria-controls]="id() + '-panel'"
             [tabIndex]="active() === tab ? 0 : -1"
             (click)="select(tab)"
@@ -46,8 +47,10 @@
     <p class="m-0 px-4 pt-4 text-sm md:px-5 text-fx-fg-muted">{{ description() }}</p>
   }
   <div
-    role="tabpanel"
+    [attr.role]="tabbed() ? 'tabpanel' : 'region'"
     [id]="id() + '-panel'"
+    [attr.aria-labelledby]="tabbed() ? id() + '-tab-' + active() : null"
+    [attr.aria-label]="tabbed() ? null : title()"
     [class]="isSplit() ? 'grid grid-cols-2 items-start' : ''"
   >
     <!-- [hidden] instead of @if: keeps the preview's state while looking at the code -->
