@@ -45,3 +45,6 @@ Thumbs.db
 
 # Generated docs search index (scripts/build-search-index.mjs)
 /projects/showcase/public/search-index.json
+
+# agent worktrees (parallel work)
+/.claude/worktrees/
