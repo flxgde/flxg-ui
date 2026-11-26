@@ -8,6 +8,24 @@
     }
     <p class="m-0 max-w-3xl text-fx-fg-muted"><ng-content select="[intro]" /></p>
   </header>
+  @if (hasApi()) {
+    <nav aria-label="Page sections" class="-mt-4 flex gap-1 border-b border-fx-border">
+      @for (item of pageTabs; track item.id) {
+        <a
+          routerLink="."
+          [queryParams]="{ tab: item.id === 'api' ? 'api' : null }"
+          class="-mb-px border-b-2 px-3 py-2 text-sm font-medium no-underline fx-focus-ring"
+          [class]="
+            tab() === item.id
+              ? 'border-fx-primary text-fx-primary'
+              : 'border-transparent text-fx-fg-muted hover:text-fx-fg'
+          "
+          [attr.aria-current]="tab() === item.id ? 'page' : null"
+          >{{ item.label }}</a
+        >
+      }
+    </nav>
+  }
   <ng-content />
 </div>
 

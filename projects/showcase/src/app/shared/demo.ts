@@ -29,10 +29,15 @@ type Tab = 'preview' | ScLang;
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [ScCodeBlock],
   providers: [{ provide: ScSection, useExisting: ScDemo }],
-  host: { class: 'block scroll-mt-6', '[id]': 'id()' },
+  host: {
+    class: 'block scroll-mt-6',
+    '[id]': 'id()',
+    '[style.display]': "inactive() ? 'none' : null",
+  },
   templateUrl: './demo.html',
 })
 export class ScDemo extends ScSection {
+  readonly tabId = 'examples' as const;
   readonly title = input.required<string>();
   readonly description = input<string>();
   readonly code = input<ScCode>();

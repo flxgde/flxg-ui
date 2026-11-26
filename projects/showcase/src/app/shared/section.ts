@@ -1,4 +1,5 @@
-import { Signal } from '@angular/core';
+import { Signal, computed, inject } from '@angular/core';
+import { ScPageTab, ScPageTabId } from './page-tab';
 
 /**
  * A titled block on a docs page. Implementations provide themselves under this token so
@@ -7,6 +8,12 @@ import { Signal } from '@angular/core';
 export abstract class ScSection {
   abstract readonly id: Signal<string>;
   abstract readonly title: Signal<string>;
+  /** Page tab the section belongs to. */
+  abstract readonly tabId: ScPageTabId;
+
+  protected readonly pageTab = inject(ScPageTab, { optional: true });
+  /** `true` while another page tab is active. */
+  readonly inactive = computed(() => !!this.pageTab && this.pageTab.tab() !== this.tabId);
 }
 
 /** URL-safe anchor id from a title ("Sizes & Fluid" → "sizes-fluid"). */

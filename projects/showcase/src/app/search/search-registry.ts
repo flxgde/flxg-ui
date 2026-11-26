@@ -47,7 +47,10 @@ export class SearchRegistry {
           description: entry.description,
           keywords: entry.keywords,
           category: 'command',
-          action: () => void this.router.navigateByUrl(path),
+          action: () =>
+            void this.router.navigateByUrl(
+              `${entry.path}?tab=api${entry.fragment ? `#${entry.fragment}` : ''}`,
+            ),
         });
         continue;
       }

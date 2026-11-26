@@ -84,3 +84,4 @@ Runs in parallel with `docs/plans/motion.md` in its own worktree/branch. Do not 
 ## Open questions (fill in while implementing)
 
 - Step 3: `[split]="false"` opt-outs: all demos on the Table page (wide previews). Every other demo with code splits on `2xl`; no page was visibly too narrow at 1920 px (preview column about 640 px). Split is decided with `matchMedia` (min-width 96rem), so the tab buttons disappear in split mode and only the code-language tabs remain.
+- Step 4: tabs are plain links (`?tab=api`, query param kept); sections hide themselves via `ScPageTab` (display none), so demo state survives tab switches. `ScApi` registers with the page, tabs only appear when the page has an API. The search index API hits now navigate to `?tab=api#<section>` (only verified in code, not via the palette).
