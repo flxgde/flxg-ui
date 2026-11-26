@@ -5,6 +5,7 @@
  *   @import 'tailwindcss';
  *   @import '@flxg/ui/theme.css';
  *   @source '../node_modules/@flxg/ui';
+ *   @source not '../node_modules/@flxg/ui/resources';   (skips the markdown docs for agents)
  *
  * Every visual decision is a CSS custom property (--fx-*). Override them anywhere:
  *   :root { --fx-primary: oklch(0.6 0.2 150); }            global
@@ -12,7 +13,8 @@
  *   <button fxButton style="--fx-button-radius: 999px">     per instance
  *
  * Derived colors (hover, active, subtle tints) are computed with color-mix() at the
- * element that uses them, so overriding a single base color is enough – also scoped.
+ * element that uses them, so overriding a single base color is enough – also scoped. Set the matching
+ * -contrast token as well (text on top of the color).
  *
  * Dark mode: add class "dark" or attribute data-theme="dark" to any ancestor (e.g. <html>).
  */

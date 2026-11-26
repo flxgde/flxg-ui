@@ -119,7 +119,7 @@ export function nameTerms(name) {
   return [...new Set([name, ...terms])];
 }
 
-/** Markdown-table rows of `docs/MIGRATION.md`: `{ prime: string[], fx: string, cells: [primeNg, fx, notes] }`. */
+/** Rows of `docs/MIGRATION.md`: `{ prime: string[], fx: string, tokens: string[], cells: [primeNg, fx, notes] }` (`tokens`: all @flxg/ui names of the row, `fx` the first). */
 export function parseMigration(markdown) {
   const primeNames = (cell) => {
     const found = [
@@ -133,15 +133,17 @@ export function parseMigration(markdown) {
     .split('\n')
     .filter((line) => line.startsWith('| `'))
     .map((line) => line.split(/(?<!\\)\|/).map((cell) => cell.trim()))
-    .map((parts) => ({
-      prime: primeNames(parts[1] ?? ''),
-      fx:
-        /<(fx-[\w-]+)|\b(Fx[A-Z]\w+)|\b(fx[A-Z]\w+)/
-          .exec(parts[2] ?? '')
-          ?.slice(1)
-          .find(Boolean) ?? '',
-      cells: [parts[1] ?? '', parts[2] ?? '', parts[3] ?? ''],
-    }))
+    .map((parts) => {
+      const tokens = [
+        ...(parts[2] ?? '').matchAll(/<(fx-[\w-]+)|\b(Fx[A-Z]\w+)|\b(fx[A-Z]\w+)/g),
+      ].map((m) => m.slice(1).find(Boolean));
+      return {
+        prime: primeNames(parts[1] ?? ''),
+        fx: tokens[0] ?? '',
+        tokens: [...new Set(tokens)],
+        cells: [parts[1] ?? '', parts[2] ?? '', parts[3] ?? ''],
+      };
+    })
     .filter((row) => row.prime.length && row.fx);
 }
 
@@ -158,12 +160,28 @@ const pageKeys = (item) => [
   ]),
 ];
 
+/** `fx-icon-field`, `FxIconField` and `fxIconField` all become `iconfield`. */
+const fxKey = (name) => norm(name.replace(/^fx-?/i, ''));
+
 /**
- * Migration rows that belong to a page: the page with the longest key that prefixes the row's first fx token
- * wins. `nav` is the full navigation (see `parseNav`), `migration` the result of `parseMigration`.
+ * Migration rows that belong to a page. A row belongs to the pages whose `symbols` (`{ path: string[] }`, the
+ * `symbols` of `<sc-page>`) contain the first @flxg/ui name of the row that is a symbol at all (kebab-case selector
+ * and class name compare equal: `fx-icon-field` / `FxIconField`). Rows with no such name (directives without a
+ * symbol) fall back to the page with the longest key that prefixes the first name. `nav` is the full navigation
+ * (see `parseNav`), `migration` the result of `parseMigration`.
  */
-export function migrationRowsFor(item, nav, migration) {
+export function migrationRowsFor(item, nav, migration, symbols) {
   const keys = pageKeys(item);
+  const owners = (row) => {
+    for (const token of row.tokens) {
+      const key = fxKey(token);
+      const paths = nav
+        .filter((i) => (symbols[i.path] ?? []).some((symbol) => fxKey(symbol) === key))
+        .map((i) => i.path);
+      if (paths.length) return paths;
+    }
+    return null;
+  };
   const best = (token) =>
     Math.max(
       0,
@@ -174,7 +192,9 @@ export function migrationRowsFor(item, nav, migration) {
       ),
     );
   return migration.filter((row) => {
-    const token = norm(row.fx.replace(/^fx-?/i, ''));
+    const exact = owners(row);
+    if (exact) return exact.includes(item.path);
+    const token = fxKey(row.fx);
     const own = Math.max(0, ...keys.filter((k) => token.startsWith(k)).map((k) => k.length));
     return own > 0 && own === best(token);
   });
@@ -215,15 +235,19 @@ export function parsePageHeader(html) {
 export function parseBlocks(html) {
   const tagRe = /<sc-(demo|api)\b((?:"[^"]*"|'[^']*'|[^>"'])*)>/g;
   return [...html.matchAll(tagRe)].map(([, kind, attrs]) => {
-    const attr = (name) => {
+    const rawAttr = (name) => {
       const m = new RegExp(String.raw`(?:^|\s)${name}=(?:"([^"]*)"|'([^']*)')`).exec(attrs);
-      return m ? decode(m[1] ?? m[2]) : undefined;
+      return m ? (m[1] ?? m[2]) : undefined;
+    };
+    const attr = (name) => {
+      const raw = rawAttr(name);
+      return raw === undefined ? undefined : decode(raw);
     };
     const section = parseSections(`<sc-${kind}${attrs}>`)[0];
     return {
       kind,
       title: section.title,
-      description: attr('description')?.replace(/\s+/g, ' ').trim(),
+      description: rawAttr('description') && plainText(rawAttr('description')),
       example: attr('example'),
       codeOnly: /(?:^|\s)codeOnly(?:\s|$)/.test(attrs),
       code: attr(String.raw`\[code\]`),

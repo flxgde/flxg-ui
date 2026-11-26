@@ -43,6 +43,32 @@ Known gap (shared with the search index): migration rows are matched to a page b
 `fx-calendar` row (no page of its own) and the field wrappers (`fx-icon-field`, `fx-input-group`, `fx-float-label`) do
 not show up in "Migrating from PrimeNG" of the datepicker / field page. Alternative: an explicit mapping table.
 
+Review fixes (agent docs): decisions taken.
+
+- **Symbols per page** – `symbols` of the showcase pages now list every symbol of the page's own entry points that its
+  examples import (dialog, drawer, table completed); the generator fails when an example imports such a symbol that is
+  missing. Symbols of other entry points (e.g. `FxButton` in a card example) are not required. `index.md` shows import
+  path and symbols per page (no symbol-to-path mapping for Dialog & Confirm).
+- **Migration matching by symbols** – a row lands on the page whose `symbols` contain the row's first @flxg/ui name
+  (kebab-case selector equals class name); prefix matching is only the fallback for directives without a symbol. The
+  generator fails when a MIGRATION row lands on no page. Search index keywords changed (intended): `field` gained
+  p-iconfield, p-inputicon, pInputText, p-inputgroup, p-inputgroup-addon, p-floatlabel, p-iftalabel (p-inputgroup
+  left `input`), `tag` gained p-overlaybadge, `dialog` gained p-dialog. Calendar rows land on datepicker.
+- **Tailwind `@source not`** – works in the installed Tailwind 4.3.5 (tested: a class in `resources/*.md` is no longer
+  generated, one in a `.ts` file still is). Added `@source not '../node_modules/@flxg/ui/resources';` to
+  best-practices, the getting-started snippet, the theme.css header and the README. Apps that keep only the plain
+  `@source` get the classes of the example code in their CSS (small, harmless).
+- **Demo descriptions** go through `plainText` like intros. Showcase descriptions render as plain text, so tag names in
+  them were reworded instead of wrapped in `<code>` (dialog: "an ng-template with the fxDialogContent directive").
+  Alternative: render descriptions as HTML in `ScDemo`.
+- **Neutral wording** – removed "this showcase keeps the defaults", "(as here)", "is the last demo".
+- **Theming** – intro and theme.css header now say to set the matching `-contrast` token too.
+- **Unverified PrimeNG notes** – drawer "Unlike PrimeNG, focus is still trapped" was never checked against PrimeNG (M7
+  open question): the showcase text no longer compares, MIGRATION says "(not verified against PrimeNG)". The tabs note
+  "like PrimeNG 22" was read on primeng.dev (v22.1.5, M7 plan) and stays.
+- **Generator** – output is rendered in memory and written only when everything worked; snippet files are evaluated
+  after cutting their import declarations.
+
 ## Theme designer
 
 Plan `docs/plans/theme-designer.md` – defaults: showcase page (no library code), token list checked against

@@ -1,7 +1,7 @@
 <sc-page
   title="Dialog & Confirm"
   importPath="@flxg/ui/dialog · @flxg/ui/confirm"
-  symbols="FxDialog, FxConfirm"
+  symbols="FxDialog, FxConfirm, FxInlineDialog, FxDialogRef, FxDialogContent, FxDialogFooter, FxDialogLayout, injectDialogData"
 >
   <span intro>
     Open any component as a modal dialog via a service – focus trap, Escape, backdrop and focus
@@ -35,7 +35,7 @@
 
   <sc-demo
     title="Inline dialog (discouraged)"
-    description="Prefer a component opened with FxDialog: typed data and result, no dialog markup in the parent's template, content only created when opened. Use fx-inline-dialog (the p-dialog replacement) only when moving the content out is not worth it – projected content is created together with the parent, even while closed. Wrap it in <ng-template fxDialogContent> (as here) to create it only while the dialog is open."
+    description="Prefer a component opened with FxDialog: typed data and result, no dialog markup in the parent's template, content only created when opened. Use fx-inline-dialog (the p-dialog replacement) only when moving the content out is not worth it – projected content is created together with the parent, even while closed. Wrap the content in an ng-template with the fxDialogContent directive to create it only while the dialog is open."
     example="dialog/inline"
   >
     <sc-dialog-inline-example />

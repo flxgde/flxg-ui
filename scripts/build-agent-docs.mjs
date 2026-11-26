@@ -1,9 +1,9 @@
 // Generates the markdown docs for AI agents from the showcase (see docs/plans/agent-docs.md).
 // Output (git-ignored, part of the npm package): dist/ui/resources/{components,guides}/*.md
 // Run after `ng build ui` (npm run build:ui does) or alone with `npm run agent-docs`.
-import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
-import { fileURLToPath, pathToFileURL } from 'node:url';
+import { fileURLToPath } from 'node:url';
 import ts from 'typescript';
 import {
   migrationRowsFor,
@@ -26,7 +26,13 @@ const code = (text) => (text ? `\`${cell(text)}\`` : '');
 
 /** Evaluates the exports of a TypeScript source (used for the `ScCode` constants of snippet files). */
 async function evaluate(source) {
-  const js = ts.transpileModule(source, {
+  // Imports (types of the showcase, `ScCode`) cannot be resolved from a data: URL, so they are cut out first.
+  const file = ts.createSourceFile('snippets.ts', source, ts.ScriptTarget.ES2022);
+  const bare = file.statements
+    .filter((node) => !ts.isImportDeclaration(node))
+    .map((node) => node.getFullText(file))
+    .join('');
+  const js = ts.transpileModule(bare, {
     compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 },
   }).outputText;
   return import(`data:text/javascript;base64,${Buffer.from(js).toString('base64')}`);
@@ -113,14 +119,34 @@ function migrationMarkdown(rows) {
   return ['## Migrating from PrimeNG', items.join('\n')].join('\n\n');
 }
 
-const { nav, apiConsts, pages } = loadShowcase(root);
+const { nav, apiConsts, pages, symbols } = loadShowcase(root);
 const migration = parseMigration(read(join(root, 'docs/MIGRATION.md')));
 if (!existsSync(join(root, 'dist/ui'))) {
   throw new Error('agent docs: dist/ui is missing, run `npm run build:ui` first');
 }
-for (const folder of ['components', 'guides']) {
-  rmSync(join(out, folder), { recursive: true, force: true });
-  mkdirSync(join(out, folder), { recursive: true });
+/** Everything is rendered in memory first; the output folders are only touched when all pages worked. */
+const output = new Map();
+const symbolsOf = (path) => symbols[path] ?? [];
+
+/** Examples may only import symbols of their own entry points that the page lists in `symbols`. */
+function checkSymbols(page, header) {
+  const paths = header.importPath.split(' · ');
+  const dir = join(page.dir, 'examples');
+  if (!existsSync(dir)) return;
+  const listed = symbolsOf(page.item.path);
+  for (const file of readdirSync(dir).filter((f) => f.endsWith('.example.ts'))) {
+    const imports = read(join(dir, file)).matchAll(/import\s*\{([^}]*)\}\s*from\s*'([^']+)'/g);
+    for (const [, names, from] of imports) {
+      if (!paths.includes(from)) continue;
+      const missing = names
+        .split(',')
+        .map((n) => n.trim())
+        .filter((n) => n && !listed.includes(n));
+      if (missing.length) {
+        fail(page.item.path, `${file} imports ${missing.join(', ')} from ${from}, add to symbols`);
+      }
+    }
+  }
 }
 
 const indexRows = { components: [], guides: [] };
@@ -152,20 +178,23 @@ for (const page of pages) {
     demos.length ? ['## Examples', ...demos].join('\n\n') : '',
     item.path === 'theming' ? tokenReference() : '',
     apis.length ? ['## API', ...apis].join('\n\n') : '',
-    isGuide ? '' : migrationMarkdown(migrationRowsFor(item, nav, migration)),
+    isGuide ? '' : migrationMarkdown(migrationRowsFor(item, nav, migration, symbols)),
   ];
   const folder = isGuide ? 'guides' : 'components';
-  writeFileSync(join(out, folder, `${item.path}.md`), sections.filter(Boolean).join('\n\n') + '\n');
+  output.set(`${folder}/${item.path}.md`, sections.filter(Boolean).join('\n\n') + '\n');
+  if (!isGuide) checkSymbols(page, header);
   const summary = header.intro.split(/(?<=\.)\s/)[0];
   indexRows[folder].push({ item, header, summary });
 }
 
 const list = (rows, prefix, withImport) =>
   rows
-    .map(
-      ({ item, header, summary }) =>
-        `- [${item.label}](${prefix}${item.path}.md)${withImport ? ` (${header.importPath.split(' · ').map(code).join(', ')})` : ''} – ${summary}`,
-    )
+    .map(({ item, header, summary }) => {
+      const facts = withImport
+        ? ` Import: ${header.importPath.split(' · ').map(code).join(', ')}; symbols: ${header.symbols.split(', ').map(code).join(', ')}.`
+        : '';
+      return `- [${item.label}](${prefix}${item.path}.md) – ${summary}${facts}`;
+    })
     .join('\n');
 const groups = [...new Set(indexRows.components.map((r) => r.item.group))];
 const index = [
@@ -183,9 +212,22 @@ const index = [
   ),
   ['## Guides', list(indexRows.guides, '../guides/', false)].join('\n\n'),
 ].join('\n\n');
-writeFileSync(join(out, 'components/index.md'), index + '\n');
+output.set('components/index.md', index + '\n');
 
 const missing = nav.filter((i) => !index.includes(`${i.path}.md)`));
 if (missing.length)
   throw new Error(`agent docs: index misses ${missing.map((i) => i.path).join(', ')}`);
+const orphans = migration.filter(
+  (row) => !pages.some((p) => migrationRowsFor(p.item, nav, migration, symbols).includes(row)),
+);
+if (orphans.length) {
+  throw new Error(
+    `agent docs: MIGRATION.md rows without a page: ${orphans.map((r) => r.fx).join(', ')}`,
+  );
+}
+for (const folder of ['components', 'guides']) {
+  rmSync(join(out, folder), { recursive: true, force: true });
+  mkdirSync(join(out, folder), { recursive: true });
+}
+for (const [file, text] of output) writeFileSync(join(out, file), text);
 console.log(`agent docs: ${nav.length} pages -> ${out.slice(root.length + 1)}`);

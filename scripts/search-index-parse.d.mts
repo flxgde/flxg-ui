@@ -19,6 +19,7 @@ export interface ParsedRow {
 export interface MigrationRow {
   prime: string[];
   fx: string;
+  tokens: string[];
   cells: [string, string, string];
 }
 export interface PageHeader {
@@ -53,6 +54,7 @@ export function migrationRowsFor(
   item: NavItem,
   nav: NavItem[],
   migration: MigrationRow[],
+  symbols: Record<string, string[]>,
 ): MigrationRow[];
 export function plainText(html: string): string;
 export function parsePageHeader(html: string): PageHeader;

@@ -1,4 +1,8 @@
-<sc-page title="Drawer" importPath="@flxg/ui/drawer" symbols="FxDrawer, FxDrawerFooter">
+<sc-page
+  title="Drawer"
+  importPath="@flxg/ui/drawer"
+  symbols="FxDrawer, FxDrawerFooter, FxDrawerPosition"
+>
   <span intro>
     Panel that slides in from a screen edge – the replacement for <code>p-drawer</code> /
     <code>p-sidebar</code>. Built on the CDK dialog: focus trap, Escape, backdrop and focus restore
@@ -15,7 +19,7 @@
 
   <sc-demo
     title="Without backdrop"
-    description="modal=false shows no backdrop, so the page stays visible. Unlike PrimeNG, focus is still trapped inside the drawer; close it with Escape or the × button."
+    description="modal=false shows no backdrop, so the page stays visible. Focus is still trapped inside the drawer; close it with Escape or the × button."
     example="drawer/non-modal"
   >
     <sc-drawer-non-modal-example />

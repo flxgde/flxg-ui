@@ -20,6 +20,7 @@ npm i @flxg/ui @angular/cdk
 @import 'tailwindcss';
 @import '@flxg/ui/theme.css';
 @source '../node_modules/@flxg/ui';
+@source not '../node_modules/@flxg/ui/resources';
 ```
 
 ## Use

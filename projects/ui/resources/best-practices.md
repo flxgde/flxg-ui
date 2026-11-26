@@ -10,7 +10,11 @@ built on Angular CDK and Tailwind CSS 4. It replaces PrimeNG. Follow these rules
   @import 'tailwindcss';
   @import '@flxg/ui/theme.css';
   @source '../node_modules/@flxg/ui';
+  @source not '../node_modules/@flxg/ui/resources';
   ```
+
+  The `@source not` line keeps Tailwind from scanning the markdown docs in this package (their example code would
+  otherwise add classes to your CSS).
 
 - `provideFxUi()` is optional. Use it only for global defaults: `size`, `locale`, `firstDayOfWeek`, `labels`
   (built-in texts such as screen reader labels and the confirm buttons) and `toast` (`position`, `life`).
@@ -20,10 +24,10 @@ built on Angular CDK and Tailwind CSS 4. It replaces PrimeNG. Follow these rules
 
 - Every component is its own secondary entry point. Import from `@flxg/ui/<name>`, never from the root:
   `import { FxButton } from '@flxg/ui/button';`.
-- The root `@flxg/ui` only holds shared core pieces: `provideFxUi`, `injectFxConfig`, `FxConfig`, and shared types
-  such as `FxSeverity`, `FxSize`, `FxPlacement`.
+- The root `@flxg/ui` only holds shared core pieces, e.g. `provideFxUi`, `injectFxConfig`, `FxConfig`, `FxLabels`,
+  `FxFormControl` and shared types such as `FxSeverity`, `FxSize`, `FxPlacement`.
 - Standalone components: add the classes to `imports`. Do not use NgModules.
-- Entry points and their symbols are listed in `resources/components/index.md`. Do not guess names.
+- Entry points and their symbols are listed in `node_modules/@flxg/ui/resources/components/index.md`. Do not guess names.
 
 ## Components and signals
 
@@ -38,23 +42,32 @@ built on Angular CDK and Tailwind CSS 4. It replaces PrimeNG. Follow these rules
 
 ## Forms
 
-- Every form control works with all four integrations: signals (`[(value)]`), template-driven (`[(ngModel)]`),
-  reactive forms (`formControlName`) and Signal Forms (`[formField]` from `@angular/forms/signals`).
+- Every form control works with all four integrations: signals (`[(value)]`), template-driven (`[(ngModel)]`, needs
+  `FormsModule`), reactive forms (`formControlName`, needs `ReactiveFormsModule`) and Signal Forms (`[formField]`,
+  the `FormField` directive from `@angular/forms/signals`, experimental in Angular 21).
 - Text inputs need no integration: `fxInput` sits on the native element, so all form APIs work as usual.
 - The error state of a control is `invalid` and `touched`. Untouched required fields are not shown as invalid.
 - Signal Forms: controls run through the `ControlValueAccessor` path; `[formField]` sets `invalid`, `required`,
   `touched` and `disabled` on them.
-- Use `[(ngModel)]` for the quickest migration from PrimeNG templates; see `resources/guides/forms.md`.
+- Use `[(ngModel)]` for the quickest migration from PrimeNG templates; see `node_modules/@flxg/ui/resources/guides/forms.md`.
 
 ## Overlays are services
 
-- Toast: `inject(FxToast).success('Saved', 'Details')`, also `info`, `warn`, `error`, `clear`. No template element,
-  no provider.
-- Confirmation: `if (await inject(FxConfirm).confirm({ message, header, severity: 'danger' })) { … }`. It returns a
+- Inject the services in a field initializer (`inject()` needs an injection context, in a method it throws NG0203):
+
+  ```ts
+  private readonly toast = inject(FxToast);
+  private readonly confirm = inject(FxConfirm);
+  private readonly dialog = inject(FxDialog);
+  ```
+
+- Toast: `this.toast.success('Saved', 'Details')`, also `info`, `warn`, `error`, `clear`. No template element, no
+  provider.
+- Confirmation: `if (await this.confirm.confirm({ message, header, severity: 'danger' })) { … }`. It returns a
   `Promise<boolean>`, not callbacks.
-- Dialog: open a component with `inject(FxDialog).open(Comp, { data })`. Read the data with `injectDialogData<D>()`,
-  close with `FxDialogRef.close(result)`, read the result with `await ref.closed`. Use `<fx-dialog header="…">` as the
-  root of the dialog component.
+- Dialog: open a component with `this.dialog.open(Comp, { data })`. Read the data inside the dialog component with
+  `injectDialogData<D>()`, close with `FxDialogRef.close(result)`, read the result with `await ref.closed`. Use
+  `<fx-dialog header="…">` as the root of the dialog component.
 - `fx-inline-dialog` (`[(visible)]`) exists as the `p-dialog` replacement but is discouraged: prefer a component opened
   with `FxDialog`.
 - Popup content is placed by the CDK overlay. There is no `appendTo`.
@@ -64,11 +77,12 @@ built on Angular CDK and Tailwind CSS 4. It replaces PrimeNG. Follow these rules
 - Everything is a CSS variable `--fx-*` (`--fx-primary`, `--fx-radius`, `--fx-bg`, `--fx-fg`, …). Change the look by
   overriding tokens.
 - Overrides work globally (`:root`), per subtree (`style="--fx-radius: 0"`) and per instance with component
-  variables (`style="--fx-button-radius: 999px"`). Overriding one base color is enough, hover and tint colors are
-  derived with `color-mix()`.
+  variables (`style="--fx-button-radius: 999px"`). Overriding one base color is enough for hover and tint colors
+  (derived with `color-mix()`); also set the matching `-contrast` token (`--fx-primary-contrast` is the text on
+  `--fx-primary`).
 - Dark mode: add the class `dark` or the attribute `data-theme="dark"` to any ancestor, usually `<html>`.
 - Tailwind utilities for the tokens exist (`bg-fx-primary`, `text-fx-fg-muted`, `border-fx-border`, `rounded-fx`).
-- Details and the full token list: `resources/guides/theming.md`.
+- Details and the full token list: `node_modules/@flxg/ui/resources/guides/theming.md`.
 
 ## Accessibility
 
@@ -81,8 +95,8 @@ built on Angular CDK and Tailwind CSS 4. It replaces PrimeNG. Follow these rules
 
 ## Migrating from PrimeNG
 
-- Each component page in `resources/components/` ends with a "Migrating from PrimeNG" section; use it instead of
-  guessing the new names.
+- Component pages in `node_modules/@flxg/ui/resources/components/` that have a PrimeNG counterpart end with a
+  "Migrating from PrimeNG" section; use it instead of guessing the new names.
 - Biggest differences:
   - Date range values are an object `FxDateRange { start, end }`, not an array.
   - Tabs and stepper are value based (`[(value)]`, `<fx-tab [value]>`); nothing is selected automatically.

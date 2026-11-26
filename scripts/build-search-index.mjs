@@ -16,12 +16,13 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const out = join(root, 'projects/showcase/public/search-index.json');
 const read = (file) => readFileSync(file, 'utf8');
 
-const { nav, apiConsts, pages } = loadShowcase(root);
+const { nav, apiConsts, pages, symbols } = loadShowcase(root);
 checkExamples(root);
 
 const migration = parseMigration(read(join(root, 'docs/MIGRATION.md')));
 /** PrimeNG names of the migration rows that belong to a page. */
-const primeKeywords = (item) => migrationRowsFor(item, nav, migration).flatMap((row) => row.prime);
+const primeKeywords = (item) =>
+  migrationRowsFor(item, nav, migration, symbols).flatMap((row) => row.prime);
 
 const entries = [];
 for (const { item, html, fields } of pages) {
