@@ -123,3 +123,6 @@ below.
   change. Fixed: the float label's `ease-fx` was not prefixed (applied to the field instead of the label), and its
   `transition-all` is now an explicit list (`top`, `translate`, `font-size`, `color`). No `data-ready` was needed:
   nothing animates on first paint (transitions do not run for the first style resolution).
+- Step 4 (accepted deviation): the focus ring of `fx-focus-ring` is an `outline` that appears instantly. Making it
+  fade means a base `outline` + `transition` inside the utility, which would override the `transition-*` classes of
+  every component that uses it. Inputs (box-shadow ring) do fade.
