@@ -8,25 +8,13 @@
   <sc-demo
     title="Basic"
     description="Keyboard works too: focus the button, then press Enter or Arrow Down."
-    [code]="code.basic"
+    example="menu/basic"
   >
-    <button fxButton variant="outlined" [fxMenuTrigger]="actions">Actions ▾</button>
-    <fx-menu #actions [items]="simple" />
+    <sc-menu-basic-example />
   </sc-demo>
 
-  <sc-demo title="Separator, disabled & danger" [code]="code.full">
-    <button
-      fxButton
-      iconOnly
-      variant="text"
-      severity="secondary"
-      aria-label="More"
-      [fxMenuTrigger]="more"
-      menuPosition="bottom-end"
-    >
-      ⋯
-    </button>
-    <fx-menu #more [items]="full" />
+  <sc-demo title="Separator, disabled & danger" example="menu/full">
+    <sc-menu-full-example />
   </sc-demo>
 
   <sc-api [rows]="api" />

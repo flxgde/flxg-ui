@@ -1,16 +1,15 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import { FxButton } from '@flxg/ui/button';
-import { FxToast } from '@flxg/ui/toast';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { SC_DOC } from '../../shared';
-import { TOAST_API, TOAST_CODE } from './toast-page.examples';
+import { TOAST_API, TOAST_CODE } from './toast-page.api';
+import { ToastSeveritiesExample } from './examples/severities.example';
+import { ToastOptionsExample } from './examples/options.example';
 
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [SC_DOC, FxButton],
+  imports: [SC_DOC, ToastSeveritiesExample, ToastOptionsExample],
   templateUrl: './toast-page.html',
 })
 export default class ToastPage {
-  protected readonly toast = inject(FxToast);
   protected readonly code = TOAST_CODE;
   protected readonly api = TOAST_API;
 }

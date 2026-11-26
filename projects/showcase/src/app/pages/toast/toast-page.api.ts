@@ -1,19 +1,6 @@
 import { ApiRow, ScCode } from '../../shared';
 
 export const TOAST_CODE = {
-  basic: {
-    ts: `private readonly toast = inject(FxToast);
-
-save() {
-  this.toast.success('Saved', 'Your changes were applied.');
-  this.toast.error('Error', 'Saving failed.');
-}`,
-  },
-  options: {
-    ts: `this.toast.info('Sticky', undefined, { life: 0 });
-this.toast.show({ summary: 'Short', severity: 'success', life: 1500, closable: false });
-this.toast.clear();`,
-  },
   config: {
     ts: `provideFxUi({
   toast: { position: 'bottom-right', life: 6000 },

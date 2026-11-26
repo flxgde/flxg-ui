@@ -1,13 +1,18 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { FxButton } from '@flxg/ui/button';
-import { FxDialogFooter, FxDialogLayout, FxDialogRef, injectDialogData } from '@flxg/ui/dialog';
+import {
+  FxDialog,
+  FxDialogFooter,
+  FxDialogLayout,
+  FxDialogRef,
+  injectDialogData,
+} from '@flxg/ui/dialog';
 import { FxInput } from '@flxg/ui/input';
 
-export interface User {
+interface User {
   name: string;
 }
 
-/** Showcase-only: example dialog component. */
 @Component({
   selector: 'sc-edit-user-dialog',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -28,4 +33,23 @@ export interface User {
 export class EditUserDialog {
   protected readonly ref = inject<FxDialogRef<User>>(FxDialogRef);
   protected readonly name = signal(injectDialogData<User>().name);
+}
+
+@Component({
+  selector: 'sc-dialog-disable-close-example',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [FxButton],
+  template: `
+    <button fxButton variant="outlined" severity="secondary" (click)="edit()">Open</button>
+  `,
+})
+export class DialogDisableCloseExample {
+  private readonly dialog = inject(FxDialog);
+
+  protected edit(): void {
+    this.dialog.open<EditUserDialog, User, User>(EditUserDialog, {
+      data: { name: 'Ada Lovelace' },
+      disableClose: true,
+    });
+  }
 }

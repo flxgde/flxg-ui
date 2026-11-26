@@ -4,27 +4,12 @@
     and returns to the trigger on close.
   </span>
 
-  <sc-demo title="Basic" [code]="code.basic">
-    <button fxButton variant="outlined" [fxPopoverTrigger]="info">What is this?</button>
-    <fx-popover #info aria-label="Explanation">
-      <p class="m-0 max-w-64 text-sm">
-        Popovers show additional information without leaving the page.
-      </p>
-    </fx-popover>
+  <sc-demo title="Basic" example="popover/basic">
+    <sc-popover-basic-example />
   </sc-demo>
 
-  <sc-demo title="With a form & closing from the content" [code]="code.form">
-    <button fxButton [fxPopoverTrigger]="filter">Filter</button>
-    <span class="text-sm text-fx-fg-muted"
-      >active: {{ onlyActive() }}, archive: {{ withArchive() }}</span
-    >
-    <fx-popover #filter aria-label="Filter" position="bottom-start">
-      <div class="flex w-56 flex-col gap-3">
-        <fx-checkbox [(value)]="onlyActive">Only active</fx-checkbox>
-        <fx-checkbox [(value)]="withArchive">Include archive</fx-checkbox>
-        <button fxButton size="sm" (click)="filter.close()">Apply</button>
-      </div>
-    </fx-popover>
+  <sc-demo title="With a form & closing from the content" example="popover/form">
+    <sc-popover-form-example />
   </sc-demo>
 
   <sc-api [rows]="api" />

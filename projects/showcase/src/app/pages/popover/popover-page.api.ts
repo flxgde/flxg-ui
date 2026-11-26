@@ -1,18 +1,4 @@
-import { ApiRow, ScCode } from '../../shared';
-
-export const POPOVER_CODE = {
-  basic: {
-    html: `<button fxButton [fxPopoverTrigger]="info">What is this?</button>
-<fx-popover #info aria-label="Explanation">…</fx-popover>`,
-  },
-  form: {
-    html: `<button fxButton [fxPopoverTrigger]="filter">Filter</button>
-<fx-popover #filter aria-label="Filter">
-  <fx-checkbox [(value)]="onlyActive">Only active</fx-checkbox>
-  <button fxButton (click)="filter.close()">Apply</button>
-</fx-popover>`,
-  },
-} satisfies Record<string, ScCode>;
+import { ApiRow } from '../../shared';
 
 export const POPOVER_API: ApiRow[] = [
   {

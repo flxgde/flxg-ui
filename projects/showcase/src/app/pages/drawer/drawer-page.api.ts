@@ -1,38 +1,4 @@
-import { ApiRow, ScCode } from '../../shared';
-
-export const DRAWER_CODE = {
-  basic: {
-    html: `<button fxButton (click)="open.set(true)">Open</button>
-
-<fx-drawer [(visible)]="open" header="Settings" position="right">
-  <p>Drawer content</p>
-</fx-drawer>`,
-    ts: `imports: [FxDrawer, FxButton],
-open = signal(false);`,
-  },
-  positions: {
-    html: `<fx-drawer [(visible)]="open" [position]="position()" header="{{ position() }}">
-  …
-</fx-drawer>`,
-    ts: `position = signal<FxDrawerPosition>('left'); // 'left' | 'right' | 'top' | 'bottom' | 'full'`,
-  },
-  form: {
-    html: `<fx-drawer [(visible)]="open" header="New contact" position="right" size="26rem">
-  <form class="flex flex-col gap-4">
-    <label>Name <input fxInput fluid /></label>
-    <label>Email <input fxInput fluid type="email" /></label>
-    <fx-select [options]="groups" placeholder="Group" />
-  </form>
-  <div fxDrawerFooter>
-    <button fxButton variant="text" (click)="open.set(false)">Cancel</button>
-    <button fxButton (click)="open.set(false)">Save</button>
-  </div>
-</fx-drawer>`,
-  },
-  nonModal: {
-    html: `<fx-drawer [(visible)]="open" [modal]="false" header="Inspector" position="right">…</fx-drawer>`,
-  },
-} satisfies Record<string, ScCode>;
+import { ApiRow } from '../../shared';
 
 export const DRAWER_API: ApiRow[] = [
   {

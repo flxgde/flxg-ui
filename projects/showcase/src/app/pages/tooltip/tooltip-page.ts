@@ -1,19 +1,22 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { FxButton } from '@flxg/ui/button';
-import { FxInput } from '@flxg/ui/input';
-import { FxToggle } from '@flxg/ui/toggle';
-import { FxTooltip } from '@flxg/ui/tooltip';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { SC_DOC } from '../../shared';
-import { TOOLTIP_API, TOOLTIP_CODE } from './tooltip-page.examples';
+import { TOOLTIP_API } from './tooltip-page.api';
+import { TooltipPositionsExample } from './examples/positions.example';
+import { TooltipIconExample } from './examples/icon.example';
+import { TooltipOptionsExample } from './examples/options.example';
+import { TooltipCssExample } from './examples/css.example';
 
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [SC_DOC, FxButton, FxInput, FxToggle, FxTooltip],
+  imports: [
+    SC_DOC,
+    TooltipPositionsExample,
+    TooltipIconExample,
+    TooltipOptionsExample,
+    TooltipCssExample,
+  ],
   templateUrl: './tooltip-page.html',
 })
 export default class TooltipPage {
-  protected readonly positions = ['top', 'right', 'bottom', 'left'] as const;
-  protected readonly enabled = signal(true);
-  protected readonly code = TOOLTIP_CODE;
   protected readonly api = TOOLTIP_API;
 }

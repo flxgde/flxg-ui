@@ -9,52 +9,36 @@
     Confirmations return a <code>Promise&lt;boolean&gt;</code>.
   </span>
 
-  <sc-demo title="Component as dialog" [code]="code.open">
-    <button fxButton (click)="edit()">Edit user</button>
-    <span class="text-sm text-fx-fg-muted">Name: {{ user().name }}</span>
+  <sc-demo title="Component as dialog" example="dialog/open">
+    <sc-dialog-open-example />
   </sc-demo>
 
-  <sc-demo title="Confirm" [code]="code.confirm">
-    <button fxButton variant="outlined" (click)="confirm(false)">Ask for confirmation</button>
-    <span class="text-sm text-fx-fg-muted">Answer: {{ lastAnswer() }}</span>
+  <sc-demo title="Confirm" example="dialog/confirm">
+    <sc-dialog-confirm-example />
   </sc-demo>
 
   <sc-demo
     title="Destructive confirmation"
     description="severity: 'danger' makes the accept button red and focuses 'Cancel' first."
-    [code]="code.danger"
+    example="dialog/danger"
   >
-    <button fxButton severity="danger" variant="outlined" (click)="confirm(true)">Delete…</button>
+    <sc-dialog-danger-example />
   </sc-demo>
 
   <sc-demo
     title="disableClose"
     description="Escape and backdrop clicks do not close the dialog – only its buttons do."
-    [code]="code.disableClose"
+    example="dialog/disable-close"
   >
-    <button fxButton variant="outlined" severity="secondary" (click)="edit(true)">Open</button>
+    <sc-dialog-disable-close-example />
   </sc-demo>
 
   <sc-demo
     title="Inline dialog (discouraged)"
     description="Prefer a component opened with FxDialog: typed data and result, no dialog markup in the parent's template, content only created when opened. Use fx-inline-dialog (the p-dialog replacement) only when moving the content out is not worth it – projected content is created together with the parent, even while closed. Wrap it in <ng-template fxDialogContent> (as here) to create it only while the dialog is open."
-    [code]="code.inline"
+    example="dialog/inline"
   >
-    <button fxButton variant="outlined" (click)="inlineOpen.set(true)">Open inline dialog</button>
-    <span class="text-sm text-fx-fg-muted">visible: {{ inlineOpen() }}</span>
-    <fx-inline-dialog [(visible)]="inlineOpen" header="Edit user" width="28rem">
-      <ng-template fxDialogContent>
-        <label class="flex flex-col gap-1.5 text-sm">
-          Name
-          <input fxInput fluid [value]="user().name" />
-        </label>
-      </ng-template>
-      <div fxDialogFooter>
-        <button fxButton variant="text" severity="secondary" (click)="inlineOpen.set(false)">
-          Close
-        </button>
-      </div>
-    </fx-inline-dialog>
+    <sc-dialog-inline-example />
   </sc-demo>
 
   <sc-api title="FxDialog.open(component, config)" [rows]="dialogApi" />

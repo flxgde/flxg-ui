@@ -207,6 +207,36 @@
                 "glob": "*.example.ts",
                 "input": "projects/showcase/src/app/pages/block-ui/examples",
                 "output": "examples/block-ui"
+              },
+              {
+                "glob": "*.example.ts",
+                "input": "projects/showcase/src/app/pages/toast/examples",
+                "output": "examples/toast"
+              },
+              {
+                "glob": "*.example.ts",
+                "input": "projects/showcase/src/app/pages/dialog/examples",
+                "output": "examples/dialog"
+              },
+              {
+                "glob": "*.example.ts",
+                "input": "projects/showcase/src/app/pages/drawer/examples",
+                "output": "examples/drawer"
+              },
+              {
+                "glob": "*.example.ts",
+                "input": "projects/showcase/src/app/pages/tooltip/examples",
+                "output": "examples/tooltip"
+              },
+              {
+                "glob": "*.example.ts",
+                "input": "projects/showcase/src/app/pages/popover/examples",
+                "output": "examples/popover"
+              },
+              {
+                "glob": "*.example.ts",
+                "input": "projects/showcase/src/app/pages/menu/examples",
+                "output": "examples/menu"
               }
             ],
             "styles": [

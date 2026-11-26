@@ -4,47 +4,20 @@
     <code>aria-describedby</code>, so screen readers announce it without hovering.
   </span>
 
-  <sc-demo title="Positions" [code]="code.basic">
-    @for (p of positions; track p) {
-      <button fxButton variant="outlined" [fxTooltip]="'Tooltip ' + p" [tooltipPosition]="p">
-        {{ p }}
-      </button>
-    }
+  <sc-demo title="Positions" example="tooltip/positions">
+    <sc-tooltip-positions-example />
   </sc-demo>
 
-  <sc-demo title="On inputs & icon buttons" [code]="code.icon">
-    <input fxInput placeholder="IBAN" fxTooltip="Enter without spaces" tooltipPosition="right" />
-    <button fxButton iconOnly variant="text" aria-label="Delete" fxTooltip="Delete entry">✕</button>
+  <sc-demo title="On inputs & icon buttons" example="tooltip/icon">
+    <sc-tooltip-icon-example />
   </sc-demo>
 
-  <sc-demo title="Delay & disabling" [code]="code.options">
-    <button fxButton variant="outlined" fxTooltip="Right away" tooltipShowDelay="0">
-      No delay
-    </button>
-    <button fxButton variant="outlined" fxTooltip="After one second" tooltipShowDelay="1000">
-      1 s delay
-    </button>
-    <button
-      fxButton
-      variant="outlined"
-      fxTooltip="Only when enabled"
-      [tooltipDisabled]="!enabled()"
-    >
-      Conditional
-    </button>
-    <fx-toggle [(value)]="enabled">Tooltip enabled</fx-toggle>
+  <sc-demo title="Delay & disabling" example="tooltip/options">
+    <sc-tooltip-options-example />
   </sc-demo>
 
-  <sc-demo title="Colors via CSS variables" [code]="code.css">
-    <button
-      fxButton
-      variant="outlined"
-      severity="danger"
-      fxTooltip="Careful!"
-      style="--fx-tooltip-bg: var(--fx-danger); --fx-tooltip-fg: var(--fx-danger-contrast)"
-    >
-      Dangerous
-    </button>
+  <sc-demo title="Colors via CSS variables" example="tooltip/css">
+    <sc-tooltip-css-example />
   </sc-demo>
 
   <sc-api [rows]="api" />

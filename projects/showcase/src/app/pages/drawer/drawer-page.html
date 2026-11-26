@@ -5,53 +5,20 @@
     included. Bind <code>[(visible)]</code> like PrimeNG.
   </span>
 
-  <sc-demo title="Positions" [code]="code.positions">
-    @for (p of positions; track p) {
-      <button fxButton variant="outlined" (click)="show(p)">{{ p }}</button>
-    }
-    <fx-drawer
-      [(visible)]="positionOpen"
-      [position]="position()"
-      [header]="'Drawer: ' + position()"
-    >
-      <p class="m-0 text-sm">
-        Position: {{ position() }}. Press Escape or click the backdrop to close.
-      </p>
-    </fx-drawer>
+  <sc-demo title="Positions" example="drawer/positions">
+    <sc-drawer-positions-example />
   </sc-demo>
 
-  <sc-demo title="With a form and footer" [code]="code.form">
-    <button fxButton (click)="formOpen.set(true)">New contact</button>
-    <fx-drawer [(visible)]="formOpen" header="New contact" position="right" size="26rem">
-      <form class="flex flex-col gap-4">
-        <label class="flex flex-col gap-1.5 text-sm">
-          Name
-          <input fxInput fluid />
-        </label>
-        <label class="flex flex-col gap-1.5 text-sm">
-          Email
-          <input fxInput fluid type="email" />
-        </label>
-        <fx-select [options]="groups" placeholder="Group" />
-      </form>
-      <div fxDrawerFooter>
-        <button fxButton variant="text" severity="secondary" (click)="formOpen.set(false)">
-          Cancel
-        </button>
-        <button fxButton (click)="formOpen.set(false)">Save</button>
-      </div>
-    </fx-drawer>
+  <sc-demo title="With a form and footer" example="drawer/form">
+    <sc-drawer-form-example />
   </sc-demo>
 
   <sc-demo
     title="Without backdrop"
     description="modal=false shows no backdrop, so the page stays visible. Unlike PrimeNG, focus is still trapped inside the drawer; close it with Escape or the × button."
-    [code]="code.nonModal"
+    example="drawer/non-modal"
   >
-    <button fxButton variant="outlined" (click)="modelessOpen.set(true)">Open</button>
-    <fx-drawer [(visible)]="modelessOpen" [modal]="false" header="Inspector" position="right">
-      <p class="m-0 text-sm">No backdrop here.</p>
-    </fx-drawer>
+    <sc-drawer-non-modal-example />
   </sc-demo>
 
   <sc-api [rows]="api" />
