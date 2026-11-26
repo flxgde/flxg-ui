@@ -2,14 +2,14 @@ import { defaultGlobalFields, filterRows, isFilterActive, matchesFilter } from '
 
 describe('table filter matching', () => {
   it('treats only empty values as no filter (false and 0 are filters)', () => {
-    expect([null, undefined, '', '  ', []].map(isFilterActive)).toEqual([
+    expect([null, undefined, '', '  ', []].map((v) => isFilterActive(v))).toEqual([
       false,
       false,
       false,
       false,
       false,
     ]);
-    expect([false, 0, 'a', [1]].map(isFilterActive)).toEqual([true, true, true, true]);
+    expect([false, 0, 'a', [1]].map((v) => isFilterActive(v))).toEqual([true, true, true, true]);
   });
 
   it('contains ignores case; equals is deep and dataKey aware; in matches any entry', () => {

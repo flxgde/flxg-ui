@@ -1,6 +1,6 @@
 import { fxEquals } from '@flxg/ui';
 import { FxTableColumn } from './column';
-import { matchesDate, isRangeShaped } from './table-date-match';
+import { FxDateMatchMode, dateFilterValue, matchesDate, isRangeShaped } from './table-date-match';
 import { resolveField } from './table-field';
 
 /**
@@ -18,8 +18,22 @@ export type FxFilterType = 'text' | 'boolean' | 'options' | 'date' | 'custom';
 export type FxFilterMatchMode =
   'contains' | 'equals' | 'in' | 'dateIs' | 'dateBefore' | 'dateAfter' | 'between';
 
-/** `null`, `undefined`, a blank string, an empty array and a range without dates are no filter; `false` and `0` are. */
-export function isFilterActive(value: unknown): boolean {
+const DATE_MODES: readonly string[] = ['dateIs', 'dateBefore', 'dateAfter', 'between'];
+
+/**
+ * `null`, `undefined`, a blank string, an empty array and a range without dates are no filter; `false` and `0` are.
+ * With a date column (without `filterFn`) the value must also have the shape its match mode needs, exactly like
+ * `matchesDate`: a wrong-shaped value does not filter, so it is not active either.
+ */
+export function isFilterActive(
+  value: unknown,
+  column?: Pick<FxTableColumn, 'filter' | 'matchMode' | 'filterFn'>,
+): boolean {
+  const mode =
+    column && !column.filterFn ? (column.matchMode ?? defaultMatchMode(column.filter)) : null;
+  if (mode && DATE_MODES.includes(mode)) {
+    return dateFilterValue(value, mode as FxDateMatchMode) !== null;
+  }
   if (value === null || value === undefined) return false;
   if (typeof value === 'string') return value.trim() !== '';
   if (isRangeShaped(value)) return !!(value.start || value.end);
@@ -96,7 +110,7 @@ export function filterRows<T>(
   globalFields: readonly string[] | undefined,
   locale?: string,
 ): readonly T[] {
-  const active = columns.filter((column) => isFilterActive(filters?.[column.field]));
+  const active = columns.filter((column) => isFilterActive(filters?.[column.field], column));
   const needle = globalFilter?.trim();
   if (!active.length && !needle) return rows;
   return rows.filter(

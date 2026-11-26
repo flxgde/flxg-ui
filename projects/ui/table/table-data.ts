@@ -109,7 +109,8 @@ export abstract class FxTableData<T> extends FxTableSource<T> {
   protected setFilter(field: string, value: unknown): void {
     this.state.update((state) => {
       const filters = { ...state?.filters };
-      if (isFilterActive(value)) filters[field] = value;
+      const column = this.filterable().find((c) => c.field === field);
+      if (isFilterActive(value, column)) filters[field] = value;
       else delete filters[field];
       return this.toFirstPage({ ...state, filters });
     });

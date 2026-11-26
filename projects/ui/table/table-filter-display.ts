@@ -28,7 +28,7 @@ export abstract class FxTableFilterDisplay<T> extends FxTableData<T> {
   /** Number of columns with an active filter. */
   protected readonly activeFilterCount = computed(() => {
     const filters = this.state()?.filters;
-    return this.panelColumns().filter((column) => isFilterActive(filters?.[column.field])).length;
+    return this.panelColumns().filter((column) => isFilterActive(filters?.[column.field], column)).length;
   });
   /** The panel exists only in panel mode (a leftover `filterPanelOpen` is ignored in menu mode). */
   protected readonly panelVisible = computed(() => this.panelMode() && this.filterPanelOpen());

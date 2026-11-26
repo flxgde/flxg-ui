@@ -1,8 +1,12 @@
 import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { FxTable } from './table';
+import { FxTableFilter } from './table-filter-button';
+import { FxTableHeaderTemplate } from './table-header-template';
+import { FxTableRowTemplate } from './table-row-template';
 import { FxTableColumn } from './column';
-import { matchesFilter } from './table-filter';
+import { toDate } from './table-date-match';
+import { isFilterActive, matchesFilter } from './table-filter';
 import { FxTableState } from './table-state';
 
 interface Row {
@@ -104,6 +108,23 @@ describe('table date filter', () => {
     expect(t.root.querySelector('th button[aria-label="Filter Joined"]')).not.toBeNull();
   });
 
+  it('wrong-shaped filter values are neither active nor filtering', async () => {
+    const dateIs = { filter: 'date' as const };
+    const between = { filter: 'date' as const, matchMode: 'between' as const };
+    expect(isFilterActive('garbage', dateIs)).toBe(false);
+    expect(isFilterActive(new Date(2026, 0, 1), between)).toBe(false);
+    expect(isFilterActive({ start: 'garbage', end: new Date(2026, 0, 1) }, between)).toBe(false);
+    expect(isFilterActive({ start: null, end: new Date(2026, 0, 1) }, between)).toBe(true);
+    expect(toDate('2026-02-30')).toBeNull();
+    expect(toDate('2026-13-01')).toBeNull();
+    expect(toDate('2026-02-28')).toEqual(new Date(2026, 1, 28));
+
+    // restored wrong-shaped values (a Date for `between`) neither filter nor count as active
+    const t = await mount({ filters: { joined: new Date(2026, 0, 1) } }, 'panel');
+    expect(t.names()).toHaveLength(5);
+    expect(t.root.querySelector('fx-table-filter-toggle button')!.textContent).not.toMatch(/\d/);
+  });
+
   it('Escape closes the calendar first, then the popover', async () => {
     const t = await mount();
     await t.click(t.root.querySelector('th button[aria-label="Filter Joined"]')!);
@@ -129,5 +150,46 @@ describe('table date filter', () => {
     await t.press('Escape');
     expect(t.overlay('fx-calendar')).toBeNull();
     expect(t.root.querySelector('fx-table-filter-panel')).not.toBeNull();
+  });
+
+  it('template mode: <fx-table-filter type="date" matchMode="dateAfter">', async () => {
+    @Component({
+      imports: [FxTable, FxTableFilter, FxTableHeaderTemplate, FxTableRowTemplate],
+      template: `
+        <fx-table [value]="rows" [(state)]="state">
+          <ng-template fxTableHeader>
+            <tr>
+              <th>Name</th>
+              <th>
+                Joined
+                <fx-table-filter field="joined" type="date" matchMode="dateAfter" header="Joined" />
+              </th>
+            </tr>
+          </ng-template>
+          <ng-template fxTableRow let-row>
+            <tr>
+              <td>{{ row.name }}</td>
+              <td>{{ row.name }}</td>
+            </tr>
+          </ng-template>
+        </fx-table>
+      `,
+    })
+    class TemplateHost {
+      readonly rows = rows;
+      readonly state = signal<FxTableState | undefined>({
+        filters: { joined: new Date(2026, 0, 20) },
+      });
+    }
+    const fixture = TestBed.createComponent(TemplateHost);
+    await fixture.whenStable();
+    await fixture.whenStable();
+    const names = Array.from(fixture.nativeElement.querySelectorAll('tbody tr')).map((tr) =>
+      (tr as HTMLElement).querySelector('td')!.textContent!.trim(),
+    );
+    expect(names).toEqual(['Cleo', 'Dan']);
+    expect(
+      fixture.nativeElement.querySelector('th button[aria-label="Filter Joined"]'),
+    ).not.toBeNull();
   });
 });

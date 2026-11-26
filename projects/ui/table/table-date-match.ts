@@ -14,7 +14,16 @@ export function toDate(value: unknown): Date | null {
     date = new Date(value);
   } else if (typeof value === 'string') {
     const parts = DATE_ONLY.exec(value.trim());
-    date = parts ? new Date(+parts[1], +parts[2] - 1, +parts[3]) : new Date(value);
+    if (parts) {
+      const [year, month, day] = [+parts[1], +parts[2] - 1, +parts[3]];
+      date = new Date(year, month, day);
+      // `new Date(2026, 1, 30)` rolls over to March: an impossible day is no date
+      if (date.getFullYear() !== year || date.getMonth() !== month || date.getDate() !== day) {
+        return null;
+      }
+    } else {
+      date = new Date(value);
+    }
   } else {
     return null;
   }
@@ -32,9 +41,17 @@ export function isRangeShaped(value: unknown): value is { start: unknown; end: u
   );
 }
 
-/** The range of a filter value with real dates; `null` when the value is no range. */
+const isSet = (value: unknown) => value !== null && value !== undefined;
+
+/**
+ * The range of a filter value with real dates; `null` when the value is no range or a side that is set cannot be
+ * parsed (a half-broken range is wrong-shaped, not open).
+ */
 export function toDateRange(value: unknown): FxDateRange | null {
-  return isRangeShaped(value) ? { start: toDate(value.start), end: toDate(value.end) } : null;
+  if (!isRangeShaped(value)) return null;
+  const range = { start: toDate(value.start), end: toDate(value.end) };
+  const broken = (isSet(value.start) && !range.start) || (isSet(value.end) && !range.end);
+  return broken ? null : range;
 }
 
 const dayNumber = (date: Date) =>
@@ -44,25 +61,34 @@ const dayNumber = (date: Date) =>
 export type FxDateMatchMode = 'dateIs' | 'dateBefore' | 'dateAfter' | 'between';
 
 /**
- * Whether a cell passes a date filter. A cell that is no valid date never matches. A filter value of the wrong
- * shape (e.g. a range for `dateIs`, an unparsable string) is no filter and lets every row pass. A range without
- * `start` / `end` is open on that side.
+ * The usable filter value of a date filter: a range (at least one side) for `between`, a day otherwise. `null`
+ * when the value has the wrong shape (e.g. a range for `dateIs`, a single date for `between`, an unparsable
+ * string or a half-broken range) or is empty: that is no filter.
  */
-export function matchesDate(cell: unknown, filter: unknown, mode: FxDateMatchMode): boolean {
+export function dateFilterValue(filter: unknown, mode: FxDateMatchMode): FxDateRange | Date | null {
   if (mode === 'between') {
     const range = toDateRange(filter);
-    if (!range || (!range.start && !range.end)) return true;
-    const day = toDate(cell);
-    if (!day) return false;
-    return (
-      (!range.start || dayNumber(day) >= dayNumber(range.start)) &&
-      (!range.end || dayNumber(day) <= dayNumber(range.end))
-    );
+    return range && (range.start || range.end) ? range : null;
   }
-  const wanted = isRangeShaped(filter) ? null : toDate(filter);
+  return isRangeShaped(filter) ? null : toDate(filter);
+}
+
+/**
+ * Whether a cell passes a date filter. A cell that is no valid date never matches. A filter value of the wrong
+ * shape is no filter and lets every row pass (see `dateFilterValue`). A range without `start` / `end` is open on
+ * that side.
+ */
+export function matchesDate(cell: unknown, filter: unknown, mode: FxDateMatchMode): boolean {
+  const wanted = dateFilterValue(filter, mode);
   if (!wanted) return true;
   const day = toDate(cell);
   if (!day) return false;
-  const [a, b] = [dayNumber(day), dayNumber(wanted)];
+  const a = dayNumber(day);
+  if (!(wanted instanceof Date)) {
+    return (
+      (!wanted.start || a >= dayNumber(wanted.start)) && (!wanted.end || a <= dayNumber(wanted.end))
+    );
+  }
+  const b = dayNumber(wanted);
   return mode === 'dateIs' ? a === b : mode === 'dateBefore' ? a < b : a > b;
 }

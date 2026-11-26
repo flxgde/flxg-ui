@@ -38,7 +38,7 @@ export class FxTableColumnFilter {
   readonly template = input<TemplateRef<FxTableFilterContext>>();
   readonly valueChange = output<unknown>();
 
-  protected readonly active = computed(() => isFilterActive(this.value()));
+  protected readonly active = computed(() => isFilterActive(this.value(), this.column()));
   protected readonly label = computed(() =>
     this.labels.filterColumn.replace('{0}', this.column().header ?? this.column().field),
   );

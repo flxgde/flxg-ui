@@ -1,7 +1,8 @@
 import { FxSize } from '@flxg/ui';
 
 /**
- * Same look as `fxInput` (copied on purpose, entry points do not share class strings). The invalid border targets
+ * Same look as `fxInput` (copied here on purpose to keep `listbox` free of an `input` import; the datepicker, which
+ * needs `fxInput`'s classes anyway, imports them from `@flxg/ui/input`, see ARCHITECTURE.md → Styling). The invalid border targets
  * the control host only, not any ancestor (a form with `ng-invalid ng-touched` must not turn a valid select red).
  */
 export const SELECT_TRIGGER =

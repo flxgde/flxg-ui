@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, input, output } from '@an
 import { injectId } from '@flxg/ui';
 import { FxDatePicker, FxDateRange } from '@flxg/ui/datepicker';
 import { FxTableColumn } from './column';
-import { isRangeShaped, toDate, toDateRange } from './table-date-match';
+import { dateFilterValue } from './table-date-match';
 
 /**
  * The control of a `date` column filter: a date picker, a range picker for `matchMode: 'between'`. The value is a
@@ -39,14 +39,9 @@ export class FxTableDateFilter {
   readonly valueChange = output<Date | FxDateRange | null>();
 
   protected readonly range = computed(() => this.column().matchMode === 'between');
-  protected readonly pickerValue = computed<Date | FxDateRange | null>(() => {
-    const value = this.value();
-    if (this.range()) {
-      const range = toDateRange(value);
-      return range && (range.start || range.end) ? range : null;
-    }
-    return isRangeShaped(value) ? null : toDate(value);
-  });
+  protected readonly pickerValue = computed(() =>
+    dateFilterValue(this.value(), this.range() ? 'between' : 'dateIs'),
+  );
 
   protected onPick(value: Date | FxDateRange | null): void {
     const empty = value && !(value instanceof Date) && !value.start && !value.end;

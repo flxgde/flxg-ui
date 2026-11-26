@@ -12,12 +12,7 @@ import {
   untracked,
   viewChild,
 } from '@angular/core';
-import {
-  FX_OVERLAY_PANEL,
-  injectId,
-  isEmptyValue,
-  provideFxValueAccessor,
-} from '@flxg/ui';
+import { FX_OVERLAY_PANEL, injectId, isEmptyValue, provideFxValueAccessor } from '@flxg/ui';
 import { FxButton } from '@flxg/ui/button';
 import { FxDropdown, FxDropdownCloseReason } from '@flxg/ui/listbox';
 import { FxCalendar } from './calendar';
@@ -52,7 +47,8 @@ export class FxDatePicker extends FxDatePickerInputs {
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   private readonly panel = viewChild.required<TemplateRef<unknown>>('panel');
   private readonly input = viewChild.required<ElementRef<HTMLInputElement>>('field');
-  private readonly calendarButton = viewChild.required<ElementRef<HTMLButtonElement>>('calendarButton');
+  private readonly calendarButton =
+    viewChild.required<ElementRef<HTMLButtonElement>>('calendarButton');
   private readonly calendar = viewChild(FxCalendar);
   private readonly dropdown = new FxDropdown(this.injector, (reason) => this.afterClose(reason));
   protected readonly styles = styles;
@@ -60,6 +56,7 @@ export class FxDatePicker extends FxDatePickerInputs {
   protected readonly dialogId = injectId('datepicker-dialog');
   protected readonly errorId = injectId('datepicker-error');
   protected readonly isOpen = this.dropdown.isOpen;
+  private echoPending = false;
 
   /** The popup counts as focus, so a float label stays up while the user picks a day. */
   override readonly focused = computed(() => this.focusedState() || this.isOpen());
@@ -89,6 +86,7 @@ export class FxDatePicker extends FxDatePickerInputs {
 
   override writeValue(value: unknown): void {
     super.writeValue(value);
+    if (this.echoPending && this.value() === null) return; // Signal Forms echoes our own `null` back
     this.resetText(formatValue(this.value(), this.tokens())); // also when the value stays `null`
   }
 
@@ -156,7 +154,12 @@ export class FxDatePicker extends FxDatePickerInputs {
       this.resetText(formatValue(parsed, this.tokens()));
     } else {
       this.parseError.set(true); // before the value changes, see the effect above
-      if (this.value() !== null) this.updateValue(null);
+      if (this.value() !== null) {
+        // Signal Forms writes the new `null` back (async, with the next render); that must not reset the text.
+        this.echoPending = true;
+        afterNextRender(() => (this.echoPending = false), { injector: this.injector });
+        this.updateValue(null);
+      }
     }
   }
 

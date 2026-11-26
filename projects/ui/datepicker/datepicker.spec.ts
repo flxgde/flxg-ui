@@ -296,4 +296,25 @@ describe('FxDatePicker', () => {
     expect(host.model().date).toBeNull();
     expect(input.getAttribute('aria-invalid')).toBe('true');
   });
+
+  it('keeps unparsable text invalid with Signal Forms (the echoed null must not reset it)', async () => {
+    @Component({
+      imports: [FxDatePicker, FormField],
+      template: `<fx-datepicker [formField]="f.date" />`,
+    })
+    class SignalHost {
+      readonly model = signal<{ date: Date | null }>({ date: new Date(2026, 2, 5) });
+      readonly f = form(this.model);
+    }
+    const fixture = TestBed.createComponent(SignalHost);
+    await fixture.whenStable();
+    const input = fixture.nativeElement.querySelector('input') as HTMLInputElement;
+    input.value = 'xx';
+    input.dispatchEvent(new Event('input'));
+    input.dispatchEvent(new Event('blur'));
+    await fixture.whenStable();
+    await fixture.whenStable();
+    expect(input.value).toBe('xx');
+    expect(input.getAttribute('aria-invalid')).toBe('true');
+  });
 });

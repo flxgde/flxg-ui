@@ -39,6 +39,9 @@ source code without building the library.
 - Derived colors (hover, tints) use `color-mix()` at the element, so overriding one base color is enough.
 - Severities are expressed through two private variables `--_fx-c` / `--_fx-c-contrast`
   (`FX_SEVERITY_VARS`), which keeps the class matrix (severity × variant) small.
+- Entry points may share class constants through a **public export of the owning entry point** (e.g. `INPUT_BASE` /
+  `INPUT_SIZES` from `@flxg/ui/input`, used by the datepicker) instead of copying strings. Copies stay where an
+  import would add a dependency between unrelated entry points (the select trigger in `listbox` copies the input look).
 - Component-specific knobs follow `var(--fx-<component>-<prop>, <global token>)`, e.g. `--fx-button-radius`.
 
 ## Forms
@@ -148,6 +151,12 @@ out of the core bundle.
   is passed to it with `ngTemplateOutletInjector` (`FxTableScroll.viewportInjector`). Not combined with template
   mode or row expansion (the CDK rejects conditional row defs inside the viewport, so the detail row def and the
   toggle are not rendered). Needs `scrollHeight` and a fixed row height (`virtualScrollItemSize`).
+
+## Bundle coupling of the table date filter
+
+`fx-table-filter-field` imports the date filter statically, so every table bundles `@flxg/ui/datepicker` (calendar,
+popup). Accepted for now (the library is tree-shaken per app, the apps use tables and datepickers together); a
+`@defer` of the date filter would be the fix if a table-only app complains.
 
 ## API style
 

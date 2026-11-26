@@ -1,5 +1,9 @@
 import { FxSize } from '@flxg/ui';
 
+/**
+ * Base classes of a text field. Public so controls that cannot use the `fxInput` directive (e.g. the datepicker's
+ * plain `<input>`) look the same; not meant for app code.
+ */
 export const INPUT_BASE =
   'min-w-0 rounded-[var(--fx-input-radius,var(--fx-radius))] border border-(--fx-control-border) ' +
   'bg-(--fx-control-bg) px-3 text-fx-fg placeholder:text-fx-fg-subtle ' +
@@ -10,6 +14,7 @@ export const INPUT_BASE =
   'read-only:bg-fx-bg-muted ' +
   'aria-invalid:border-fx-danger [&.ng-invalid.ng-touched]:border-fx-danger';
 
+/** Height and font size per `FxSize` (see `INPUT_BASE`). */
 export const INPUT_SIZES: Record<FxSize, string> = {
   sm: 'h-(--fx-control-height-sm) text-sm',
   md: 'h-(--fx-control-height) text-sm',
