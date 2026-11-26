@@ -4,12 +4,15 @@ import {
   Injector,
   TemplateRef,
   booleanAttribute,
+  contentChild,
   inject,
   input,
   model,
   output,
   viewChild,
 } from '@angular/core';
+import { NgTemplateOutlet } from '@angular/common';
+import { FxDialogContent } from './dialog-content';
 import { FxDialogLayout } from './dialog-layout';
 import { DIALOG_BACKDROP, DIALOG_PANEL } from './dialog.styles';
 import { FxTemplateDialog } from './template-dialog';
@@ -19,8 +22,9 @@ import { FxTemplateDialog } from './template-dialog';
  *
  * **Discouraged:** prefer a component opened with `FxDialog` (typed data and result, no dialog
  * markup in the parent's template, content is only created when opened). Use the inline dialog
- * when moving the content out is not worth it. Its content is created together with the parent,
- * even while the dialog is closed.
+ * when moving the content out is not worth it. Projected content is created together with the
+ * parent, even while the dialog is closed; wrap it in `<ng-template fxDialogContent>` to create it
+ * only while the dialog is open.
  *
  * ```html
  * <fx-inline-dialog [(visible)]="open" header="Edit user" width="28rem">
@@ -34,12 +38,15 @@ import { FxTemplateDialog } from './template-dialog';
 @Component({
   selector: 'fx-inline-dialog',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [FxDialogLayout],
+  imports: [FxDialogLayout, NgTemplateOutlet],
   host: { class: 'hidden' },
   template: `
     <ng-template #dialog>
       <fx-dialog [header]="header()" [closable]="closable()">
         <ng-content />
+        @if (lazy(); as content) {
+          <ng-container [ngTemplateOutlet]="content.template" />
+        }
         <ng-content select="[fxDialogFooter]" />
       </fx-dialog>
     </ng-template>
@@ -63,6 +70,7 @@ export class FxInlineDialog {
   /** Emits after the dialog closed. */
   readonly hidden = output<void>();
 
+  protected readonly lazy = contentChild(FxDialogContent);
   private readonly template = viewChild<TemplateRef<unknown>>('dialog');
 
   constructor() {

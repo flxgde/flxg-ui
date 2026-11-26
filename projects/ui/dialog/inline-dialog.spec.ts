@@ -1,13 +1,25 @@
 import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
+import { FX_DEFAULT_CONFIG } from '@flxg/ui';
+import { FxDialogContent } from './dialog-content';
 import { FxDialogFooter } from './dialog-footer';
 import { FxInlineDialog } from './inline-dialog';
 
+let lazyCreated = 0;
+
+@Component({ selector: 'fx-probe', template: 'Lazy body' })
+class Probe {
+  constructor() {
+    lazyCreated++;
+  }
+}
+
 @Component({
-  imports: [FxInlineDialog, FxDialogFooter],
+  imports: [FxInlineDialog, FxDialogFooter, FxDialogContent, Probe],
   template: `
     <fx-inline-dialog [(visible)]="open" header="Edit user">
       <p>Projected body</p>
+      <ng-template fxDialogContent><fx-probe /></ng-template>
       <div fxDialogFooter><button>Done</button></div>
     </fx-inline-dialog>
   `,
@@ -23,8 +35,12 @@ describe('FxInlineDialog', () => {
     return fixture;
   }
   const dialog = () => document.querySelector<HTMLElement>('[role=dialog]');
+  const closeButton = () =>
+    dialog()!.querySelector<HTMLButtonElement>(
+      `button[aria-label="${FX_DEFAULT_CONFIG.labels.close}"]`,
+    )!;
 
-  it('opens with header and projected content when visible is set, closes when it is cleared', async () => {
+  it('opens with header and projected content, closes when visible is cleared and shows it again on reopen', async () => {
     const fixture = await setup();
     expect(dialog()).toBeNull();
 
@@ -40,6 +56,28 @@ describe('FxInlineDialog', () => {
     fixture.componentInstance.open.set(false);
     await fixture.whenStable();
     expect(dialog()).toBeNull();
+
+    fixture.componentInstance.open.set(true);
+    await fixture.whenStable();
+    expect(dialog()!.textContent).toContain('Projected body');
+    expect(dialog()!.textContent).toContain('Done');
+  });
+
+  it('creates fxDialogContent only while open', async () => {
+    lazyCreated = 0;
+    const fixture = await setup();
+    expect(lazyCreated).toBe(0);
+
+    fixture.componentInstance.open.set(true);
+    await fixture.whenStable();
+    expect(lazyCreated).toBe(1);
+    expect(dialog()!.textContent).toContain('Lazy body');
+
+    fixture.componentInstance.open.set(false);
+    await fixture.whenStable();
+    fixture.componentInstance.open.set(true);
+    await fixture.whenStable();
+    expect(lazyCreated).toBe(2);
   });
 
   it('writes visible back to false on Escape and on the close button', async () => {
@@ -55,7 +93,7 @@ describe('FxInlineDialog', () => {
 
     fixture.componentInstance.open.set(true);
     await fixture.whenStable();
-    dialog()!.querySelector<HTMLButtonElement>('button[aria-label]')!.click();
+    closeButton().click();
     await fixture.whenStable();
     expect(fixture.componentInstance.open()).toBe(false);
   });
@@ -64,6 +102,7 @@ describe('FxInlineDialog', () => {
     const fixture = await setup();
     fixture.componentInstance.open.set(true);
     await fixture.whenStable();
+    // The backdrop is a plain div without role or name, so it can only be found by its CDK class.
     document.querySelector<HTMLElement>('.cdk-overlay-backdrop')!.click();
     await fixture.whenStable();
     expect(fixture.componentInstance.open()).toBe(true);

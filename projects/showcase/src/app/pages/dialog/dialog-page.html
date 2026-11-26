@@ -37,16 +37,18 @@
 
   <sc-demo
     title="Inline dialog (discouraged)"
-    description="Prefer a component opened with FxDialog: typed data and result, no dialog markup in the parent's template, content only created when opened. Use fx-inline-dialog (the p-dialog replacement) only when moving the content out is not worth it – its content is created together with the parent, even while closed."
+    description="Prefer a component opened with FxDialog: typed data and result, no dialog markup in the parent's template, content only created when opened. Use fx-inline-dialog (the p-dialog replacement) only when moving the content out is not worth it – projected content is created together with the parent, even while closed. Wrap it in <ng-template fxDialogContent> (as here) to create it only while the dialog is open."
     [code]="code.inline"
   >
     <button fxButton variant="outlined" (click)="inlineOpen.set(true)">Open inline dialog</button>
     <span class="text-sm text-fx-fg-muted">visible: {{ inlineOpen() }}</span>
     <fx-inline-dialog [(visible)]="inlineOpen" header="Edit user" width="28rem">
-      <label class="flex flex-col gap-1.5 text-sm">
-        Name
-        <input fxInput fluid [value]="user().name" />
-      </label>
+      <ng-template fxDialogContent>
+        <label class="flex flex-col gap-1.5 text-sm">
+          Name
+          <input fxInput fluid [value]="user().name" />
+        </label>
+      </ng-template>
       <div fxDialogFooter>
         <button fxButton variant="text" severity="secondary" (click)="inlineOpen.set(false)">
           Close

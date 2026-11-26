@@ -85,7 +85,7 @@ export class FxTemplateDialog {
         ref.close();
       });
     }
-    if (closeOnBackdrop) ref.backdropClick.subscribe(() => ref.close());
+    if (closeOnBackdrop) this.dismissOnBackdrop(ref);
     ref.closed.subscribe(() => {
       this.ref = null;
       if (this.destroyed) return;
@@ -93,5 +93,24 @@ export class FxTemplateDialog {
       hooks.hidden?.();
     });
     hooks.shown?.();
+  }
+
+  /**
+   * Backdrop click closes the dialog, unless it only dismisses a popup of a control inside (select list,
+   * date picker, ...). The popup closes on the same click before our handler runs, so the expanded
+   * state is captured on `pointerdown`.
+   */
+  private dismissOnBackdrop(ref: DialogRef): void {
+    const expanded = () => !!ref.overlayRef.overlayElement.querySelector('[aria-expanded="true"]');
+    let wasExpanded: boolean | null = null;
+    ref.overlayRef.backdropElement?.addEventListener(
+      'pointerdown',
+      () => (wasExpanded = expanded()),
+    );
+    ref.backdropClick.subscribe(() => {
+      const popupOpen = wasExpanded ?? expanded();
+      wasExpanded = null;
+      if (!popupOpen) ref.close();
+    });
   }
 }

@@ -4,7 +4,11 @@
       <header
         class="flex items-center gap-3 px-[var(--fx-drawer-padding,1.25rem)] pt-[var(--fx-drawer-padding,1.25rem)]"
       >
-        <h2 class="m-0 min-w-0 flex-1 text-lg font-semibold" [id]="headerId">{{ header() }}</h2>
+        @if (header()) {
+          <h2 class="m-0 min-w-0 flex-1 text-lg font-semibold" [id]="headerId">{{ header() }}</h2>
+        } @else {
+          <span class="flex-1"></span>
+        }
         @if (showCloseIcon()) {
           <button
             type="button"

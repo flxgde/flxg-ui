@@ -21,6 +21,7 @@ open = signal(false);`,
   <form class="flex flex-col gap-4">
     <label>Name <input fxInput fluid /></label>
     <label>Email <input fxInput fluid type="email" /></label>
+    <fx-select [options]="groups" placeholder="Group" />
   </form>
   <div fxDrawerFooter>
     <button fxButton variant="text" (click)="open.set(false)">Cancel</button>

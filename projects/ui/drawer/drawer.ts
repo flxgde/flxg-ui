@@ -27,6 +27,8 @@ import { FxDrawerPosition } from './drawer.types';
  * </fx-drawer>
  * ```
  *
+ * Give it a `header` or an `aria-label` (accessible name). `modal="false"` also drops `aria-modal`.
+ *
  * CSS variables: `--fx-drawer-padding`.
  */
 @Component({
@@ -44,6 +46,8 @@ export class FxDrawer {
   readonly visible = model(false);
   /** Title, also the drawer's accessible name. */
   readonly header = input<string>();
+  /** Accessible name when there is no `header`. A drawer needs a `header` or an `aria-label`. */
+  readonly ariaLabel = input<string>(undefined, { alias: 'aria-label' });
   /** Edge the drawer slides in from. */
   readonly position = input<FxDrawerPosition>('left');
   /** With a backdrop (default). `false`: no backdrop, the page stays visible; focus is still trapped. */
@@ -93,7 +97,9 @@ export class FxDrawer {
       panelClass: DRAWER_PANEL[position],
       hasBackdrop: this.modal(),
       backdropClass: DRAWER_BACKDROP,
+      ariaModal: this.modal(),
       ariaLabelledBy: this.header() ? this.headerId : null,
+      ariaLabel: this.header() ? null : (this.ariaLabel() ?? null),
       closeOnEscape: this.closeOnEscape(),
       closeOnBackdrop: this.dismissible(),
     };

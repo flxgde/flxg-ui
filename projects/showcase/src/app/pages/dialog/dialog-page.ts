@@ -1,21 +1,16 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { FxButton } from '@flxg/ui/button';
 import { FxConfirm } from '@flxg/ui/confirm';
-import { FxDialog, FxDialogFooter, FxInlineDialog } from '@flxg/ui/dialog';
+import { FxDialog, FxDialogContent, FxDialogFooter, FxInlineDialog } from '@flxg/ui/dialog';
 import { FxInput } from '@flxg/ui/input';
 import { SC_DOC } from '../../shared';
-import {
-  DIALOG_CODE,
-  DIALOG_API,
-  CONFIRM_API,
-  DIALOG_REF_API,
-  INLINE_DIALOG_API,
-} from './dialog-page.examples';
+import { DIALOG_CODE, DIALOG_API, CONFIRM_API, DIALOG_REF_API } from './dialog-page.examples';
+import { INLINE_DIALOG_API } from './inline-dialog.examples';
 import { EditUserDialog, User } from './edit-user-dialog';
 
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [SC_DOC, FxButton, FxInlineDialog, FxDialogFooter, FxInput],
+  imports: [SC_DOC, FxButton, FxInlineDialog, FxDialogContent, FxDialogFooter, FxInput],
   templateUrl: './dialog-page.html',
 })
 export default class DialogPage {
