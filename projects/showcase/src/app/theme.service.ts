@@ -18,8 +18,12 @@ function storedTheme(): ThemePreset {
   return THEME_PRESETS.find((p) => p === label) ?? THEME_PRESETS[0];
 }
 
+/** Versioned key: older sessions stored the former default (6) there, which would override every preset radius. */
+const RADIUS_KEY = 'sc-radius-v2';
+
 function storedRadius(): number | null {
-  const value = localStorage.getItem('sc-radius');
+  localStorage.removeItem('sc-radius');
+  const value = localStorage.getItem(RADIUS_KEY);
   const radius = value === null ? NaN : Number(value);
   return Number.isFinite(radius) ? radius : null;
 }
@@ -62,12 +66,12 @@ export class ThemeService {
       const r = this.radius();
       for (const name of Object.keys(radiusTokens(0))) this.root.style.removeProperty(name);
       if (r === null) {
-        localStorage.removeItem('sc-radius');
+        localStorage.removeItem(RADIUS_KEY);
         return;
       }
       for (const [name, value] of Object.entries(radiusTokens(r)))
         this.root.style.setProperty(name, value);
-      localStorage.setItem('sc-radius', String(r));
+      localStorage.setItem(RADIUS_KEY, String(r));
     });
   }
 }
