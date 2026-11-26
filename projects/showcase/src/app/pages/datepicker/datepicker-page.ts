@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import { injectFxConfig } from '@flxg/ui';
 import { FxCalendar, FxDateRange } from '@flxg/ui/datepicker';
 import { SC_DOC } from '../../shared';
 import { DATEPICKER_API, DATEPICKER_CODE } from './datepicker-page.examples';
@@ -17,6 +18,8 @@ export default class DatepickerPage {
   protected readonly limited = signal<Date | FxDateRange | null>(null);
   protected readonly dateTime = signal<Date | FxDateRange | null>(null);
   protected readonly sunday = signal<Date | FxDateRange | null>(null);
+  protected readonly monday = signal<Date | FxDateRange | null>(null);
+  private readonly locale = injectFxConfig().locale;
 
   /** Allowed from 5 days ago to 20 days ahead, so the limits are visible in any month. */
   protected readonly min = computed(() => this.offset(-5));
@@ -30,7 +33,7 @@ export default class DatepickerPage {
       date === null
         ? '…'
         : date.toLocaleString(
-            undefined,
+            this.locale,
             withTime ? { dateStyle: 'medium', timeStyle: 'short' } : { dateStyle: 'medium' },
           );
     return value instanceof Date ? format(value) : `${format(value.start)} – ${format(value.end)}`;

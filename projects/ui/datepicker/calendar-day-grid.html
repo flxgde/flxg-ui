@@ -1,4 +1,9 @@
-<table role="grid" [class]="styles.grid">
+<table
+  role="grid"
+  [class]="styles.grid"
+  [attr.aria-labelledby]="labelledBy()"
+  [attr.aria-multiselectable]="multiple() ? 'true' : null"
+>
   <thead>
     <tr>
       @for (weekday of weekdays(); track $index) {
@@ -13,13 +18,13 @@
           <td
             role="gridcell"
             [class]="styles.dayCell"
-            [attr.aria-selected]="day.selected"
+            [attr.aria-selected]="day.ariaSelected"
             [attr.aria-disabled]="day.disabled || null"
             [attr.data-range]="day.range"
           >
             <button
               type="button"
-              [class]="day.outside ? styles.day + ' ' + styles.dayOutside : styles.day"
+              [class]="styles.day + ' ' + (day.outside ? styles.dayOutside : styles.dayText)"
               [attr.data-selected]="day.selected ? '' : null"
               [attr.aria-current]="day.today ? 'date' : null"
               [attr.aria-label]="day.ariaLabel"

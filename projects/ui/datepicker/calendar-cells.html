@@ -1,0 +1,14 @@
+@for (cell of cells(); track cell.value) {
+  <button
+    type="button"
+    [class]="cellClass + ' ' + (cell.muted ? mutedClass : textClass)"
+    [attr.aria-pressed]="cell.selected"
+    [attr.aria-current]="cell.current ? 'true' : null"
+    [attr.aria-label]="cell.ariaLabel ?? null"
+    [tabindex]="cell.value === active() ? 0 : -1"
+    [disabled]="cell.disabled"
+    (click)="picked.emit(cell.value)"
+  >
+    {{ cell.label }}
+  </button>
+}

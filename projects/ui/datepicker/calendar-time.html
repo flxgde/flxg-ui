@@ -1,0 +1,25 @@
+<input
+  fxInput
+  fxSize="sm"
+  type="number"
+  class="w-16 text-center"
+  min="0"
+  max="23"
+  [attr.aria-label]="labels.hour"
+  [value]="pad(hour())"
+  (keydown)="step($event, 'hour')"
+  (change)="set('hour', $event)"
+/>
+<span aria-hidden="true">:</span>
+<input
+  fxInput
+  fxSize="sm"
+  type="number"
+  class="w-16 text-center"
+  min="0"
+  max="59"
+  [attr.aria-label]="labels.minute"
+  [value]="pad(minute())"
+  (keydown)="step($event, 'minute')"
+  (change)="set('minute', $event)"
+/>

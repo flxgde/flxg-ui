@@ -11,33 +11,7 @@ import { FxInput } from '@flxg/ui/input';
   imports: [FxInput],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'flex items-center gap-1' },
-  template: `
-    <input
-      fxInput
-      fxSize="sm"
-      type="number"
-      class="w-16 text-center"
-      min="0"
-      max="23"
-      [attr.aria-label]="labels.hour"
-      [value]="pad(hour())"
-      (keydown)="step($event, 'hour')"
-      (change)="set('hour', $event)"
-    />
-    <span aria-hidden="true">:</span>
-    <input
-      fxInput
-      fxSize="sm"
-      type="number"
-      class="w-16 text-center"
-      min="0"
-      max="59"
-      [attr.aria-label]="labels.minute"
-      [value]="pad(minute())"
-      (keydown)="step($event, 'minute')"
-      (change)="set('minute', $event)"
-    />
-  `,
+  templateUrl: './calendar-time.html',
 })
 export class FxCalendarTime {
   protected readonly labels = injectFxConfig().labels;
@@ -65,11 +39,12 @@ export class FxCalendarTime {
     const input = event.target as HTMLInputElement;
     const parsed = parseInt(input.value, 10);
     // Reset the field when the typed text is not a number.
-    if (Number.isNaN(parsed)) {
-      input.value = this.pad(this[field]());
-    } else {
-      this.emit(field, Math.min(Math.max(parsed, 0), field === 'hour' ? 23 : 59));
-    }
+    const value = Number.isNaN(parsed)
+      ? this[field]()
+      : Math.min(Math.max(parsed, 0), field === 'hour' ? 23 : 59);
+    // Always write back: an unchanged value emits nothing, so "99" would stay in the field.
+    input.value = this.pad(value);
+    this.emit(field, value);
   }
 
   private emit(field: 'hour' | 'minute', raw: number): void {

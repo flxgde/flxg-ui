@@ -1,7 +1,6 @@
 import { FxCalendarLimits, decadeStart } from './calendar-model';
 import { FxLabels } from '@flxg/ui';
-import { FxDateRange } from './date-range';
-import { isAfter, isBefore, startOfDay } from './date-utils';
+import { isAfter, isBefore } from './date-utils';
 
 export type FxCalendarView = 'day' | 'month' | 'year';
 
@@ -52,20 +51,4 @@ export function navigationState(
     previousLabel: names[0],
     nextLabel: names[1],
   };
-}
-
-/**
- * Range picking: the first click sets `start`, the second sets `end` (swapped when it lies before `start`),
- * a click on a complete range starts a new one.
- */
-export function pickRangeDay(
-  range: FxDateRange | null,
-  date: Date,
-): { value: FxDateRange; complete: boolean } {
-  const start = range?.start;
-  if (!start || range.end) {
-    return { value: { start: startOfDay(date), end: null }, complete: false };
-  }
-  const [from, to] = isBefore(date, start) ? [date, start] : [start, date];
-  return { value: { start: startOfDay(from), end: startOfDay(to) }, complete: true };
 }

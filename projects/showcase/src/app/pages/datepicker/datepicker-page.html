@@ -47,7 +47,16 @@
     description="Default from the locale; override per calendar (0 = Sunday … 6 = Saturday) or globally with FxConfig.firstDayOfWeek."
     [code]="code.firstDay"
   >
-    <fx-calendar [firstDayOfWeek]="0" [(value)]="sunday" />
+    <div class="flex flex-wrap items-start gap-6">
+      <div class="flex flex-col gap-2">
+        <span class="text-sm font-medium">firstDayOfWeek = 0 (Sunday)</span>
+        <fx-calendar [firstDayOfWeek]="0" [(value)]="sunday" />
+      </div>
+      <div class="flex flex-col gap-2">
+        <span class="text-sm font-medium">firstDayOfWeek = 1 (Monday)</span>
+        <fx-calendar [firstDayOfWeek]="1" [(value)]="monday" />
+      </div>
+    </div>
   </sc-demo>
 
   <sc-api [rows]="api" />

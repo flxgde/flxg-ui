@@ -14,6 +14,7 @@ const LABEL = new Intl.DateTimeFormat('en-US', { dateStyle: 'full' });
     [maxDate]="max()"
     [showTime]="time()"
     [(value)]="value"
+    (selected)="picks.push($event)"
   />`,
 })
 class Host {
@@ -22,6 +23,7 @@ class Host {
   readonly min = signal<Date | null>(null);
   readonly max = signal<Date | null>(null);
   readonly time = signal(false);
+  readonly picks: unknown[] = [];
 }
 
 function press(element: Element, key: string, init: KeyboardEventInit = {}): void {
@@ -98,6 +100,58 @@ describe('FxCalendar', () => {
     t.day(2026, 0, 20).click(); // a complete range starts over
     await t.stable();
     expect(t.host.value()).toEqual({ start: new Date(2026, 0, 20), end: null });
+  });
+
+  it('emits "selected" once per completed pick', async () => {
+    const t = await mount((host) => host.value.set(new Date(2026, 0, 15)));
+    t.day(2026, 0, 10).click();
+    await t.stable();
+    expect(t.host.picks).toEqual([new Date(2026, 0, 10)]);
+    press(document.activeElement!, 'Enter');
+    await t.stable();
+    expect(t.host.picks.length).toBe(2);
+    t.host.mode.set('range');
+    t.host.value.set(null);
+    await t.stable();
+    t.day(2026, 0, 5).click();
+    await t.stable();
+    expect(t.host.picks.length).toBe(2); // the start alone is not a pick
+    t.day(2026, 0, 8).click();
+    await t.stable();
+    expect(t.host.picks.length).toBe(3);
+  });
+
+  it('keeps exactly one enabled tab stop when the value lies outside the limits', async () => {
+    const t = await mount((host) => {
+      host.value.set(new Date(2025, 11, 1));
+      host.min.set(new Date(2026, 0, 10));
+      host.max.set(new Date(2026, 1, 20));
+    });
+    const stops = Array.from(
+      t.root.querySelectorAll<HTMLButtonElement>('[role=gridcell] button'),
+    ).filter((b) => b.tabIndex === 0 && !b.disabled);
+    expect(stops.map((b) => b.getAttribute('aria-label'))).toEqual([
+      LABEL.format(new Date(2026, 0, 10)),
+    ]);
+  });
+
+  it('moves the focus into the new view and navigates it with the keyboard', async () => {
+    const t = await mount((host) => host.value.set(new Date(2026, 0, 15)));
+    t.root.querySelector<HTMLElement>('[aria-live]')!.click();
+    await t.stable();
+    expect(t.focusedLabel()).toBe('January');
+    press(document.activeElement!, 'End');
+    await t.stable();
+    expect(t.focusedLabel()).toBe('December');
+    t.byLabel('December').click(); // back to the days
+    await t.stable();
+    t.root.querySelector<HTMLElement>('[aria-live]')!.click();
+    t.root.querySelector<HTMLElement>('[aria-live]')!.click();
+    await t.stable();
+    expect(document.activeElement?.textContent?.trim()).toBe('2026');
+    press(document.activeElement!, 'Home');
+    await t.stable();
+    expect(document.activeElement?.textContent?.trim()).toBe('2020');
   });
 
   it('disables days outside min / max and stops the navigation at the limits', async () => {

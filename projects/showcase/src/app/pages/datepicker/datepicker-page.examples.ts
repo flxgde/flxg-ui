@@ -27,7 +27,8 @@ protected readonly max = new Date(2026, 1, 20);`,
 protected readonly dateTime = signal<Date | FxDateRange | null>(null);`,
   },
   firstDay: {
-    html: `<fx-calendar [firstDayOfWeek]="0" [(value)]="date" />`,
+    html: `<fx-calendar [firstDayOfWeek]="0" [(value)]="sunday" />
+<fx-calendar [firstDayOfWeek]="1" [(value)]="monday" />`,
     ts: `// Global default, 0 = Sunday … 6 = Saturday (without it the locale decides)
 provideFxUi({ locale: 'en-US', firstDayOfWeek: 1 });`,
   },
@@ -73,7 +74,8 @@ export const DATEPICKER_API: ApiRow[] = [
   {
     name: 'focus()',
     type: 'method',
-    description: 'Moves the focus to the focused day of the grid.',
+    description:
+      'Switches to the day view and moves the focus to the focused day (the selected day, else today).',
   },
   {
     name: 'FxConfig.firstDayOfWeek',

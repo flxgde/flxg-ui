@@ -51,6 +51,8 @@
       [range]="range()"
       [min]="minDate()"
       [max]="maxDate()"
+      [multiple]="selectionMode() === 'range'"
+      [labelledBy]="titleId"
       (pick)="pickDay($event)"
       (move)="go($event)"
     />
@@ -59,6 +61,8 @@
     <fx-calendar-cells
       [cells]="months()"
       [active]="focused().getMonth()"
+      [page]="12"
+      [labelledBy]="titleId"
       (picked)="pickMonth($event)"
       (move)="moveCells($event)"
     />
@@ -67,6 +71,8 @@
     <fx-calendar-cells
       [cells]="years()"
       [active]="focused().getFullYear()"
+      [page]="10"
+      [labelledBy]="titleId"
       (picked)="pickYear($event)"
       (move)="moveCells($event)"
     />

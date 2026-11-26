@@ -18,11 +18,12 @@ import { injectFxConfig, injectId } from '@flxg/ui';
 import { FxCalendarCells } from './calendar-cells';
 import { FxCalendarDayGrid } from './calendar-day-grid';
 import { buildMonthCells, buildYearCells } from './calendar-model';
-import { FxCalendarView, navigationState, pickRangeDay, viewTitle } from './calendar-navigation';
+import { FxCalendarView, navigationState, viewTitle } from './calendar-navigation';
+import { FxCalendarSelectionMode, clampDate, pickDay } from './calendar-selection';
 import { FxCalendarTime } from './calendar-time';
 import * as styles from './calendar.styles';
 import { FxDateRange } from './date-range';
-import { addMonths, isAfter, isBefore, isWithin, startOfDay, withTime } from './date-utils';
+import { addMonths, isWithin, startOfDay, withTime } from './date-utils';
 
 /**
  * Inline calendar: day grid, month and year views, keyboard navigation (APG date picker grid), single or range
@@ -57,8 +58,11 @@ export class FxCalendar {
 
   /** `Date` for `selectionMode="single"`, `FxDateRange` for `"range"`, `null` without value. */
   readonly value = model<Date | FxDateRange | null>(null);
-  readonly selectionMode = input<'single' | 'range'>('single');
+  /** One day (`value` is a `Date`) or a range of days (`value` is an `FxDateRange`). */
+  readonly selectionMode = input<FxCalendarSelectionMode>('single');
+  /** Earliest selectable day (inclusive, time ignored); earlier days are disabled. */
   readonly minDate = input<Date | null>(null);
+  /** Latest selectable day (inclusive, time ignored); later days are disabled. */
   readonly maxDate = input<Date | null>(null);
   /** `0` = Sunday … `6` = Saturday. Default: `FxConfig.firstDayOfWeek`, then the locale. */
   readonly firstDayOfWeek = input<number | null>(null);
@@ -103,8 +107,13 @@ export class FxCalendar {
       const value = this.value();
       const date = value instanceof Date ? value : (value?.end ?? value?.start ?? null);
       if (value !== this.own && date && !isNaN(date.getTime())) {
-        untracked(() => this.focused.set(startOfDay(date)));
+        untracked(() => this.focused.set(clampDate(date, this.limits())));
       }
+    });
+    // A focused day outside the limits would leave the grid without an enabled tab stop.
+    effect(() => {
+      const limits = this.limits();
+      untracked(() => this.focused.update((day) => clampDate(day, limits)));
     });
   }
 
@@ -114,7 +123,13 @@ export class FxCalendar {
   }
 
   protected shift(direction: -1 | 1): void {
-    this.go(addMonths(this.focused(), direction * { day: 1, month: 12, year: 120 }[this.view()]));
+    // Like a click in the grid, but the focus stays on the clicked button.
+    this.focused.set(
+      clampDate(
+        addMonths(this.focused(), direction * { day: 1, month: 12, year: 120 }[this.view()]),
+        this.limits(),
+      ),
+    );
   }
 
   protected up(): void {
@@ -139,13 +154,9 @@ export class FxCalendar {
     if (!isWithin(date, this.minDate(), this.maxDate())) {
       return;
     }
-    if (this.selectionMode() === 'range') {
-      const { value, complete } = pickRangeDay(this.range(), date);
-      this.commit(value, complete);
-    } else {
-      const time = this.timeVisible() ? this.single() : null;
-      this.commit(withTime(date, time?.getHours(), time?.getMinutes()), true);
-    }
+    const time = this.timeVisible() ? this.single() : null;
+    const { value, complete } = pickDay(this.selectionMode(), this.range(), date, time);
+    this.commit(value, complete);
     this.go(date);
   }
 
@@ -155,10 +166,7 @@ export class FxCalendar {
 
   /** Focuses `date` (kept within the limits) and optionally switches the view. */
   protected go(date: Date, view: FxCalendarView = this.view()): void {
-    const { min, max } = this.limits();
-    this.focused.set(
-      startOfDay(min && isBefore(date, min) ? min : max && isAfter(date, max) ? max : date),
-    );
+    this.focused.set(clampDate(date, this.limits()));
     this.view.set(view);
     this.focusActive();
   }
@@ -174,9 +182,7 @@ export class FxCalendar {
   private focusActive(): void {
     afterNextRender(
       () => this.element.querySelector<HTMLElement>('button[tabindex="0"]')?.focus(),
-      {
-        injector: this.injector,
-      },
+      { injector: this.injector },
     );
   }
 }

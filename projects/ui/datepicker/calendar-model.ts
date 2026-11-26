@@ -11,7 +11,10 @@ export interface FxCalendarDay {
   ariaLabel: string;
   outside: boolean;
   disabled: boolean;
+  /** First or last day of the selection, or the single day: drawn filled. */
   selected: boolean;
+  /** Every day of the selection, including the days between the ends of a range. */
+  ariaSelected: boolean;
   today: boolean;
   tabbable: boolean;
   range: 'start' | 'middle' | 'end' | null;
@@ -45,9 +48,12 @@ export function buildDayCells(
       ? [rangeEnd, rangeStart]
       : [rangeStart, rangeEnd];
   const today = new Date();
+  const picked = range?.start && range.end ? ([range.start, range.end] as const) : null;
   return calendarDays(focused.getFullYear(), focused.getMonth(), firstDayOfWeek).map((week) =>
     week.map((date) => {
       const inRange = !!first && !!last && isWithin(date, first, last);
+      const selected =
+        sameDay(date, single) || sameDay(date, range?.start) || sameDay(date, range?.end);
       return {
         date,
         time: date.getTime(),
@@ -55,7 +61,8 @@ export function buildDayCells(
         ariaLabel: format(date),
         outside: date.getMonth() !== focused.getMonth(),
         disabled: !isWithin(date, limits.min, limits.max),
-        selected: sameDay(date, single) || sameDay(date, range?.start) || sameDay(date, range?.end),
+        selected,
+        ariaSelected: selected || (!!picked && isWithin(date, picked[0], picked[1])),
         today: sameDay(date, today),
         tabbable: sameDay(date, focused),
         range: !inRange || sameDay(first, last) ? null : rangeMark(date, first, last),

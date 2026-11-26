@@ -36,6 +36,10 @@ export class FxCalendarDayGrid {
   readonly range = input<FxDateRange | null>(null);
   readonly min = input<Date | null>(null);
   readonly max = input<Date | null>(null);
+  /** Range mode: the grid is `aria-multiselectable`. */
+  readonly multiple = input(false);
+  /** Id of the element that names the grid (the calendar title). */
+  readonly labelledBy = input<string | null>(null);
   /** A day was clicked or confirmed with Enter / Space. */
   readonly pick = output<Date>();
   /** Keyboard navigation to this day. */
