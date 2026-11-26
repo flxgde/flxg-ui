@@ -7,6 +7,7 @@ import {
 } from '@angular/cdk/overlay';
 import { ComponentPortal } from '@angular/cdk/portal';
 import {
+  DOCUMENT,
   DestroyRef,
   Directive,
   ElementRef,
@@ -24,8 +25,8 @@ const TOOLTIP_VARS = ['--fx-tooltip-bg', '--fx-tooltip-fg', '--fx-tooltip-max-wi
 
 /**
  * Short hint on hover and keyboard focus. Escape dismisses it while it is visible (and is then not passed on, so
- * a surrounding dialog stays open); it shows again after the pointer left and re-entered or the focus returned. The text is also exposed to screen readers via
- * `aria-describedby`.
+ * a surrounding dialog stays open); it shows again after the pointer left and re-entered or the focus returned.
+ * The text is also exposed to screen readers via `aria-describedby`.
  *
  * ```html
  * <button fxButton iconOnly aria-label="Delete" fxTooltip="Delete entry" tooltipPosition="right">…</button>
@@ -45,6 +46,7 @@ const TOOLTIP_VARS = ['--fx-tooltip-bg', '--fx-tooltip-fg', '--fx-tooltip-max-wi
 })
 export class FxTooltip {
   private readonly injector = inject(Injector);
+  private readonly document = inject(DOCUMENT);
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   private overlayRef?: OverlayRef;
   private timer?: ReturnType<typeof setTimeout>;
@@ -108,7 +110,7 @@ export class FxTooltip {
     ref.setInput('text', this.text());
     // Escape dismisses a visible tooltip even if the focus is elsewhere (WCAG 1.4.13). Capture phase, so an
     // enclosing dialog does not close at the same time; without a visible tooltip the event is left alone.
-    document.addEventListener('keydown', this.onKeydown, true);
+    this.document.addEventListener('keydown', this.onKeydown, true);
   }
 
   private readonly onKeydown = (event: KeyboardEvent): void => {
@@ -118,7 +120,7 @@ export class FxTooltip {
   };
 
   private stopEscapeListener(): void {
-    document.removeEventListener('keydown', this.onKeydown, true);
+    this.document.removeEventListener('keydown', this.onKeydown, true);
   }
 
   /** The overlay lives under `<body>`, so the tooltip variables set on the host are copied over. */
