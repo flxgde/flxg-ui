@@ -21,8 +21,11 @@ but everything in the repo (code, comments, docs, showcase texts) is **English**
   sections), do not refactor unrelated code. If the plan is wrong or ambiguous, stop and report instead of guessing.
 - One class per file, max 150 lines per `.ts` file, signals only, OnPush – see CONVENTIONS.md.
 - Few meaningful tests (TESTING.md): no CSS-class or DOM-structure assertions.
-- Showcase page and MIGRATION.md row for every new component; tick items in `docs/ROADMAP.md`; add open questions
-  to the plan's "Open questions" section.
+- Showcase page and MIGRATION.md row for every new component; add open questions to the plan's "Open questions"
+  section. Tick items in `docs/ROADMAP.md` only when you work directly on `main`; in a worktree/branch (parallel
+  work) leave `docs/ROADMAP.md` and `docs/plans/owner-questions.md` untouched – the main session updates them after
+  the merge.
+- Do not leave background commands running when you report; send the report as soon as lint, test and build pass.
 - The library gets no runtime dependencies besides Angular and `@angular/cdk`.
 
 ## Done means
