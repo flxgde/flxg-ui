@@ -14,7 +14,7 @@ import { FxSelectButton } from '@flxg/ui/select-button';
 import { FxToggle } from '@flxg/ui/toggle';
 import { ScThemeOverrides } from '../pages/theme-designer/theme-overrides';
 import { ThemeHandover } from '../theme-handover';
-import { PRESET_PRIMARY, PRIMARY_PRESETS, THEME_PRESETS } from '../theme-presets';
+import { PRIMARY_PRESETS, THEME_PRESETS } from '../theme-presets';
 import { ThemeService } from '../theme.service';
 import { ThemeMenuState } from './theme-menu-state';
 
@@ -42,8 +42,6 @@ export class ThemeMenu {
 
   protected swatch(label: string): string {
     const mode = this.theme.dark() ? 'dark' : 'light';
-    if (label === PRIMARY_PRESETS[0].label)
-      return PRESET_PRIMARY[this.theme.preset()][+(mode === 'dark')];
     return PRIMARY_PRESETS.find((x) => x.label === label)?.[mode].primary ?? 'transparent';
   }
 

@@ -4,19 +4,21 @@ import {
   PRIMARY_PRESETS,
   THEME_PRESETS,
   ThemePreset,
+  presetAccent,
   primaryPresetCss,
   radiusTokens,
   themePresetAttribute,
 } from './theme-presets';
 
-function storedPreset(): string {
-  const label = localStorage.getItem('sc-primary');
-  return PRIMARY_PRESETS.find((p) => p.label === label)?.label ?? PRIMARY_PRESETS[0].label;
-}
-
 function storedTheme(): ThemePreset {
   const label = localStorage.getItem('sc-theme');
   return THEME_PRESETS.find((p) => p === label) ?? THEME_PRESETS[0];
+}
+
+/** Older sessions stored "Default" (= the preset's own primary): it resolves to the preset's accent. */
+function storedAccent(preset: ThemePreset): string {
+  const label = localStorage.getItem('sc-primary');
+  return PRIMARY_PRESETS.find((p) => p.label === label)?.label ?? presetAccent(preset);
 }
 
 /** Versioned key: older sessions stored the former default (6) there, which would override every preset radius. */
@@ -48,10 +50,16 @@ export class ThemeService {
   readonly dark = signal(localStorage.getItem('sc-dark') === '1');
   /** Library theme preset, applied as `data-fx-theme` on `<html>`. */
   readonly preset = signal<ThemePreset>(storedTheme());
-  /** Label of the selected accent preset; unknown stored values (older versions saved a color) mean Default. */
-  readonly primary = signal(storedPreset());
+  /** Label of the selected accent; unknown stored values (older versions saved "Default" or a color) mean the preset's. */
+  readonly primary = signal(storedAccent(this.preset()));
   /** Radius in px set with the slider; `null` keeps the radius of the selected preset (nothing is overridden). */
   readonly radius = signal<number | null>(storedRadius());
+
+  /** Chooses a theme preset in the menu; the accent follows to the preset's own one so the swatch stays truthful. */
+  choosePreset(preset: ThemePreset): void {
+    this.preset.set(preset);
+    this.primary.set(presetAccent(preset));
+  }
 
   /** Chooses an accent from the menu; the designer's primary overrides would beat it silently, so they are removed. */
   chooseAccent(label: string): void {

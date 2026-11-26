@@ -58,7 +58,7 @@ describe('ThemeHandover', () => {
     expect(overrides.light()).toMatchObject({ '--fx-radius': '10px', '--fx-radius-lg': '20px' });
     expect(overrides.light()['--fx-primary']).toContain('0.44');
     expect(overrides.dark()['--fx-primary']).toContain('0.8');
-    expect(theme.primary()).toBe('Default');
+    expect(theme.primary()).toBe('Amber');
     expect(theme.radius()).toBeNull();
     expect(confirm).not.toHaveBeenCalled();
     expect(navigate).toHaveBeenCalledWith('/theme-designer');
@@ -114,6 +114,19 @@ describe('ThemeService menu choices', () => {
     expect(theme.primary()).toBe('Red');
     expect(overrides.light()).toEqual({ '--fx-bg': 'white', '--fx-radius': '3px' });
     expect(overrides.dark()).toEqual({});
+  });
+
+  it('choosing a preset selects its own accent: Amber for Relief, Blue otherwise', () => {
+    const theme = TestBed.inject(ThemeService);
+
+    theme.choosePreset('Relief');
+    expect(theme.primary()).toBe('Amber');
+
+    theme.chooseAccent('Blue');
+    expect(theme.primary()).toBe('Blue');
+
+    theme.choosePreset('Soft');
+    expect(theme.primary()).toBe('Blue');
   });
 
   it('changing the radius removes the designer radius overrides only', () => {

@@ -24,15 +24,15 @@ export interface PrimaryPreset {
 const DERIVED_TEXT = 'color-mix(in oklab, var(--fx-primary) 65%, var(--fx-text-mix))';
 
 /**
- * The first accent (Default) keeps the primary of the active theme preset: no override is written for it (its values
- * here are only the library default). Amber is the primary of the Relief preset, usable over every preset.
+ * Every accent is a real override written over any theme preset. Blue is the default theme's primary, Amber the one
+ * of the Relief preset (`presetAccent`).
  * scripts/check-contrast.mjs parses this list and checks every accent over every theme preset, light and dark.
  */
 export const PRIMARY_PRESETS: PrimaryPreset[] = [
   {
-    label: 'Default',
+    label: 'Blue',
     light: {
-      primary: 'oklch(0.55 0.2 262)',
+      primary: 'oklch(0.47 0.2 262)',
       contrast: 'oklch(1 0 0)',
       shade: 'oklch(0 0 0)',
     },
@@ -40,6 +40,7 @@ export const PRIMARY_PRESETS: PrimaryPreset[] = [
       primary: 'oklch(0.68 0.17 262)',
       contrast: 'oklch(0.18 0.03 262)',
       shade: 'oklch(1 0 0)',
+      ring: 'color-mix(in oklab, var(--fx-primary-text) 100%, transparent)',
     },
   },
   {
@@ -112,13 +113,18 @@ export const PRIMARY_PRESETS: PrimaryPreset[] = [
   },
 ];
 
-/** Own primary of each theme preset (light, dark): the swatch of the Default accent. Mirrors the preset CSS files. */
+/** Own primary of each theme preset (light, dark). Mirrors the preset CSS files; check-contrast guards the drift. */
 export const PRESET_PRIMARY: Record<string, [string, string]> = {
   Default: ['oklch(0.55 0.2 262)', 'oklch(0.68 0.17 262)'],
   Relief: ['oklch(0.78 0.15 80)', 'oklch(0.8 0.15 80)'],
   Soft: ['oklch(0.55 0.17 262)', 'oklch(0.72 0.14 262)'],
   Sharp: ['oklch(0.45 0.2 262)', 'oklch(0.78 0.14 262)'],
 };
+
+/** Accent that matches what a theme preset looks like on its own: Amber for Relief, Blue (also Soft/Sharp) else. */
+export function presetAccent(preset: ThemePreset): string {
+  return preset === 'Relief' ? 'Amber' : PRIMARY_PRESETS[0].label;
+}
 
 /** Token overrides of an accent in one mode, as written to the stylesheet and handed over to the theme designer. */
 export function accentTokens(accent: PrimaryPreset, mode: ThemeMode): Record<string, string> {
@@ -134,11 +140,11 @@ export function accentTokens(accent: PrimaryPreset, mode: ThemeMode): Record<str
 
 /**
  * CSS applying an accent in both modes, including nested `.light` / `.dark` / `[data-theme]` scopes (theme designer
- * previews, theming sample); the default accent needs none.
+ * previews, theming sample).
  */
 export function primaryPresetCss(label: string): string {
   const preset = PRIMARY_PRESETS.find((p) => p.label === label);
-  if (!preset || preset === PRIMARY_PRESETS[0]) return '';
+  if (!preset) return '';
   const block = (mode: ThemeMode) =>
     `${THEME_SELECTORS[mode]}{${Object.entries(accentTokens(preset, mode))
       .map(([name, value]) => `${name}:${value}`)

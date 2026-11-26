@@ -254,11 +254,10 @@ function parseAccents(ts) {
     return { label, light: tokens(light), dark: tokens(dark) };
   });
   if (!accents.length) throw new Error(`No accent presets found in ${PRESETS}`);
-  // The first accent (Default) writes nothing: it keeps the theme's own primary, which is checked as the theme itself.
-  return accents.slice(1);
+  return accents;
 }
 
-/** The showcase's PRESET_PRIMARY copy (swatch of the Default accent) must equal each theme's own --fx-primary. */
+/** The showcase's PRESET_PRIMARY copy must equal each theme's own --fx-primary. */
 function presetPrimaryDrift(root, contexts) {
   const ts = readFileSync(join(root, PRESETS), 'utf8');
   const copy = ts.slice(ts.indexOf('PRESET_PRIMARY'));

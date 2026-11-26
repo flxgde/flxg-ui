@@ -9,7 +9,7 @@
         [options]="themePresets"
         [allowEmpty]="false"
         [value]="theme.preset()"
-        (valueChange)="theme.preset.set($any($event))"
+        (valueChange)="theme.choosePreset($any($event))"
       />
     </div>
     <fx-toggle [value]="theme.dark()" (valueChange)="theme.dark.set($event)">Dark Mode</fx-toggle>
