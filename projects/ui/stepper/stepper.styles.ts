@@ -5,7 +5,7 @@ export const STEP_CLASSES =
 export const STEP_BADGE_CLASSES =
   'inline-flex size-(--fx-step-size,2rem) shrink-0 items-center justify-center rounded-full border-2 ' +
   'border-fx-border-strong bg-fx-bg text-sm font-semibold text-fx-fg-muted transition-colors duration-fx ease-fx ' +
-  'group-focus-visible:shadow-[0_0_0_var(--fx-ring-width)_var(--fx-ring-color)] ' +
+  'group-focus-visible:shadow-[0_0_0_1px_var(--fx-bg),0_0_0_calc(var(--fx-ring-width)+1px)_var(--fx-ring-color)] ' +
   'group-aria-selected:border-fx-primary group-aria-selected:bg-fx-primary group-aria-selected:text-fx-primary-contrast';
 
 export const STEP_BADGE_DONE_CLASSES = 'border-fx-primary text-fx-primary-text';
