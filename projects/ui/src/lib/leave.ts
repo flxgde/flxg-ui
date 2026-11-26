@@ -1,6 +1,7 @@
 import { OverlayRef } from '@angular/cdk/overlay';
 
 const SAFETY_MARGIN_MS = 50;
+const BACKDROP_SHOWING = 'cdk-overlay-backdrop-showing';
 
 /** Longest value of a `transition-duration` / `transition-delay` list in ms. */
 function longest(value: string): number {
@@ -61,7 +62,7 @@ export function fxLeave(elements: (Element | null | undefined)[], done: () => vo
 }
 
 /**
- * Building block, not part of the documented API. `fxLeave` for an overlay: the pane and its content root leave together (the CDK backdrop has its own 400 ms fade and is left alone), then `finish` runs
+ * Building block, not part of the documented API. `fxLeave` for an overlay: the pane and its content root leave together (the backdrop fades out with them), then `finish` runs
  * (default: dispose the overlay). Restore focus *before* calling this, it must not wait for the animation.
  */
 export function fxLeaveOverlay(
@@ -69,5 +70,13 @@ export function fxLeaveOverlay(
   finish: () => void = () => ref.dispose(),
 ): () => void {
   const pane = ref.overlayElement;
-  return fxLeave([pane, pane.firstElementChild], finish);
+  const backdrop = ref.backdropElement;
+  const cancel = fxLeave([pane, pane.firstElementChild], finish);
+  // The backdrop fades out together with the panel instead of after the disposal (the CDK would start it only then).
+  if (pane.hasAttribute('data-leaving')) backdrop?.classList.remove(BACKDROP_SHOWING);
+  return () => {
+    cancel();
+    if (pane.isConnected && !pane.hasAttribute('data-leaving'))
+      backdrop?.classList.add(BACKDROP_SHOWING);
+  };
 }

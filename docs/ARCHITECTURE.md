@@ -71,7 +71,16 @@ source code without building the library.
   blocks like `FxDropdown`, not part of the documented API) set `data-leaving` + `inert` on the pane and its content
   root and run the real close (dispose / detach) after `transitionend` or, at the latest, duration + delay + 50 ms;
   with a 0 ms duration (reduced motion) they close synchronously. Style the leave with `data-leaving:` variants next
-  to the `starting:` ones. The CDK backdrop keeps its own fade.
+  to the `starting:` ones. The CDK backdrop fade uses the tokens (`FX_OVERLAY_BACKDROP`, `!` because the CDK's own 400 ms
+  rule is not beaten by Tailwind utilities, which sit in `@layer utilities`) and `fxLeaveOverlay` removes `cdk-overlay-backdrop-showing` at leave start, so the
+  backdrop fades together with the panel.
+  - **Toast:** each item sits in a wrapper that uses `animate.leave` (fade, slide, `grid-template-rows: 1fr → 0fr`
+    and a negative margin cancelling the stack gap, so the others move up; `grid-rows-[0fr]!` and `ease-fx-in!` need `!` against the equal-specificity base classes).
+    Life bar: `scaleX` keyframe
+    `fx-toast-life` with the life as inline duration, hidden under `motion-reduce`. `FxToastStore` owns one
+    `FxToastTimer` per message; hover or focus inside the toast pauses timer and bar (remaining time is kept). This only helps with WCAG 2.2.1 (time limits), it does not satisfy it: sticky toasts
+    (`life: 0`) remain the way to avoid a time limit.
+  - **Block UI:** the mask uses `animate.leave` (inline mask and the CDK overlay of `fullScreen`).
   - **State changes when the leave starts, only the DOM disposal is delayed.** `FxDropdown`, popover and tooltip
     update `isOpen` and restore focus first, then animate. Dialogs (`fxAnimateDialogLeave`, which wraps
     `DialogRef.close` so the CDK's own Escape/backdrop paths animate too): `FxDialogRef.isOpen`, the template

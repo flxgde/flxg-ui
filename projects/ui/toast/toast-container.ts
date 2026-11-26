@@ -12,7 +12,17 @@ import { TOAST_STACK } from './toast.styles';
   host: { '[class]': 'classes()' },
   template: `
     @for (message of store.messages(); track message.id) {
-      <fx-toast-item [message]="message" (dismiss)="store.dismiss(message.id)" />
+      <div
+        class="grid grid-rows-[1fr] transition-[grid-template-rows,opacity,translate,margin] duration-fx-slow ease-fx-out"
+        animate.leave="grid-rows-[0fr]! translate-y-2 -my-1 opacity-0 ease-fx-in!"
+      >
+        <fx-toast-item
+          class="min-h-0"
+          [message]="message"
+          (dismiss)="store.dismiss(message.id)"
+          (hold)="store.hold(message.id, $event)"
+        />
+      </div>
     }
   `,
 })

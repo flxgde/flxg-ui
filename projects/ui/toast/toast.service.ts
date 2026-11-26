@@ -41,14 +41,11 @@ export class FxToast {
       ...options,
     };
     this.ensureContainer();
-    this.store.messages.update((list) => [...list, message]);
+    this.store.add(message);
     this.announcer.announce(
       [message.summary, message.detail].filter(Boolean).join('. '),
       message.severity === 'danger' ? 'assertive' : 'polite',
     );
-    if (message.life > 0) {
-      setTimeout(() => this.dismiss(message.id), message.life);
-    }
     return message.id;
   }
 
@@ -73,7 +70,7 @@ export class FxToast {
   }
 
   clear(): void {
-    this.store.messages.set([]);
+    this.store.clear();
   }
 
   private ensureContainer(): void {

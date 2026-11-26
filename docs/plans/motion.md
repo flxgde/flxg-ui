@@ -94,7 +94,7 @@ the tools allow emulation – otherwise say so)
 - Toast: **yes, a thin life progress bar** at the bottom of each toast with `life > 0` (shrinks via `transform:
 scaleX`, CSS animation with the toast's life as duration, mirrored in RTL). Hovering or focusing the toast **pauses**
   both the bar and the dismiss timer (the service timer becomes pausable: remaining time is kept and restarted on
-  leave – also helps WCAG 2.2.1). Under `prefers-reduced-motion` the bar is hidden; the timer still pauses on hover.
+  leave – only a partial help for WCAG 2.2.1; `life: 0` stays the way to avoid time limits). Under `prefers-reduced-motion` the bar is hidden; the timer still pauses on hover.
   Implement in step 3; one behaviour test: the toast is not dismissed while hovered and is after leaving + remaining
   time. Add the pause-on-hover to the toast showcase text and MIGRATION notes if PrimeNG differs.
 
@@ -112,3 +112,10 @@ below.
 - Step 2: the CDK backdrop keeps its own 400 ms fade (CDK CSS); aligning it to the motion tokens belongs to step 3.
 - Step 2 spike result: `animate.leave` on the root of the CDK menu template works (the CDK detaches the view, Angular
   keeps the node until the transition ended), so the `CdkMenuTrigger` monkey-patch was dropped.
+- Step 3: "no translate/scale under motion-reduce, fade only" is **not** implemented separately: under
+  `prefers-reduced-motion` all duration tokens are 0 ms, so nothing moves and nothing fades (enter/leave is instant).
+  A fade-only variant would need a non-zero opacity duration under reduced motion, which contradicts the token
+  decision. Decided (main session): instant is stricter than fade-only; owner can object.
+- Step 3: toast leave uses a negative `-my-1` margin transition to cancel the stack `gap-2` while the item collapses
+  (the 0fr row alone would leave an 8 px jump at the end).
+- Step 3: MIGRATION.md toast row not touched (no PrimeNG difference verified; the row is a single very long line).
