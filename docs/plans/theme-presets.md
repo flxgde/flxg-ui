@@ -270,3 +270,11 @@ the library default because Relief's gradient overlay needs 4.5:1 for the raised
 `.68` and pins `--fx-ring-color` to the (lighter) derived text color (dark Relief ring was 2.7:1). `check-contrast.mjs`
 checks every non-own accent over every preset; `PRESET_PRIMARY` is only the drift guard. The designer hand-over skips
 the accent when it is the preset's own one.
+
+### Theme menu "Reset" syncs the designer preset (2026-11-26, owner decision)
+
+The designer keeps its own "Base preset", but the menu's **Reset** now clears all token overrides **and** sets the
+designer's base preset to the current menu preset (`ScThemeOverrides.resetAll(preset)`). The notice in the menu also
+shows when only the base preset differs ("Theme designer uses the Relief preset"; with overrides: "Theme designer:
+Relief preset, 6 overrides"), so the reason for a differing designer preview is visible. The confirm text names the
+preset. Test in `theme-handover.spec.ts`.

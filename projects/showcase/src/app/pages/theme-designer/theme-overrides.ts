@@ -86,7 +86,9 @@ export class ScThemeOverrides {
     this.apply();
   }
 
-  resetAll(): void {
+  /** Clears all overrides; with `preset` the base preset follows it (Theme menu "Reset"). */
+  resetAll(preset?: ThemePreset): void {
+    if (preset) this.preset.set(preset);
     this.light.set({});
     this.dark.set({});
     this.apply();

@@ -40,6 +40,16 @@ export class ThemeMenu {
     afterNextRender(() => this.state.register(this.popover()));
   }
 
+  protected designerNotice(): string {
+    const count = this.overrides.count();
+    const preset = this.overrides.preset();
+    const differs = preset !== this.theme.preset();
+    const tokens = `${count} ${count === 1 ? 'override' : 'overrides'}`;
+    if (count > 0)
+      return differs ? `Theme designer: ${preset} preset, ${tokens}` : `Theme designer: ${tokens}`;
+    return `Theme designer uses the ${preset} preset`;
+  }
+
   protected swatch(label: string): string {
     const mode = this.theme.dark() ? 'dark' : 'light';
     return PRIMARY_PRESETS.find((x) => x.label === label)?.[mode].primary ?? 'transparent';
@@ -52,12 +62,12 @@ export class ThemeMenu {
 
   protected async resetOverrides(): Promise<void> {
     const ok = await this.confirmation.confirm({
-      header: 'Reset designer overrides?',
-      message: 'All token overrides of the theme designer are removed.',
+      header: 'Reset theme designer?',
+      message: `All token overrides of the theme designer are removed and its base preset is set to ${this.theme.preset()}.`,
       acceptLabel: 'Reset',
       severity: 'danger',
     });
-    if (ok) this.overrides.resetAll();
+    if (ok) this.overrides.resetAll(this.theme.preset());
   }
 
   protected openDesigner(): void {

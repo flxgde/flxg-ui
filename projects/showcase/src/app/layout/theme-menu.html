@@ -60,12 +60,9 @@
         (input)="theme.chooseRadius(+$any($event.target).value)"
       />
     </label>
-    @if (overrides.count() > 0) {
+    @if (overrides.count() > 0 || overrides.preset() !== theme.preset()) {
       <div class="flex flex-col gap-1.5 rounded-fx border border-fx-border p-2 text-xs">
-        <span
-          >Theme designer overrides active ({{ overrides.count() }}
-          {{ overrides.count() === 1 ? 'token' : 'tokens' }})</span
-        >
+        <span>{{ designerNotice() }}</span>
         <span class="flex flex-wrap gap-x-2">
           <button fxButton size="sm" variant="text" type="button" (click)="resetOverrides()">
             Reset

@@ -157,4 +157,16 @@ describe('ThemeService menu choices', () => {
     expect(overrides.light()).toEqual({});
     expect(overrides.dark()).toEqual({ '--fx-primary': 'green' });
   });
+
+  it('resetting from the menu clears all overrides and syncs the designer preset', () => {
+    const overrides = TestBed.inject(ScThemeOverrides);
+    overrides.setPreset('Sharp');
+    overrides.set('light', '--fx-bg', 'white');
+    TestBed.inject(ThemeService).preset.set('Relief');
+
+    overrides.resetAll(TestBed.inject(ThemeService).preset());
+
+    expect(overrides.count()).toBe(0);
+    expect(overrides.preset()).toBe('Relief');
+  });
 });
