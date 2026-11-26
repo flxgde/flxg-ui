@@ -46,9 +46,9 @@ source code without building the library.
   for `.dark`.
 - Severities are expressed through three private variables (`FX_SEVERITY_VARS`), which keeps the class matrix
   (severity × variant) small: `--_fx-c` (backgrounds, borders, icons: non-text, 3:1), `--_fx-c-contrast` (text on
-  top of `--_fx-c`) and `--_fx-c-text` (the color **as text** on the page background, 4.5:1; outlined/text/subtle
-  variants). `--_fx-c-text` falls back to `--_fx-c` unless `--fx-<severity>-text` is set; only `--fx-warn-text` is
-  declared (yellow is too light as text). Components rendering severity as text must use `--_fx-c-text`.
+  top of `--_fx-c`) and `--_fx-c-text` (the color **as text**, 4.5:1 on `--fx-bg`, the 10/18 % hover tints, subtle tints and `--fx-bg-emphasis`).
+  `--_fx-c-text` / `text-fx-<severity>-text` is derived: `color-mix(in oklab, var(--fx-<sev>) 65%, var(--fx-fg))`
+  (darker in light, lighter in dark, follows overrides); an explicit `--fx-<severity>-text` pins it. Components rendering severity as text must use `--_fx-c-text`.
 - Entry points may share class constants through a **public export of the owning entry point** (e.g. `INPUT_BASE` /
   `INPUT_SIZES` from `@flxg/ui/input`, used by the datepicker) instead of copying strings. Copies stay where an
   import would add a dependency between unrelated entry points (the select trigger in `listbox` copies the input look).

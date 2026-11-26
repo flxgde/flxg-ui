@@ -14,9 +14,10 @@
  *
  * Derived colors (hover, active, subtle tints) are computed with color-mix() at the element that uses them, so
  * overriding a single base color is enough, globally or in any scope. Set the matching -contrast token as well
- * (text on top of the color). A severity color used as text (outlined/subtle variants) is read from an optional
- * --fx-<severity>-text token and falls back to the base color; only --fx-warn-text is declared, because yellow is
- * too light as text on a light background. Keep text on its background at 4.5:1 (WCAG AA).
+ * (text on top of the color). A severity color used as text (outlined/subtle variants, links, labels) is derived:
+ * color-mix(in oklab, var(--fx-<severity>) 65%, var(--fx-fg)) – darker in light, lighter in dark, and it follows an
+ * override of the base color. Pin it with an optional --fx-<severity>-text token (text-fx-<severity>-text in
+ * Tailwind). Keep text on its background at 4.5:1 (WCAG AA), graphics (icons, borders) at 3:1.
  * Exception: --fx-ring-color and --fx-control-* are declared on every theme scope (:root, .light, .dark,
  * [data-theme]) so nested light/dark areas get their own values. A custom scope such as
  * ".admin-area { --fx-primary: … }" therefore does not recompute them (set them there too), and an override of one
@@ -40,9 +41,8 @@
     --fx-success-contrast: oklch(1 0 0);
     --fx-info: oklch(0.53 0.13 235);
     --fx-info-contrast: oklch(1 0 0);
-    --fx-warn: oklch(0.75 0.16 70);
+    --fx-warn: oklch(0.65 0.16 70);
     --fx-warn-contrast: oklch(0.25 0.05 60);
-    --fx-warn-text: oklch(0.5 0.12 60);
     --fx-danger: oklch(0.58 0.21 25);
     --fx-danger-contrast: oklch(1 0 0);
 
@@ -95,7 +95,6 @@
     --fx-info-contrast: oklch(0.18 0.04 235);
     --fx-warn: oklch(0.8 0.15 75);
     --fx-warn-contrast: oklch(0.22 0.05 60);
-    --fx-warn-text: oklch(0.8 0.15 75);
     --fx-danger: oklch(0.68 0.19 25);
     --fx-danger-contrast: oklch(0.18 0.05 25);
 
@@ -147,18 +146,36 @@
 @theme inline {
   --color-fx-primary: var(--fx-primary);
   --color-fx-primary-contrast: var(--fx-primary-contrast);
+  --color-fx-primary-text: var(
+    --fx-primary-text,
+    color-mix(in oklab, var(--fx-primary) 65%, var(--fx-fg))
+  );
   --color-fx-primary-hover: color-mix(in oklab, var(--fx-primary) 88%, var(--fx-fg));
   --color-fx-primary-subtle: color-mix(in oklab, var(--fx-primary) 12%, var(--fx-bg));
   --color-fx-secondary: var(--fx-secondary);
   --color-fx-secondary-contrast: var(--fx-secondary-contrast);
+  --color-fx-secondary-text: var(
+    --fx-secondary-text,
+    color-mix(in oklab, var(--fx-secondary) 65%, var(--fx-fg))
+  );
   --color-fx-success: var(--fx-success);
   --color-fx-success-contrast: var(--fx-success-contrast);
+  --color-fx-success-text: var(
+    --fx-success-text,
+    color-mix(in oklab, var(--fx-success) 65%, var(--fx-fg))
+  );
   --color-fx-info: var(--fx-info);
   --color-fx-info-contrast: var(--fx-info-contrast);
+  --color-fx-info-text: var(--fx-info-text, color-mix(in oklab, var(--fx-info) 65%, var(--fx-fg)));
   --color-fx-warn: var(--fx-warn);
   --color-fx-warn-contrast: var(--fx-warn-contrast);
+  --color-fx-warn-text: var(--fx-warn-text, color-mix(in oklab, var(--fx-warn) 65%, var(--fx-fg)));
   --color-fx-danger: var(--fx-danger);
   --color-fx-danger-contrast: var(--fx-danger-contrast);
+  --color-fx-danger-text: var(
+    --fx-danger-text,
+    color-mix(in oklab, var(--fx-danger) 65%, var(--fx-fg))
+  );
 
   --color-fx-bg: var(--fx-bg);
   --color-fx-bg-muted: var(--fx-bg-muted);

@@ -1,5 +1,5 @@
 <a routerLink="/" class="text-lg font-bold text-fx-fg no-underline">
-  <span class="text-fx-primary">@flxg</span>/ui
+  <span class="text-fx-primary-text">@flxg</span>/ui
 </a>
 @if (!hideSearch()) {
   <sc-search-button />
@@ -15,7 +15,7 @@
           <li>
             <a
               [routerLink]="item.path"
-              routerLinkActive="!bg-fx-primary-subtle !text-fx-primary font-medium"
+              routerLinkActive="!bg-fx-primary-subtle !text-fx-primary-text font-medium"
               class="block rounded-fx px-3 py-1.5 text-sm text-fx-fg-muted no-underline hover:bg-fx-bg-emphasis hover:text-fx-fg"
               >{{ item.label }}</a
             >

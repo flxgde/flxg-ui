@@ -48,9 +48,9 @@ gm-gigamenu {
   --gm-kbd-border: var(--fx-border);
   --gm-accent-bg: color-mix(in oklab, var(--fx-primary) 15%, transparent);
   --gm-accent-hover-bg: color-mix(in oklab, var(--fx-primary) 25%, transparent);
-  --gm-accent-fg: var(--fx-primary);
+  --gm-accent-fg: var(--fx-primary-text, color-mix(in oklab, var(--fx-primary) 65%, var(--fx-fg)));
   --gm-page-bg: color-mix(in oklab, var(--fx-primary) 14%, transparent);
-  --gm-page-fg: var(--fx-primary);
+  --gm-page-fg: var(--fx-primary-text, color-mix(in oklab, var(--fx-primary) 65%, var(--fx-fg)));
   --gm-command-bg: var(--fx-bg-emphasis);
   --gm-command-fg: var(--fx-fg-muted);
   --gm-radius: var(--fx-radius-lg);

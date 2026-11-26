@@ -8,7 +8,7 @@ export const STEP_BADGE_CLASSES =
   'group-focus-visible:shadow-[0_0_0_var(--fx-ring-width)_var(--fx-ring-color)] ' +
   'group-aria-selected:border-fx-primary group-aria-selected:bg-fx-primary group-aria-selected:text-fx-primary-contrast';
 
-export const STEP_BADGE_DONE_CLASSES = 'border-fx-primary text-fx-primary';
+export const STEP_BADGE_DONE_CLASSES = 'border-fx-primary text-fx-primary-text';
 
 export const STEP_LABEL_CLASSES =
   'whitespace-nowrap text-sm font-medium text-fx-fg-muted group-aria-selected:text-fx-fg';

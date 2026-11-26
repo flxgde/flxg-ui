@@ -9,7 +9,7 @@ import { FX_CHIP_LEAVE, FxChip } from '@flxg/ui/chip';
     @for (tag of tags(); track tag) {
       <fx-chip [label]="tag" removable [animate.leave]="chipLeave" (removed)="remove(tag)" />
     } @empty {
-      <button class="text-sm text-fx-primary underline" (click)="reset()">Reset</button>
+      <button class="text-sm text-fx-primary-text underline" (click)="reset()">Reset</button>
     }
   `,
 })

@@ -44,7 +44,7 @@ interface SignupData {
           Name *
           <input fxInput fluid [formField]="signupForm.name" />
           @for (message of errors(signupForm.name); track message) {
-            <small class="text-xs text-fx-danger">{{ message }}</small>
+            <small class="text-xs text-fx-danger-text">{{ message }}</small>
           }
         </label>
         <fx-radio-group aria-label="Plan" [formField]="signupForm.plan">
@@ -60,7 +60,7 @@ interface SignupData {
           [formField]="signupForm.tier"
         />
         @for (message of errors(signupForm.tier); track message) {
-          <small class="text-xs text-fx-danger">{{ message }}</small>
+          <small class="text-xs text-fx-danger-text">{{ message }}</small>
         }
         <fx-multiselect
           [options]="interestOptions"
@@ -78,7 +78,7 @@ interface SignupData {
         <div class="flex flex-col gap-1.5">
           <fx-checkbox [formField]="signupForm.terms">Accept terms *</fx-checkbox>
           @for (message of errors(signupForm.terms); track message) {
-            <small class="text-xs text-fx-danger">{{ message }}</small>
+            <small class="text-xs text-fx-danger-text">{{ message }}</small>
           }
         </div>
         <div><button fxButton type="submit">Submit</button></div>
@@ -88,7 +88,7 @@ interface SignupData {
 status: {{ status() }}
 {{ signupModel() | json }}</pre>
         @if (submitted()) {
-          <p class="m-0 text-sm text-fx-success">Submitted ✓</p>
+          <p class="m-0 text-sm text-fx-success-text">Submitted ✓</p>
         }
       </div>
     </div>

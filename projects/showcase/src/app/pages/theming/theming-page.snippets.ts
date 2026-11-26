@@ -6,7 +6,6 @@ export const THEMING_COLOR_TOKENS = [
   '--fx-success',
   '--fx-info',
   '--fx-warn',
-  '--fx-warn-text',
   '--fx-danger',
   '--fx-bg',
   '--fx-bg-muted',

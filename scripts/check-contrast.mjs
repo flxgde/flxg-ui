@@ -1,14 +1,14 @@
 // Build-time WCAG AA check of the default theme: every severity must reach 4.5:1 for solid (contrast token on the
 // base color), outlined (text token on --fx-bg) and subtle (tinted text on tinted bg) in light and dark mode.
 // Colors are oklch() literals in theme.css; derived colors use the same color-mix() percentages as the components
-// (tag.ts: 14 % bg, message.styles.ts: 12 % bg, both 70 % text). No dependencies.
+// (tag.ts: 14 % bg, message.styles.ts: 12 % bg); text is the derived --_fx-c-text. No dependencies.
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 const CSS = 'projects/ui/styles/theme.css';
 const SEVERITIES = ['primary', 'secondary', 'success', 'info', 'warn', 'danger'];
 const MIN = 4.5;
-/** Subtle variants: [label, background tint %]. The text is always the text token mixed 70 % with --fx-fg. */
+/** Subtle variants: [label, background tint %]. The text is the derived text color. */
 const SUBTLE = [
   ['subtle tag', 14],
   ['subtle message', 12],
@@ -58,19 +58,19 @@ function tokensOf(css, selector) {
 }
 
 /** All measurements of one mode: `{ label, ratio }[]`. */
-export function measure(tokens) {
+export function measure(tokens, textMix) {
   const get = (name) => parseOklch(tokens[name] ?? fail(name));
   const results = [];
   const [bg, fg] = [get('--fx-bg'), get('--fx-fg')];
   for (const sev of SEVERITIES) {
     const base = get(`--fx-${sev}`);
-    const text = tokens[`--fx-${sev}-text`] ? get(`--fx-${sev}-text`) : base;
+    const text = tokens[`--fx-${sev}-text`] ? get(`--fx-${sev}-text`) : mix(base, textMix, fg);
     results.push({ label: `${sev} solid`, ratio: ratio(get(`--fx-${sev}-contrast`), base) });
     results.push({ label: `${sev} outlined`, ratio: ratio(text, bg) });
     for (const [name, pct] of SUBTLE) {
       results.push({
         label: `${sev} ${name}`,
-        ratio: ratio(mix(text, 70, fg), mix(base, pct, bg)),
+        ratio: ratio(text, mix(base, pct, bg)),
       });
     }
   }
@@ -84,6 +84,10 @@ const fail = (name) => {
 /** Throws when a combination of the default theme is below 4.5:1. `root` is the repository root. */
 export function checkContrast(root) {
   const css = readFileSync(join(root, CSS), 'utf8');
+  const textMix = Number(
+    css.match(/--color-fx-primary-text:[^;]*?var\(--fx-primary\) (\d+)%/)?.[1],
+  );
+  if (!textMix) throw new Error('--color-fx-primary-text mix percentage not found in theme.css');
   const modes = {
     light: tokensOf(css, ":root,\\s*\\.light,\\s*\\[data-theme='light'\\]"),
     dark: tokensOf(css, "\\.dark,\\s*\\[data-theme='dark'\\]"),
@@ -91,7 +95,7 @@ export function checkContrast(root) {
   const problems = [];
   for (const [mode, tokens] of Object.entries(modes)) {
     // Tokens a mode does not redeclare (e.g. an optional --fx-warn-text) are not inherited from light.
-    for (const r of measure(tokens)) {
+    for (const r of measure(tokens, textMix)) {
       if (r.ratio < MIN)
         problems.push(`${mode}: ${r.label} is ${r.ratio.toFixed(2)}:1 (min ${MIN}:1)`);
     }

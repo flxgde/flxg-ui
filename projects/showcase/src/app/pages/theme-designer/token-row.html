@@ -28,7 +28,7 @@
 }
 @if (contrast(); as ratio) {
   <span
-    [class]="ratio < 4.5 ? 'font-semibold text-fx-danger' : 'text-fx-fg-muted'"
+    [class]="ratio < 4.5 ? 'font-semibold text-fx-danger-text' : 'text-fx-fg-muted'"
     [title]="'WCAG contrast of this color on ' + token().name.replace('-contrast', '')"
     ><span class="sr-only">Contrast ratio </span>{{ ratio.toFixed(2) }}:1<span class="sr-only">{{
       ratio < 4.5 ? ', below AA 4.5' : ', passes AA'
@@ -51,5 +51,5 @@
   <span></span>
 }
 @if (error(); as message) {
-  <span class="col-span-full text-fx-danger" role="alert">{{ message }}</span>
+  <span class="col-span-full text-fx-danger-text" role="alert">{{ message }}</span>
 }

@@ -10,7 +10,7 @@
           class="-ml-px block border-l-2 py-1 pl-3 no-underline hover:text-fx-fg"
           [class]="
             active() === section.id()
-              ? 'border-fx-primary text-fx-primary'
+              ? 'border-fx-primary text-fx-primary-text'
               : 'border-transparent text-fx-fg-muted'
           "
           [attr.aria-current]="active() === section.id() ? 'location' : null"

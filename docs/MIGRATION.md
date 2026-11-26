@@ -58,4 +58,4 @@ then upgrade Angular. Icons: keep `primeicons` (MIT) if you like – project the
 
 Severity names: PrimeNG `warning`/`warn` → `warn`, `help`/`contrast` → no equivalent (use `secondary` or override a token).
 
-Theming: PrimeNG design tokens / presets → CSS variables in `@flxg/ui/theme.css` (see showcase → Theming). Severity colors used as text (outlined/subtle variants) read an optional `--fx-<severity>-text` token (default: the base color; `--fx-warn-text` exists). The light `success` and `info` colors are darker than in earlier versions to reach WCAG AA with white text.
+Theming: PrimeNG design tokens / presets → CSS variables in `@flxg/ui/theme.css` (see showcase → Theming). Severity colors used as text (outlined/subtle variants, labels, links: `text-fx-<severity>-text`) are derived from the base color (65 % mixed with `--fx-fg`), so overriding a severity base changes its text color too; `--fx-<severity>-text` pins it. The light `success`, `info` and `warn` colors are darker than in earlier versions to reach WCAG AA with white text.

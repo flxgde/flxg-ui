@@ -3,7 +3,7 @@ import { FxSize } from '@flxg/ui';
 export type FxMessageVariant = 'subtle' | 'outlined' | 'simple';
 
 export const MESSAGE_BASE =
-  'flex items-start text-[color:color-mix(in_oklab,var(--_fx-c-text)_70%,var(--fx-fg))] ' +
+  'flex items-start text-(--_fx-c-text) ' +
   'rounded-[var(--fx-message-radius,var(--fx-radius))] transition-opacity duration-fx ease-fx-in data-leaving:opacity-0';
 
 export const MESSAGE_VARIANTS: Record<FxMessageVariant, string> = {

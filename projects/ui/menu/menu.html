@@ -13,7 +13,7 @@
           type="button"
           cdkMenuItem
           class="mx-1 flex cursor-pointer items-center gap-2 rounded-fx-sm border-0 bg-transparent px-3 py-1.5 text-left outline-none hover:bg-fx-bg-emphasis focus:bg-fx-bg-emphasis aria-disabled:cursor-not-allowed aria-disabled:opacity-50 aria-disabled:hover:bg-transparent"
-          [class.text-fx-danger]="item.danger"
+          [class.text-fx-danger-text]="item.danger"
           [class.text-inherit]="!item.danger"
           [cdkMenuItemDisabled]="!!item.disabled"
           (cdkMenuItemTriggered)="item.command?.()"

@@ -20,7 +20,7 @@ const BUTTON =
 export const cell =
   BUTTON +
   'h-10 w-full rounded-[var(--fx-radius)] hover:bg-fx-bg-muted disabled:hover:bg-transparent ' +
-  'aria-[current=true]:font-semibold aria-[current=true]:text-fx-primary ' +
+  'aria-[current=true]:font-semibold aria-[current=true]:text-fx-primary-text ' +
   'aria-pressed:bg-fx-primary aria-pressed:text-fx-primary-contrast aria-pressed:hover:bg-fx-primary';
 export const cellText = 'text-inherit';
 export const cellMuted = 'text-fx-fg-subtle';
@@ -29,7 +29,7 @@ export const cellMuted = 'text-fx-fg-subtle';
 export const day =
   BUTTON +
   'rounded-[var(--fx-radius)] hover:bg-fx-bg-muted disabled:hover:bg-transparent ' +
-  'aria-[current=date]:font-semibold aria-[current=date]:text-fx-primary ' +
+  'aria-[current=date]:font-semibold aria-[current=date]:text-fx-primary-text ' +
   'data-selected:bg-fx-primary data-selected:text-fx-primary-contrast data-selected:hover:bg-fx-primary';
 export const dayText = 'text-inherit';
 /** Days of the neighbouring months; the selected state still wins (variant utilities come later). */
