@@ -23,7 +23,8 @@ import { FxTooltipPanel } from './tooltip-panel';
 const TOOLTIP_VARS = ['--fx-tooltip-bg', '--fx-tooltip-fg', '--fx-tooltip-max-width'];
 
 /**
- * Short hint on hover and keyboard focus. The text is also exposed to screen readers via
+ * Short hint on hover and keyboard focus. Escape dismisses it while it is visible (and is then not passed on, so
+ * a surrounding dialog stays open); it shows again after the pointer left and re-entered or the focus returned. The text is also exposed to screen readers via
  * `aria-describedby`.
  *
  * ```html
@@ -64,6 +65,7 @@ export class FxTooltip {
     });
     inject(DestroyRef).onDestroy(() => {
       clearTimeout(this.timer);
+      this.stopEscapeListener();
       this.overlayRef?.dispose();
     });
   }
@@ -80,6 +82,7 @@ export class FxTooltip {
     if (!ref?.hasAttached() || this.cancelLeave) return;
     const cancel = fxLeaveOverlay(ref, () => {
       this.cancelLeave = undefined;
+      this.stopEscapeListener();
       ref.detach();
     });
     // Already finished synchronously (no animation): nothing to cancel later.
@@ -103,6 +106,19 @@ export class FxTooltip {
     this.copyCssVars(this.overlayRef.overlayElement);
     const ref = this.overlayRef.attach(new ComponentPortal(FxTooltipPanel));
     ref.setInput('text', this.text());
+    // Escape dismisses a visible tooltip even if the focus is elsewhere (WCAG 1.4.13). Capture phase, so an
+    // enclosing dialog does not close at the same time; without a visible tooltip the event is left alone.
+    document.addEventListener('keydown', this.onKeydown, true);
+  }
+
+  private readonly onKeydown = (event: KeyboardEvent): void => {
+    if (event.key !== 'Escape' || !this.overlayRef?.hasAttached() || this.cancelLeave) return;
+    event.stopPropagation();
+    this.hide();
+  };
+
+  private stopEscapeListener(): void {
+    document.removeEventListener('keydown', this.onKeydown, true);
   }
 
   /** The overlay lives under `<body>`, so the tooltip variables set on the host are copied over. */

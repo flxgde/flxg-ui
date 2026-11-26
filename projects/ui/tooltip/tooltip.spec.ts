@@ -52,4 +52,39 @@ describe('FxTooltip', () => {
       'red',
     );
   });
+
+  it('dismisses a visible tooltip on Escape without closing others, and leaves Escape alone otherwise', () => {
+    vi.useFakeTimers();
+    @Component({
+      imports: [FxTooltip],
+      template: `<button fxTooltip="Hint" tooltipShowDelay="0">x</button>`,
+    })
+    class Host {}
+    const fixture = TestBed.createComponent(Host);
+    fixture.detectChanges();
+    const button: HTMLButtonElement = fixture.nativeElement.querySelector('button');
+    const outer = vi.fn();
+    document.body.addEventListener('keydown', outer);
+    const escape = () =>
+      document.body.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+
+    escape();
+    expect(outer).toHaveBeenCalledTimes(1);
+
+    button.dispatchEvent(new MouseEvent('mouseenter'));
+    vi.advanceTimersByTime(0);
+    TestBed.tick();
+    expect(document.querySelector('fx-tooltip-panel')).not.toBeNull();
+
+    escape();
+    expect(document.querySelector('fx-tooltip-panel')).toBeNull();
+    expect(outer).toHaveBeenCalledTimes(1);
+
+    button.dispatchEvent(new MouseEvent('mouseleave'));
+    button.dispatchEvent(new MouseEvent('mouseenter'));
+    vi.advanceTimersByTime(0);
+    TestBed.tick();
+    expect(document.querySelector('fx-tooltip-panel')).not.toBeNull();
+    document.body.removeEventListener('keydown', outer);
+  });
 });
