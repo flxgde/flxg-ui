@@ -6,7 +6,7 @@ export const TABLE_SCROLL_API: ApiRow[] = [
     name: 'scrollHeight',
     type: 'string',
     description:
-      'CSS length such as `400px` or `60vh`. The body scrolls inside this height and the header stays sticky (config mode; in template mode make your `thead` sticky). Replaces PrimeNG `scrollable` + `scrollHeight`.',
+      'CSS length such as `400px` or `60vh`. The body scrolls inside this height and the header stays sticky (config and template mode). Replaces PrimeNG `scrollable` + `scrollHeight`.',
   },
   {
     name: 'virtualScroll',

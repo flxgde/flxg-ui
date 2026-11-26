@@ -120,3 +120,28 @@ describe('FxTable with a broken stored state', () => {
     expect(cells.map((c) => c.textContent!.trim())).toEqual(['a', 'b']);
   });
 });
+
+@Component({
+  imports: [FxTable],
+  template: `<fx-table
+    [value]="data"
+    [columns]="columns"
+    [state]="{ first: 2, rows: 2 }"
+    lazy
+    (lazyLoad)="events.push($event)"
+  />`,
+})
+class NoTotalHost {
+  readonly data: Row[] = [{ name: 'c' }, { name: 'd' }];
+  readonly columns: FxTableColumn<Row>[] = [{ field: 'name', header: 'Name' }];
+  readonly events: FxTableLazyLoadEvent[] = [];
+}
+
+describe('FxTable lazy mode without totalRecords', () => {
+  it('keeps the requested page instead of clamping it to the first', async () => {
+    const fixture = TestBed.createComponent(NoTotalHost);
+    await fixture.whenStable();
+    expect(fixture.componentInstance.events).toEqual([{ first: 2, rows: 2 }]);
+    expect(fixture.nativeElement.querySelector('[role=navigation]')!.textContent).toContain('3');
+  });
+});

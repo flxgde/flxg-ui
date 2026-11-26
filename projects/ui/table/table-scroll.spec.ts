@@ -26,12 +26,16 @@ describe('FxTable scrolling', () => {
   it('renders a virtual scroll viewport with the header and not all 1000 rows', async () => {
     const fixture = TestBed.createComponent(VirtualHost);
     await fixture.whenStable();
+    await new Promise((resolve) => setTimeout(resolve, 50));
+    fixture.detectChanges();
     await fixture.whenStable();
     const root: HTMLElement = fixture.nativeElement;
     expect(root.querySelector('cdk-virtual-scroll-viewport')).not.toBeNull();
-    expect(root.querySelector('th')!.textContent).toContain('Id');
+    expect(root.querySelector('[role=columnheader]')!.textContent).toContain('Id');
     // jsdom has no layout (the viewport measures 0 px), so only an upper bound can be asserted
-    expect(root.querySelectorAll('tbody tr').length).toBeLessThan(1000);
+    const cells = root.querySelectorAll('[role=cell]').length;
+    expect(cells).toBeGreaterThan(0);
+    expect(cells).toBeLessThan(1000);
   });
 
   it('shows all rows without virtualScroll', async () => {
@@ -39,6 +43,6 @@ describe('FxTable scrolling', () => {
     await fixture.whenStable();
     const root: HTMLElement = fixture.nativeElement;
     expect(root.querySelector('cdk-virtual-scroll-viewport')).toBeNull();
-    expect(root.querySelectorAll('tbody tr').length).toBe(1000);
+    expect(root.querySelectorAll('[role=cell]').length).toBe(1000);
   });
 });

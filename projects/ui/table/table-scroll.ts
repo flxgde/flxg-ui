@@ -28,7 +28,12 @@ export abstract class FxTableScroll<T> extends FxTableTemplate<T> {
    */
   readonly virtualScroll = input(false, { transform: booleanAttribute });
   /** Row height in px used by `virtualScroll`; default 42 = a one-line default row (14px text, 1.5 line height, 0.625rem padding, 1px border). */
-  readonly virtualScrollItemSize = input(42, { transform: numberAttribute });
+  readonly virtualScrollItemSize = input(42, {
+    transform: (value: unknown) => {
+      const size = numberAttribute(value, 42);
+      return size > 0 ? size : 42;
+    },
+  });
 
   /** True while the config table is rendered inside a virtual scroll viewport. */
   protected readonly virtual = computed(

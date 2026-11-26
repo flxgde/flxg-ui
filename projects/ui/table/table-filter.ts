@@ -42,7 +42,8 @@ export function matchesFilter(
     case 'contains':
       return contains(cell, filter, locale);
     case 'in':
-      return Array.isArray(filter) && filter.some((f) => fxEquals(cell, f, column.dataKey));
+      // a non-array value (e.g. from a hand-edited storage) is no options filter: inactive
+      return !Array.isArray(filter) || filter.some((f) => fxEquals(cell, f, column.dataKey));
     default:
       return fxEquals(cell, filter, column.dataKey);
   }

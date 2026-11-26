@@ -37,7 +37,10 @@ export interface FxTableColumn<T = unknown> {
    * sides are objects), so the cell shape must match the option value (`optionValue: 'id'` needs the id in the cell,
    * object options need the object). Array cells (e.g. tags) are not supported by `in` – use `custom` with a
    * `filterFn`. A selected value that is no longer in `filterOptions` keeps filtering but is not shown; "Clear" /
-   * "Clear all" removes it. A restored state whose value is not an array is not a valid options filter.
+   * "Clear all" removes it. A restored state whose value is not an array is not a valid options filter (ignored).
+   *
+   * After a `stateStorage` restore, filter values are raw JSON: a custom `filterFn` receives e.g. an ISO string
+   * instead of a `Date`.
    */
   filter?: FxFilterType;
   /** How the filter value is compared with the cell value; default `contains` for `text`, `in` for `options`, otherwise `equals`. */

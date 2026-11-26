@@ -21,7 +21,7 @@
         [attr.aria-busy]="loading()"
       >
         <ng-container *ngTemplateOutlet="colgroupTemplate() ?? null" />
-        <thead #head>
+        <thead #head [class]="scrollHeight() ? 'sticky top-0 z-[1]' : ''">
           <ng-container
             *ngTemplateOutlet="headerTemplate() ?? null; context: { $implicit: columns() }"
           />
@@ -160,7 +160,7 @@
               (valueChange)="toggleRow(row)"
             />
           } @else if (column.type === 'expansion') {
-            @if (rowKey(row) !== undefined) {
+            @if (rowKey(row) !== undefined && !virtual()) {
               <fx-table-expand-toggle
                 [expanded]="isExpanded(row)"
                 [controls]="detailId(row)"

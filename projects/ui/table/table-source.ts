@@ -79,9 +79,11 @@ export abstract class FxTableSource<T> implements OnInit {
       if (this.lazy()) untracked(() => this.lazyLoad.emit(event));
     });
     if (isDevMode()) {
+      let warned = false;
       effect(() => {
-        if (this.lazy() && this.pageSize() && this.totalRecords() === undefined)
-          console.warn('fx-table: set `totalRecords` so the paginator knows the page count.');
+        if (warned || !this.lazy() || !this.pageSize() || this.totalRecords() !== undefined) return;
+        warned = true;
+        console.warn('fx-table: set `totalRecords` so the paginator knows the page count.');
       });
     }
     effect(() => {

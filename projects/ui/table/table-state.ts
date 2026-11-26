@@ -9,7 +9,10 @@ export interface FxTableState {
   first?: number;
   /** Page size; wins over the `rows` input. */
   rows?: number;
-  /** Active column filters by column `field`; empty values are removed. */
+  /**
+   * Active column filters by column `field`; empty values are removed. Values restored from `stateStorage` are
+   * raw JSON (a `Date` comes back as an ISO string), so custom `filterFn`s must accept that.
+   */
   filters?: Record<string, unknown>;
   /** Text of the global filter, see `FxTable.globalFilterFields`. */
   globalFilter?: string;

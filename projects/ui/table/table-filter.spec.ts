@@ -26,7 +26,7 @@ describe('table filter matching', () => {
     const roles = [{ id: 2 }, { id: 3 }];
     expect(matchesFilter({ id: 3 }, roles, { matchMode: 'in', dataKey: 'id' })).toBe(true);
     expect(matchesFilter({ id: 1 }, roles, { matchMode: 'in', dataKey: 'id' })).toBe(false);
-    expect(matchesFilter('a', 'a', { matchMode: 'in' })).toBe(false);
+    expect(matchesFilter('a', 'a', { matchMode: 'in' })).toBe(true); // not an array: inactive
 
     expect(
       matchesFilter(5, 3, { matchMode: 'equals', filterFn: (value, filter) => value > filter }),
