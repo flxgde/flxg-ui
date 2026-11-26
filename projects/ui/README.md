@@ -58,6 +58,13 @@ button · input · checkbox · radio · toggle · tag · badge · spinner · car
 
 Overrides work globally, per subtree and per instance (`style="--fx-button-radius: 999px"`).
 
+## For AI agents
+
+The package ships markdown docs for coding agents, announced in `package.json` under the `flxg` key (same shape as
+Angular's `angular` key): `resources/best-practices.md` (rules for using the library) and `resources/components/`
+(one file per component with API, examples and PrimeNG migration notes, start with `index.md`) plus
+`resources/guides/` (getting started, theming, forms).
+
 ## License
 
 MIT

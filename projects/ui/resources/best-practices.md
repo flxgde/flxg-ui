@@ -1,0 +1,93 @@
+You are an expert in Angular and in building apps with `@flxg/ui`, a lightweight, signal-only component library
+built on Angular CDK and Tailwind CSS 4. It replaces PrimeNG. Follow these rules when you write code that uses it.
+
+## Setup
+
+- Install `@flxg/ui` and `@angular/cdk`. The peer range is Angular 21–22; there are no other runtime dependencies.
+- Tailwind generates the component classes, so register the package in the global stylesheet:
+
+  ```css
+  @import 'tailwindcss';
+  @import '@flxg/ui/theme.css';
+  @source '../node_modules/@flxg/ui';
+  ```
+
+- `provideFxUi()` is optional. Use it only for global defaults: `size`, `locale`, `firstDayOfWeek`, `labels`
+  (built-in texts such as screen reader labels and the confirm buttons) and `toast` (`position`, `life`).
+- The router must be provided (`provideRouter`) when you use `@flxg/ui/breadcrumb`.
+
+## Imports
+
+- Every component is its own secondary entry point. Import from `@flxg/ui/<name>`, never from the root:
+  `import { FxButton } from '@flxg/ui/button';`.
+- The root `@flxg/ui` only holds shared core pieces: `provideFxUi`, `injectFxConfig`, `FxConfig`, and shared types
+  such as `FxSeverity`, `FxSize`, `FxPlacement`.
+- Standalone components: add the classes to `imports`. Do not use NgModules.
+- Entry points and their symbols are listed in `resources/components/index.md`. Do not guess names.
+
+## Components and signals
+
+- The API is signal based: `input()`, `model()`, `output()`. Form controls expose a `value` model, bind it with
+  `[(value)]="state"` where `state` is a `signal`.
+- Native elements stay native: `fxButton` and `fxInput` are directives on `<button>` / `<a>` and `<input>` /
+  `<textarea>`, so native attributes, events and `routerLink` keep working.
+- Boolean inputs work as attributes (`<fx-toggle disabled>`).
+- Severities are `primary | secondary | success | info | warn | danger`, sizes are `sm | md | lg`.
+- Option based controls (`fx-select`, `fx-multiselect`, `fx-listbox`, `fx-select-button`) take `options`, `optionLabel`,
+  `optionValue` (key or function) and `dataKey`.
+
+## Forms
+
+- Every form control works with all four integrations: signals (`[(value)]`), template-driven (`[(ngModel)]`),
+  reactive forms (`formControlName`) and Signal Forms (`[formField]` from `@angular/forms/signals`).
+- Text inputs need no integration: `fxInput` sits on the native element, so all form APIs work as usual.
+- The error state of a control is `invalid` and `touched`. Untouched required fields are not shown as invalid.
+- Signal Forms: controls run through the `ControlValueAccessor` path; `[formField]` sets `invalid`, `required`,
+  `touched` and `disabled` on them.
+- Use `[(ngModel)]` for the quickest migration from PrimeNG templates; see `resources/guides/forms.md`.
+
+## Overlays are services
+
+- Toast: `inject(FxToast).success('Saved', 'Details')`, also `info`, `warn`, `error`, `clear`. No template element,
+  no provider.
+- Confirmation: `if (await inject(FxConfirm).confirm({ message, header, severity: 'danger' })) { … }`. It returns a
+  `Promise<boolean>`, not callbacks.
+- Dialog: open a component with `inject(FxDialog).open(Comp, { data })`. Read the data with `injectDialogData<D>()`,
+  close with `FxDialogRef.close(result)`, read the result with `await ref.closed`. Use `<fx-dialog header="…">` as the
+  root of the dialog component.
+- `fx-inline-dialog` (`[(visible)]`) exists as the `p-dialog` replacement but is discouraged: prefer a component opened
+  with `FxDialog`.
+- Popup content is placed by the CDK overlay. There is no `appendTo`.
+
+## Styling and theming
+
+- Everything is a CSS variable `--fx-*` (`--fx-primary`, `--fx-radius`, `--fx-bg`, `--fx-fg`, …). Change the look by
+  overriding tokens.
+- Overrides work globally (`:root`), per subtree (`style="--fx-radius: 0"`) and per instance with component
+  variables (`style="--fx-button-radius: 999px"`). Overriding one base color is enough, hover and tint colors are
+  derived with `color-mix()`.
+- Dark mode: add the class `dark` or the attribute `data-theme="dark"` to any ancestor, usually `<html>`.
+- Tailwind utilities for the tokens exist (`bg-fx-primary`, `text-fx-fg-muted`, `border-fx-border`, `rounded-fx`).
+- Details and the full token list: `resources/guides/theming.md`.
+
+## Accessibility
+
+- Components set their own roles and ARIA state (`role="switch"` on the toggle, `role="combobox"` on select
+  triggers, `aria-busy` on loading buttons, a dialog's accessible name from its `header`). Do not add or override them.
+- Add `aria-label` where there is no visible text: icon-only buttons (`iconOnly`), checkboxes and toggles
+  without projected label, `fx-progressbar`. A dialog without an `fx-dialog` header needs `ariaLabel`.
+- Built-in texts (screen reader labels, paginator, calendar, confirm buttons) are English by default. Translate them
+  with `provideFxUi({ labels: { … } })`.
+
+## Migrating from PrimeNG
+
+- Each component page in `resources/components/` ends with a "Migrating from PrimeNG" section; use it instead of
+  guessing the new names.
+- Biggest differences:
+  - Date range values are an object `FxDateRange { start, end }`, not an array.
+  - Tabs and stepper are value based (`[(value)]`, `<fx-tab [value]>`); nothing is selected automatically.
+  - Lazy tab / step bodies use `<ng-template fxTabContent>` / `fxStepContent` instead of a `lazy` input.
+  - `severity: 'error'` becomes `danger`; `MessageService`, `ConfirmationService` and `DialogService` become
+    `FxToast`, `FxConfirm` and `FxDialog`.
+  - `pTemplate="…"` becomes a directive such as `fxOption`, `fxCell`, `fxTableRow`.
+  - `appendTo` is not needed; `[style]="{ width }"` on dialogs and drawers becomes the `width` / `size` input.

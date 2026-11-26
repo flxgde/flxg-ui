@@ -4,5 +4,9 @@
   "lib": {
     "entryFile": "src/public-api.ts"
   },
-  "assets": [{ "input": "styles", "glob": "**/*.css", "output": "styles" }, "README.md"]
+  "assets": [
+    { "input": "styles", "glob": "**/*.css", "output": "styles" },
+    { "input": "resources", "glob": "**/*.md", "output": "resources" },
+    "README.md"
+  ]
 }

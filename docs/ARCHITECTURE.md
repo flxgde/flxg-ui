@@ -253,6 +253,13 @@ generated. Asset entries (instead of a copy script into `public/`) keep live upd
 one entry per page and a dev server restart when one is added. `scripts/check-examples.mjs` checks at build time that
 page templates, example files and asset entries match.
 
+## Agent docs
+
+The npm package ships markdown for AI agents, announced in `projects/ui/package.json` under the `flxg` key
+(`bestPractices`, `docs`; modelled on Angular's `angular` key). `projects/ui/resources/best-practices.md` is hand-written
+and copied by the ng-package `assets`. Component and guide pages are generated at build time from the showcase into
+`dist/ui/resources/` and not committed, see `docs/plans/agent-docs.md`.
+
 ## Global config
 
 `provideFxUi()` sets defaults (control size, locale, UI labels). Everything works without it.

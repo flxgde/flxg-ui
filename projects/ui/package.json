@@ -11,6 +11,16 @@
     "tailwind",
     "signals"
   ],
+  "flxg": {
+    "bestPractices": {
+      "format": "markdown",
+      "path": "./resources/best-practices.md"
+    },
+    "docs": {
+      "format": "markdown",
+      "path": "./resources/components"
+    }
+  },
   "peerDependencies": {
     "@angular/cdk": ">=21.0.0 <23.0.0",
     "@angular/common": ">=21.0.0 <23.0.0",

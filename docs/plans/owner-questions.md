@@ -28,6 +28,11 @@ layout like Angular's `bestPractices` key plus a `flxg.docs` folder, hand-writte
 **generated at build time into dist only** (not committed), guides for getting-started/theming/forms, MCP server
 stays a TODO. Alternative worth deciding: commit the generated docs to the repo (reviewable in PRs, but can drift).
 
+Decisions taken while implementing (steps 1 and 2): the generated guides live in `resources/guides/` (sibling of
+`resources/components/`, so `flxg.docs.path` points to the components only); best-practices.md refers to both folders.
+best-practices.md leaves out the plan's "a11y: do not add roles" as an absolute rule and states only what the code and
+MIGRATION.md show (components set their own roles; where `aria-label` is needed).
+
 ## Theme designer
 
 Plan `docs/plans/theme-designer.md` – defaults: showcase page (no library code), token list checked against
