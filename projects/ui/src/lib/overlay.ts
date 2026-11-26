@@ -59,7 +59,7 @@ export const FX_OVERLAY_PANEL =
   'rounded-[var(--fx-overlay-radius,var(--fx-radius-lg))] border border-fx-border bg-fx-overlay text-fx-fg shadow-fx-lg';
 
 /**
- * Backdrop of modal overlays: the CDK's own 400 ms fade lives in a CSS layer, so the motion tokens need `!` to win
- * (reduced motion zeroes the duration there as well).
+ * Backdrop of modal overlays. The CDK sets its own 400 ms fade (and `prefers-reduced-motion` 1 ms) in CSS that
+ * Tailwind utilities do not beat (unlayered CDK CSS, or its own CSS layer), so the motion tokens need `!`.
  */
 export const FX_OVERLAY_BACKDROP = ['bg-fx-backdrop', 'duration-fx-slow!', 'ease-fx-out!'];

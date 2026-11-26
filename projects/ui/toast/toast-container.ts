@@ -14,7 +14,7 @@ import { TOAST_STACK } from './toast.styles';
     @for (message of store.messages(); track message.id) {
       <div
         class="grid grid-rows-[1fr] transition-[grid-template-rows,opacity,translate,margin] duration-fx-slow ease-fx-out"
-        animate.leave="grid-rows-[0fr] translate-y-2 -my-1 opacity-0 ease-fx-in"
+        animate.leave="grid-rows-[0fr]! translate-y-2 -my-1 opacity-0 ease-fx-in!"
       >
         <fx-toast-item
           class="min-h-0"
