@@ -71,7 +71,7 @@ selector `sc-<page>-<name>-example`). The page renders it and the demo's code ta
 <sc-demo title="Basic" example="tabs/basic"><sc-tabs-basic-example /></sc-demo>
 ```
 
-- Self-contained: own data, only `@angular/*` and `@flxg/ui/*` imports (never `../../shared` or page files) –
+- Self-contained: own data, only `@angular/*`, `@flxg/ui` (root: `injectFxConfig`, `provideFxUi`, types) and `@flxg/ui/*` imports (never `../../shared` or page files) –
   copy, paste, runs. Duplicated data is fine.
 - Standalone, OnPush, **inline `template`** (the file must be complete; the "inline up to ~15 lines" rule does not
   apply), signals for state. The 150-line rule applies – shrink data or generate it with `Array.from`.

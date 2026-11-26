@@ -24,7 +24,6 @@ import { FxInput } from '@flxg/ui/input';
   `,
 })
 export class FieldFloatLabelExample {
-  // variant: 'over' (default) | 'in' | 'on'
   protected readonly variants = ['over', 'in', 'on'] as const;
   protected readonly names = signal({ over: '', in: '', on: 'Ada' });
 
