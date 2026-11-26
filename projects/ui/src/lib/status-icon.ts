@@ -41,6 +41,6 @@ export class FxStatusIcon {
 
   protected readonly path = computed(() => FX_STATUS_ICONS[this.severity()]);
   protected readonly classes = computed(
-    () => `inline-block size-4 shrink-0 text-(--_fx-c) ${FX_SEVERITY_VARS[this.severity()]}`,
+    () => `inline-block size-4 shrink-0 text-(--_fx-c-text) ${FX_SEVERITY_VARS[this.severity()]}`,
   );
 }

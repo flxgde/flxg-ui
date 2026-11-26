@@ -10,8 +10,8 @@ export const BUTTON_BASE =
 export const BUTTON_VARIANTS: Record<FxButtonVariant, string> = {
   solid:
     'border-(--_fx-c) bg-(--_fx-c) text-(--_fx-c-contrast) ' +
-    'hover:bg-[color-mix(in_oklab,var(--_fx-c)_85%,var(--fx-fg))] hover:border-[color:color-mix(in_oklab,var(--_fx-c)_85%,var(--fx-fg))] ' +
-    'active:bg-[color-mix(in_oklab,var(--_fx-c)_72%,var(--fx-fg))] ' +
+    'hover:bg-[color-mix(in_oklab,var(--_fx-c)_85%,var(--_fx-c-shade))] hover:border-[color:color-mix(in_oklab,var(--_fx-c)_85%,var(--_fx-c-shade))] ' +
+    'active:bg-[color-mix(in_oklab,var(--_fx-c)_72%,var(--_fx-c-shade))] ' +
     'disabled:bg-(--_fx-c) disabled:border-(--_fx-c) disabled:opacity-55 aria-disabled:opacity-55',
   outlined:
     'border-(--_fx-c) bg-transparent text-(--_fx-c-text) ' +

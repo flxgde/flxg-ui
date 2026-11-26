@@ -123,3 +123,14 @@ Steps: 5. derived text colors + all text users switched + warn base; 6. check-co
 
 Steps: 9. shade rule + text mix + graphics on tints; 10. check-contrast extensions; 11. presets selector + small
 items; 12. browser check (main session).
+
+### Result of steps 9 and 10 (implementer)
+
+- Text mix: P = **75 %** with neutral `--fx-text-mix` (black light / white dark). Limiting pair: light warn text on
+  `--fx-bg-emphasis` (5.28 at 75 %, 4.60 at 80 %, fails at 85 %). Status icon uses `--_fx-c-text` (graphic on the message
+  tint); the script therefore checks text, not the base color, on the subtle tints.
+- Shade: `--fx-warn-shade: oklch(1 0 0)` in light (solid warn hover 5.95, active 7.07); dark inherits it and lightens too.
+- The script models alpha compositing (sRGB gamma space) for the 10 % / 18 % button tints; steps 9 and 10 are one commit
+  because `prebuild` runs the script and the old script does not understand the new tokens.
+- Menu: items use `hover:` and `focus:` for the same highlight; CDK focuses the first item on open and a hover does not
+  move focus, so "Edit" (focused) and "Delete" (hovered) were both highlighted. Fixed with `focus-visible:`.

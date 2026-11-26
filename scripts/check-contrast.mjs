@@ -1,133 +1,123 @@
-// Build-time WCAG AA check of the default theme and the showcase accent presets, light and dark: per severity the
-// contrast text on the base color (solid), the derived text color on the page, muted/emphasis surfaces, button
-// hover/active tints and subtle tints (4.5:1), and the base color as graphic on the page (3:1). The mix percentages
-// are the ones of the components (tag.ts 14 %, message.styles.ts 12 %, button.styles.ts 10/18 %); the text mix is
-// read from theme.css. No dependencies.
+// Build-time WCAG AA check of the default theme and the showcase accent presets, light and dark. Per severity:
+// contrast text on the base color and on its solid hover/active shades, the derived text color on the page, muted and
+// emphasis surfaces, hover/active tints and subtle tints (4.5:1), the base color as graphic on the page (3:1).
+// Mix percentages are the ones of the components (tag.ts 14 %, message.styles.ts 12 %, button.styles.ts hover 85 % /
+// 72 % and tints 10 % / 18 %); the text mix percentage and target are read from theme.css. No dependencies.
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { mix, over, parseColor, ratio } from './color-math.mjs';
+
+export { ratio };
 
 const CSS = 'projects/ui/styles/theme.css';
 const PRESETS = 'projects/showcase/src/app/theme-presets.ts';
 const SEVERITIES = ['primary', 'secondary', 'success', 'info', 'warn', 'danger'];
-const MIN = 4.5;
-const MIN_GRAPHIC = 3;
-/** Button outlined/text hover and active backgrounds (button.styles.ts): severity color over --fx-bg. */
-const INTERACTION_TINTS = [
-  ['hover', 10],
-  ['active', 18],
+const [MIN, MIN_GRAPHIC] = [4.5, 3];
+/** Opaque oklab mixes with --fx-bg: [label, severity %]. */
+const TINTS = [
+  ['tag tint', 14],
+  ['message tint', 12],
 ];
-/** Subtle variants (tag.ts 14 %, message.styles.ts 12 %): [label, background tint %]. The text is the derived text color. */
-const SUBTLE = [
-  ['subtle tag', 14],
-  ['subtle message', 12],
+/** Button outlined/text hover and active backgrounds: severity color with this alpha over the surface. */
+const ALPHA_TINTS = [
+  ['hover tint', 0.1],
+  ['active tint', 0.18],
+];
+const SOLID_STATES = [
+  ['hover', 85],
+  ['active', 72],
 ];
 
-/** oklch(L C H) -> OKLab [L, a, b]. */
-function parseOklch(value) {
-  const m = value.match(/^oklch\(\s*([\d.]+)\s+([\d.]+)\s+([\d.]+)\s*\)$/);
-  if (!m) throw new Error(`Cannot parse "${value}" (expected a plain oklch(L C H) literal)`);
-  const [, l, c, h] = m.map(Number);
-  const rad = (h * Math.PI) / 180;
-  return [l, c * Math.cos(rad), c * Math.sin(rad)];
-}
-
-/** color-mix(in oklab, a p%, b) is a linear interpolation of the OKLab coordinates. */
-const mix = (a, p, b) => a.map((v, i) => (v * p) / 100 + (b[i] * (100 - p)) / 100);
-
-/** OKLab -> relative luminance. The matrix output is already linear sRGB, so no gamma decoding. */
-export function luminance([L, a, b]) {
-  const l = (L + 0.3963377774 * a + 0.2158037573 * b) ** 3;
-  const m = (L - 0.1055613458 * a - 0.0638541728 * b) ** 3;
-  const s = (L - 0.0894841775 * a - 1.291485548 * b) ** 3;
-  const rgb = [
-    4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s,
-    -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s,
-    -0.0041960863 * l - 0.7034186147 * m + 1.707614701 * s,
-  ].map((v) => Math.min(1, Math.max(0, v)));
-  return 0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2];
-}
-
-export function ratio(c1, c2) {
-  const [hi, lo] = [luminance(c1), luminance(c2)].sort((x, y) => y - x);
-  return (hi + 0.05) / (lo + 0.05);
-}
-
-/** Declared `--fx-*: oklch(…)` tokens of the first block with this selector. */
+/** Declared color tokens of the first block with this selector. */
 function tokensOf(css, selector) {
   const block = css
     .replace(/\/\*[\s\S]*?\*\//g, '')
     .match(new RegExp(`${selector}\\s*\\{([^}]*)\\}`));
   if (!block) throw new Error(`No ${selector} block found in theme.css`);
-  const tokens = {};
-  for (const [, name, value] of block[1].matchAll(/(--fx-[\w-]+)\s*:\s*(oklch\([^)]*\))\s*;/g)) {
-    tokens[name] = value;
-  }
-  return tokens;
+  return Object.fromEntries(
+    [...block[1].matchAll(/(--fx-[\w-]+)\s*:\s*(oklch\([^)]*\)|black|white)\s*;/g)].map((m) => [
+      m[1],
+      m[2],
+    ]),
+  );
 }
 
 /**
- * All measurements of one mode: `{ label, ratio, min }[]`. Text (derived or pinned) must reach 4.5:1 on the page,
- * muted/emphasis surfaces, the button hover/active tints and the subtle tints; the base color as graphic 3:1.
+ * All measurements of one mode: `{ label, ratio, min }[]`. `mixes` maps a severity to its text mix percentage.
+ * Text: derived (or pinned) color mixed with the mode's `--fx-text-mix`.
  */
-export function measure(tokens, textMix) {
-  const get = (name) => parseOklch(tokens[name] ?? fail(name));
-  const results = [];
-  const [bg, fg] = [get('--fx-bg'), get('--fx-fg')];
+export function measure(tokens, mixes) {
+  const get = (name) => parseColor(tokens[name] ?? fail(name));
+  const [bg, fg, target] = [get('--fx-bg'), get('--fx-fg'), get('--fx-text-mix')];
   const surfaces = [
     ['on bg', () => bg],
     ['on bg-muted', () => get('--fx-bg-muted')],
     ['on bg-emphasis', () => get('--fx-bg-emphasis')],
-    ...INTERACTION_TINTS.map(([name, pct]) => [`on ${name} tint`, (base) => mix(base, pct, bg)]),
-    ...SUBTLE.map(([name, pct]) => [`on ${name} tint`, (base) => mix(base, pct, bg)]),
+    ...ALPHA_TINTS.map(([name, a]) => [`on ${name}`, (base) => over(base, a, bg)]),
+    ...TINTS.map(([name, pct]) => [`on ${name}`, (base) => mix(base, pct, bg)]),
   ];
-  for (const sev of SEVERITIES) {
-    const base = get(`--fx-${sev}`);
-    const text = tokens[`--fx-${sev}-text`] ? get(`--fx-${sev}-text`) : mix(base, textMix, fg);
-    const add = (label, value, min = MIN) =>
-      results.push({ label: `${sev} ${label}`, ratio: value, min });
-    add('solid', ratio(get(`--fx-${sev}-contrast`), base));
-    add('graphic on bg', ratio(base, bg), MIN_GRAPHIC);
-    for (const [name, surface] of surfaces) add(`text ${name}`, ratio(text, surface(base)));
-  }
-  return results;
+  return SEVERITIES.flatMap((sev) => {
+    const [base, contrast] = [get(`--fx-${sev}`), get(`--fx-${sev}-contrast`)];
+    const text = tokens[`--fx-${sev}-text`]
+      ? get(`--fx-${sev}-text`)
+      : mix(base, mixes[sev], target);
+    const shade = tokens[`--fx-${sev}-shade`] ? get(`--fx-${sev}-shade`) : fg;
+    return [
+      ['solid', ratio(contrast, base)],
+      ...SOLID_STATES.map(([name, pct]) => [
+        `solid ${name}`,
+        ratio(contrast, mix(base, pct, shade)),
+      ]),
+      ['graphic on bg', ratio(base, bg), MIN_GRAPHIC],
+      ...surfaces.map(([name, surface]) => [`text ${name}`, ratio(text, surface(base))]),
+    ].map(([label, value, min = MIN]) => ({ label: `${sev} ${label}`, ratio: value, min }));
+  });
 }
 
 const fail = (name) => {
   throw new Error(`${name} is missing in theme.css`);
 };
 
-/** Throws when a combination of the default theme is below 4.5:1. `root` is the repository root. */
+/** Throws when a combination of the default theme or a preset is below its minimum. `root` is the repo root. */
 export function checkContrast(root) {
   const css = readFileSync(join(root, CSS), 'utf8');
-  const textMix = Number(
-    css.match(/--color-fx-primary-text:[^;]*?var\(--fx-primary\) (\d+)%/)?.[1],
+  const mixes = Object.fromEntries(
+    SEVERITIES.map((sev) => {
+      const pct = Number(
+        css.match(new RegExp(`--color-fx-${sev}-text:[^;]*?var\\(--fx-${sev}\\) (\\d+)%`))?.[1],
+      );
+      return pct ? [sev, pct] : fail(`--color-fx-${sev}-text mix`);
+    }),
   );
-  if (!textMix) throw new Error('--color-fx-primary-text mix percentage not found in theme.css');
+  const light = tokensOf(css, ":root,\\s*\\.light,\\s*\\[data-theme='light'\\]");
+  // A mode inherits the tokens it does not redeclare from :root.
   const modes = {
-    light: tokensOf(css, ":root,\\s*\\.light,\\s*\\[data-theme='light'\\]"),
-    dark: tokensOf(css, "\\.dark,\\s*\\[data-theme='dark'\\]"),
+    light,
+    dark: { ...light, ...tokensOf(css, "\\.dark,\\s*\\[data-theme='dark'\\]") },
   };
-  const presets = readFileSync(join(root, PRESETS), 'utf8');
+  const presets = [
+    ...readFileSync(join(root, PRESETS), 'utf8').matchAll(
+      /label: '([^']+)', light: '([^']+)', dark: '([^']+)'/g,
+    ),
+  ];
+  if (!presets.length) throw new Error(`No accent presets found in ${PRESETS}`);
   const problems = [];
   const run = (mode, label, tokens, only) => {
-    for (const r of measure(tokens, textMix)) {
-      if (only && !r.label.startsWith(only)) continue;
-      if (r.ratio < r.min)
+    for (const r of measure(tokens, mixes)) {
+      if (r.ratio < r.min && (!only || r.label.startsWith(only))) {
         problems.push(`${mode} ${label}: ${r.label} is ${r.ratio.toFixed(2)}:1 (min ${r.min}:1)`);
+      }
     }
   };
   for (const [mode, tokens] of Object.entries(modes)) {
     run(mode, 'default', tokens);
-    for (const [, label, light, dark] of presets.matchAll(
-      /label: '(\w+)', light: '([^']+)', dark: '([^']+)'/g,
-    )) {
+    for (const [, label, l, d] of presets)
       run(
         mode,
         `preset ${label}`,
-        { ...tokens, '--fx-primary': mode === 'light' ? light : dark },
+        { ...tokens, '--fx-primary': mode === 'light' ? l : d },
         'primary',
       );
-    }
   }
   if (problems.length) throw new Error(`Theme contrast below WCAG AA:\n- ${problems.join('\n- ')}`);
 }

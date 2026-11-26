@@ -44,11 +44,17 @@ source code without building the library.
   declared on every theme scope (`:root`, `.light`, `.dark`, `[data-theme]`). A custom scope like
   `.admin-area { --fx-primary }` does not recompute them, and an app overriding one of them on `:root` must repeat it
   for `.dark`.
-- Severities are expressed through three private variables (`FX_SEVERITY_VARS`), which keeps the class matrix
-  (severity × variant) small: `--_fx-c` (backgrounds, borders, icons: non-text, 3:1), `--_fx-c-contrast` (text on
-  top of `--_fx-c`) and `--_fx-c-text` (the color **as text**, 4.5:1 on `--fx-bg`, the 10/18 % hover tints, subtle tints and `--fx-bg-emphasis`).
-  `--_fx-c-text` / `text-fx-<severity>-text` is derived: `color-mix(in oklab, var(--fx-<sev>) 65%, var(--fx-fg))`
-  (darker in light, lighter in dark, follows overrides); an explicit `--fx-<severity>-text` pins it. Components rendering severity as text must use `--_fx-c-text`.
+- Severities are expressed through four private variables (`FX_SEVERITY_VARS`), which keeps the class matrix
+  (severity × variant) small: `--_fx-c` (backgrounds, borders, graphics: 3:1), `--_fx-c-contrast` (text on top of
+  `--_fx-c`), `--_fx-c-text` (the color **as text**, 4.5:1) and `--_fx-c-shade` (what solid hover/active mix toward).
+  `--_fx-c-text` / `text-fx-<severity>-text` is derived: `color-mix(in oklab, var(--fx-<sev>) 75%, var(--fx-text-mix))`
+  with `--fx-text-mix: black` in light and `white` in dark (neutral, so the hue stays saturated; follows overrides);
+  an explicit `--fx-<severity>-text` pins it. P = 75 % was picked with `scripts/check-contrast.mjs`: at 80 % light warn
+  on `--fx-bg-emphasis` is only 4.60, at 85 % it fails; at 75 % the weakest text pair is 5.28. Components rendering
+  severity as text use `--_fx-c-text`; status icons too, because light warn as a graphic on the message tint is 2.93.
+  Solid hover/active must keep 4.5:1 with the contrast text: they mix toward `--_fx-c-shade`, default `--fx-fg`
+  (darker in light, lighter in dark). A severity whose contrast text is dark in light mode (warn) sets
+  `--fx-<severity>-shade` to a light color, otherwise hover would darken it toward the text color (3.82 / 3.09).
 - Entry points may share class constants through a **public export of the owning entry point** (e.g. `INPUT_BASE` /
   `INPUT_SIZES` from `@flxg/ui/input`, used by the datepicker) instead of copying strings. Copies stay where an
   import would add a dependency between unrelated entry points (the select trigger in `listbox` copies the input look).

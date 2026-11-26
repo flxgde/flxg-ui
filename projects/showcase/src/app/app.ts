@@ -15,7 +15,10 @@ import { SearchRegistry } from './search/search-registry';
     <sc-mobile-nav />
     <sc-sidebar />
     <main class="min-w-0 flex-1 px-4 py-6 md:px-10 md:py-8">
-      <div class="mx-auto max-w-6xl 2xl:max-w-[96rem]">
+      <!-- content width grows in steps: laptop 72rem, 2xl 96rem, >= 1920 px 120rem, >= 2560 px 160rem -->
+      <div
+        class="mx-auto max-w-6xl 2xl:max-w-[96rem] min-[120rem]:max-w-[120rem] min-[160rem]:max-w-[160rem]"
+      >
         <router-outlet />
       </div>
     </main>
