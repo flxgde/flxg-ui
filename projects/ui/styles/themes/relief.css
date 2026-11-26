@@ -85,6 +85,7 @@
     --fx-pressed-bg-image: none;
     --fx-pressed-shadow: inset 0 0 0 1px oklch(0 0 0 / 0.28), inset 0 2px 3px oklch(0 0 0 / 0.2);
     --fx-inset-shadow: inset 0 1px 3px oklch(0 0 0 / 0.22);
+    --fx-checked-shadow: inset 0 0 0 1px oklch(0 0 0 / 0.28), inset 0 1.5px 0 oklch(1 0 0 / 0.65);
 
     --fx-ring-color: color-mix(in oklab, var(--fx-primary) 45%, transparent);
     --fx-control-bg: color-mix(in oklab, var(--fx-bg) 93%, black);
@@ -149,6 +150,7 @@
       0 1px 2px oklch(0 0 0 / 0.45);
     --fx-pressed-shadow: inset 0 0 0 1px oklch(0 0 0 / 0.6), inset 0 2px 3px oklch(0 0 0 / 0.35);
     --fx-inset-shadow: inset 0 1px 3px oklch(0 0 0 / 0.5);
+    --fx-checked-shadow: inset 0 0 0 1px oklch(0 0 0 / 0.6), inset 0 1.5px 0 oklch(1 0 0 / 0.45);
 
     --fx-ring-color: color-mix(in oklab, var(--fx-primary) 45%, transparent);
     --fx-control-bg: color-mix(in oklab, var(--fx-bg) 80%, black);

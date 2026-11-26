@@ -99,6 +99,7 @@ export const THEME_TOKENS: ThemeTokenGroup[] = [
       token('pressed-bg-image', 'other'),
       token('pressed-shadow', 'shadow'),
       token('inset-shadow', 'shadow'),
+      token('checked-shadow', 'shadow'),
       token('sunken-bg', 'color'),
       token('page-bg', 'color'),
       token('tab-active-bg', 'color'),

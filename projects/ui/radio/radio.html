@@ -5,7 +5,7 @@
 >
   <input
     type="radio"
-    class="m-0 size-[var(--fx-radio-size,1.125rem)] shrink-0 cursor-pointer appearance-none [box-shadow:var(--fx-inset-shadow)] rounded-full border border-(--fx-control-border) bg-(--fx-control-bg) transition-[border-color,border-width] duration-fx ease-fx fx-focus-ring hover:border-fx-primary checked:border-[length:calc(var(--fx-radio-size,1.125rem)*0.3)] checked:border-fx-primary disabled:cursor-not-allowed aria-invalid:border-fx-danger"
+    class="m-0 size-[var(--fx-radio-size,1.125rem)] shrink-0 cursor-pointer appearance-none [box-shadow:var(--fx-inset-shadow)] rounded-full border border-(--fx-control-border) bg-(--fx-control-bg) [--_fx-radio-ring:var(--fx-primary)] transition-[border-color,box-shadow] duration-fx ease-fx fx-focus-ring hover:border-fx-primary checked:border-fx-primary checked:[box-shadow:var(--fx-checked-shadow,0_0_#0000),inset_0_0_0_calc(var(--fx-radio-size,1.125rem)*0.3_-_1px)_var(--_fx-radio-ring)] disabled:cursor-not-allowed aria-invalid:border-fx-danger aria-invalid:[--_fx-radio-ring:var(--fx-danger)]"
     [id]="inputId()"
     [name]="group.name()"
     [checked]="checked()"

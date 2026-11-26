@@ -147,6 +147,7 @@
    *
    * Hooks that are NOT declared here (the component falls back per element, so scoped overrides of the base
    * colors keep working; a preset sets them literally):
+   * hook --fx-checked-shadow: none   extra box-shadow layers on a checked checkbox / radio (e.g. an edge and a highlight)
    * hook --fx-sunken-bg: var(--fx-bg-muted)   table / panel header, one level below the content
    * hook --fx-page-bg: var(--fx-bg)   area behind the surfaces; apply it where the page background is set (body { background: var(--fx-page-bg, var(--fx-bg)) })
    * hook --fx-tab-indicator: var(--fx-primary)   underline of the active tab (transparent hides it)

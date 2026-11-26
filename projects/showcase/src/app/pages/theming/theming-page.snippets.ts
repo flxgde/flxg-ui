@@ -99,6 +99,7 @@ export const THEMING_CODE = {
 
   /* recessed: input, textarea, select, checkbox, radio (a box-shadow list; the focus ring replaces it) */
   --fx-inset-shadow: none;
+  --fx-checked-shadow: none; /* checked checkbox / radio */
 
   /* one level below the content: table header, panel header (default --fx-bg-muted) */
   --fx-sunken-bg: var(--fx-bg-muted); /* not declared: components fall back per element */
