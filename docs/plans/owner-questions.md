@@ -85,12 +85,14 @@ Decisions taken while implementing (all in `projects/showcase/src/app/pages/them
 - **Agent docs** – the page is a tool without code or API rows. Taken: `build-agent-docs.mjs` skips it (also in its
   index check). Alternative: generate a short guide.
 - **Preview** – reuses `theming/theme-sample.ts` plus select, tags, two messages and a 3-row table, in a `light` and
-  a `dark` scope side by side. Known library behavior: in a scoped `.dark` subtree the control background
-  (`--fx-control-bg: var(--fx-bg)`) stays light, because it is resolved at `:root`; the dark preview therefore shows
-  white inputs. Alternative: redefine derived tokens in the `.dark` block (library change, not done).
+  a `dark` scope side by side. Found a library bug on the way: in a scoped `.dark` subtree the control background
+  (`--fx-control-bg: var(--fx-bg)`) stayed light, because it was resolved at `:root`. **Fixed** in theme.css: the
+  derived tokens (ring color, control bg/border/disabled bg) are declared again on every theme scope (`:root`,
+  `.light`, `.dark`, `[data-theme]`). Still not covered: a custom scope like `.admin-area { --fx-primary: … }`
+  does not recompute `--fx-ring-color` (would need the derived tokens on `*` or in the components).
 - **Color picker** drops alpha (`#rrggbb` only); tokens with alpha (backdrop, ring) keep the typed text value.
-- **Contrast hint** is shown on the `*-contrast` rows only; for the dark primary pair it reads 6.40:1, not the 3.48:1
-  of the ROADMAP TODO (that value probably belongs to another surface).
+- **Contrast hint** is shown on the `*-contrast` rows only; for the dark primary pair it reads 6.40:1. The 3.48:1 measured in the M7 check came from the
+  showcase's purple primary preset (sidebar), not from the theme defaults – ROADMAP TODO corrected.
 - **Layout** – preview first, then the token tabs (Light / Dark, all rows rendered), then export. "Reset all" sits
   above the tabs. Text input applies on every keystroke.
 

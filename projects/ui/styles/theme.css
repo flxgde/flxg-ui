@@ -55,7 +55,6 @@
     --fx-radius: 0.375rem;
     --fx-radius-sm: 0.25rem;
     --fx-radius-lg: 0.75rem;
-    --fx-ring-color: color-mix(in oklab, var(--fx-primary) 45%, transparent);
     --fx-ring-width: 3px;
     --fx-shadow: 0 1px 2px oklch(0 0 0 / 0.06), 0 1px 3px oklch(0 0 0 / 0.1);
     --fx-shadow-lg: 0 10px 15px -3px oklch(0 0 0 / 0.1), 0 4px 6px -4px oklch(0 0 0 / 0.1);
@@ -65,9 +64,6 @@
     --fx-control-height-sm: 2rem;
     --fx-control-height: 2.5rem;
     --fx-control-height-lg: 3rem;
-    --fx-control-bg: var(--fx-bg);
-    --fx-control-border: var(--fx-border-strong);
-    --fx-control-disabled-bg: var(--fx-bg-muted);
   }
 
   .dark,
@@ -100,6 +96,22 @@
 
     --fx-shadow: 0 1px 2px oklch(0 0 0 / 0.4), 0 1px 3px oklch(0 0 0 / 0.5);
     --fx-shadow-lg: 0 10px 15px -3px oklch(0 0 0 / 0.5), 0 4px 6px -4px oklch(0 0 0 / 0.5);
+  }
+
+  /*
+   * Tokens derived from other tokens. A custom property that references another one is resolved where it is
+   * declared, so these are declared again on every theme scope – otherwise a nested .dark section would inherit the
+   * values resolved on :root (light inputs inside a dark area).
+   */
+  :root,
+  .light,
+  [data-theme='light'],
+  .dark,
+  [data-theme='dark'] {
+    --fx-ring-color: color-mix(in oklab, var(--fx-primary) 45%, transparent);
+    --fx-control-bg: var(--fx-bg);
+    --fx-control-border: var(--fx-border-strong);
+    --fx-control-disabled-bg: var(--fx-bg-muted);
   }
 
   @media (prefers-reduced-motion: reduce) {

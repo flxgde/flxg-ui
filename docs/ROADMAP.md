@@ -137,6 +137,9 @@ Plan: `docs/plans/M7.md`.
 
 ## Open TODOs
 
+- [ ] Showcase docs pages: the API as a second tab of the page (like PrimeNG's "Features | API"), and nicer API
+      formatting (owner request 2026-11-26, later) – plan first
+
 - [ ] Table filter panel: after "Clear all" Escape does not close the panel (focus probably lands on body when the
       button state changes); Escape works with focus inside the panel. Lazy table: the text filter popover does not
       focus its input on open (the client-side Filters demo does) (2026-11-26, table browser check)
@@ -145,10 +148,11 @@ Plan: `docs/plans/M7.md`.
       moved straight from the switch to the target) still showed its text after ~1.5 s; not reproduced when the pointer
       left the switch first. Check whether a pending show timer survives `disabled` (2026-11-26, showcase check)
 
-- [ ] Theme contrast: in dark mode, text on primary (`--fx-primary-contrast` on `--fx-primary`) is 3.48:1 (progressbar
-      label measured; buttons, badges etc. likely the same) – WCAG AA needs 4.5:1 for small text. Fix the dark tokens
-      and check all primary surfaces (the theme designer shows 6.40:1 for the token pair itself, so the measured 3.48:1
-      probably comes from a different surface, e.g. the progressbar label) (owner decision 2026-11-26: after M7, theme-wide)
+- [ ] Theme contrast (WCAG AA 4.5:1 for small text), measured with the theme designer on the default tokens:
+      light `--fx-success-contrast` on `--fx-success` 3.69:1 and `--fx-info-contrast` on `--fx-info` 3.84:1 fail; dark
+      primary is 6.40:1 (fine). The 3.48:1 from the M7 check came from the showcase's purple primary preset, so the
+      showcase presets need a check too. Fix the tokens, then re-check all severity surfaces (owner decision
+      2026-11-26: after M7, theme-wide)
 - [ ] Not reproducible in the browser check: icon-only breadcrumb items (the showcase loads no icon font; name covered
       by a unit test) and `prefers-reduced-motion` of the indeterminate progressbar (no emulation in the tools)
 
