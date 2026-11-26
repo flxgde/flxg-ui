@@ -7,6 +7,7 @@ export * from './lib/config';
 export * from './lib/field';
 export * from './lib/form-control';
 export * from './lib/id';
+export * from './lib/leave';
 export * from './lib/overlay';
 export * from './lib/status-icon';
 export * from './lib/option';

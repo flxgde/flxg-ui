@@ -39,4 +39,22 @@ describe('FxDialog', () => {
       .dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', keyCode: 27, bubbles: true }));
     expect(await ref.closed).toBeUndefined();
   });
+  it('restores focus at once on close and removes the dialog after its leave animation', async () => {
+    const opener = document.createElement('button');
+    document.body.append(opener);
+    opener.focus();
+    const ref = TestBed.inject(FxDialog).open(EditDialog, { data: { name: 'Ada' } });
+    TestBed.tick();
+    const pane = document.querySelector<HTMLElement>('.cdk-overlay-pane')!;
+    pane.style.transitionDuration = '40ms';
+    expect(pane.contains(document.activeElement)).toBe(true);
+
+    ref.close();
+    expect(document.activeElement).toBe(opener);
+    expect(document.querySelector('[role=dialog]')).not.toBeNull();
+
+    await ref.closed;
+    expect(document.querySelector('[role=dialog]')).toBeNull();
+    opener.remove();
+  });
 });

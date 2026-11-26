@@ -106,3 +106,10 @@ token list (step 6) is fine. Do not edit `docs/ROADMAP.md` / `docs/plans/owner-q
 below.
 
 ## Open questions (fill in while implementing)
+
+- Step 2: `FxDialogRef.closed` / the dialog `closed` event now resolve after the leave animation (up to 270 ms). A
+  `[(visible)]` of `fx-inline-dialog` / `fx-drawer` that is set to `true` again during that time is cleared by the late
+  write-back. Acceptable, or should reopening during a leave be supported?
+- Step 2: the CDK backdrop keeps its own 400 ms fade (CDK CSS); aligning it to the motion tokens belongs to step 3.
+- Step 2: `menu` patches `CdkMenuTrigger.open/close/isOpen` on the instance (and reads its protected `overlayRef`);
+  re-check on CDK updates.

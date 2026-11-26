@@ -1,7 +1,7 @@
 <ng-template #menu>
   <div
     cdkMenu
-    class="flex min-w-[var(--fx-menu-min-width,11rem)] flex-col py-1 text-sm outline-none transition-[opacity,translate] duration-fx-slow ease-fx-out starting:-translate-y-1 starting:opacity-0"
+    class="flex min-w-[var(--fx-menu-min-width,11rem)] flex-col py-1 text-sm outline-none transition-[opacity,translate] duration-fx-slow ease-fx-out starting:-translate-y-1 starting:opacity-0 data-leaving:-translate-y-1 data-leaving:opacity-0"
     [class]="panelClass"
   >
     @for (item of items(); track $index) {

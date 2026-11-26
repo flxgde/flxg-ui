@@ -1,7 +1,8 @@
 import { CdkMenuTrigger } from '@angular/cdk/menu';
-import { Directive, effect, inject, input } from '@angular/core';
+import { Directive, ElementRef, effect, inject, input } from '@angular/core';
 import { FxPlacement, fxConnectedPositions } from '@flxg/ui';
 import { FxMenu } from './menu';
+import { fxAnimateMenuLeave } from './menu-leave';
 
 /** Opens an `fx-menu` on click / Enter / ArrowDown. ARIA state is handled by the CDK. */
 @Directive({
@@ -14,6 +15,7 @@ export class FxMenuTrigger {
 
   constructor() {
     const trigger = inject(CdkMenuTrigger, { self: true });
+    fxAnimateMenuLeave(trigger, inject<ElementRef<HTMLElement>>(ElementRef).nativeElement);
     effect(() => {
       trigger.menuTemplateRef = this.menu().template();
       trigger.menuPosition = fxConnectedPositions(this.position());

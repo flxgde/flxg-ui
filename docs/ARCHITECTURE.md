@@ -67,6 +67,13 @@ source code without building the library.
 - Preferred animated properties: `opacity`, `translate`/`scale`, colors, `box-shadow` and `grid-template-rows`.
   Existing exceptions: progressbar `width`, radio `border-width`, field label `transition-all`, and the indeterminate
   progressbar loop (`1.4s` keyframe animation, `motion-safe` only – a loop, not a transition).
+- Leave animations of overlays: CDK overlays are removed by code, so `fxLeave` / `fxLeaveOverlay` (`@flxg/ui`) set
+  `data-leaving` + `inert` on the pane and its content root and run the real close (dispose / detach) after
+  `transitionend` or, at the latest, duration + 50 ms; with a 0 ms duration (reduced motion) they close synchronously.
+  Style the leave with `data-leaving:` variants next to the `starting:` ones. Focus returns to the trigger **before**
+  the animation starts (`FxDropdown`, popover, `fxAnimateDialogLeave`, `fxAnimateMenuLeave`); a closing overlay counts
+  as closed at once (`isOpen`, `aria-expanded`), reopening cancels or finishes the old leave. Dialog `closed` /
+  `FxDialogRef.closed` resolve after the animation. Content removed by `@if`/`@for` uses Angular's `animate.leave`.
 - Plan and remaining steps (leave animations, overlays, expand/collapse): `docs/plans/motion.md`.
 
 ## Forms

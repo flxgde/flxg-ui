@@ -1,5 +1,6 @@
 import { Dialog } from '@angular/cdk/dialog';
 import { Injectable, Type, inject } from '@angular/core';
+import { fxAnimateDialogLeave } from './dialog-leave';
 import { FxDialogRef } from './dialog-ref';
 import { DIALOG_BACKDROP, DIALOG_PANEL } from './dialog.styles';
 import { FxDialogConfig } from './dialog.types';
@@ -22,7 +23,7 @@ export class FxDialog {
     config: FxDialogConfig<D> = {},
   ): FxDialogRef<R> {
     let ref!: FxDialogRef<R>;
-    this.dialog.open<R, D, C>(component, {
+    const cdkRef = this.dialog.open<R, D, C>(component, {
       data: config.data,
       width: config.width ?? '32rem',
       maxWidth: 'calc(100vw - 2rem)',
@@ -37,6 +38,7 @@ export class FxDialog {
         return [{ provide: FxDialogRef, useValue: ref }];
       },
     });
+    fxAnimateDialogLeave(cdkRef);
     return ref;
   }
 

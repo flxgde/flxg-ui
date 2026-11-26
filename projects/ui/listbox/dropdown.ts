@@ -6,7 +6,7 @@ import {
 } from '@angular/cdk/overlay';
 import { TemplatePortal } from '@angular/cdk/portal';
 import { DestroyRef, Injector, TemplateRef, ViewContainerRef, signal } from '@angular/core';
-import { fxConnectedPositions } from '@flxg/ui';
+import { fxConnectedPositions, fxLeaveOverlay } from '@flxg/ui';
 
 export type FxDropdownCloseReason = 'escape' | 'tab' | 'outside' | 'programmatic';
 
@@ -56,9 +56,10 @@ export class FxDropdown {
 
   close(reason: FxDropdownCloseReason = 'programmatic'): void {
     if (!this.openState()) return;
-    this.ref?.dispose();
+    const ref = this.ref;
     this.ref = undefined;
     this.openState.set(false);
     this.onClose(reason);
+    if (ref) fxLeaveOverlay(ref);
   }
 }

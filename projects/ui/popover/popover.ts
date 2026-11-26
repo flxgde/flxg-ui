@@ -19,7 +19,13 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
-import { FX_OVERLAY_PANEL, FxPlacement, fxConnectedPositions, injectId } from '@flxg/ui';
+import {
+  FX_OVERLAY_PANEL,
+  FxPlacement,
+  fxConnectedPositions,
+  fxLeaveOverlay,
+  injectId,
+} from '@flxg/ui';
 
 const FOCUSABLE = 'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])';
 
@@ -84,10 +90,11 @@ export class FxPopover {
   /** Closes the popover; focus goes back to the trigger. */
   close(): void {
     if (!this.isOpen()) return;
-    this.overlayRef?.detach();
+    const ref = this.overlayRef;
     this.isOpen.set(false);
     this.origin?.focus();
     this.closed.emit();
+    if (ref) fxLeaveOverlay(ref, () => ref.detach());
   }
 
   private createOverlay(origin: HTMLElement): OverlayRef {
