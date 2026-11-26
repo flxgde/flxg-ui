@@ -14,9 +14,15 @@ export const PRIMARY_PRESETS: PrimaryPreset[] = [
   { label: 'Red', light: 'oklch(0.55 0.21 25)', dark: 'oklch(0.68 0.19 25)' },
 ];
 
-/** CSS applying a preset in both modes; the default preset needs none. */
+/**
+ * CSS applying a preset in both modes, including nested `.light` / `.dark` / `[data-theme]` scopes (theme designer
+ * previews, theming sample); the default preset needs none.
+ */
 export function primaryPresetCss(label: string): string {
   const preset = PRIMARY_PRESETS.find((p) => p.label === label);
   if (!preset || preset === PRIMARY_PRESETS[0]) return '';
-  return `:root:not(.dark){--fx-primary:${preset.light}}:root.dark{--fx-primary:${preset.dark}}`;
+  return (
+    `:root:not(.dark),.light,[data-theme='light']{--fx-primary:${preset.light}}` +
+    `:root.dark,.dark,[data-theme='dark']{--fx-primary:${preset.dark}}`
+  );
 }

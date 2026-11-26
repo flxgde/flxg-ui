@@ -20,7 +20,7 @@ const block = (selector: string, overrides: ThemeOverrides, important: boolean):
 
 /**
  * CSS for the given overrides. `important` is for the live style element only (it has to win against the
- * inline variables of the showcase sidebar); the export never contains it.
+ * accent preset style of the showcase sidebar); the export never contains it.
  */
 export function themeCss(light: ThemeOverrides, dark: ThemeOverrides, important = false): string {
   return [
