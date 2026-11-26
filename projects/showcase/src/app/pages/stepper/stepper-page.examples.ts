@@ -40,6 +40,13 @@ step = signal<number | undefined>(1);`,
 </fx-step-panel>`,
     ts: `name = signal('');`,
   },
+  many: {
+    html: `<fx-step-list>
+  @for (n of steps; track n) {
+    <fx-step [value]="n">Step {{ n }}</fx-step>
+  }
+</fx-step-list>`,
+  },
 } satisfies Record<string, ScCode>;
 
 export const STEPPER_API: ApiRow[] = [

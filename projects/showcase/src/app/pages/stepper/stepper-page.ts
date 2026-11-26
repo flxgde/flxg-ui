@@ -31,6 +31,8 @@ export default class StepperPage {
   protected readonly basic = signal<number | undefined>(1);
   protected readonly linear = signal<number | undefined>(1);
   protected readonly wizard = signal<number | undefined>(1);
+  protected readonly many = signal<number | undefined>(1);
+  protected readonly steps = [1, 2, 3, 4, 5, 6, 7, 8];
   protected readonly name = signal('');
   protected readonly email = signal('');
   protected readonly code = STEPPER_CODE;

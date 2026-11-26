@@ -1,7 +1,14 @@
-import { ChangeDetectionStrategy, Component, booleanAttribute, input, model } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  booleanAttribute,
+  input,
+  isDevMode,
+  model,
+} from '@angular/core';
 import { injectId } from '@flxg/ui';
 import { stepIdFragment } from './step-ids';
-import { FX_STEPPER, FxStepValue, FxStepperContext } from './stepper.tokens';
+import { FX_STEPPER, FxStepListContext, FxStepValue, FxStepperContext } from './stepper.tokens';
 
 /**
  * Root of a stepper, the `<p-stepper>` replacement. The active step is identified by its `value`; steps and
@@ -26,7 +33,8 @@ import { FX_STEPPER, FxStepValue, FxStepperContext } from './stepper.tokens';
  *
  * `value` is required in practice: without a matching `[(value)]` no panel is shown (nothing is selected
  * automatically). With `linear`, steps after the active one cannot be activated by click or keyboard, only
- * through `activateCallback` or `[(value)]`; going back is always possible.
+ * through `activateCallback` or `[(value)]`; going back is always possible. Every step before the active one
+ * counts as completed, also when it was jumped over. `activateCallback` ignores disabled steps.
  */
 @Component({
   selector: 'fx-stepper',
@@ -43,8 +51,29 @@ export class FxStepper implements FxStepperContext {
   /** Steps after the active one cannot be activated by click or keyboard. */
   readonly linear = input(false, { transform: booleanAttribute });
 
+  private list?: FxStepListContext;
+
   select(value: FxStepValue): void {
     this.value.set(value);
+  }
+
+  activate(value: FxStepValue): void {
+    if (this.list?.isStepDisabled(value)) {
+      if (isDevMode())
+        console.warn(`fx-stepper: step "${value}" is disabled, activateCallback ignored.`);
+      return;
+    }
+    this.select(value);
+  }
+
+  registerList(list: FxStepListContext): void {
+    this.list = list;
+  }
+
+  /** Moves the focus to the header of the active step. */
+  focusActiveStep(): void {
+    const value = this.value();
+    if (value !== undefined) this.list?.focusStep(value);
   }
 
   stepId(value: FxStepValue): string {

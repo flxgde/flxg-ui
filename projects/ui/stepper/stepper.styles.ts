@@ -1,5 +1,5 @@
 export const STEP_CLASSES =
-  'group flex min-w-0 flex-1 cursor-pointer items-center gap-2 outline-none last:flex-none ' +
+  'group flex flex-1 cursor-pointer items-center gap-2 outline-none last:flex-none ' +
   'aria-disabled:cursor-not-allowed aria-disabled:opacity-50';
 
 export const STEP_BADGE_CLASSES =
@@ -11,7 +11,7 @@ export const STEP_BADGE_CLASSES =
 export const STEP_BADGE_DONE_CLASSES = 'border-fx-primary text-fx-primary';
 
 export const STEP_LABEL_CLASSES =
-  'truncate text-sm font-medium text-fx-fg-muted group-aria-selected:text-fx-fg';
+  'whitespace-nowrap text-sm font-medium text-fx-fg-muted group-aria-selected:text-fx-fg';
 
 export const STEP_CONNECTOR_CLASSES =
   'pointer-events-none mx-1 h-0.5 min-w-4 flex-1 rounded-full bg-fx-border transition-colors duration-150';

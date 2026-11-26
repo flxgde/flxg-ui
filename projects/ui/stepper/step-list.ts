@@ -9,7 +9,7 @@ import {
   inject,
 } from '@angular/core';
 import { FxStep } from './step';
-import { FX_STEPPER, FX_STEP_LIST, FxStepListContext } from './stepper.tokens';
+import { FX_STEPPER, FX_STEP_LIST, FxStepListContext, FxStepValue } from './stepper.tokens';
 
 /**
  * Row of `fx-step`s with `role="tablist"` (like PrimeNG). Arrow keys move the focus between steps (disabled
@@ -47,6 +47,22 @@ export class FxStepList implements FxStepListContext {
     const active = items.find((s) => s.currentValue() === this.stepper.value() && !s.disabled);
     return (active ?? items.find((s) => !s.disabled))?.currentValue();
   });
+
+  constructor() {
+    this.stepper.registerList(this);
+  }
+
+  isStepDisabled(value: FxStepValue): boolean {
+    return !!this.items()
+      .find((s) => s.currentValue() === value)
+      ?.isDisabled();
+  }
+
+  focusStep(value: FxStepValue): void {
+    this.items()
+      .find((s) => s.currentValue() === value)
+      ?.focus();
+  }
 
   indexOf(step: object): number {
     return this.items().indexOf(step as FxStep);

@@ -8,6 +8,12 @@ export interface FxStepperContext {
   readonly value: ModelSignal<FxStepValue | undefined>;
   readonly linear: Signal<boolean>;
   select(value: FxStepValue): void;
+  /** `select` for `activateCallback`: ignores disabled steps (dev-mode warning), bypasses `linear`. */
+  activate(value: FxStepValue): void;
+  /** The step list registers itself so the root can ask about steps and move the focus. */
+  registerList(list: FxStepListContext): void;
+  /** Moves the focus to the header of the active step. */
+  focusActiveStep(): void;
   stepId(value: FxStepValue): string;
   panelId(value: FxStepValue): string;
 }
@@ -22,6 +28,10 @@ export interface FxStepListContext {
   /** `true` when `linear` forbids activating the step at `index` (it lies after the active step). */
   isBlocked(index: number): boolean;
   isCompleted(index: number): boolean;
+  /** Whether the step with this value is explicitly disabled (`linear` is not considered). */
+  isStepDisabled(value: FxStepValue): boolean;
+  /** Focuses the header of the step with this value. */
+  focusStep(value: FxStepValue): void;
 }
 
 export const FX_STEP_LIST = new InjectionToken<FxStepListContext>('FX_STEP_LIST');

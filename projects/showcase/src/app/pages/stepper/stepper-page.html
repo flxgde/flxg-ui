@@ -134,5 +134,38 @@
     </fx-stepper>
   </sc-demo>
 
+  <sc-demo
+    title="Many steps"
+    description="A step list wider than its container scrolls horizontally; changing the active step reveals it inside the list (the page never scrolls)."
+    [code]="code.many"
+  >
+    <fx-stepper [(value)]="many" class="w-full max-w-sm">
+      <fx-step-list>
+        @for (n of steps; track n) {
+          <fx-step [value]="n">Step {{ n }}</fx-step>
+        }
+      </fx-step-list>
+      <fx-step-panels>
+        @for (n of steps; track n) {
+          <fx-step-panel [value]="n">
+            <ng-template fxStepContent let-activateCallback="activateCallback">
+              <p class="mt-0 text-sm">Content {{ n }}</p>
+              <div class="flex gap-2">
+                @if (n > 1) {
+                  <button fxButton variant="outlined" (click)="activateCallback(n - 1)">
+                    Back
+                  </button>
+                }
+                @if (n < steps.length) {
+                  <button fxButton (click)="activateCallback(n + 1)">Next</button>
+                }
+              </div>
+            </ng-template>
+          </fx-step-panel>
+        }
+      </fx-step-panels>
+    </fx-stepper>
+  </sc-demo>
+
   <sc-api [rows]="api" />
 </sc-page>

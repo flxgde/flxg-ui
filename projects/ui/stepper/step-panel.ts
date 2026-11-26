@@ -3,6 +3,7 @@ import {
   ChangeDetectionStrategy,
   Component,
   computed,
+  ElementRef,
   contentChildren,
   effect,
   inject,
@@ -42,6 +43,7 @@ import { FX_STEPPER, FX_STEP_PANEL, FxStepContentContext, FxStepValue } from './
 })
 export class FxStepPanel {
   protected readonly stepper = inject(FX_STEPPER);
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly contents = contentChildren(FxStepContent, { descendants: true });
   protected readonly content = computed(() => this.contents().find((c) => c.owner === this));
 
@@ -51,10 +53,22 @@ export class FxStepPanel {
   protected readonly active = computed(() => this.stepper.value() === this.value());
   protected readonly activated = signal(false);
   protected readonly context = computed<FxStepContentContext>(() => ({
-    activateCallback: (value) => this.stepper.select(value),
+    activateCallback: (value) => this.activate(value),
     value: this.value(),
     active: this.active(),
   }));
+
+  /**
+   * `activateCallback`. When the focus sits inside this panel (the Next / Back button) it would be lost as
+   * soon as the panel is hidden, so it moves to the new step header. Otherwise the focus is left alone.
+   */
+  private activate(value: FxStepValue): void {
+    const hadFocus = this.host.nativeElement.contains(document.activeElement);
+    this.stepper.activate(value);
+    if (hadFocus && this.stepper.value() === value && value !== this.value()) {
+      this.stepper.focusActiveStep();
+    }
+  }
 
   constructor() {
     effect(() => {

@@ -73,19 +73,44 @@ describe('FxStepper', () => {
     expect(panel('One').hidden).toBe(false);
     expect(panel('Two').hidden).toBe(true);
 
+    // Focus follows: the Next button is hidden with its panel, so the new step header gets the focus.
+    button('Next').focus();
     button('Next').click();
     await fixture.whenStable();
     expect(host.value()).toBe(2);
+    expect(document.activeElement).toBe(step('Two'));
     expect(step('Two').getAttribute('aria-current')).toBe('step');
     expect(step('One').getAttribute('aria-current')).toBeNull();
     expect(panel('Two').hidden).toBe(false);
     expect(panel('One').hidden).toBe(true);
     expect(panel('Two').textContent).toContain('Panel two true');
 
+    button('Back').focus();
     button('Back').click();
     await fixture.whenStable();
     expect(host.value()).toBe(1);
     expect(panel('Two').textContent).toContain('Panel two false');
+    expect(document.activeElement).toBe(step('One'));
+
+    // A value change from outside, with the focus elsewhere, must not steal the focus.
+    step('Three').focus();
+    host.value.set(2);
+    await fixture.whenStable();
+    expect(document.activeElement).toBe(step('Three'));
+  });
+
+  it('ignores activateCallback for a disabled step and warns', async () => {
+    const { fixture, button, host } = await setup();
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+    host.skipTwo.set(true);
+    await fixture.whenStable();
+    button('Next').focus();
+    button('Next').click();
+    await fixture.whenStable();
+    expect(host.value()).toBe(1);
+    expect(document.activeElement).toBe(button('Next'));
+    expect(warn).toHaveBeenCalledTimes(1);
+    warn.mockRestore();
   });
 
   it('linear: later steps are blocked for click and keyboard, earlier ones are allowed, activateCallback still jumps', async () => {
@@ -115,6 +140,7 @@ describe('FxStepper', () => {
     expect(host.value()).toBe(1);
   });
 
+  // Beyond the plan: guards the keyboard handling (disabled steps skipped, no activation on focus).
   it('moves the focus with arrow keys, Home and End without activating, skipping disabled steps', async () => {
     const { fixture, step, press, host } = await setup();
     host.skipTwo.set(true);
@@ -131,6 +157,7 @@ describe('FxStepper', () => {
     expect(host.value()).toBe(3);
   });
 
+  // Beyond the plan: without a fallback the whole step list would be unreachable with Tab.
   it('keeps a roving tab stop when no value matches or the active step is disabled', async () => {
     const { fixture, step, host } = await setup();
     host.value.set(undefined);
@@ -145,7 +172,7 @@ describe('FxStepper', () => {
     expect(step('Two').tabIndex).toBe(-1);
   });
 
-  it('keeps nested steppers apart: each content template is created once, in its own panel', async () => {
+  it('keeps nested steppers apart: the inner lazy content appears once, in its own panel only', async () => {
     @Component({
       imports: IMPORTS,
       template: `
@@ -172,9 +199,17 @@ describe('FxStepper', () => {
     })
     class Nested {}
     const fixture = TestBed.createComponent(Nested);
+    const el: HTMLElement = fixture.nativeElement;
     await fixture.whenStable();
     // The inner template is not activated yet, and the outer panel must not render it either.
     expect(fixture.nativeElement.textContent).not.toContain('Inner lazy');
     expect(fixture.nativeElement.textContent).toContain('Inner a');
+
+    const inner = Array.from(el.querySelectorAll<HTMLElement>('[role="tab"]')).find((t) =>
+      t.textContent?.includes('B'),
+    )!;
+    inner.click();
+    await fixture.whenStable();
+    expect(el.textContent!.split('Inner lazy').length - 1).toBe(1);
   });
 });

@@ -5,8 +5,10 @@ import {
   ElementRef,
   booleanAttribute,
   computed,
+  effect,
   inject,
   input,
+  untracked,
 } from '@angular/core';
 import {
   STEP_BADGE_CLASSES,
@@ -81,9 +83,30 @@ export class FxStep implements FocusableOption {
     () => STEP_CONNECTOR_CLASSES + (this.done() ? ' ' + STEP_CONNECTOR_DONE_CLASSES : ''),
   );
 
+  constructor() {
+    let first = true;
+    effect(() => {
+      const active = this.active();
+      // Not on first render: the page must never scroll on load.
+      if (active && !first) untracked(() => this.reveal());
+      first = false;
+    });
+  }
+
   /** Disabled, or (with `linear`) after the active step. Also read by the CDK key manager. */
   get disabled(): boolean {
     return this.isDisabled() || this.list.isBlocked(this.index());
+  }
+
+  /** Scrolls the step list (only it, never the page) so the step is fully visible. */
+  private reveal(): void {
+    const step = this.host.nativeElement;
+    const list = step.parentElement;
+    if (!list) return;
+    const s = step.getBoundingClientRect();
+    const l = list.getBoundingClientRect();
+    if (s.left < l.left) list.scrollLeft -= l.left - s.left;
+    else if (s.right > l.right) list.scrollLeft += s.right - l.right;
   }
 
   focus(): void {
