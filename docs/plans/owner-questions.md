@@ -12,6 +12,10 @@ Format per entry: **context** – decision taken (default) – alternative(s) �
 - **Duplicated helper logic** – 11 datepicker examples each contain the same `show()` formatter (~15 lines), because
   examples are self-contained. Taken: keep (consistent with "self-contained"). Alternative: a simpler inline display
   (e.g. `value()?.toLocaleDateString()`), less code per file but different output than before.
+- **Table step 5** – the old code-only "State storage" snippet and the new live demo were merged into one live
+  "State storage" demo (description combined). The custom filter demo uses `fx-select` with match mode `equals`
+  (simplest); a multiselect with `in` would show multi-value filtering. Example data is per example and small
+  (6 members / 3 users / generated rows); the virtual scroll example got team/country columns.
 - **Dialog demos no longer share state** (step 4) – before, several dialog demos on the page shared one `user`
   and one "Answer:" output. Taken: every example keeps its own state (self-contained), so the confirm and the
   destructive confirm demo each show their own answer and the inline dialog shows a fixed name. Alternative: one

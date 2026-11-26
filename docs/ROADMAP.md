@@ -135,6 +135,10 @@ Plan: `docs/plans/M7.md`.
 
 ## Open TODOs
 
+- [ ] Table filter panel: after "Clear all" Escape does not close the panel (focus probably lands on body when the
+      button state changes); Escape works with focus inside the panel. Lazy table: the text filter popover does not
+      focus its input on open (the client-side Filters demo does) (2026-11-26, table browser check)
+
 - [ ] Tooltip: in one browser run a disabled `fxTooltip` ("Tooltip enabled" switched off and on and off again, pointer
       moved straight from the switch to the target) still showed its text after ~1.5 s; not reproduced when the pointer
       left the switch first. Check whether a pending show timer survives `disabled` (2026-11-26, showcase check)

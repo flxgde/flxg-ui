@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { ScCode, SC_DOC } from '../../shared';
+import { SC_DOC } from '../../shared';
 import { TableBasicExample } from './examples/basic.example';
 import { TableSortingExample } from './examples/sorting.example';
 import { TableMultiSortExample } from './examples/multi-sort.example';
@@ -45,8 +45,4 @@ import { TABLE_API } from './table-page.api';
 })
 export default class TablePage {
   protected readonly api = TABLE_API;
-  protected readonly storageCode: ScCode = {
-    html: `<!-- Sort, filter and page survive a reload; works with and without lazy -->
-<fx-table [value]="users" [columns]="columns" [rows]="10" stateStorage="session" stateKey="users-table" />`,
-  };
 }

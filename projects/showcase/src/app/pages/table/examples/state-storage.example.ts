@@ -17,9 +17,6 @@ interface Member {
   imports: [FxTable, JsonPipe],
   template: `
     <div class="flex w-full flex-col gap-2">
-      <p class="m-0 text-sm text-fx-fg-muted">
-        Sort, filter or change the page, then reload: the state is restored from sessionStorage.
-      </p>
       <fx-table
         [value]="members"
         [columns]="columns"

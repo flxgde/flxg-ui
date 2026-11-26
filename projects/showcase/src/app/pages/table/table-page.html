@@ -82,14 +82,7 @@
 
   <sc-demo
     title="State storage"
-    description="stateStorage with a stateKey keeps the state (sort, filters, global filter, page) in sessionStorage or localStorage and restores it on init. Selection and expanded rows are not stored. Stored as JSON, so Date filter values come back as ISO strings."
-    [code]="storageCode"
-    codeOnly
-  />
-
-  <sc-demo
-    title="State storage live"
-    description="Sort, filter or change the page, then reload the page: the table restores its state from sessionStorage under its stateKey."
+    description="stateStorage with a stateKey keeps the state (sort, filters, global filter, page) in sessionStorage or localStorage and restores it on init – works with and without lazy. Selection and expanded rows are not stored. Stored as JSON, so Date filter values come back as ISO strings. Sort, filter or change the page, then reload the page."
     example="table/state-storage"
   >
     <sc-table-state-storage-example />
