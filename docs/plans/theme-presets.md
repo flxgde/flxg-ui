@@ -106,3 +106,26 @@ No visual unit tests. One behaviour test for the showcase `ThemeService` preset 
 script is the regression guard for colors.
 
 ## Open questions (fill in while implementing)
+
+### Step 1 result (2026-11-26)
+
+Final hook tokens (14 new, all in `theme.css` and the theme designer list), default in brackets:
+`--fx-raised-bg-image` (none), `--fx-raised-shadow` (none), `--fx-pressed-bg-image` (none), `--fx-pressed-shadow`
+(none), `--fx-inset-shadow` (none), `--fx-sunken-bg` (`var(--fx-bg-muted)`, derived), `--fx-tab-active-bg`
+(transparent), `--fx-tab-active-fg` (derived primary text color), `--fx-tab-indicator` (`var(--fx-primary)`, derived),
+`--fx-heading-font` (inherit), `--fx-heading-weight` (600), `--fx-label-weight` (500), `--fx-label-transform` (none),
+`--fx-label-tracking` (normal). Deviations from the plan text, for step 2:
+
+- No `--fx-surface-shadow` / `--fx-surface-edge`: surfaces already use `--fx-shadow` / `--fx-shadow-lg` only, so
+  Relief redefines those (inset top edge as an extra layer). No `--fx-page-bg`: the preset sets the background on its
+  scope element if needed.
+- Headings and labels share transform/tracking (`--fx-label-*`); weights are separate because today's defaults differ
+  (headings 600, buttons and tabs 500). Button labels use `fx-label`; select-button items only get transform/tracking
+  (their weight stays 400).
+- `--fx-pressed-bg-image` was added (pressed = no gradient needs its own value). `--fx-inset-shadow` must not be
+  combined with the focus ring: focus replaces it (so `none` stays safe).
+- `--fx-sunken-bg` is applied to table header and panel header only; the tablist has no background today.
+- Hooks are not applied yet to: message boxed variant, toggle knob, table container (no surface there today).
+- Chrome blocks port 4045 (`ERR_UNSAFE_PORT`); use another port for browser checks (we used 4145).
+- Selector reminder for the preset: `select-button` focus ring vs `aria-pressed` shadow have equal specificity, check
+  the order in the built CSS in step 2.

@@ -2,7 +2,7 @@ import { FxSize } from '@flxg/ui';
 import { FxButtonVariant } from './button-variant';
 
 export const BUTTON_BASE =
-  'relative inline-flex items-center justify-center gap-2 border font-medium whitespace-nowrap select-none ' +
+  'relative inline-flex items-center justify-center gap-2 border fx-label whitespace-nowrap select-none ' +
   'cursor-pointer no-underline transition-[background-color,border-color,color,opacity,scale] duration-fx-fast ease-fx fx-focus-ring motion-safe:active:scale-[0.98] ' +
   'rounded-[var(--fx-button-radius,var(--fx-radius))] ' +
   'disabled:cursor-not-allowed aria-disabled:pointer-events-none';
@@ -10,6 +10,8 @@ export const BUTTON_BASE =
 export const BUTTON_VARIANTS: Record<FxButtonVariant, string> = {
   solid:
     'border-(--_fx-c) bg-(--_fx-c) text-(--_fx-c-contrast) ' +
+    '[background-image:var(--fx-raised-bg-image)] [box-shadow:var(--fx-raised-shadow)] ' +
+    'active:[background-image:var(--fx-pressed-bg-image)] active:[box-shadow:var(--fx-pressed-shadow)] ' +
     'hover:bg-[color-mix(in_oklab,var(--_fx-c)_85%,var(--_fx-c-shade))] hover:border-[color:color-mix(in_oklab,var(--_fx-c)_85%,var(--_fx-c-shade))] ' +
     'active:bg-[color-mix(in_oklab,var(--_fx-c)_72%,var(--_fx-c-shade))] ' +
     'disabled:bg-(--_fx-c) disabled:border-(--_fx-c) disabled:opacity-55 aria-disabled:opacity-55',
