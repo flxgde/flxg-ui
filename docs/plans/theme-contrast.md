@@ -93,3 +93,33 @@ Decisions:
 Steps: 5. derived text colors + all text users switched + warn base; 6. check-contrast extended; 7. presets in scopes
 
 - small items; 8. browser check (main session / showcase-reviewer).
+
+## Second follow-up (owner decisions 2026-11-26, after code + browser review of steps 5–7)
+
+- **Solid hover/active away from the contrast text (generic):** solid hover/active must keep ≥ 4.5:1 with
+  `--_fx-c-contrast`. Today they always mix toward `--fx-fg` (darker in light) – light warn (dark contrast text) drops
+  to 3.82 / 3.09. Rule: mix toward the color _opposite_ to the contrast text. Implement with an optional per-severity
+  token (e.g. `--fx-<sev>-shade`, default `var(--fx-fg)`; light warn sets it to a light value such as `--fx-bg`
+  or white) exposed through `FX_SEVERITY_VARS` as `--_fx-c-shade`; button solid hover/active (and any other solid
+  hover, grep `85%` / `72%`) use it. Dark mode: all contrast texts are dark and fg is light, so the default already
+  lightens – verify.
+- **Derived text mixes with neutral black/white instead of `--fx-fg`** so the hue stays saturated (warn looked grey):
+  light `color-mix(in oklab, var(--fx-<sev>) P%, black)`, dark `… P%, white` (declare the mix target as a token per
+  theme scope, e.g. `--fx-text-mix: black` / `white`). Re-pick P with the script (all severities + presets, all
+  surfaces) – record the chosen P and the reason (which pair is the limit) in this plan.
+- **Graphics on tints:** check-contrast also checks the base color as a graphic (3:1) on the subtle tints (message
+  12 %, tag 14 %) – the browser check measured the light warn status icon on the message tint at 2.93:1. Fix by the
+  simplest generic means (e.g. status icon uses `--_fx-c-text`, or keep base and adjust), state which.
+- **check-contrast:** also solid hover (85 %) and active (72 %) with the contrast token; read the text mix per
+  severity (not only from primary); assert the preset regex found ≥ 1 preset (and labels with spaces work).
+- **Preset selector:** use the same light selector list as `THEME_SELECTORS.light` in `theme-designer/theme-css.ts`
+  (`:root:not(.dark, [data-theme='dark'])`, …) so `<html data-theme="dark">` gets the dark preset.
+- Small: `FILTER_BUTTON_ACTIVE` funnel icon back to the base color (graphic); MIGRATION: fix the warn wording (warn
+  was darkened for the 3:1 graphic rule, it keeps dark contrast text) and add one sentence that tag/message text now
+  uses the derived text color directly (pinned `--fx-<sev>-text` shows at full strength); theming page + best
+  practices: mention `--fx-<sev>-text` / `text-fx-<sev>-text`; ARCHITECTURE: the hover/active rule.
+- Not contrast (browser check): in the menu demo "Edit" stayed highlighted while "Delete" was hovered – check
+  whether that is the CDK keyboard-active item plus hover (two highlights) and report; fix only if trivial.
+
+Steps: 9. shade rule + text mix + graphics on tints; 10. check-contrast extensions; 11. presets selector + small
+items; 12. browser check (main session).
