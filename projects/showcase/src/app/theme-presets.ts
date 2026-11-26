@@ -1,0 +1,22 @@
+/** Showcase accent color: one value per mode, because a single `--fx-primary` cannot reach AA contrast in both. */
+export interface PrimaryPreset {
+  label: string;
+  light: string;
+  dark: string;
+}
+
+/** The first preset is the library default (no override is written). */
+export const PRIMARY_PRESETS: PrimaryPreset[] = [
+  { label: 'Default', light: 'oklch(0.55 0.2 262)', dark: 'oklch(0.68 0.17 262)' },
+  { label: 'Green', light: 'oklch(0.53 0.15 155)', dark: 'oklch(0.72 0.15 155)' },
+  { label: 'Violet', light: 'oklch(0.55 0.22 300)', dark: 'oklch(0.7 0.17 300)' },
+  { label: 'Orange', light: 'oklch(0.55 0.17 45)', dark: 'oklch(0.72 0.16 50)' },
+  { label: 'Red', light: 'oklch(0.55 0.21 25)', dark: 'oklch(0.68 0.19 25)' },
+];
+
+/** CSS applying a preset in both modes; the default preset needs none. */
+export function primaryPresetCss(label: string): string {
+  const preset = PRIMARY_PRESETS.find((p) => p.label === label);
+  if (!preset || preset === PRIMARY_PRESETS[0]) return '';
+  return `:root:not(.dark){--fx-primary:${preset.light}}:root.dark{--fx-primary:${preset.dark}}`;
+}

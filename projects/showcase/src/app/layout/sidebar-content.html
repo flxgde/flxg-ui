@@ -36,12 +36,12 @@
         <button
           type="button"
           class="size-6 cursor-pointer rounded-full border-2 fx-focus-ring"
-          [class.border-fx-fg]="theme.primary() === p.value"
-          [class.border-transparent]="theme.primary() !== p.value"
-          [style.background]="p.value || 'oklch(0.55 0.2 262)'"
+          [class.border-fx-fg]="theme.primary() === p.label"
+          [class.border-transparent]="theme.primary() !== p.label"
+          [style.background]="theme.dark() ? p.dark : p.light"
           [attr.aria-label]="p.label"
           [title]="p.label"
-          (click)="theme.primary.set(p.value)"
+          (click)="theme.primary.set(p.label)"
         ></button>
       }
     </div>
