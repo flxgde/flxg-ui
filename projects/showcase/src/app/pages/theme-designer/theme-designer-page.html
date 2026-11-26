@@ -1,8 +1,9 @@
 <sc-page title="Theme designer" [toc]="false">
   <span intro>
     Edit every <code>--fx-*</code> token of <code>theme.css</code>, light and dark, and see the
-    result live: the overrides apply to the whole showcase (every page) and survive a reload. Export
-    copies only the changed tokens as CSS for your own stylesheet.
+    result live: the overrides apply to the whole showcase (every page) and survive a reload. The
+    base preset scopes the previews and the placeholders (the rest of the showcase follows the
+    preset of the Theme menu); export copies only the changed tokens as CSS for your own stylesheet.
   </span>
 
   <div class="grid grid-cols-1 gap-8 xl:grid-cols-[minmax(0,1fr)_22rem]">
@@ -26,7 +27,16 @@
       description="Type any CSS value (oklch, hex, var(--fx-…)) or pick a color. Empty means the default (shown as placeholder). The ratio next to a -contrast token is its WCAG contrast on the base color; red below 4.5."
     >
       <div class="flex w-full flex-col gap-3">
-        <div>
+        <div class="flex flex-wrap items-center gap-3">
+          <span class="text-sm text-fx-fg-muted">Base preset</span>
+          <fx-select-button
+            size="sm"
+            aria-label="Base preset of the designer"
+            [options]="presets"
+            [allowEmpty]="false"
+            [value]="overrides.preset()"
+            (valueChange)="overrides.setPreset($any($event))"
+          />
           <button
             fxButton
             size="sm"
@@ -38,7 +48,13 @@
             Reset all
           </button>
         </div>
-        <fx-tabs [(value)]="mode">
+        @if (overrides.preset() === presets[0] && theme.preset() !== presets[0]) {
+          <p class="m-0 text-xs text-fx-fg-muted">
+            Default previews follow the Theme menu preset ({{ theme.preset() }}): a preset on
+            <code>&lt;html&gt;</code> cannot be switched off inside the page.
+          </p>
+        }
+        <fx-tabs [value]="overrides.mode()" (valueChange)="overrides.mode.set($any($event))">
           <fx-tablist>
             <fx-tab value="light">Light</fx-tab>
             <fx-tab value="dark">Dark</fx-tab>

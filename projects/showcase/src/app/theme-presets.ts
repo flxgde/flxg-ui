@@ -37,3 +37,24 @@ export type ThemePreset = (typeof THEME_PRESETS)[number];
 export function themePresetAttribute(preset: ThemePreset): string | null {
   return preset === THEME_PRESETS[0] ? null : preset.toLowerCase();
 }
+
+/** The three radius tokens derived from the single radius slider value (px). */
+export function radiusTokens(radius: number): Record<string, string> {
+  return {
+    '--fx-radius': `${radius}px`,
+    '--fx-radius-sm': `${Math.round(radius * 0.66)}px`,
+    '--fx-radius-lg': `${radius * 2}px`,
+  };
+}
+
+/** Header comment of the designer export: the base preset, the imports it needs and how to activate it. */
+export function presetExportHeader(preset: ThemePreset): string {
+  const attribute = themePresetAttribute(preset);
+  if (!attribute) return '';
+  return [
+    `/* Based on the "${preset}" preset. Needed in your stylesheet:`,
+    ` *   @import '@flxg/ui/theme.css';`,
+    ` *   @import '@flxg/ui/themes/${attribute}.css';`,
+    ` * and data-fx-theme="${attribute}" on <html> (or on any container). */`,
+  ].join('\n');
+}

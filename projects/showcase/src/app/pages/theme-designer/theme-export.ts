@@ -8,6 +8,7 @@ import {
 } from '@angular/core';
 import { FxButton } from '@flxg/ui/button';
 import { ScCodeBlock } from '../../shared/code-block';
+import { presetExportHeader } from '../../theme-presets';
 import { themeCss } from './theme-css';
 import { ScThemeOverrides } from './theme-overrides';
 
@@ -25,7 +26,8 @@ import { ScThemeOverrides } from './theme-overrides';
       </button>
     } @else {
       <p class="m-0 text-sm text-fx-fg-muted">
-        Nothing changed yet. Edit a token above; only changed tokens are exported.
+        Nothing changed yet. Edit a token above or pick a base preset; only changed tokens are
+        exported.
       </p>
     }
   `,
@@ -34,7 +36,10 @@ export class ScThemeExport {
   private readonly overrides = inject(ScThemeOverrides);
   private timer: ReturnType<typeof setTimeout> | undefined;
   protected readonly label = signal('Copy');
-  protected readonly css = computed(() => themeCss(this.overrides.light(), this.overrides.dark()));
+  protected readonly css = computed(() => {
+    const css = themeCss(this.overrides.light(), this.overrides.dark());
+    return [presetExportHeader(this.overrides.preset()), css].filter(Boolean).join('\n\n');
+  });
 
   constructor() {
     inject(DestroyRef).onDestroy(() => clearTimeout(this.timer));

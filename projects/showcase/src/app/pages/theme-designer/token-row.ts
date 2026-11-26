@@ -58,6 +58,7 @@ export class ScTokenRow {
   /** Reads a token from the probe; the dependency on the overrides makes it re-run after every change. */
   private read(name: string): string {
     this.overrides[this.mode()]();
+    this.overrides.preset(); // the probe's preset scope changes the effective values
     return getComputedStyle(this.probe()).getPropertyValue(name).trim();
   }
 }

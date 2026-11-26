@@ -37,9 +37,14 @@
       </fx-select-button>
     </div>
     <label class="flex flex-col gap-1.5">
-      <span class="text-fx-fg-muted"
-        >Radius: {{ theme.radius() === null ? 'preset' : theme.radius() + 'px' }}</span
-      >
+      <span class="flex items-center justify-between text-fx-fg-muted">
+        <span>Radius: {{ theme.radius() === null ? 'preset' : theme.radius() + 'px' }}</span>
+        @if (theme.radius() !== null) {
+          <button fxButton size="sm" variant="text" type="button" (click)="theme.radius.set(null)">
+            Use preset radius
+          </button>
+        }
+      </span>
       <input
         type="range"
         min="0"
@@ -49,5 +54,14 @@
         (input)="theme.radius.set(+$any($event.target).value)"
       />
     </label>
+    <div class="flex flex-col gap-1.5 border-t border-fx-border pt-3">
+      <button fxButton size="sm" variant="outlined" type="button" (click)="customize()">
+        Customize in Theme designer
+      </button>
+      <p class="m-0 text-xs text-fx-fg-muted">
+        Takes preset, accent and radius over as designer overrides and resets accent and radius
+        here, so the designer is the single source.
+      </p>
+    </div>
   </div>
 </fx-popover>

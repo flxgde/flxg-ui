@@ -4,6 +4,7 @@ import {
   THEME_PRESETS,
   ThemePreset,
   primaryPresetCss,
+  radiusTokens,
   themePresetAttribute,
 } from './theme-presets';
 
@@ -59,14 +60,13 @@ export class ThemeService {
     });
     effect(() => {
       const r = this.radius();
+      for (const name of Object.keys(radiusTokens(0))) this.root.style.removeProperty(name);
       if (r === null) {
-        for (const name of ['--fx-radius', '--fx-radius-sm', '--fx-radius-lg'])
-          this.root.style.removeProperty(name);
+        localStorage.removeItem('sc-radius');
         return;
       }
-      this.root.style.setProperty('--fx-radius', `${r}px`);
-      this.root.style.setProperty('--fx-radius-sm', `${Math.round(r * 0.66)}px`);
-      this.root.style.setProperty('--fx-radius-lg', `${r * 2}px`);
+      for (const [name, value] of Object.entries(radiusTokens(r)))
+        this.root.style.setProperty(name, value);
       localStorage.setItem('sc-radius', String(r));
     });
   }
