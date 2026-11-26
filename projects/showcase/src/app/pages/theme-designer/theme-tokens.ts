@@ -35,6 +35,7 @@ export const THEME_TOKENS: ThemeTokenGroup[] = [
       'info-contrast',
       'warn',
       'warn-contrast',
+      'warn-text',
       'danger',
       'danger-contrast',
     ),

@@ -11,9 +11,9 @@ export type FxTagVariant = 'subtle' | 'solid' | 'outlined';
 
 const VARIANTS: Record<FxTagVariant, string> = {
   subtle:
-    'border-transparent bg-[color-mix(in_oklab,var(--_fx-c)_14%,var(--fx-bg))] text-[color:color-mix(in_oklab,var(--_fx-c)_70%,var(--fx-fg))]',
+    'border-transparent bg-[color-mix(in_oklab,var(--_fx-c)_14%,var(--fx-bg))] text-[color:color-mix(in_oklab,var(--_fx-c-text)_70%,var(--fx-fg))]',
   solid: 'border-transparent bg-(--_fx-c) text-(--_fx-c-contrast)',
-  outlined: 'border-(--_fx-c) bg-transparent text-(--_fx-c)',
+  outlined: 'border-(--_fx-c) bg-transparent text-(--_fx-c-text)',
 };
 
 /**

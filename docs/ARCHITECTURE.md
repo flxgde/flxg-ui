@@ -44,8 +44,11 @@ source code without building the library.
   declared on every theme scope (`:root`, `.light`, `.dark`, `[data-theme]`). A custom scope like
   `.admin-area { --fx-primary }` does not recompute them, and an app overriding one of them on `:root` must repeat it
   for `.dark`.
-- Severities are expressed through two private variables `--_fx-c` / `--_fx-c-contrast`
-  (`FX_SEVERITY_VARS`), which keeps the class matrix (severity × variant) small.
+- Severities are expressed through three private variables (`FX_SEVERITY_VARS`), which keeps the class matrix
+  (severity × variant) small: `--_fx-c` (backgrounds, borders, icons: non-text, 3:1), `--_fx-c-contrast` (text on
+  top of `--_fx-c`) and `--_fx-c-text` (the color **as text** on the page background, 4.5:1; outlined/text/subtle
+  variants). `--_fx-c-text` falls back to `--_fx-c` unless `--fx-<severity>-text` is set; only `--fx-warn-text` is
+  declared (yellow is too light as text). Components rendering severity as text must use `--_fx-c-text`.
 - Entry points may share class constants through a **public export of the owning entry point** (e.g. `INPUT_BASE` /
   `INPUT_SIZES` from `@flxg/ui/input`, used by the datepicker) instead of copying strings. Copies stay where an
   import would add a dependency between unrelated entry points (the select trigger in `listbox` copies the input look).
