@@ -18,8 +18,11 @@ Status of @flxg/ui. Tick items off when done (lint + tests + build + showcase pa
    - the open questions in `docs/plans/docs-layout.md` (responsive docs, API tab, theme designer side-by-side) and
      `docs/plans/motion.md` (transitions in all components).
      Then implement docs layout and motion (order to be decided), then the theme contrast TODO, then M8.
-     Update 2026-11-26: open questions of both plans decided (see "Owner decisions" in each plan); docs layout and
-     motion run in parallel (two worktrees, branches `docs-layout` and `motion`).
+     Update 2026-11-26: open questions of both plans decided; docs layout and motion ran in parallel (two worktrees)
+     and are **done** (both merged into `main`). Decisions taken on the way: `docs/plans/owner-questions.md` →
+     "Docs layout + motion".
+8. **Next:** owner review of the new docs layout and the motion work (browser), the open owner questions (toast time
+   limit, reduced motion), then the theme contrast TODO, then M8.
 
 ## M0 – Workspace ✅
 
@@ -153,19 +156,20 @@ version inside the npm package. Plan before the first publish (`docs/plans/versi
 - [ ] Plan: hosting (GitHub Pages / own host), build per tag in CI, version picker, search index per version
 - [ ] Implement with the first `0.x` publish
 
-## Motion – transitions for all components (owner request 2026-11-26)
+## Motion – transitions for all components (owner request 2026-11-26) ✅
 
 Short but noticeable transitions everywhere, so the UI feels fluid. Plan first (`docs/plans/motion.md`).
 Starting point: `--fx-transition` (150 ms) exists and is 0 with `prefers-reduced-motion`; overlays already fade/slide
 in via `starting:`; about 20 entry points have some transition, the rest none, and exit animations are missing
 (toast TODO).
 
-- [ ] Inventory per component (enter/leave of overlays, popups, toasts, dialogs, drawer; state changes: hover,
+- [x] Inventory per component (enter/leave of overlays, popups, toasts, dialogs, drawer; state changes: hover,
       focus ring, checked, expanded/collapsed panels and rows, tab/step switch, tag/chip removal, progress, skeleton)
-- [ ] Shared motion tokens (durations, easing) in theme.css, reduced-motion respected everywhere
-- [ ] Exit animations without the animations package (`@starting-style`, `transition-behavior: allow-discrete`, or
+- [x] Shared motion tokens (durations, easing) in theme.css, reduced-motion respected everywhere
+- [x] Exit animations without the animations package (`@starting-style`, `transition-behavior: allow-discrete`, or
       Angular 21's `animate.leave`) – decide in the plan
-- [ ] Implement per component group, browser check
+- [x] Implement per component group, browser check (computed-style measurements per step; reduced motion could
+      not be emulated with the Chrome tools – only verified via the 0 ms tokens)
 
 ## M8 – Trees (rare, large)
 
@@ -217,7 +221,8 @@ in via `starting:`; about 20 entry points have some transition, the rest none, a
       pages incl. the Forms integration page and virtual scroll; the older pages from M0–M2 are unchecked)
 - [ ] Float label for textareas and later for DatePicker (currently single-line fields; Select / MultiSelect work)
 - [ ] Menu: submenus, `routerLink` items, context menu trigger
-- [ ] Toast: exit animation, pause on hover, custom content template
+- [x] Toast: exit animation and pause on hover (motion, 2026-11-26)
+- [ ] Toast: custom content template
 - [ ] Optional facade service bundling toast/confirm/dialog (`inject(FxOverlay)`) – only if it proves useful
 - [ ] Signal Forms: switch boolean controls to `checked` / the pure signal contract once Angular 21 support is dropped
 - [x] Showcase: theme designer (2026-11-26, page `theme-designer`, plan `docs/plans/theme-designer.md`) – edit every theme token of `theme.css` (colors, radii, sizes, fonts, light + dark)
