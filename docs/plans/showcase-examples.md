@@ -1,6 +1,6 @@
 # Showcase examples as full files: implementation plan
 
-Status: steps 1–4 done (2026-11-26), steps 5–6 open. Implement **after M7** (owner decision, M7 is done). Written for an implementing agent
+Status: done (2026-11-26), all steps reviewed and browser-checked. Written for an implementing agent
 (`milestone-implementer`, one step per run). Read `CLAUDE.md`, `docs/CONVENTIONS.md`, `docs/TESTING.md` and the
 "How to work" section of `docs/plans/M3.md` first – it applies unchanged (steps in order, one commit per step, only the
 listed tests, browser check when Chrome is connected, stop and report instead of guessing).
@@ -122,3 +122,11 @@ Decided (owner, 2026-11-26):
 - The copy button is only shown when the real source is loaded; loading and error texts are never copied.
 - A response with `content-type: text/html` (SPA fallback) counts as an error.
 - Examples must not rely on their own host layout: the preview wrapper applies `display: contents` to the example host.
+
+## Wrap-up (2026-11-26)
+
+All live demos are example files (141). Pages without live components keep hand-written snippets: getting started
+and theming (`*-page.snippets.ts`, install / CSS / config snippets) and the toast "Position & default life" config
+snippet (`TOAST_CODE` in `toast-page.api.ts`). The theming demos "Dark mode" and "Scoped" show a live preview with a
+CSS snippet – CSS is not an example component, so they keep `code`. Every step was reviewed and browser-checked on a
+second dev server; review fixes are in separate commits.

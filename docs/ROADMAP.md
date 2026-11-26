@@ -11,7 +11,9 @@ Status of @flxg/ui. Tick items off when done (lint + tests + build + showcase pa
    filter (Escape order fine in 4 runs); DatePicker marks the control dirty on invalid text; API tables wrap.
 4. ~~M7 (Navigation & layout)~~ done (2026-11-26): inline dialog + drawer, tabs, stepper, progressbar, breadcrumb,
    each reviewed and browser-checked incl. RTL and a narrow width.
-5. Next: showcase examples as full files (`docs/plans/showcase-examples.md`), then the theme contrast TODO, then M8.
+5. ~~Showcase examples as full files~~ done (2026-11-26): every live demo is a self-contained `*.example.ts`.
+6. Next: agent docs (`docs/plans/agent-docs.md`), theme designer (`docs/plans/theme-designer.md`), then the theme
+   contrast TODO, then M8. Owner review of `docs/plans/owner-questions.md`.
 
 ## M0 – Workspace ✅
 
@@ -183,7 +185,7 @@ Plan: `docs/plans/M7.md`.
       named after Angular's: `get_best_practices`, `list_components`, `get_component_docs`, `search_documentation`,
       `find_examples`; reads the installed, version-matched files and stays inside the package boundary
 
-## Showcase examples as full files
+## Showcase examples as full files ✅
 
 Plan: `docs/plans/showcase-examples.md` (owner decision 2026-11-26: implement after M7). Every demo becomes one
 self-contained `pages/<page>/examples/<name>.example.ts`; the code tab loads and shows exactly that file.
@@ -193,7 +195,7 @@ self-contained `pages/<page>/examples/<name>.example.ts`; the code tab loads and
 - [x] Step 3 – display and layout pages (tag … block-ui)
 - [x] Step 4 – overlay pages (toast … menu)
 - [x] Step 5 – table page
-- [ ] Step 6 – wrap-up + browser check
+- [x] Step 6 – wrap-up + browser check (every page group checked in the browser after its step)
 
 ## Docs search ✅
 

@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { SC_DOC } from '../../shared';
 import { ThemeSample } from './theme-sample';
-import { THEMING_COLOR_TOKENS, THEMING_CODE } from './theming-page.examples';
+import { THEMING_COLOR_TOKENS, THEMING_CODE } from './theming-page.snippets';
 
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,

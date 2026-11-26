@@ -5,7 +5,7 @@ import {
   GETTING_STARTED_STYLES,
   GETTING_STARTED_CONFIG,
   GETTING_STARTED_USAGE,
-} from './getting-started-page.examples';
+} from './getting-started-page.snippets';
 
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
