@@ -18,6 +18,8 @@ Status of @flxg/ui. Tick items off when done (lint + tests + build + showcase pa
    - the open questions in `docs/plans/docs-layout.md` (responsive docs, API tab, theme designer side-by-side) and
      `docs/plans/motion.md` (transitions in all components).
      Then implement docs layout and motion (order to be decided), then the theme contrast TODO, then M8.
+     Update 2026-11-26: open questions of both plans decided (see "Owner decisions" in each plan); docs layout and
+     motion run in parallel (two worktrees, branches `docs-layout` and `motion`).
 
 ## M0 – Workspace ✅
 

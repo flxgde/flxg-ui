@@ -1,6 +1,6 @@
 # Motion – transitions for all components: implementation plan
 
-Status: planned (2026-11-26), not started. Written for an implementing agent (`milestone-implementer`, one step per
+Status: decided (2026-11-26), in progress. Written for an implementing agent (`milestone-implementer`, one step per
 run). Read `CLAUDE.md`, `docs/CONVENTIONS.md`, `docs/TESTING.md`, `docs/ARCHITECTURE.md` and "How to work" in
 `docs/plans/M3.md` (applies unchanged).
 
@@ -12,7 +12,7 @@ hover/focus colors; overlays fade/slide **in** via Tailwind `starting:` (`@start
 (toast exit is an open TODO); expand/collapse (panel, table row expansion), tab/step switches, chip/tag removal,
 checkbox/radio/toggle state changes are instant or inconsistent.
 
-## Decisions (made while planning – owner reviews them before implementation)
+## Decisions (owner-reviewed 2026-11-26)
 
 - **Motion tokens in theme.css** (replace the single `--fx-transition`, keep it as an alias for compatibility):
   `--fx-duration-fast: 100ms` (hover, color, focus ring), `--fx-duration: 150ms` (state changes: check, toggle,
@@ -50,7 +50,7 @@ cubic-bezier(0.2, 0, 0.2, 1)` (state). All durations become `0ms` under `prefers
 | -------- | --------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
 | Overlays | dialog, confirm, inline dialog, drawer                          | fade + scale 0.98→1 (dialog), slide from edge (drawer), backdrop fade; **leave mirrored**                                                                            | –                                                                                          |
 | Overlays | select / multiselect / datepicker popup, popover, menu, tooltip | fade + 4 px slide from the anchor side; leave mirrored                                                                                                               | option hover/active background                                                             |
-| Overlays | toast                                                           | slide in from the corner + fade; **leave: fade + slide out, then the stack moves up** (FLIP not needed – list items animate `grid-template-rows` of the removed one) | progress of the life timer (optional, owner question)                                      |
+| Overlays | toast                                                           | slide in from the corner + fade; **leave: fade + slide out, then the stack moves up** (FLIP not needed – list items animate `grid-template-rows` of the removed one) | life progress bar (owner decision: yes, see below)                                         |
 | Form     | button                                                          | –                                                                                                                                                                    | bg/border/color, active `scale(0.98)`, loading spinner fade                                |
 | Form     | checkbox, radio                                                 | –                                                                                                                                                                    | check mark draw/scale, background color                                                    |
 | Form     | toggle                                                          | –                                                                                                                                                                    | knob `translate`, track color                                                              |
@@ -60,7 +60,7 @@ cubic-bezier(0.2, 0, 0.2, 1)` (state). All durations become `0ms` under `prefers
 | Display  | message                                                         | close: fade + collapse (leave)                                                                                                                                       | –                                                                                          |
 | Display  | skeleton, spinner, progressbar                                  | existing animations – align durations; progressbar width already transitions                                                                                         | –                                                                                          |
 | Layout   | panel                                                           | –                                                                                                                                                                    | expand/collapse (grid rows), chevron rotate                                                |
-| Layout   | tabs                                                            | panel content fade-in on switch                                                                                                                                      | active indicator: color now; **sliding indicator** is an owner question                    |
+| Layout   | tabs                                                            | panel content fade-in on switch                                                                                                                                      | active indicator: color/underline fade only (owner decision)                               |
 | Layout   | stepper                                                         | panel content fade-in                                                                                                                                                | badge/connector color                                                                      |
 | Layout   | breadcrumb, divider, card                                       | –                                                                                                                                                                    | link color only                                                                            |
 | Data     | table                                                           | row expansion: expand/collapse (grid rows) + leave                                                                                                                   | sort icon rotate, row hover/selected bg, filter popover = overlay rules, paginator buttons |
@@ -84,9 +84,24 @@ the tools allow emulation – otherwise say so)
    browser check of all pages with `showcase-reviewer` (focus on "nothing feels slow", no flicker on first render,
    overlays close cleanly, focus restore immediate).
 
-## Open questions (owner)
+## Owner decisions (2026-11-26)
 
-- Tabs: sliding active indicator (needs measuring the active tab) or color/underline fade only?
-- Toast: show the remaining life as a shrinking bar?
-- Fallback if `animate.leave` is not usable: own `leave()` helper (class + `transitionend`) – OK?
-- Durations: 100 / 150 / 220 ms – or a bit snappier (80 / 120 / 180)?
+- Tabs: color/underline fade only, no sliding indicator.
+- Durations: 100 / 150 / 220 ms as planned.
+- `animate.leave` is stable in the installed Angular 21.2 (`@publicApi 20.2` in `@angular/core/types`) – use it;
+  no own fallback helper for `@if`/`@for` content.
+- Toast: **yes, a thin life progress bar** at the bottom of each toast with `life > 0` (shrinks via `transform:
+  scaleX`, CSS animation with the toast's life as duration, mirrored in RTL). Hovering or focusing the toast **pauses**
+  both the bar and the dismiss timer (the service timer becomes pausable: remaining time is kept and restarted on
+  leave – also helps WCAG 2.2.1). Under `prefers-reduced-motion` the bar is hidden; the timer still pauses on hover.
+  Implement in step 3; one behaviour test: the toast is not dismissed while hovered and is after leaving + remaining
+  time. Add the pause-on-hover to the toast showcase text and MIGRATION notes if PrimeNG differs.
+
+## Parallel run
+
+Runs in parallel with `docs/plans/docs-layout.md` in its own worktree/branch. Do not touch the showcase shell
+(`app.ts`/`app.html`, `sc-sidebar`, `sc-page`, `sc-demo`, `sc-api`) or the theme designer layout; the theme designer
+token list (step 6) is fine. Do not edit `docs/ROADMAP.md` / `docs/plans/owner-questions.md`; put new open questions
+below.
+
+## Open questions (fill in while implementing)

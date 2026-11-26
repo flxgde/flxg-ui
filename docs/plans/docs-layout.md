@@ -1,6 +1,6 @@
 # Showcase docs layout: implementation plan
 
-Status: planned (2026-11-26), not started. Written for an implementing agent (`milestone-implementer`, one step per
+Status: decided (2026-11-26), in progress. Written for an implementing agent (`milestone-implementer`, one step per
 run). Read `CLAUDE.md`, `docs/CONVENTIONS.md`, `docs/TESTING.md` and "How to work" in `docs/plans/M3.md` (applies
 unchanged). Showcase only – no library change unless a component turns out to be broken on small screens (then stop
 and report).
@@ -16,7 +16,7 @@ Current structure: `app.ts` = flex row of `<sc-sidebar>` (always visible) + `<ma
 `mx-auto max-w-6xl`; `shared/page.html` = content column + sticky TOC aside (`w-52`, `xl:block`); `sc-demo` = header
 with tabs, preview (`flex flex-wrap gap-3 p-5`), code block; `sc-api` = one table per API section.
 
-## Decisions (made while planning – owner reviews them before implementation)
+## Decisions (owner-reviewed 2026-11-26)
 
 - **Breakpoints (Tailwind defaults):** phone `< md` (768), laptop `md`–`2xl`, wide `≥ 2xl` (1536). No custom
   breakpoints.
@@ -67,7 +67,14 @@ with tabs, preview (`flex flex-wrap gap-3 p-5`), code block; `sc-api` = one tabl
 
 Only the page-tab test in step 4 (behaviour). Layout is checked in the browser, not in unit tests.
 
-## Open questions (fill in while implementing)
+## Owner decisions (2026-11-26)
 
-- Split view vs. tabs on wide screens – the owner may prefer tabs everywhere and only the wider content.
-- `?tab=api` query param vs. a route segment (`/button/api`).
+- Split view on `2xl` as planned (tabs below `2xl`, opt-out `[split]="false"` for wide previews).
+- API tab state as query param `?tab=api` (no route segment).
+
+## Parallel run
+
+Runs in parallel with `docs/plans/motion.md` in its own worktree/branch. Do not touch `theme.css`, library code or
+`docs/ROADMAP.md` / `docs/plans/owner-questions.md`; put new open questions below.
+
+## Open questions (fill in while implementing)
