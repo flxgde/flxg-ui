@@ -137,3 +137,7 @@ below.
   `expandedRowKeys`) animate open as well (`starting:`).
 - Step 5: tab/step panels fade in on switch; `afterNextRender` enables the transition so the initial panel does not
   animate on first paint.
+- Step 5 fix: `FxMessage.closed` is emitted after the fade (consumers removing the message on `closed` do not cut the
+  animation); focus moves to the next focusable element (else the previous one) before the fade, no `inert` on the
+  in-flow message. The button spinner leaves by collapsing its width and gap (an `absolute` spinner jumped to the
+  center). Initially expanded table rows do not animate (`starting:` is added after the first render).

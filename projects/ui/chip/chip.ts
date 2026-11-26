@@ -1,12 +1,15 @@
 import { ChangeDetectionStrategy, Component, booleanAttribute, input, output } from '@angular/core';
 import { injectFxConfig } from '@flxg/ui';
 
+/** Classes for `[animate.leave]` on a chip that the parent removes in `@for` / `@if`. */
+export const FX_CHIP_LEAVE = 'opacity-0 scale-90';
+
 /**
  * Compact element for a value, a filter or a selection. The chip never hides itself – the parent
  * removes the item from its data on `removed`.
  *
- * With `removable` a × button emits `removed` (mouse only, the chip is no tab stop). For a leave animation put
- * `animate.leave="opacity-0 scale-90"` on the chip in your `@for` (the chip itself has the transition).
+ * With `removable` a × button emits `removed` (mouse only, the chip is no tab stop). Without `[animate.leave]="chipLeave"`
+ * (`FX_CHIP_LEAVE`) on the chip in your `@for` it disappears instantly; the chip itself carries the transition.
  *
  * ```html
  * @for (tag of tags(); track tag) {

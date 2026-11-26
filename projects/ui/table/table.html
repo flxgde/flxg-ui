@@ -38,22 +38,16 @@
               @if (isDetail(0, item)) {
                 <tr
                   class="transition-opacity duration-fx-slow ease-fx-in"
-                  animate.leave="opacity-0 [&>td>div]:grid-rows-[0fr]!"
+                  animate.leave="opacity-0 [&>td>div]:grid-rows-[0fr]! [&>td>div]:ease-fx-in!"
                   [id]="detailId(detailRow(item))"
                 >
                   <td [attr.colspan]="spanCount()" [class]="styles.detail">
-                    <div [class]="styles.detailBody">
-                      <div [class]="styles.detailInner">
-                        <div [class]="styles.detailContent">
-                          <ng-container
-                            *ngTemplateOutlet="
-                              expansionTemplate() ?? null;
-                              context: { $implicit: detailRow(item) }
-                            "
-                          />
-                        </div>
-                      </div>
-                    </div>
+                    <ng-container
+                      *ngTemplateOutlet="
+                        detailTpl;
+                        context: { $implicit: expansionTemplate(), row: detailRow(item) }
+                      "
+                    />
                   </td>
                 </tr>
               } @else {
@@ -195,15 +189,9 @@
         [class]="styles.detail"
       >
         @if (expansionTemplate(); as template) {
-          <div [class]="styles.detailBody">
-            <div [class]="styles.detailInner">
-              <div [class]="styles.detailContent">
-                <ng-container
-                  *ngTemplateOutlet="template; context: { $implicit: detailRow(detail) }"
-                />
-              </div>
-            </div>
-          </div>
+          <ng-container
+            *ngTemplateOutlet="detailTpl; context: { $implicit: template, row: detailRow(detail) }"
+          />
         }
       </td>
     </ng-container>
@@ -225,7 +213,7 @@
         cdk-row
         *cdkRowDef="let detail; columns: ['__fx-detail']; when: isDetail"
         class="transition-opacity duration-fx-slow ease-fx-in"
-        animate.leave="opacity-0 [&>td>div]:grid-rows-[0fr]!"
+        animate.leave="opacity-0 [&>td>div]:grid-rows-[0fr]! [&>td>div]:ease-fx-in!"
         [id]="detailId(detailRow(detail))"
       ></tr>
     }
@@ -255,3 +243,13 @@
     />
   }
 }
+
+<ng-template #detailTpl let-template let-row="row">
+  <div [class]="detailBody()">
+    <div [class]="styles.detailInner">
+      <div [class]="styles.detailContent">
+        <ng-container *ngTemplateOutlet="template ?? null; context: { $implicit: row }" />
+      </div>
+    </div>
+  </div>
+</ng-template>

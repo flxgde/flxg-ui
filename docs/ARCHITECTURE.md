@@ -80,6 +80,9 @@ source code without building the library.
     `fx-toast-life` with the life as inline duration, hidden under `motion-reduce`. `FxToastStore` owns one
     `FxToastTimer` per message; hover or focus inside the toast pauses timer and bar (remaining time is kept). This only helps with WCAG 2.2.1 (time limits), it does not satisfy it: sticky toasts
     (`life: 0`) remain the way to avoid a time limit.
+  - **Message:** closing fades the message out (`fxLeave` with `inert: false`, focus moves to the next focusable element
+    first); `hidden` is set and `closed` emitted after the fade. Chips cannot remove themselves: consumers add
+    `[animate.leave]="FX_CHIP_LEAVE"` in their `@for`, otherwise the chip disappears instantly.
   - **Block UI:** the mask uses `animate.leave` (inline mask and the CDK overlay of `fullScreen`).
   - **State changes when the leave starts, only the DOM disposal is delayed.** `FxDropdown`, popover and tooltip
     update `isOpen` and restore focus first, then animate. Dialogs (`fxAnimateDialogLeave`, which wraps

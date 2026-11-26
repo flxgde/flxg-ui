@@ -18,11 +18,15 @@ function transitionTimes(element: Element): { duration: number; delay: number } 
 /**
  * Building block, not part of the documented API. Leave animation for elements that are removed by code (CDK overlays), not by `@if`/`@for` (use `animate.leave`
  * there). Sets `data-leaving` on `elements` (style it with `data-leaving:opacity-0` and the like), makes them `inert` (no
- * clicks, no focus) and calls `done` once their transitions ended – or after the longest duration plus 50 ms, whichever comes
+ * clicks, no focus; `options.inert: false` for in-flow elements whose focus you handle yourself) and calls `done` once their transitions ended – or after the longest duration plus 50 ms, whichever comes
  * first. `done` runs synchronously when nothing animates (duration 0, `prefers-reduced-motion`, detached element).
  * Returns a function that cancels the leave (the elements stay; `done` is not called).
  */
-export function fxLeave(elements: (Element | null | undefined)[], done: () => void): () => void {
+export function fxLeave(
+  elements: (Element | null | undefined)[],
+  done: () => void,
+  options: { inert?: boolean } = {},
+): () => void {
   const targets = elements.filter(
     (el): el is HTMLElement => el instanceof HTMLElement && el.isConnected,
   );
@@ -47,7 +51,7 @@ export function fxLeave(elements: (Element | null | undefined)[], done: () => vo
   };
   for (const el of targets) {
     el.setAttribute('data-leaving', '');
-    el.inert = true;
+    el.inert = options.inert ?? true;
     el.addEventListener('transitionend', onEnd);
   }
   const timer = setTimeout(finish, total + SAFETY_MARGIN_MS);

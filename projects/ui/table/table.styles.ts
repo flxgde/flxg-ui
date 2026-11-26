@@ -34,9 +34,11 @@ export const TABLE_ROW_SELECTABLE =
 export const TABLE_ROW_SELECTED =
   'bg-fx-primary-subtle focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-(--fx-ring-color)';
 export const TABLE_DETAIL = 'border-b border-fx-border bg-fx-bg-muted/40 p-0';
-/** Expansion detail: grid rows 0fr → 1fr (enter via `starting:`, leave via `animate.leave` in the template). */
+/** Expansion detail: grid rows 0fr → 1fr (leave via `animate.leave` on the row in the template). */
 export const TABLE_DETAIL_BODY =
-  'grid grid-rows-[1fr] transition-[grid-template-rows] duration-fx-slow ease-fx-out starting:grid-rows-[0fr]';
+  'grid grid-rows-[1fr] transition-[grid-template-rows] duration-fx-slow ease-fx-out';
+/** Added after the first render only, so initially expanded rows do not animate on first paint. */
+export const TABLE_DETAIL_ENTER = 'starting:grid-rows-[0fr]';
 export const TABLE_DETAIL_INNER = `min-h-0 overflow-hidden`;
 export const TABLE_DETAIL_CONTENT = TABLE_CELL_PADDING;
 
@@ -55,3 +57,24 @@ export const TABLE_SORTABLE_CELL =
 
 export const TABLE_CAPTION = 'pb-3';
 export const TABLE_TOOLBAR = 'flex items-center gap-3';
+
+/** Class groups used by `table.html`. */
+export const TABLE_STYLES = {
+  root: TABLE_ROOT,
+  header: TABLE_HEADER_CELL,
+  headerInner: TABLE_HEADER_INNER,
+  cell: TABLE_CELL,
+  detail: TABLE_DETAIL,
+  detailInner: TABLE_DETAIL_INNER,
+  detailContent: TABLE_DETAIL_CONTENT,
+  empty: TABLE_EMPTY,
+  align: TABLE_ALIGN,
+  padding: TABLE_CELL_PADDING,
+  justify: TABLE_SORT_JUSTIFY,
+  sortButton: TABLE_SORT_BUTTON,
+  sortIndex: TABLE_SORT_INDEX,
+  caption: TABLE_CAPTION,
+  template: TABLE_TEMPLATE_ROOT,
+  scroll: TABLE_SCROLL,
+  toolbar: TABLE_TOOLBAR,
+};

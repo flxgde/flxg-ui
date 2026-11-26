@@ -19,6 +19,7 @@ import {
   FxStatusIcon,
   injectFxConfig,
 } from '@flxg/ui';
+import { fxMoveFocusOut } from './message-focus';
 import {
   FxMessageVariant,
   MESSAGE_BASE,
@@ -64,7 +65,7 @@ export class FxMessage {
   readonly closable = input(false, { transform: booleanAttribute });
   /** Hides the message after this many ms; `0` keeps it. */
   readonly life = input(0, { transform: numberAttribute });
-  /** Emitted when the message is closed by the button or by `life`. */
+  /** Emitted when the message is closed by the button or by `life`, after its fade-out (so `@if` on this event does not cut the animation). */
   readonly closed = output();
 
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
@@ -97,7 +98,14 @@ export class FxMessage {
   close(): void {
     if (!this.visible() || this.leaving) return;
     this.leaving = true;
-    this.closed.emit();
-    fxLeave([this.host.nativeElement], () => this.visible.set(false));
+    fxMoveFocusOut(this.host.nativeElement);
+    fxLeave(
+      [this.host.nativeElement],
+      () => {
+        this.visible.set(false);
+        this.closed.emit();
+      },
+      { inert: false },
+    );
   }
 }
