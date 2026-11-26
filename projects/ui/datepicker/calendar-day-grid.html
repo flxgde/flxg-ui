@@ -1,0 +1,38 @@
+<table role="grid" [class]="styles.grid">
+  <thead>
+    <tr>
+      @for (weekday of weekdays(); track $index) {
+        <th scope="col" [class]="styles.weekday" [attr.abbr]="weekday.long">{{ weekday.short }}</th>
+      }
+    </tr>
+  </thead>
+  <tbody>
+    @for (week of weeks(); track $index) {
+      <tr [class]="styles.row">
+        @for (day of week; track day.time) {
+          <td
+            role="gridcell"
+            [class]="styles.dayCell"
+            [attr.aria-selected]="day.selected"
+            [attr.aria-disabled]="day.disabled || null"
+            [attr.data-range]="day.range"
+          >
+            <button
+              type="button"
+              [class]="day.outside ? styles.day + ' ' + styles.dayOutside : styles.day"
+              [attr.data-selected]="day.selected ? '' : null"
+              [attr.aria-current]="day.today ? 'date' : null"
+              [attr.aria-label]="day.ariaLabel"
+              [tabindex]="day.tabbable ? 0 : -1"
+              [disabled]="day.disabled"
+              (click)="select(day.date)"
+              (mouseenter)="preview(day.date)"
+            >
+              {{ day.label }}
+            </button>
+          </td>
+        }
+      </tr>
+    }
+  </tbody>
+</table>

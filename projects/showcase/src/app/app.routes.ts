@@ -21,6 +21,7 @@ export const routes: Routes = [
   },
   { path: 'listbox', loadComponent: () => import('./pages/listbox/listbox-page') },
   { path: 'toggle', loadComponent: () => import('./pages/toggle/toggle-page') },
+  { path: 'datepicker', loadComponent: () => import('./pages/datepicker/datepicker-page') },
   { path: 'tag', loadComponent: () => import('./pages/tag/tag-page') },
   { path: 'spinner', loadComponent: () => import('./pages/spinner/spinner-page') },
   { path: 'avatar', loadComponent: () => import('./pages/avatar/avatar-page') },

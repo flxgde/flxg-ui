@@ -1,0 +1,54 @@
+<sc-page title="DatePicker" importPath="@flxg/ui/datepicker" symbols="FxCalendar, FxDateRange">
+  <span intro>
+    Dates and date ranges. This page starts with the inline calendar (<code>fx-calendar</code>); the
+    input with a popup follows. Month and weekday names, the first day of the week and the date
+    format come from the locale (<code>provideFxUi({{ '{' }} locale {{ '}' }})</code>). Dates are
+    local dates, no time zones.
+  </span>
+
+  <sc-demo
+    title="Inline calendar"
+    description="Click the title to switch to the month and year view. Keyboard: arrows move by day / week, Home / End to the week start / end, PageUp / PageDown by month (with Shift by year), Enter or Space selects."
+    [code]="code.single"
+  >
+    <fx-calendar [(value)]="date" />
+    <span class="text-sm text-fx-fg-muted">Value: {{ show(date()) }}</span>
+  </sc-demo>
+
+  <sc-demo
+    title="Range"
+    description="The value is an FxDateRange; end is null until the second day is picked. A second click before the start swaps both."
+    [code]="code.range"
+  >
+    <fx-calendar selectionMode="range" [(value)]="range" />
+    <span class="text-sm text-fx-fg-muted">Value: {{ show(range()) }}</span>
+  </sc-demo>
+
+  <sc-demo
+    title="Min and max"
+    description="Days outside the limits are disabled and the month buttons stop at them."
+    [code]="code.limits"
+  >
+    <fx-calendar [minDate]="min()" [maxDate]="max()" [(value)]="limited" />
+    <span class="text-sm text-fx-fg-muted">Value: {{ show(limited()) }}</span>
+  </sc-demo>
+
+  <sc-demo
+    title="With time"
+    description="Hour and minute fields (24 h). Arrow keys step and wrap around. Single selection only."
+    [code]="code.time"
+  >
+    <fx-calendar showTime [(value)]="dateTime" />
+    <span class="text-sm text-fx-fg-muted">Value: {{ show(dateTime(), true) }}</span>
+  </sc-demo>
+
+  <sc-demo
+    title="First day of the week"
+    description="Default from the locale; override per calendar (0 = Sunday … 6 = Saturday) or globally with FxConfig.firstDayOfWeek."
+    [code]="code.firstDay"
+  >
+    <fx-calendar [firstDayOfWeek]="0" [(value)]="sunday" />
+  </sc-demo>
+
+  <sc-api [rows]="api" />
+</sc-page>

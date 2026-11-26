@@ -1,0 +1,43 @@
+import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import { FxCalendar, FxDateRange } from '@flxg/ui/datepicker';
+import { SC_DOC } from '../../shared';
+import { DATEPICKER_API, DATEPICKER_CODE } from './datepicker-page.examples';
+
+@Component({
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [SC_DOC, FxCalendar],
+  templateUrl: './datepicker-page.html',
+})
+export default class DatepickerPage {
+  protected readonly code = DATEPICKER_CODE;
+  protected readonly api = DATEPICKER_API;
+
+  protected readonly date = signal<Date | FxDateRange | null>(null);
+  protected readonly range = signal<Date | FxDateRange | null>(null);
+  protected readonly limited = signal<Date | FxDateRange | null>(null);
+  protected readonly dateTime = signal<Date | FxDateRange | null>(null);
+  protected readonly sunday = signal<Date | FxDateRange | null>(null);
+
+  /** Allowed from 5 days ago to 20 days ahead, so the limits are visible in any month. */
+  protected readonly min = computed(() => this.offset(-5));
+  protected readonly max = computed(() => this.offset(20));
+
+  protected show(value: Date | FxDateRange | null, withTime = false): string {
+    if (value === null) {
+      return 'none';
+    }
+    const format = (date: Date | null) =>
+      date === null
+        ? '…'
+        : date.toLocaleString(
+            undefined,
+            withTime ? { dateStyle: 'medium', timeStyle: 'short' } : { dateStyle: 'medium' },
+          );
+    return value instanceof Date ? format(value) : `${format(value.start)} – ${format(value.end)}`;
+  }
+
+  private offset(days: number): Date {
+    const date = new Date();
+    return new Date(date.getFullYear(), date.getMonth(), date.getDate() + days);
+  }
+}

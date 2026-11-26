@@ -65,6 +65,22 @@ export interface FxLabels {
   activeFilters: string;
   /** Same for exactly one active filter. */
   activeFiltersOne: string;
+  /** Datepicker: `aria-label` of the calendar button and the popup. */
+  chooseDate: string;
+  /** Calendar navigation buttons: day view (months), month view (years), year view (decades). */
+  previousMonth: string;
+  nextMonth: string;
+  previousYear: string;
+  nextYear: string;
+  previousDecade: string;
+  nextDecade: string;
+  /** Calendar: "today" button of the button bar. */
+  today: string;
+  /** Calendar time fields. */
+  hour: string;
+  minute: string;
+  /** Datepicker: error text for typed text that is not a date. */
+  invalidDate: string;
 }
 
 export interface FxToastConfig {
@@ -124,6 +140,17 @@ export const FX_DEFAULT_CONFIG: FxConfig = {
     showResultsOne: 'Show 1 result',
     activeFilters: '{0} active filters',
     activeFiltersOne: '1 active filter',
+    chooseDate: 'Choose date',
+    previousMonth: 'Previous month',
+    nextMonth: 'Next month',
+    previousYear: 'Previous year',
+    nextYear: 'Next year',
+    previousDecade: 'Previous decade',
+    nextDecade: 'Next decade',
+    today: 'Today',
+    hour: 'Hour',
+    minute: 'Minute',
+    invalidDate: 'Invalid date',
   },
   toast: { position: 'top-right', life: 4000 },
 };

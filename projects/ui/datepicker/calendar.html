@@ -1,0 +1,80 @@
+<div [class]="styles.header">
+  <button
+    type="button"
+    [class]="styles.nav"
+    [disabled]="nav().previousDisabled"
+    [attr.aria-label]="nav().previousLabel"
+    (click)="shift(-1)"
+  >
+    <svg class="size-4" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      <path
+        d="M10 3 5 8l5 5"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+    </svg>
+  </button>
+  @if (view() === 'year') {
+    <span [id]="titleId" [class]="styles.title" aria-live="polite">{{ title() }}</span>
+  } @else {
+    <button type="button" [id]="titleId" [class]="styles.title" aria-live="polite" (click)="up()">
+      {{ title() }}
+    </button>
+  }
+  <button
+    type="button"
+    [class]="styles.nav"
+    [disabled]="nav().nextDisabled"
+    [attr.aria-label]="nav().nextLabel"
+    (click)="shift(1)"
+  >
+    <svg class="size-4" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      <path
+        d="m6 3 5 5-5 5"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+    </svg>
+  </button>
+</div>
+
+@switch (view()) {
+  @case ('day') {
+    <fx-calendar-day-grid
+      [focused]="focused()"
+      [firstDayOfWeek]="firstDayOfWeek()"
+      [single]="single()"
+      [range]="range()"
+      [min]="minDate()"
+      [max]="maxDate()"
+      (pick)="pickDay($event)"
+      (move)="go($event)"
+    />
+  }
+  @case ('month') {
+    <fx-calendar-cells
+      [cells]="months()"
+      [active]="focused().getMonth()"
+      (picked)="pickMonth($event)"
+      (move)="moveCells($event)"
+    />
+  }
+  @case ('year') {
+    <fx-calendar-cells
+      [cells]="years()"
+      [active]="focused().getFullYear()"
+      (picked)="pickYear($event)"
+      (move)="moveCells($event)"
+    />
+  }
+}
+
+@if (timeVisible()) {
+  <div [class]="styles.time">
+    <fx-calendar-time [value]="single()" (timeChange)="setTime($event)" />
+  </div>
+}

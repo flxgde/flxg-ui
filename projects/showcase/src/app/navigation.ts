@@ -19,6 +19,7 @@ export const NAV: NavItem[] = [
   { path: 'select-button', label: 'SelectButton', group: 'Form' },
   { path: 'listbox', label: 'Listbox', group: 'Form' },
   { path: 'toggle', label: 'Toggle', group: 'Form' },
+  { path: 'datepicker', label: 'DatePicker', group: 'Form' },
   { path: 'tag', label: 'Tag & Badge', group: 'Display' },
   { path: 'spinner', label: 'Spinner', group: 'Display' },
   { path: 'avatar', label: 'Avatar', group: 'Display' },

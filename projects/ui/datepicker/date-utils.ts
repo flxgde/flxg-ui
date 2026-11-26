@@ -46,3 +46,8 @@ export function startOfMonth(date: Date): Date {
 export function isWithin(date: Date, min?: Date | null, max?: Date | null): boolean {
   return !(min && isBefore(date, min)) && !(max && isAfter(date, max));
 }
+
+/** A copy of `date` at the given local time. */
+export function withTime(date: Date, hour = 0, minute = 0): Date {
+  return new Date(date.getFullYear(), date.getMonth(), date.getDate(), hour, minute);
+}
