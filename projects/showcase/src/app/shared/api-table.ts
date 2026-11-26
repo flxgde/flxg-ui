@@ -7,6 +7,7 @@ import {
   input,
 } from '@angular/core';
 import { ApiRow } from './api-row';
+import { apiBadge, splitApiText } from './api-text';
 import { ScSection, slugify } from './section';
 
 /** API reference table. Appears in the page's table of contents. */
@@ -24,7 +25,11 @@ import { ScSection, slugify } from './section';
 export class ScApi extends ScSection {
   readonly tabId = 'api' as const;
   readonly title = input('API');
+  /** Optional one-line introduction under the heading. */
+  readonly intro = input<string>();
   readonly rows = input.required<ApiRow[]>();
+  protected readonly badge = apiBadge;
+  protected readonly parts = splitApiText;
 
   readonly id = computed(() => slugify(this.title()));
 
