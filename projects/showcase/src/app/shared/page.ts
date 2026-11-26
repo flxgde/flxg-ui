@@ -1,6 +1,7 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  booleanAttribute,
   computed,
   contentChildren,
   inject,
@@ -27,6 +28,8 @@ export class ScPage {
   readonly title = input.required<string>();
   readonly importPath = input<string>();
   readonly symbols = input<string>();
+  /** Set `[toc]="false"` to drop the table of contents (pages that need the width). */
+  readonly toc = input(true, { transform: booleanAttribute });
 
   private readonly pageTab = inject(ScPageTab);
   protected readonly tab = this.pageTab.tab;

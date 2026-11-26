@@ -29,7 +29,7 @@
   <ng-content />
 </div>
 
-@if (sections().length > 1) {
+@if (toc() && sections().length > 1) {
   <aside
     class="sticky top-8 hidden max-h-[calc(100dvh-4rem)] w-52 shrink-0 self-start overflow-y-auto xl:block"
   >
