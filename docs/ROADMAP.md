@@ -141,6 +141,15 @@ The docs are tuned for laptop widths; much of a big screen is wasted and phones 
 - [ ] API as a second tab of each component page (like PrimeNG's "Features | API") and nicer API formatting
 - [ ] Browser check at phone, laptop and wide desktop widths
 
+## Versioned docs (owner request 2026-11-26, plan later)
+
+The showcase must serve the docs of every released version (v0.1, v0.2, …) side by side. Rough idea: one showcase
+build per release tag under `/vX.Y/`, the latest at `/`, plus a version picker; the agent docs already ship per
+version inside the npm package. Plan before the first publish (`docs/plans/versioned-docs.md`).
+
+- [ ] Plan: hosting (GitHub Pages / own host), build per tag in CI, version picker, search index per version
+- [ ] Implement with the first `0.x` publish
+
 ## Motion – transitions for all components (owner request 2026-11-26)
 
 Short but noticeable transitions everywhere, so the UI feels fluid. Plan first (`docs/plans/motion.md`).
