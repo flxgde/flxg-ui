@@ -7,7 +7,7 @@
     <input
       #box
       type="checkbox"
-      class="peer m-0 size-[var(--fx-checkbox-size,1.125rem)] cursor-pointer appearance-none rounded-[var(--fx-checkbox-radius,var(--fx-radius-sm))] border border-(--fx-control-border) bg-(--fx-control-bg) transition-colors duration-150 fx-focus-ring hover:border-fx-primary checked:border-fx-primary checked:bg-fx-primary indeterminate:border-fx-primary indeterminate:bg-fx-primary disabled:cursor-not-allowed aria-invalid:border-fx-danger"
+      class="peer m-0 size-[var(--fx-checkbox-size,1.125rem)] cursor-pointer appearance-none rounded-[var(--fx-checkbox-radius,var(--fx-radius-sm))] border border-(--fx-control-border) bg-(--fx-control-bg) transition-colors duration-fx ease-fx fx-focus-ring hover:border-fx-primary checked:border-fx-primary checked:bg-fx-primary indeterminate:border-fx-primary indeterminate:bg-fx-primary disabled:cursor-not-allowed aria-invalid:border-fx-danger"
       [id]="inputId()"
       [attr.name]="name() || null"
       [attr.aria-invalid]="errorState() || null"

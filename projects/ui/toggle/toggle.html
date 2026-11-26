@@ -6,7 +6,7 @@
   <button
     type="button"
     role="switch"
-    class="group inline-flex h-[var(--fx-toggle-height,1.25rem)] w-[var(--fx-toggle-width,2.25rem)] shrink-0 cursor-pointer items-center rounded-full border-2 border-transparent bg-fx-border-strong p-0 transition-colors duration-150 fx-focus-ring aria-checked:bg-fx-primary aria-invalid:ring-2 aria-invalid:ring-fx-danger disabled:cursor-not-allowed"
+    class="group inline-flex h-[var(--fx-toggle-height,1.25rem)] w-[var(--fx-toggle-width,2.25rem)] shrink-0 cursor-pointer items-center rounded-full border-2 border-transparent bg-fx-border-strong p-0 transition-colors duration-fx ease-fx fx-focus-ring aria-checked:bg-fx-primary aria-invalid:ring-2 aria-invalid:ring-fx-danger disabled:cursor-not-allowed"
     [id]="inputId()"
     [attr.aria-checked]="value()"
     [attr.aria-invalid]="errorState() || null"
@@ -17,7 +17,7 @@
     (blur)="markTouched()"
   >
     <span
-      class="pointer-events-none block aspect-square h-full rounded-full bg-[var(--fx-toggle-knob,white)] shadow-fx transition-transform duration-150 group-aria-checked:translate-x-[calc(var(--fx-toggle-width,2.25rem)-var(--fx-toggle-height,1.25rem))]"
+      class="pointer-events-none block aspect-square h-full rounded-full bg-[var(--fx-toggle-knob,white)] shadow-fx transition-transform duration-fx ease-fx group-aria-checked:translate-x-[calc(var(--fx-toggle-width,2.25rem)-var(--fx-toggle-height,1.25rem))]"
     ></span>
   </button>
   <span class="empty:hidden"><ng-content /></span>

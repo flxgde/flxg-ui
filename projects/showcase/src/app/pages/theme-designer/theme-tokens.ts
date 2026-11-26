@@ -64,6 +64,17 @@ export const THEME_TOKENS: ThemeTokenGroup[] = [
       token('ring-width', 'length'),
       token('shadow', 'shadow'),
       token('shadow-lg', 'shadow'),
+    ],
+  },
+  {
+    title: 'Motion',
+    tokens: [
+      token('duration-fast', 'other'),
+      token('duration', 'other'),
+      token('duration-slow', 'other'),
+      token('ease-out', 'other'),
+      token('ease-in', 'other'),
+      token('ease', 'other'),
       token('transition', 'other'),
     ],
   },

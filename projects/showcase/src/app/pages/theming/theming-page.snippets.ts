@@ -45,7 +45,14 @@ export const THEMING_CODE = {
   /* effects */
   --fx-shadow: …;
   --fx-shadow-lg: …;
-  --fx-transition: 150ms ease;
+
+  /* motion (all durations are 0ms with prefers-reduced-motion) */
+  --fx-duration-fast: 100ms;
+  --fx-duration: 150ms;
+  --fx-duration-slow: 220ms;
+  --fx-ease-out: cubic-bezier(0.2, 0, 0, 1);
+  --fx-ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --fx-ease: cubic-bezier(0.2, 0, 0.2, 1);
 
   /* form controls */
   --fx-control-height-sm: 2rem;

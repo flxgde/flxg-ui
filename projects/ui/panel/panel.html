@@ -10,7 +10,7 @@
       (click)="toggle()"
     >
       <svg
-        class="size-4 shrink-0 text-fx-fg-muted transition-transform duration-200"
+        class="size-4 shrink-0 text-fx-fg-muted transition-transform duration-fx-slow ease-fx"
         [class.-rotate-90]="collapsed()"
         viewBox="0 0 16 16"
         fill="none"
@@ -37,7 +37,7 @@
 </div>
 <div
   role="region"
-  class="grid transition-[grid-template-rows] duration-200"
+  class="grid transition-[grid-template-rows] duration-fx-slow ease-fx"
   [class]="collapsed() ? 'grid-rows-[0fr]' : 'grid-rows-[1fr]'"
   [id]="contentId"
   [attr.aria-labelledby]="headerId"

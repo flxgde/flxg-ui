@@ -51,6 +51,19 @@ source code without building the library.
   import would add a dependency between unrelated entry points (the select trigger in `listbox` copies the input look).
 - Component-specific knobs follow `var(--fx-<component>-<prop>, <global token>)`, e.g. `--fx-button-radius`.
 
+## Motion
+
+- Tokens in `theme.css`: `--fx-duration-fast` 100 ms (hover, color, focus ring), `--fx-duration` 150 ms (state
+  changes: check, toggle, tab), `--fx-duration-slow` 220 ms (overlay enter/leave, expand/collapse; nothing is longer),
+  and the easings `--fx-ease-out` (enter), `--fx-ease-in` (leave), `--fx-ease` (state). `--fx-transition` stays as a
+  compatibility alias (`var(--fx-duration) ease`).
+- Components use Tailwind classes, never inline values: `duration-fx-fast`, `duration-fx`, `duration-fx-slow`,
+  `ease-fx`, `ease-fx-out`, `ease-fx-in` (mapped in the `@theme inline` block via `--transition-duration-fx*` /
+  `--ease-fx*`, so scoped overrides work).
+- `prefers-reduced-motion: reduce` sets all three durations to `0ms` in one media block in `theme.css`; nothing else
+  has to care. Only `opacity`, `translate`/`scale`, colors, `box-shadow` and `grid-template-rows` are animated.
+- Plan and remaining steps (leave animations, overlays, expand/collapse): `docs/plans/motion.md`.
+
 ## Forms
 
 `FxFormControl<T>` (`projects/ui/src/lib/form-control.ts`) is the base of every form control:

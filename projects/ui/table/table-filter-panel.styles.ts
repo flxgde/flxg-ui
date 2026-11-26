@@ -8,7 +8,7 @@ export const FILTER_PANEL_HOST_OPEN =
 
 export const FILTER_PANEL =
   `${FX_OVERLAY_PANEL} absolute inset-y-0 start-0 z-10 flex w-[min(var(--fx-filter-panel-width,20rem),100%)] flex-col @max-md:w-full overflow-hidden ` +
-  'transition-[opacity,translate] duration-150 starting:-translate-x-2 starting:opacity-0';
+  'transition-[opacity,translate] duration-fx-slow ease-fx-out starting:-translate-x-2 starting:opacity-0';
 export const FILTER_PANEL_HEADER =
   'flex items-center justify-between gap-2 border-b border-fx-border px-4 py-2';
 export const FILTER_PANEL_TITLE = 'm-0 text-base font-semibold';

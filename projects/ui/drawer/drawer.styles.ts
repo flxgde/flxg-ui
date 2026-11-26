@@ -1,7 +1,7 @@
 import { FxDrawerPosition } from './drawer.types';
 
 const BASE =
-  'flex overflow-hidden bg-fx-overlay text-fx-fg shadow-fx-lg transition-[translate] duration-200';
+  'flex overflow-hidden bg-fx-overlay text-fx-fg shadow-fx-lg transition-[translate] duration-fx-slow ease-fx-out';
 
 /** Panel classes per position: edge border plus the slide-in start state (`@starting-style`). */
 export const DRAWER_PANEL: Record<FxDrawerPosition, string[]> = {
