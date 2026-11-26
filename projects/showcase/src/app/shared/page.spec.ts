@@ -61,10 +61,11 @@ describe('ScPage table of contents', () => {
       const page = await render('/');
       expect([page.demoShown(), page.apiShown()]).toEqual([true, false]);
 
-      const apiTab = [...page.el.querySelectorAll('nav a')].find(
+      const apiTab = [...page.el.querySelectorAll('a')].find(
         (a) => a.textContent?.trim() === 'API',
       );
-      (apiTab as HTMLAnchorElement).click();
+      expect(apiTab).toBeDefined();
+      apiTab!.click();
       await page.fixture.whenStable();
       expect([page.demoShown(), page.apiShown()]).toEqual([false, true]);
     });

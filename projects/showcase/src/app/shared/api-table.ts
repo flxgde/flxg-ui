@@ -25,8 +25,6 @@ import { ScSection, slugify } from './section';
 export class ScApi extends ScSection {
   readonly tabId = 'api' as const;
   readonly title = input('API');
-  /** Optional one-line introduction under the heading. */
-  readonly intro = input<string>();
   readonly rows = input.required<ApiRow[]>();
   protected readonly badge = apiBadge;
   protected readonly parts = splitApiText;

@@ -1,3 +1,5 @@
+import { ApiRow } from './api-row';
+
 /** A piece of a description: plain text or inline code (written with backticks). */
 export interface ApiTextPart {
   text: string;
@@ -12,12 +14,17 @@ export function splitApiText(text: string): ApiTextPart[] {
     .filter((part) => part.text);
 }
 
-/** Small label derived from the shape of a member name: `[x]`, `(x)`, `[(x)]`, `x()` or `--x`. */
-export function apiBadge(name: string): string | null {
+/**
+ * Small label derived from the shape of a row: type `Slot` (content projection), a `--x` CSS variable,
+ * `[(x)]` model, `[x]` input, a leading `(x)` output, `x()` or a function type (`=>`) method.
+ */
+export function apiBadge({ name, type }: ApiRow): string | null {
+  if (type === 'Slot') return 'slot';
   if (name.startsWith('--')) return 'css';
-  if (/(^|\s)\[\(.+\)\]$/.test(name)) return 'model';
-  if (/(^|\s)\[[^\]]+\]$/.test(name)) return 'input';
-  if (/(^|\s)\(.+\)$/.test(name)) return 'output';
-  if (/\w\(.*\)$/.test(name)) return 'method';
+  if (/(^|\s)\[\(\w+\)\]$/.test(name)) return 'model';
+  if (/(^|\s)\[\w+\]$/.test(name)) return 'input';
+  if (/^\(\w+\)( \/ \(\w+\))*$/.test(name)) return 'output';
+  // A function type is a method unless it is a predicate (`=> boolean`), which is an input like `compareWith`.
+  if (/\w\(.*\)$/.test(name) || /^\(.*\) => (?!boolean)/.test(type)) return 'method';
   return null;
 }
