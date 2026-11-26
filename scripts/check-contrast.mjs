@@ -258,6 +258,31 @@ function parseAccents(ts) {
   return accents.slice(1);
 }
 
+/** The showcase's PRESET_PRIMARY copy (swatch of the Default accent) must equal each theme's own --fx-primary. */
+function presetPrimaryDrift(root, contexts) {
+  const ts = readFileSync(join(root, PRESETS), 'utf8');
+  const copy = ts.slice(ts.indexOf('PRESET_PRIMARY'));
+  const names = { default: 'Default' };
+  const problems = [];
+  for (const ctx of contexts) {
+    const label =
+      names[ctx.name] ?? ctx.name.replace('theme ', '').replace(/^./, (c) => c.toUpperCase());
+    const m = copy.match(new RegExp(`${label}: \\['([^']+)', '([^']+)'\\]`));
+    if (!m) {
+      problems.push(`PRESET_PRIMARY in ${PRESETS} has no entry for "${label}"`);
+      continue;
+    }
+    ['light', 'dark'].forEach((mode, i) => {
+      const actual = ctx.modes[mode]['--fx-primary'];
+      if (m[i + 1] !== actual)
+        problems.push(
+          `PRESET_PRIMARY.${label} ${mode} is ${m[i + 1]} but the ${ctx.name} CSS has ${actual} (update ${PRESETS})`,
+        );
+    });
+  }
+  return problems;
+}
+
 const fail = (name) => {
   throw new Error(`${name} is missing in theme.css`);
 };
@@ -336,6 +361,7 @@ export function checkContrast(root) {
       }
     }
   }
+  problems.push(...presetPrimaryDrift(root, contexts));
   if (problems.length) throw new Error(`Theme contrast below WCAG AA:\n- ${problems.join('\n- ')}`);
 }
 
