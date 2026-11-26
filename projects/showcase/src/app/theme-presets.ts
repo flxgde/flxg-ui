@@ -1,29 +1,149 @@
-import { THEME_SELECTORS } from './pages/theme-designer/theme-css';
-
-/** Showcase accent color: one value per mode, because a single `--fx-primary` cannot reach AA contrast in both. */
-export interface PrimaryPreset {
-  label: string;
-  light: string;
-  dark: string;
-}
-
-/** The first preset is the library default (no override is written). */
-export const PRIMARY_PRESETS: PrimaryPreset[] = [
-  { label: 'Default', light: 'oklch(0.55 0.2 262)', dark: 'oklch(0.68 0.17 262)' },
-  { label: 'Green', light: 'oklch(0.53 0.15 155)', dark: 'oklch(0.72 0.15 155)' },
-  { label: 'Violet', light: 'oklch(0.55 0.22 300)', dark: 'oklch(0.7 0.17 300)' },
-  { label: 'Orange', light: 'oklch(0.55 0.17 45)', dark: 'oklch(0.72 0.16 50)' },
-  { label: 'Red', light: 'oklch(0.55 0.21 25)', dark: 'oklch(0.68 0.19 25)' },
-];
+import { THEME_SELECTORS, ThemeMode } from './pages/theme-designer/theme-css';
 
 /**
- * CSS applying a preset in both modes, including nested `.light` / `.dark` / `[data-theme]` scopes (theme designer
- * previews, theming sample); the default preset needs none.
+ * Tokens of one accent in one mode. An accent must work over every theme preset, so it sets everything a preset may
+ * pin: the contrast text, the hover/active shade and the text color (`text` omitted = the derived mix of the
+ * primary with `--fx-text-mix`, which also replaces a preset's pinned `--fx-primary-text`).
+ */
+export interface AccentTokens {
+  primary: string;
+  contrast: string;
+  shade: string;
+  text?: string;
+  /** Pins `--fx-ring-color` (only where the primary itself is too light for a 3:1 focus ring). */
+  ring?: string;
+}
+
+/** Showcase accent color: one set per mode, because a single `--fx-primary` cannot reach AA contrast in both. */
+export interface PrimaryPreset {
+  label: string;
+  light: AccentTokens;
+  dark: AccentTokens;
+}
+
+const DERIVED_TEXT = 'color-mix(in oklab, var(--fx-primary) 65%, var(--fx-text-mix))';
+
+/**
+ * The first accent (Default) keeps the primary of the active theme preset: no override is written for it (its values
+ * here are only the library default). Amber is the primary of the Relief preset, usable over every preset.
+ * scripts/check-contrast.mjs parses this list and checks every accent over every theme preset, light and dark.
+ */
+export const PRIMARY_PRESETS: PrimaryPreset[] = [
+  {
+    label: 'Default',
+    light: {
+      primary: 'oklch(0.55 0.2 262)',
+      contrast: 'oklch(1 0 0)',
+      shade: 'oklch(0 0 0)',
+    },
+    dark: {
+      primary: 'oklch(0.68 0.17 262)',
+      contrast: 'oklch(0.18 0.03 262)',
+      shade: 'oklch(1 0 0)',
+    },
+  },
+  {
+    label: 'Green',
+    light: {
+      primary: 'oklch(0.44 0.12 155)',
+      contrast: 'oklch(1 0 0)',
+      shade: 'oklch(0 0 0)',
+    },
+    dark: {
+      primary: 'oklch(0.8 0.15 155)',
+      contrast: 'oklch(0.18 0.04 155)',
+      shade: 'oklch(1 0 0)',
+    },
+  },
+  {
+    label: 'Violet',
+    light: {
+      primary: 'oklch(0.48 0.2 300)',
+      contrast: 'oklch(1 0 0)',
+      shade: 'oklch(0 0 0)',
+    },
+    dark: {
+      primary: 'oklch(0.8 0.14 300)',
+      contrast: 'oklch(0.18 0.04 300)',
+      shade: 'oklch(1 0 0)',
+    },
+  },
+  {
+    label: 'Orange',
+    light: {
+      primary: 'oklch(0.48 0.14 45)',
+      contrast: 'oklch(1 0 0)',
+      shade: 'oklch(0 0 0)',
+    },
+    dark: {
+      primary: 'oklch(0.8 0.15 50)',
+      contrast: 'oklch(0.2 0.05 50)',
+      shade: 'oklch(1 0 0)',
+    },
+  },
+  {
+    label: 'Red',
+    light: {
+      primary: 'oklch(0.5 0.19 25)',
+      contrast: 'oklch(1 0 0)',
+      shade: 'oklch(0 0 0)',
+    },
+    dark: {
+      primary: 'oklch(0.8 0.14 25)',
+      contrast: 'oklch(0.18 0.05 25)',
+      shade: 'oklch(1 0 0)',
+    },
+  },
+  {
+    label: 'Amber',
+    light: {
+      primary: 'oklch(0.78 0.15 80)',
+      contrast: 'oklch(0.15 0.03 60)',
+      shade: 'oklch(1 0 0)',
+      text: 'oklch(0.45 0.1 65)',
+      ring: 'color-mix(in oklab, var(--fx-primary-text) 75%, transparent)',
+    },
+    dark: {
+      primary: 'oklch(0.8 0.15 80)',
+      contrast: 'oklch(0.2 0.03 60)',
+      shade: 'oklch(1 0 0)',
+      text: 'oklch(0.85 0.13 80)',
+    },
+  },
+];
+
+/** Own primary of each theme preset (light, dark): the swatch of the Default accent. Mirrors the preset CSS files. */
+export const PRESET_PRIMARY: Record<string, [string, string]> = {
+  Default: ['oklch(0.55 0.2 262)', 'oklch(0.68 0.17 262)'],
+  Relief: ['oklch(0.78 0.15 80)', 'oklch(0.8 0.15 80)'],
+  Soft: ['oklch(0.55 0.17 262)', 'oklch(0.72 0.14 262)'],
+  Sharp: ['oklch(0.45 0.2 262)', 'oklch(0.78 0.14 262)'],
+};
+
+/** Token overrides of an accent in one mode, as written to the stylesheet and handed over to the theme designer. */
+export function accentTokens(accent: PrimaryPreset, mode: ThemeMode): Record<string, string> {
+  const t = accent[mode];
+  return {
+    '--fx-primary': t.primary,
+    '--fx-primary-contrast': t.contrast,
+    '--fx-primary-shade': t.shade,
+    '--fx-primary-text': t.text ?? DERIVED_TEXT,
+    ...(t.ring ? { '--fx-ring-color': t.ring } : {}),
+  };
+}
+
+/**
+ * CSS applying an accent in both modes, including nested `.light` / `.dark` / `[data-theme]` scopes (theme designer
+ * previews, theming sample); the default accent needs none.
  */
 export function primaryPresetCss(label: string): string {
   const preset = PRIMARY_PRESETS.find((p) => p.label === label);
   if (!preset || preset === PRIMARY_PRESETS[0]) return '';
-  return `${THEME_SELECTORS.light}{--fx-primary:${preset.light}}${THEME_SELECTORS.dark}{--fx-primary:${preset.dark}}`;
+  const block = (mode: ThemeMode) =>
+    `${THEME_SELECTORS[mode]}{${Object.entries(accentTokens(preset, mode))
+      .map(([name, value]) => `${name}:${value}`)
+      .join(';')}}`;
+  return block('light') + block('dark');
 }
 
 /**

@@ -11,7 +11,7 @@ import { FxPopover } from '@flxg/ui/popover';
 import { FxSelectButton } from '@flxg/ui/select-button';
 import { FxToggle } from '@flxg/ui/toggle';
 import { ThemeHandover } from '../theme-handover';
-import { PRIMARY_PRESETS, THEME_PRESETS } from '../theme-presets';
+import { PRESET_PRIMARY, PRIMARY_PRESETS, THEME_PRESETS } from '../theme-presets';
 import { ThemeService } from '../theme.service';
 import { ThemeMenuState } from './theme-menu-state';
 
@@ -35,8 +35,10 @@ export class ThemeMenu {
   }
 
   protected swatch(label: string): string {
-    const p = PRIMARY_PRESETS.find((x) => x.label === label);
-    return (this.theme.dark() ? p?.dark : p?.light) ?? 'transparent';
+    const mode = this.theme.dark() ? 'dark' : 'light';
+    if (label === PRIMARY_PRESETS[0].label)
+      return PRESET_PRIMARY[this.theme.preset()][+(mode === 'dark')];
+    return PRIMARY_PRESETS.find((x) => x.label === label)?.[mode].primary ?? 'transparent';
   }
 
   protected async customize(): Promise<void> {

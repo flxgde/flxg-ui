@@ -56,8 +56,8 @@ describe('ThemeHandover', () => {
     expect(overrides.preset()).toBe('Relief');
     expect(overrides.mode()).toBe('dark');
     expect(overrides.light()).toMatchObject({ '--fx-radius': '10px', '--fx-radius-lg': '20px' });
-    expect(overrides.light()['--fx-primary']).toContain('0.53');
-    expect(overrides.dark()['--fx-primary']).toContain('0.72');
+    expect(overrides.light()['--fx-primary']).toContain('0.44');
+    expect(overrides.dark()['--fx-primary']).toContain('0.8');
     expect(theme.primary()).toBe('Default');
     expect(theme.radius()).toBeNull();
     expect(confirm).not.toHaveBeenCalled();

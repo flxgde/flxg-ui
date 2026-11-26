@@ -3,7 +3,7 @@ import { Router } from '@angular/router';
 import { FxConfirm } from '@flxg/ui/confirm';
 import { ThemeOverrides } from './pages/theme-designer/theme-css';
 import { ScThemeOverrides } from './pages/theme-designer/theme-overrides';
-import { PRIMARY_PRESETS, radiusTokens } from './theme-presets';
+import { PRIMARY_PRESETS, accentTokens, radiusTokens } from './theme-presets';
 import { ThemeService } from './theme.service';
 
 /**
@@ -35,8 +35,8 @@ export class ThemeHandover {
     const dark: ThemeOverrides = {};
     const accent = PRIMARY_PRESETS.find((p) => p.label === this.theme.primary());
     if (accent && accent !== PRIMARY_PRESETS[0]) {
-      light['--fx-primary'] = accent.light;
-      dark['--fx-primary'] = accent.dark;
+      Object.assign(light, accentTokens(accent, 'light'));
+      Object.assign(dark, accentTokens(accent, 'dark'));
     }
     const radius = this.theme.radius();
     if (radius !== null) {

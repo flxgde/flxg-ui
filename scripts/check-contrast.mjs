@@ -228,6 +228,24 @@ export function measure(tokens, mixes, overlay = []) {
   ];
 }
 
+/** Accents that are below 3:1 as a graphic on light surfaces by design (the bright amber, see relief.css). */
+const ACCENT_EXCEPTIONS = [{ accent: 'Amber', sev: 'primary', mode: 'light' }];
+
+/** Accent presets of the showcase: `{ label, light, dark }` with `primary`, `contrast`, `shade` and optional `text`. */
+function parseAccents(ts) {
+  const list = ts.slice(ts.indexOf('PRIMARY_PRESETS'));
+  const accents = [
+    ...list.matchAll(/label: '([^']+)',\s*light: \{([^}]*)\},\s*dark: \{([^}]*)\}/g),
+  ].map(([, label, light, dark]) => {
+    const tokens = (body) =>
+      Object.fromEntries([...body.matchAll(/(\w+): '([^']+)'/g)].map((m) => [m[1], m[2]]));
+    return { label, light: tokens(light), dark: tokens(dark) };
+  });
+  if (!accents.length) throw new Error(`No accent presets found in ${PRESETS}`);
+  // The first accent (Default) writes nothing: it keeps the theme's own primary, which is checked as the theme itself.
+  return accents.slice(1);
+}
+
 const fail = (name) => {
   throw new Error(`${name} is missing in theme.css`);
 };
@@ -253,12 +271,7 @@ export function checkContrast(root) {
     light,
     dark: { ...light, ...tokensOf(css, "\\.dark,\\s*\\[data-theme='dark'\\]") },
   };
-  const presets = [
-    ...readFileSync(join(root, PRESETS), 'utf8').matchAll(
-      /label: '([^']+)', light: '([^']+)', dark: '([^']+)'/g,
-    ),
-  ];
-  if (!presets.length) throw new Error(`No accent presets found in ${PRESETS}`);
+  const accents = parseAccents(readFileSync(join(root, PRESETS), 'utf8'));
   const problems = [];
   const run = (mode, label, tokens, only, overlay, allowed = []) => {
     for (const r of measure(tokens, mixes, overlay)) {
@@ -271,25 +284,44 @@ export function checkContrast(root) {
       }
     }
   };
-  for (const [mode, tokens] of Object.entries(modes)) {
-    run(mode, 'default', tokens);
-    for (const [, label, l, d] of presets)
-      run(mode, `preset ${label}`, { ...tokens, '--fx-primary': mode === 'light' ? l : d }, [
-        'primary',
-        'focus ring',
-      ]);
-  }
-  // Theme presets: a mode is the default theme with the preset's blocks on top (light block, then dark block).
-  const themes = readdirSync(join(root, THEMES_DIR)).filter((f) => f.endsWith('.css'));
-  for (const file of themes) {
+  // Contexts: the default theme and every theme preset (a mode is the default theme with the preset's blocks on top).
+  const contexts = [{ name: 'default', modes, exceptions: [], overlay: {} }];
+  for (const file of readdirSync(join(root, THEMES_DIR)).filter((f) => f.endsWith('.css'))) {
     const preset = parsePreset(file, readFileSync(join(root, THEMES_DIR, file), 'utf8'));
-    for (const mode of ['light', 'dark']) {
-      const tokens = { ...modes[mode], ...preset.light, ...(mode === 'dark' ? preset.dark : {}) };
-      const label = `theme ${preset.name}`;
-      run(mode, label, tokens, undefined, preset.overlay[mode], preset.exceptions);
+    contexts.push({
+      name: `theme ${preset.name}`,
+      exceptions: preset.exceptions,
+      overlay: preset.overlay,
+      modes: {
+        light: { ...modes.light, ...preset.light },
+        dark: { ...modes.dark, ...preset.light, ...preset.dark },
+      },
+    });
+  }
+  for (const ctx of contexts) {
+    for (const [mode, tokens] of Object.entries(ctx.modes)) {
+      run(mode, ctx.name, tokens, undefined, ctx.overlay[mode], ctx.exceptions);
       const [tabBg, tabFg] = ['--fx-tab-active-bg', '--fx-tab-active-fg'].map((t) => tokens[t]);
       if (tabBg && tabFg && ratio(parseColor(tabFg), parseColor(tabBg)) < MIN)
-        problems.push(`${mode} ${label}: active tab text is below ${MIN}:1`);
+        problems.push(`${mode} ${ctx.name}: active tab text is below ${MIN}:1`);
+      // Every accent over this context: it replaces the primary, its contrast, shade and text (no pinned text left).
+      for (const accent of accents) {
+        const t = accent[mode];
+        const over = { ...tokens, '--fx-primary': t.primary, '--fx-primary-contrast': t.contrast };
+        over['--fx-primary-shade'] = t.shade;
+        delete over['--fx-primary-text'];
+        delete over['raw:--fx-primary-text'];
+        if (t.text) over['--fx-primary-text'] = t.text;
+        if (t.ring) over['raw:--fx-ring-color'] = t.ring;
+        run(
+          mode,
+          `${ctx.name} + accent ${accent.label}`,
+          over,
+          ['primary', 'focus ring'],
+          ctx.overlay[mode],
+          [...ACCENT_EXCEPTIONS.filter((e) => e.accent === accent.label)],
+        );
+      }
     }
   }
   if (problems.length) throw new Error(`Theme contrast below WCAG AA:\n- ${problems.join('\n- ')}`);

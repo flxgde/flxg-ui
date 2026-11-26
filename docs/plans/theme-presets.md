@@ -210,3 +210,27 @@ dark). Values:
   (incl. `--fx-checked-shadow`, `--fx-surface-border`, `--fx-page-bg`). Getting-started and library README show the
   optional preset import line; agent best-practices got a "Theme presets" section; MIGRATION notes that PrimeNG
   themes (Aura, Lara, Nora) do not map 1:1. ARCHITECTURE reviewed (selectors, layers, exceptions, contrast rules).
+
+### Owner feedback after step 6 (2026-11-26)
+
+1. **Relief shadows finer.** Raised buttons: drop shadow `0 1px 1px` at alpha .14 (light) / .3 (dark) instead of
+   `0 1px 2px` .25 / .45; inset edge and hairline highlight unchanged (owner likes them). Cards: `--fx-shadow`
+   `0 1px 2px` .18 / .45, `--fx-shadow-lg` `0 8px 16px -6px` .28 / .55 plus `0 1px 3px` .14 / .3.
+2. **Relief secondary = light grey raised button** (like the select-button items): light `oklch(.9 .005 80)` with dark
+   text `oklch(.24 .01 80)`, pinned `--fx-secondary-text` `oklch(.38 .01 80)`; dark `oklch(.4 .006 80)` with white text,
+   `--fx-secondary-shade` black (hover darkens, otherwise white text fails on the lightened hover), text
+   `oklch(.8 .008 80)`. As a graphic (outlined border) it is 1.0-2.2:1 on the surfaces, so two new documented
+   exceptions `secondary graphic light` / `secondary graphic dark` use the existing marker mechanism (outlined
+   secondary using the text color for its border would need a component change: not done). Solid text passes 4.5:1
+   including raised stops and hover/active.
+3. **Accents are preset-aware.** Every accent defines `primary`, `contrast`, `shade` and optionally `text` / `ring` per
+   mode (`AccentTokens` in `theme-presets.ts`); `text` omitted writes the derived mix
+   (`color-mix(var(--fx-primary) 65%, var(--fx-text-mix))`) so a preset's pinned `--fx-primary-text` is replaced. New
+   accent **Amber** = Relief's primary (explicit text; light also pins `--fx-ring-color` to the text color because the
+   bright amber ring is 1.8:1 over Default/Soft/Sharp). The Default swatch shows the active preset's own primary
+   (`PRESET_PRIMARY`, mirrors the preset files). The designer hand-over takes all accent tokens. Accent values moved to
+   keep 4.5:1 under Relief's gradient overlay and 3:1 rings: light L .44-.5, dark L .78-.8. `check-contrast.mjs` checks
+   every accent over the default theme and every preset, light and dark; the only exception is Amber as a light graphic
+   (marker list `ACCENT_EXCEPTIONS`).
+4. **Radius key versioned:** `sc-radius-v2` (old `sc-radius` is removed on load), so nothing chosen in this version
+   means the preset radius.
