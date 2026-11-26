@@ -21,8 +21,10 @@ Status of @flxg/ui. Tick items off when done (lint + tests + build + showcase pa
      Update 2026-11-26: open questions of both plans decided; docs layout and motion ran in parallel (two worktrees)
      and are **done** (both merged into `main`). Decisions taken on the way: `docs/plans/owner-questions.md` →
      "Docs layout + motion".
-8. **Next:** owner review of the new docs layout and the motion work (browser), the open owner questions (toast time
-   limit, reduced motion), then the theme contrast TODO, then M8.
+8. ~~Open owner questions~~ decided (2026-11-26): toast default life 8 s, reduced motion stays instant, prettier in
+   `npm run lint`, contrast fix via darker success/info + `--fx-warn-text`.
+9. **Next:** theme contrast (`docs/plans/theme-contrast.md`), then owner review of docs layout + motion in the
+   browser, then M8.
 
 ## M0 – Workspace ✅
 
