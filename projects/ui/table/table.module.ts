@@ -10,6 +10,7 @@ import { FxTableHeaderTemplate } from './table-header-template';
 import { FxTableRowTemplate } from './table-row-template';
 import { FxSortable } from './table-sortable';
 import { FxTableSortIcon } from './table-sort-icon';
+import { FxTableFilterToggle } from './table-filter-toggle';
 import { FxTableFilter } from './table-filter-button';
 import { FxTableCheckbox } from './table-checkbox';
 import { FxTableHeaderCheckbox } from './table-header-checkbox';
@@ -37,6 +38,7 @@ export const FX_TABLE = [
   FxSortable,
   FxTableSortIcon,
   FxTableFilter,
+  FxTableFilterToggle,
   FxTableCheckbox,
   FxTableHeaderCheckbox,
   FxSelectableRow,

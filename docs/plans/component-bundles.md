@@ -40,9 +40,8 @@ than one template-facing directive/component gets **both**:
 
 ## Open questions (fill in while implementing)
 
-- `FX_TABLE` already existed as the table's injection token; renamed it to `FX_TABLE_API` so the bundle gets the
-  planned name. Similarly the field bundle is `FX_FIELDS` / `FxFieldsModule` because the root core exports an
-  `FX_FIELD` token. Confirm or choose other names.
-- `datepicker` (`FxDatePicker`, `FxCalendar`) got no bundle: independent controls, rarely used together.
-- Table bundle excludes internal blocks (paginator, filter panel/toggle/field, column/date/options filter);
-  `FxListbox` bundle excludes `FxOptionList`.
+- Resolved (owner): injection tokens were renamed (`FX_TABLE` -> `FX_TABLE_API`, `FX_FIELD` -> `FX_FIELD_CONTROL`) so
+  the bundles keep the rule-based names `FX_TABLE` and `FX_FIELD`.
+- `datepicker` follows the rule: `FX_DATEPICKER` = `FxDatePicker` + `FxCalendar`.
+- Table bundle excludes internal blocks (paginator, filter panel, filter field, column/date/options filter); it
+  includes `FxTableFilterToggle` (consumer API inside `fxTableCaption`). `FxListbox` bundle excludes `FxOptionList`.

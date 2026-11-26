@@ -2,7 +2,7 @@ import { INPUT_BASE, INPUT_SIZES } from '@flxg/ui/input';
 
 /**
  * Same look as `fxInput` (its base classes are reused), but a plain `<input>` inside the host instead of the
- * `fxInput` directive: the directive would provide a second `FX_FIELD` next to the datepicker's own. The control
+ * `fxInput` directive: the directive would provide a second `FX_FIELD_CONTROL` next to the datepicker's own. The control
  * is the `fx-datepicker` host, so the form-state border targets the host class (not the input, and not any
  * ancestor: a form / group with `ng-invalid ng-touched` must not turn a valid datepicker red).
  */

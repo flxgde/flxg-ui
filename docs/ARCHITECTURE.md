@@ -29,9 +29,8 @@ entry points can depend on each other (`button` → `spinner`).
 Entry points with several template-facing declarables also export a bundle in `<entry>.module.ts`, modelled on
 `CdkMenuModule`: a readonly array (`FX_TABS`, used as `imports: [FX_TABS]`) and an `NgModule` (`FxTabsModule`) that
 imports and exports it, which eases the PrimeNG module migration. Internal building blocks (e.g. the table's filter
-panel, `FxOptionList`) stay out. Two names differ from the plain pattern because the entry already exports an
-injection token of that name: the table token is `FX_TABLE_API`, the field bundle is `FX_FIELDS` (`FX_FIELD` is the
-core token). `datepicker` has no bundle (`FxDatePicker` and `FxCalendar` are independent controls).
+panel, `FxOptionList`) stay out. The injection tokens are named so they never clash with a bundle: `FX_TABLE_API` (table) and `FX_FIELD_CONTROL` (core
+field contract).
 
 In the workspace, `tsconfig.json` `paths` map `@flxg/ui/*` to the sources, so the showcase runs against
 source code without building the library.
@@ -173,16 +172,16 @@ Behavior that several components need lives once in the core (`@flxg/ui`, `proje
 component entry point and not in separate packages. These blocks are internal (not documented for apps), so
 they can change freely. Planned after the app scan (2026-11-24):
 
-| Block                                                                                                                                    | Used by                                                               | Built on                                               |
-| ---------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- | ------------------------------------------------------ |
-| Field contract (`FX_FIELD`: `filled`, `focused`; error / disabled stay CSS based via `aria-invalid`, `.ng-invalid.ng-touched`, `:has()`) | FloatLabel, IftaLabel, IconField, InputGroup around any field         | `fxInput`, `FxFormControl` implement it                |
-| Option list with filter (keyboard, type-to-filter = "autocomplete", empty state, option templates)                                       | Select, MultiSelect, Listbox, TreeSelect, table column filters        | CDK `ListKeyManager` over the data (decided before M4) |
-| Option accessors (`optionLabel` / `optionValue` / `optionDisabled` as key or function)                                                   | Select, MultiSelect, Listbox, SelectButton, TreeSelect, table `field` | Plain functions                                        |
-| Selection model (single / multi, compare via `dataKey`) – built in M4 (`isSelected`, `toggleValue`, `fxEquals`)                          | Select, MultiSelect, Listbox, SelectButton, table and tree selection  | Pure helpers on the value model (no `SelectionModel`)  |
-| Dropdown overlay (connected, trigger width, outside click / Escape closes)                                                               | Select, MultiSelect, DatePicker, TreeSelect, column filters           | Existing `overlay.ts` (`fxConnectedPositions`)         |
-| Severity icons + colors (`FxStatusIcon`, built in M3)                                                                                    | Message, Toast                                                        | `FX_SEVERITY_VARS`                                     |
-| Texts + locale (`FxLabels`, `locale`)                                                                                                    | Paginator, MultiSelect, filters, DatePicker                           | `provideFxUi()`, `Intl`                                |
-| Tree data model (flatten, expansion state)                                                                                               | Tree, TreeTable, TreeSelect, OrganizationChart                        | `cdk/tree` (decide in M8)                              |
+| Block                                                                                                                                            | Used by                                                               | Built on                                               |
+| ------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------- | ------------------------------------------------------ |
+| Field contract (`FX_FIELD_CONTROL`: `filled`, `focused`; error / disabled stay CSS based via `aria-invalid`, `.ng-invalid.ng-touched`, `:has()`) | FloatLabel, IftaLabel, IconField, InputGroup around any field         | `fxInput`, `FxFormControl` implement it                |
+| Option list with filter (keyboard, type-to-filter = "autocomplete", empty state, option templates)                                               | Select, MultiSelect, Listbox, TreeSelect, table column filters        | CDK `ListKeyManager` over the data (decided before M4) |
+| Option accessors (`optionLabel` / `optionValue` / `optionDisabled` as key or function)                                                           | Select, MultiSelect, Listbox, SelectButton, TreeSelect, table `field` | Plain functions                                        |
+| Selection model (single / multi, compare via `dataKey`) – built in M4 (`isSelected`, `toggleValue`, `fxEquals`)                                  | Select, MultiSelect, Listbox, SelectButton, table and tree selection  | Pure helpers on the value model (no `SelectionModel`)  |
+| Dropdown overlay (connected, trigger width, outside click / Escape closes)                                                                       | Select, MultiSelect, DatePicker, TreeSelect, column filters           | Existing `overlay.ts` (`fxConnectedPositions`)         |
+| Severity icons + colors (`FxStatusIcon`, built in M3)                                                                                            | Message, Toast                                                        | `FX_SEVERITY_VARS`                                     |
+| Texts + locale (`FxLabels`, `locale`)                                                                                                            | Paginator, MultiSelect, filters, DatePicker                           | `provideFxUi()`, `Intl`                                |
+| Tree data model (flatten, expansion state)                                                                                                       | Tree, TreeTable, TreeSelect, OrganizationChart                        | `cdk/tree` (decide in M8)                              |
 
 Reusable visual pieces stay normal components that others import: Skeleton (table loading), Paginator (table).
 

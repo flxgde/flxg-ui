@@ -4,7 +4,7 @@ Status: done. Steps 1, 2 and 3b implemented (2026-11-24), step 3 reduced to a mi
 check done 2026-11-26 (position, short table, 380px table with horizontal scroll: panel full width and not clipped,
 keyboard, wheel, light/dark, console). The owner answered the open questions (see "Decisions from the owner" at the end).
 Written for an implementing agent. Read `CLAUDE.md`, `docs/CONVENTIONS.md`, `docs/TESTING.md`,
-`docs/ARCHITECTURE.md` and `docs/plans/M5.md` first (how the table, its filters and the FX_TABLE injection work).
+`docs/ARCHITECTURE.md` and `docs/plans/M5.md` first (how the table, its filters and the FX_TABLE injection (now `FX_TABLE_API`) work).
 
 Goal: instead of one funnel popover per column, all filters of a table live in ONE panel, like the filter column of
 Amazon: a "Filters" button with the number of active filters, a panel with all filters stacked (one section per

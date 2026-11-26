@@ -11,10 +11,10 @@ import { FxInputIcon } from './input-icon';
  *
  * @example
  * ```ts
- * @Component({ imports: [FX_FIELDS] })
+ * @Component({ imports: [FX_FIELD] })
  * ```
  */
-export const FX_FIELDS = [
+export const FX_FIELD = [
   FxFloatLabel,
   FxIconField,
   FxIftaLabel,
@@ -23,6 +23,6 @@ export const FX_FIELDS = [
   FxInputIcon,
 ] as const;
 
-/** NgModule form of `FX_FIELDS` for NgModule-based apps (PrimeNG migration: `FieldModule` becomes `FxFieldsModule`). */
-@NgModule({ imports: [...FX_FIELDS], exports: [...FX_FIELDS] })
-export class FxFieldsModule {}
+/** NgModule form of `FX_FIELD` for NgModule-based apps. */
+@NgModule({ imports: [...FX_FIELD], exports: [...FX_FIELD] })
+export class FxFieldModule {}

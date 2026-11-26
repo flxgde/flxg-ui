@@ -13,7 +13,7 @@ import {
   signal,
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
-import { FX_FIELD, FxField, isEmptyValue } from './field';
+import { FX_FIELD_CONTROL, FxField, isEmptyValue } from './field';
 
 /**
  * Base class for every @flxg/ui form control.
@@ -107,12 +107,12 @@ export abstract class FxFormControl<T> implements ControlValueAccessor, FxField 
 }
 
 /**
- * Registers a component as `ControlValueAccessor` and as `FX_FIELD`. Use inside the component's
+ * Registers a component as `ControlValueAccessor` and as `FX_FIELD_CONTROL`. Use inside the component's
  * `providers`.
  */
 export function provideFxValueAccessor(type: () => Type<unknown>): Provider[] {
   return [
     { provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(type), multi: true },
-    { provide: FX_FIELD, useExisting: forwardRef(type) },
+    { provide: FX_FIELD_CONTROL, useExisting: forwardRef(type) },
   ];
 }

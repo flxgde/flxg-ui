@@ -15,7 +15,7 @@ export interface FxField {
   readonly focused: Signal<boolean>;
 }
 
-export const FX_FIELD = new InjectionToken<FxField>('FX_FIELD');
+export const FX_FIELD_CONTROL = new InjectionToken<FxField>('FX_FIELD_CONTROL');
 
 /** `null`, `undefined`, `''` and `[]` count as empty. */
 export function isEmptyValue(value: unknown): boolean {

@@ -9,7 +9,7 @@ import {
   input,
   signal,
 } from '@angular/core';
-import { FX_FIELD, FxField, FxSize, injectFxConfig } from '@flxg/ui';
+import { FX_FIELD_CONTROL, FxField, FxSize, injectFxConfig } from '@flxg/ui';
 import { INPUT_BASE, INPUT_SIZES, INPUT_TEXTAREA_SIZES } from './input.styles';
 
 /**
@@ -28,7 +28,7 @@ import { INPUT_BASE, INPUT_SIZES, INPUT_TEXTAREA_SIZES } from './input.styles';
  */
 @Directive({
   selector: 'input[fxInput], textarea[fxInput], select[fxInput]',
-  providers: [{ provide: FX_FIELD, useExisting: forwardRef(() => FxInput) }],
+  providers: [{ provide: FX_FIELD_CONTROL, useExisting: forwardRef(() => FxInput) }],
   host: {
     '[class]': 'classes()',
     '[attr.aria-invalid]': 'invalid() && touched() ? true : null',

@@ -2,7 +2,7 @@ import { Component, model, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { FormField, disabled, form, required } from '@angular/forms/signals';
-import { FX_FIELD } from './field';
+import { FX_FIELD_CONTROL } from './field';
 import { FxFormControl, provideFxValueAccessor } from './form-control';
 
 /** Minimal control: the contract below holds for every FxFormControl subclass. */
@@ -107,7 +107,7 @@ describe('FxFormControl field contract', () => {
     const fixture = TestBed.createComponent(Host);
     await fixture.whenStable();
     const debug = fixture.debugElement.children[0];
-    const field = debug.injector.get(FX_FIELD);
+    const field = debug.injector.get(FX_FIELD_CONTROL);
     const input: HTMLInputElement = fixture.nativeElement.querySelector('input');
 
     expect(field.filled()).toBe(false);
