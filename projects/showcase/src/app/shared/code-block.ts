@@ -8,7 +8,8 @@ import { ScHighlighter } from './highlighter';
   selector: 'sc-code-block',
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
-    class: 'sc-code block overflow-x-auto bg-fx-bg-muted p-4 text-[0.8125rem] leading-relaxed',
+    class:
+      'sc-code block min-w-0 overflow-x-auto bg-fx-bg-muted p-4 text-[0.8125rem] leading-relaxed',
   },
   template: `
     @if (html(); as html) {

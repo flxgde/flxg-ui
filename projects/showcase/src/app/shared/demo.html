@@ -45,17 +45,27 @@
   @if (description()) {
     <p class="m-0 px-4 pt-4 text-sm md:px-5 text-fx-fg-muted">{{ description() }}</p>
   }
-  <div role="tabpanel" [id]="id() + '-panel'">
+  <div
+    role="tabpanel"
+    [id]="id() + '-panel'"
+    [class]="isSplit() ? 'grid grid-cols-2 items-start' : ''"
+  >
     <!-- [hidden] instead of @if: keeps the preview's state while looking at the code -->
     <div
-      class="flex flex-wrap items-center gap-3 p-4 empty:hidden md:p-5"
-      [class]="example() ? '[&>*]:contents' : ''"
-      [hidden]="active() !== 'preview'"
+      class="flex min-w-0 flex-wrap items-center gap-3 p-4 empty:hidden md:p-5"
+      [class]="
+        (example() ? '[&>*]:contents ' : '') + (isSplit() ? 'border-r border-fx-border' : '')
+      "
+      [hidden]="!isSplit() && active() !== 'preview'"
     >
       <ng-content />
     </div>
     @if (activeCode(); as code) {
-      <sc-code-block [code]="code.source" [lang]="code.lang" [class.mt-4]="!!description()" />
+      <sc-code-block
+        [code]="code.source"
+        [lang]="code.lang"
+        [class.mt-4]="!!description() && !isSplit()"
+      />
     }
   </div>
 </section>

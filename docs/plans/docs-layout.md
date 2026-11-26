@@ -82,3 +82,5 @@ Runs in parallel with `docs/plans/motion.md` in its own worktree/branch. Do not 
 `docs/ROADMAP.md` / `docs/plans/owner-questions.md`; put new open questions below.
 
 ## Open questions (fill in while implementing)
+
+- Step 3: `[split]="false"` opt-outs: all demos on the Table page (wide previews). Every other demo with code splits on `2xl`; no page was visibly too narrow at 1920 px (preview column about 640 px). Split is decided with `matchMedia` (min-width 96rem), so the tab buttons disappear in split mode and only the code-language tabs remain.

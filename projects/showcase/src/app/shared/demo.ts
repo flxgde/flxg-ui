@@ -12,6 +12,7 @@ import {
 } from '@angular/core';
 import { SC_LANGS, SC_LANG_LABELS, ScCode, ScLang } from './code';
 import { ScCodeBlock } from './code-block';
+import { mediaQuery } from './media-query';
 import { ScExampleSource } from './example-source';
 import { ScSection, slugify } from './section';
 
@@ -39,14 +40,27 @@ export class ScDemo extends ScSection {
   readonly example = input<string>();
   /** No live preview – only the code tabs (e.g. configuration snippets). */
   readonly codeOnly = input(false, { transform: booleanAttribute });
+  /**
+   * Show preview and code side by side on `2xl` screens (tabs below). Set `[split]="false"` for wide previews
+   * such as tables, which keep the tab layout.
+   */
+  readonly split = input(true, { transform: booleanAttribute });
 
   readonly id = computed(() => slugify(this.title()));
   protected readonly labels = SC_LANG_LABELS;
   private readonly exampleSource = inject(ScExampleSource);
   private readonly loaded = signal<{ path: string; source: string; ok: boolean } | null>(null);
+  private readonly wide = mediaQuery('(min-width: 96rem)');
+  private readonly codeTabs = computed<ScLang[]>(() =>
+    this.example() ? ['ts'] : SC_LANGS.filter((lang) => this.code()?.[lang]),
+  );
+  /** Preview and code side by side instead of tabs. */
+  protected readonly isSplit = computed(
+    () => this.split() && this.wide() && !this.codeOnly() && this.codeTabs().length > 0,
+  );
   protected readonly tabs = computed<Tab[]>(() => [
-    ...(this.codeOnly() ? [] : (['preview'] as const)),
-    ...(this.example() ? (['ts'] as const) : SC_LANGS.filter((lang) => this.code()?.[lang])),
+    ...(this.codeOnly() || this.isSplit() ? [] : (['preview'] as const)),
+    ...this.codeTabs(),
   ]);
   protected readonly active = linkedSignal<Tab>(() => this.tabs()[0]);
   /**
