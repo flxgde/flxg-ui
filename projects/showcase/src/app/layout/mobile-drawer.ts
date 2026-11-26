@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, model } from '@angular/core';
 import { FxDrawer } from '@flxg/ui/drawer';
 import { SidebarContent } from './sidebar-content';
 
-/** Navigation drawer for phones, loaded lazily by `MobileNav` to keep the drawer code out of the initial bundle. */
+/** Navigation drawer for phones, loaded lazily by `TopBar` to keep the drawer code out of the initial bundle. */
 @Component({
   selector: 'sc-mobile-drawer',
   changeDetection: ChangeDetectionStrategy.OnPush,

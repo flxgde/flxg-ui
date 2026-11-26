@@ -19,7 +19,7 @@ import { GigamenuService } from '@flxgde/gigamenu';
     <button
       #trigger
       type="button"
-      class="flex cursor-pointer items-center gap-2 rounded-fx border border-fx-control-border bg-fx-control-bg text-sm text-fx-fg-muted transition-colors hover:border-fx-fg-subtle hover:text-fx-fg fx-focus-ring"
+      class="flex cursor-pointer items-center gap-2 rounded-fx border border-(--fx-control-border) bg-(--fx-control-bg) text-sm text-fx-fg-muted transition-colors hover:border-fx-fg-subtle hover:text-fx-fg fx-focus-ring"
       [class]="compact() ? 'px-2.5' : 'w-full px-3'"
       style="height: var(--fx-control-height-sm)"
       aria-label="Search"

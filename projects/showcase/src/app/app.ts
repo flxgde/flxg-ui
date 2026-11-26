@@ -5,6 +5,7 @@ import { Sidebar } from './layout/sidebar';
 import { TopBar } from './layout/top-bar';
 import { ScThemeOverrides } from './pages/theme-designer/theme-overrides';
 import { SearchRegistry } from './search/search-registry';
+import { ThemeService } from './theme.service';
 
 @Component({
   selector: 'sc-root',
@@ -31,5 +32,7 @@ export class App {
   constructor() {
     void inject(SearchRegistry).load();
     inject(ScThemeOverrides); // applies the stored theme designer overrides
+    // Applies the stored preset, dark mode, accent and radius; the Theme menu that also injects it loads lazily.
+    inject(ThemeService);
   }
 }

@@ -366,7 +366,7 @@ and copied by the ng-package `assets`. Component and guide pages are generated a
 ## Theme designer (showcase only)
 
 `pages/theme-designer` edits the `--fx-*` tokens live; no library code. Overrides live in one
-`<style id="fx-theme-designer">` element (written with `!important`, so it beats the sidebar's inline variables; the light block uses
+`<style id="fx-theme-designer">` element (written with `!important`, so it beats the Theme menu's accent preset and radius variables; the light block uses
 `:root:not(.dark, [data-theme='dark'])` so it cannot leak into a dark root, in the export too) and in
 `localStorage`. Defaults are read with `getComputedStyle` from hidden `light` / `dark` probe elements, only the token
 list (`THEME_TOKENS`) is a copy; `scripts/check-theme-tokens.mjs` fails the build when it and `theme.css` differ.

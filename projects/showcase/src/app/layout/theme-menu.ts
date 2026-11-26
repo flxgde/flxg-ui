@@ -1,9 +1,8 @@
 import {
   ChangeDetectionStrategy,
   Component,
-  effect,
+  afterNextRender,
   inject,
-  untracked,
   viewChild,
 } from '@angular/core';
 import { FxOptionTemplate } from '@flxg/ui/listbox';
@@ -29,16 +28,7 @@ export class ThemeMenu {
   private readonly popover = viewChild.required(FxPopover);
 
   constructor() {
-    effect(() => {
-      const request = this.state.request();
-      if (!request) return;
-      const popover = this.popover();
-      // Untracked: toggling reads and writes the popover's own state, which must not re-trigger this effect.
-      untracked(() => {
-        popover.toggle(request.origin);
-        this.state.isOpen.set(popover.isOpen());
-      });
-    });
+    afterNextRender(() => this.state.register(this.popover()));
   }
 
   protected swatch(label: string): string {
