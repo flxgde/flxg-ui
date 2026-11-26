@@ -84,15 +84,15 @@ export const TABLE_API: ApiRow[] = [
   },
   {
     name: 'column.filter',
-    type: "'text' | 'boolean' | 'options' | 'custom'",
+    type: "'text' | 'boolean' | 'options' | 'date' | 'custom'",
     description:
-      'Adds a filter popover to the header. `options` renders a checkbox list of `filterOptions` (value: array of checked option values). `custom` needs an `ng-template[fxFilter="field"]`. The value is stored in `state.filters[field]`; empty values (`null`, `\'\'`, `[]`) remove the filter, `false` is a filter.',
+      'Adds a filter popover to the header. `options` renders a checkbox list of `filterOptions` (value: array of checked option values). `date` renders a datepicker (a range picker with `matchMode: \'between\'`; value `Date` / `FxDateRange`, ISO strings after a `stateStorage` restore are accepted). `custom` needs an `ng-template[fxFilter="field"]`. The value is stored in `state.filters[field]`; empty values (`null`, `\'\'`, `[]`) remove the filter, `false` is a filter.',
   },
   {
     name: 'column.matchMode',
-    type: "'contains' | 'equals' | 'in'",
+    type: "'contains' | 'equals' | 'in' | 'dateIs' | 'dateBefore' | 'dateAfter' | 'between'",
     description:
-      'Default `contains` for `text`, `in` for `options`, otherwise `equals` (deep equality). `in`: the cell value equals one entry of an array filter value.',
+      'Default `contains` for `text`, `in` for `options`, `dateIs` for `date`, otherwise `equals` (deep equality). `in`: the cell value equals one entry of an array filter value. Date modes compare by day (time ignored): `dateIs` same day, `dateBefore` / `dateAfter` strictly before / after, `between` inclusive range where `end: null` means from `start` on; a cell that is no valid date never matches.',
   },
   {
     name: 'column.filterFn',

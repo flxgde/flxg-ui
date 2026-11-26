@@ -1,23 +1,28 @@
 import { fxEquals } from '@flxg/ui';
 import { FxTableColumn } from './column';
+import { matchesDate, isRangeShaped } from './table-date-match';
 import { resolveField } from './table-field';
 
 /**
- * Filter control of a column. `options` is a checkbox list (filter value: array of option values), `custom`
- * renders an `ng-template[fxFilter]`.
+ * Filter control of a column. `options` is a checkbox list (filter value: array of option values), `date` a
+ * date picker (filter value: a `Date`, or an `FxDateRange` for `matchMode: 'between'`), `custom` renders an
+ * `ng-template[fxFilter]`.
  */
-export type FxFilterType = 'text' | 'boolean' | 'options' | 'custom';
+export type FxFilterType = 'text' | 'boolean' | 'options' | 'date' | 'custom';
 
 /**
  * `contains`: case-insensitive substring. `equals`: deep equality, `dataKey` aware. `in`: the cell value
- * equals one entry of an array filter value.
+ * equals one entry of an array filter value. Date modes compare by day (time ignored): `dateIs` (same day),
+ * `dateBefore` / `dateAfter` (strictly before / after), `between` (inclusive range, an open end is unbounded).
  */
-export type FxFilterMatchMode = 'contains' | 'equals' | 'in';
+export type FxFilterMatchMode =
+  'contains' | 'equals' | 'in' | 'dateIs' | 'dateBefore' | 'dateAfter' | 'between';
 
-/** `null`, `undefined`, a blank string and an empty array are no filter; `false` and `0` are. */
+/** `null`, `undefined`, a blank string, an empty array and a range without dates are no filter; `false` and `0` are. */
 export function isFilterActive(value: unknown): boolean {
   if (value === null || value === undefined) return false;
   if (typeof value === 'string') return value.trim() !== '';
+  if (isRangeShaped(value)) return !!(value.start || value.end);
   return !(Array.isArray(value) && value.length === 0);
 }
 
@@ -27,6 +32,7 @@ function contains(cell: unknown, needle: unknown, locale?: string): boolean {
 }
 
 function defaultMatchMode(filter: FxFilterType | undefined): FxFilterMatchMode {
+  if (filter === 'date') return 'dateIs';
   return filter === 'text' ? 'contains' : filter === 'options' ? 'in' : 'equals';
 }
 
@@ -38,12 +44,18 @@ export function matchesFilter(
   locale?: string,
 ): boolean {
   if (column.filterFn) return column.filterFn(cell, filter);
-  switch (column.matchMode ?? defaultMatchMode(column.filter)) {
+  const mode = column.matchMode ?? defaultMatchMode(column.filter);
+  switch (mode) {
     case 'contains':
       return contains(cell, filter, locale);
     case 'in':
       // a non-array value (e.g. from a hand-edited storage) is no options filter: inactive
       return !Array.isArray(filter) || filter.some((f) => fxEquals(cell, f, column.dataKey));
+    case 'dateIs':
+    case 'dateBefore':
+    case 'dateAfter':
+    case 'between':
+      return matchesDate(cell, filter, mode);
     default:
       return fxEquals(cell, filter, column.dataKey);
   }

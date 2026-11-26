@@ -30,7 +30,7 @@ export interface FxTableColumn<T = unknown> {
   sortable?: boolean;
   /**
    * Adds a filter button with a popover to the header: `text` (input), `boolean` (yes / no / all), `options`
-   * (checkbox list of `filterOptions`, match mode `in`) or `custom` (an `ng-template[fxFilter="field"]`).
+   * (checkbox list of `filterOptions`, match mode `in`), `date` (date picker, see below) or `custom` (an `ng-template[fxFilter="field"]`).
    * The filter value lives in `state.filters[field]`.
    *
    * `options`: the cell value is compared with the selected option values via `fxEquals` (`dataKey` only when both
@@ -39,11 +39,16 @@ export interface FxTableColumn<T = unknown> {
    * `filterFn`. A selected value that is no longer in `filterOptions` keeps filtering but is not shown; "Clear" /
    * "Clear all" removes it. A restored state whose value is not an array is not a valid options filter (ignored).
    *
+   * `date`: match mode `dateIs` (default, same day), `dateBefore`, `dateAfter` or `between` (range picker, filter
+   * value `FxDateRange`, an open end is unbounded). Days are compared without time; cells may be `Date`s, ISO
+   * strings (a date-only string is a local day) or timestamps, anything else never matches. After a `stateStorage`
+   * restore the filter value comes back as an ISO string / `{ start: string, end: string }`, which is accepted.
+   *
    * After a `stateStorage` restore, filter values are raw JSON: a custom `filterFn` receives e.g. an ISO string
    * instead of a `Date`.
    */
   filter?: FxFilterType;
-  /** How the filter value is compared with the cell value; default `contains` for `text`, `in` for `options`, otherwise `equals`. */
+  /** How the filter value is compared with the cell value; default `contains` for `text`, `in` for `options`, `dateIs` for `date`, otherwise `equals`. */
   matchMode?: FxFilterMatchMode;
   /** Replaces the match mode: `(cellValue, filterValue) => boolean`. */
   // Method syntax so `(value: string, filter: Date) => …` is assignable.

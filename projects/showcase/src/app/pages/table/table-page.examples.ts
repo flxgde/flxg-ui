@@ -64,11 +64,10 @@ protected readonly state = signal<FxTableState | undefined>(undefined);
   filter: {
     html: `<input fxInput #search placeholder="Search" (input)="dt.filterGlobal(search.value)" />
 <fx-table #dt [value]="members" [columns]="columns" [(state)]="state" [rows]="4">
-  <!-- custom filter: $implicit is the current filter value, filter() sets it, close() closes the popover -->
-  <ng-template fxFilter="joined" let-value let-filter="filter">
-    <input fxInput type="date" [value]="value ?? ''" (input)="filter($any($event.target).value)" />
-  </ng-template>
-</fx-table>`,
+</fx-table>
+<!-- filter: 'custom' columns add <ng-template fxFilter="field" let-value let-filter="filter"> (see the API) -->
+
+<!-- template mode: <fx-table-filter field="joined" type="date" matchMode="dateAfter" header="Joined" /> -->`,
     ts: `protected readonly columns: FxTableColumn<Member>[] = [
   { field: 'name', header: 'Name', filter: 'text' },                       // contains, case-insensitive
   { field: 'active', header: 'Active', filter: 'boolean' },                 // equals; yes / no / neither
@@ -76,12 +75,9 @@ protected readonly state = signal<FxTableState | undefined>(undefined);
   // options: checkbox list, value = array of checked option values, matchMode defaults to in, [] = no filter.
   // Objects work like in the select: optionLabel, optionValue, dataKey. From 8 options on there is a search field.
   { field: 'country', header: 'Country', filter: 'options', filterOptions: countries, optionLabel: 'name', optionValue: 'code' },
-  {
-    field: 'joined',
-    header: 'Joined since',
-    filter: 'custom',
-    filterFn: (value: string, filter: string) => value >= filter,         // replaces matchMode
-  },
+  // date: a datepicker, compared by day; cells may be Date, ISO string or timestamp.
+  // matchMode: dateIs (default), dateBefore, dateAfter or between (range picker, value { start, end }, open end allowed).
+  { field: 'joined', header: 'Joined', filter: 'date', matchMode: 'between' },
 ];
 // Filters are part of the state: { filters: { name: 'ad', active: true }, globalFilter: 'core' }.
 // equals / in compare deeply; for object cells set dataKey on the column to compare by id.

@@ -57,7 +57,7 @@
 
   <sc-demo
     title="Filters"
-    description="A filter adds a funnel button with a popover to the header: text (contains, case-insensitive), boolean (yes / no / neither), options and custom. Options is a checkbox list built from filterOptions (strings or objects with optionLabel / optionValue / dataKey, like the select); the filter value is the array of checked values, matchMode defaults to in, and an empty selection removes the filter. From 8 options on the list gets a search field. A custom filter is an ng-template[fxFilter] that receives the current value and a filter(value) callback; matching uses matchMode (contains, equals, in) or filterFn. The team column is an options filter; the date column is a custom filter with a native date input and a filterFn that matches rows on or after the chosen date (a DatePicker filter will follow). Sorting and filtering start over on the first page. The global filter searches globalFilterFields (default: all columns); call filterGlobal(text) from your own input."
+    description="A filter adds a funnel button with a popover to the header: text (contains, case-insensitive), boolean (yes / no / neither), options, date and custom. Options is a checkbox list built from filterOptions (strings or objects with optionLabel / optionValue / dataKey, like the select); the filter value is the array of checked values, matchMode defaults to in, and an empty selection removes the filter. From 8 options on the list gets a search field. A custom filter (see the API) is an ng-template[fxFilter] that receives the current value and a filter(value) callback; matching uses matchMode (contains, equals, in, dateIs, dateBefore, dateAfter, between) or filterFn. The team column is an options filter; a date filter shows a datepicker (a range picker with matchMode between; the joined column is one; dateIs, the default, dateBefore and dateAfter use a single date) and compares by day, so the cells may be Dates, ISO strings or timestamps; the calendar opens above the popover and Escape closes it first. Sorting and filtering start over on the first page. The global filter searches globalFilterFields (default: all columns); call filterGlobal(text) from your own input."
     [code]="code.filter"
   >
     <div class="flex w-full flex-col gap-2">
@@ -76,15 +76,6 @@
         [rows]="4"
         label="Members"
       >
-        <ng-template fxFilter="joined" let-value let-filter="filter">
-          <input
-            fxInput
-            type="date"
-            aria-label="Joined since"
-            [value]="value ?? ''"
-            (input)="filter($any($event.target).value)"
-          />
-        </ng-template>
         <ng-template fxCell="active" let-row>
           <fx-tag [severity]="row.active ? 'success' : 'secondary'">{{
             row.active ? 'Yes' : 'No'

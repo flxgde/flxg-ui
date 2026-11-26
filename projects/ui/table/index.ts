@@ -6,6 +6,7 @@ export * from './table-source';
 export * from './table-scroll';
 export * from './table-state-storage';
 export * from './table-data';
+export * from './table-date-filter';
 export * from './table-filter';
 export * from './table-filter-field';
 export * from './table-filter-template';

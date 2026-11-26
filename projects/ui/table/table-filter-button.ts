@@ -36,6 +36,7 @@ export class FxTableFilter {
 
   /** Row property the filter applies to (dotted path); also the key in `state.filters`. */
   readonly field = input.required<string>();
+  /** `text`, `boolean`, `options`, `date` (with `matchMode`) or `custom`. */
   readonly type = input<FxFilterType>('text');
   /** Name of the column in the accessible label of the button; default `field`. */
   readonly header = input<string>();

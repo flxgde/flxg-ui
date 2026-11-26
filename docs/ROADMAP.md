@@ -91,7 +91,7 @@ Plan: `docs/plans/M5.md` (scope from the app scan, see below).
 - [x] Config mode: `[columns]`, `fxCell` overrides (step 1)
 - [x] Template mode: `fxTableHeader` / `fxTableRow` / caption / empty / colgroup with `fxSortable`, `fx-table-filter`, `fxSelectableRow`, checkboxes, `fxRowToggler` (step 5)
 - [x] Sorting (single + `multiSortMeta`, `customSort`) (step 2)
-- [x] Column filters (42× in the app): text, boolean, custom (`fxFilter` template), global filter (step 3b); date filter moves to M6 (see M6)
+- [x] Column filters (42× in the app): text, boolean, custom (`fxFilter` template), global filter (step 3b); date filter: see M6
 - [x] Paginator (`rows`, `rowsPerPageOptions`, `[(rows)]`, report template) (step 3a)
 - [x] Loading + empty templates (Skeleton) (step 1)
 - [x] Selection (single / multiple, `dataKey`, header + row checkbox) (step 4a)
@@ -107,7 +107,7 @@ Plan: `docs/plans/M5.md` (scope from the app scan, see below).
 `appendTo` (1×, our overlay covers it). Not used: inline, month/year view, multiple, `timeOnly`.
 
 - [ ] Calendar grid, Intl localization, single + range selection, optional time, date format (step 1 done: helpers, format / parse, week start; `FxConfig.firstDayOfWeek`; step 2 done: inline `fx-calendar`; step 3 done: `fx-datepicker` with input and popup)
-- [ ] Table date column filter (single + range) on top of the DatePicker
+- [x] Table date column filter (single + range) on top of the DatePicker (step 4: `filter: 'date'`)
 - [ ] Plan `docs/plans/M6.md` after M5
 
 ## M7 – Navigation & layout

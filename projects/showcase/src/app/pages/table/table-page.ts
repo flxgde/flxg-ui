@@ -9,7 +9,6 @@ import {
   FxRowExpansion,
   FxTableCell,
   FxTableColumn,
-  FxTableFilterTemplate,
   FxTableState,
 } from '@flxg/ui/table';
 import { SC_DOC } from '../../shared';
@@ -47,7 +46,6 @@ interface User {
     FxTable,
     FxTableCell,
     FxRowExpansion,
-    FxTableFilterTemplate,
     FxTag,
     FxButton,
     FxInput,
@@ -137,9 +135,9 @@ export default class TablePage {
     { field: 'active', header: 'Active', filter: 'boolean' },
     {
       field: 'joined',
-      header: 'Joined since',
-      filter: 'custom',
-      filterFn: (value: string, filter: string) => value >= filter,
+      header: 'Joined',
+      filter: 'date',
+      matchMode: 'between',
     },
   ];
   protected readonly filterState = signal<FxTableState | undefined>(undefined);
