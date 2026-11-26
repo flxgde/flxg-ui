@@ -68,7 +68,7 @@ source code without building the library.
 
 ## Theme presets (mechanism)
 
-- `theme.css` declares `@layer fx-base, fx-theme;`. The defaults sit in `fx-base`; a preset file (step 2) puts its
+- `theme.css` declares `@layer fx-base, fx-theme;`. The defaults sit in `fx-base`; a preset file puts its
   `--fx-*` values in `fx-theme` under `[data-fx-theme='…']`, so it overrides the defaults and an app's unlayered
   overrides still win. This order holds when `@import 'tailwindcss'` comes **before** `@flxg/ui/theme.css` (as in the
   docs); in the other order our layers would sit below Tailwind's. Presets only set variables, never properties
@@ -88,6 +88,18 @@ source code without building the library.
   fallback (`var(--fx-sunken-bg, var(--fx-bg-muted))`), so scoped overrides of the base colors keep working and
   the plain look keeps inheriting. A preset sets them literally. Only `--fx-ring-color` and `--fx-control-*` keep the
   declared-on-every-scope trade-off.
+- Preset files: `projects/ui/styles/themes/<name>.css`, exported as `@flxg/ui/themes/<name>.css` (assets glob and
+  `exports` in `package.json`). Two blocks inside `@layer fx-theme`: light (`[data-fx-theme='x']` plus a `.light`
+  island inside it) and dark (`:is(...)` of the preset element with `.dark`, with a dark ancestor, with a dark
+  descendant island; the `:is()` has the highest branch specificity, so dark beats light on the same element).
+  Derived tokens (`--fx-ring-color`, `--fx-control-*`, `--fx-sunken-bg`) are redeclared in both blocks; mode-independent
+  hooks (typography, tab indicator) sit in the light block and are inherited.
+- `--fx-page-bg` (preset only) is the area behind the surfaces; a preset cannot paint it, the app applies
+  `background: var(--fx-page-bg, var(--fx-bg))` (the showcase body does).
+- `scripts/check-contrast.mjs` parses every file in `themes/` (light block, dark block over it) and checks the same
+  combinations as for the default theme, plus the raised overlay (`--fx-raised-bg-image` stops over the solid and
+  hover colors) and the active tab text. Colors in a preset must be plain `oklch(L C H)` values for the check.
+- The showcase radius slider only overrides the preset radius once moved (`null` = preset value).
 
 ## Motion
 

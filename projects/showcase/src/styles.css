@@ -1,6 +1,7 @@
 @import 'tailwindcss';
 /* In a consuming app: @import '@flxg/ui/theme.css'; @source '../node_modules/@flxg/ui'; */
 @import '../../ui/styles/theme.css';
+@import '../../ui/styles/themes/relief.css';
 @source '../../ui';
 @source '../../../node_modules/@flxgde/gigamenu/fesm2022'; /* gigamenu ships Tailwind classes inside its templates */
 
@@ -19,7 +20,7 @@ html {
 
 body {
   margin: 0;
-  background: var(--fx-bg);
+  background: var(--fx-page-bg, var(--fx-bg));
   color: var(--fx-fg);
 }
 

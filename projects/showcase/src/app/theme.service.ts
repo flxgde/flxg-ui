@@ -17,6 +17,11 @@ function storedTheme(): ThemePreset {
   return THEME_PRESETS.find((p) => p === label) ?? THEME_PRESETS[0];
 }
 
+function storedRadius(): number | null {
+  const value = localStorage.getItem('sc-radius');
+  return value === null ? null : Number(value);
+}
+
 /** Showcase-only: demonstrates overriding @flxg/ui tokens at runtime. */
 @Injectable({ providedIn: 'root' })
 export class ThemeService {
@@ -28,7 +33,8 @@ export class ThemeService {
   readonly preset = signal<ThemePreset>(storedTheme());
   /** Label of the selected accent preset; unknown stored values (older versions saved a color) mean Default. */
   readonly primary = signal(storedPreset());
-  readonly radius = signal(Number(localStorage.getItem('sc-radius') ?? 6));
+  /** Radius in px set with the slider; `null` keeps the radius of the selected preset (nothing is overridden). */
+  readonly radius = signal<number | null>(storedRadius());
 
   constructor() {
     effect(() => {
@@ -52,6 +58,11 @@ export class ThemeService {
     });
     effect(() => {
       const r = this.radius();
+      if (r === null) {
+        for (const name of ['--fx-radius', '--fx-radius-sm', '--fx-radius-lg'])
+          this.root.style.removeProperty(name);
+        return;
+      }
       this.root.style.setProperty('--fx-radius', `${r}px`);
       this.root.style.setProperty('--fx-radius-sm', `${Math.round(r * 0.66)}px`);
       this.root.style.setProperty('--fx-radius-lg', `${r * 2}px`);

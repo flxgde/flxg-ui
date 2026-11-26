@@ -3,7 +3,7 @@
 // emphasis surfaces, hover/active tints and subtle tints (4.5:1), the base color as graphic on the page (3:1).
 // Mix percentages are the ones of the components (tag.ts 14 %, message.styles.ts 12 %, button.styles.ts hover 85 % /
 // 72 % and tints 10 % / 18 %); the text mix percentage and target are read from theme.css. No dependencies.
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { mix, over, parseColor, ratio } from './color-math.mjs';
 
@@ -11,6 +11,7 @@ export { ratio };
 
 const CSS = 'projects/ui/styles/theme.css';
 const PRESETS = 'projects/showcase/src/app/theme-presets.ts';
+const THEMES_DIR = 'projects/ui/styles/themes';
 const SEVERITIES = ['primary', 'secondary', 'success', 'info', 'warn', 'danger'];
 const [MIN, MIN_GRAPHIC] = [4.5, 3];
 /** Opaque oklab mixes with --fx-bg: [label, severity %]. */
@@ -28,25 +29,62 @@ const SOLID_STATES = [
   ['active', 72],
 ];
 
-/** Declared color tokens of the first block with this selector. */
-function tokensOf(css, selector) {
-  const block = css
-    .replace(/\/\*[\s\S]*?\*\//g, '')
-    .match(new RegExp(`${selector}\\s*\\{([^}]*)\\}`));
-  if (!block) throw new Error(`No ${selector} block found in theme.css`);
+/** Color tokens declared in a block body, plus the raised overlay and the tab colors (plain oklch values). */
+function declared(body) {
   return Object.fromEntries(
-    [...block[1].matchAll(/(--fx-[\w-]+)\s*:\s*(oklch\([^)]*\)|black|white)\s*;/g)].map((m) => [
+    [...body.matchAll(/(--fx-[\w-]+)\s*:\s*(oklch\([^)]*\)|black|white)\s*;/g)].map((m) => [
       m[1],
       m[2],
     ]),
   );
 }
 
+const stripComments = (css) => css.replace(/\/\*[\s\S]*?\*\//g, '');
+
+/** Declared color tokens of the first block with this selector. */
+function tokensOf(css, selector) {
+  const block = stripComments(css).match(new RegExp(`${selector}\\s*\\{([^}]*)\\}`));
+  if (!block) throw new Error(`No ${selector} block found in theme.css`);
+  return declared(block[1]);
+}
+
+/**
+ * A preset file has a light block (selector starts with the scope attribute) and a dark block (starts with `:is(`).
+ * Returns `{ name, light, dark, overlay }`: the tokens of both blocks and the stops `[color, alpha]` of each block's
+ * `--fx-raised-bg-image` (the dark block falls back to the light one).
+ */
+function parsePreset(file, css) {
+  const blocks = [...stripComments(css).matchAll(/([^{}]+)\{([^{}]*)\}/g)].map((m) => [
+    m[1].trim().replace(/^@layer fx-theme\s*/, ''),
+    m[2],
+  ]);
+  const name = css.match(/\[data-fx-theme='([^']+)'\]/)?.[1] ?? fail(`${file} scope`);
+  const [light, dark] = [
+    blocks.find(([sel]) => sel.startsWith('[data-fx-theme')),
+    blocks.find(([sel]) => sel.startsWith(':is(')),
+  ];
+  if (!light || !dark) throw new Error(`${file}: expected a light and a dark block`);
+  const stops = (body) =>
+    [...body.matchAll(/--fx-raised-bg-image:\s*linear-gradient\(([^;]*)\)\s*;/g)].flatMap((m) =>
+      [...m[1].matchAll(/oklch\(([\d.]+) ([\d.]+) ([\d.]+) \/ ([\d.]+)\)/g)].map((c) => [
+        `oklch(${c[1]} ${c[2]} ${c[3]})`,
+        Number(c[4]),
+      ]),
+    );
+  const [lightStops, darkStops] = [stops(light[1]), stops(dark[1])];
+  return {
+    name,
+    light: declared(light[1]),
+    dark: declared(dark[1]),
+    overlay: { light: lightStops, dark: darkStops.length ? darkStops : lightStops },
+  };
+}
+
 /**
  * All measurements of one mode: `{ label, ratio, min }[]`. `mixes` maps a severity to its text mix percentage.
  * Text: derived (or pinned) color mixed with the mode's `--fx-text-mix`.
  */
-export function measure(tokens, mixes) {
+export function measure(tokens, mixes, overlay = []) {
   const get = (name) => parseColor(tokens[name] ?? fail(name));
   const [bg, fg, target] = [get('--fx-bg'), get('--fx-fg'), get('--fx-text-mix')];
   const surfaces = [
@@ -62,7 +100,18 @@ export function measure(tokens, mixes) {
       ? get(`--fx-${sev}-text`)
       : mix(base, mixes[sev], target);
     const shade = tokens[`--fx-${sev}-shade`] ? get(`--fx-${sev}-shade`) : fg;
+    // Raised overlay: the gradient's lightest and darkest stop over the solid and hover colors.
+    const raised = overlay.flatMap(([color, alpha], i) =>
+      [
+        ['', base],
+        [' hover', mix(base, 85, shade)],
+      ].map(([state, surface]) => [
+        `solid${state} raised stop ${i + 1}`,
+        ratio(contrast, over(parseColor(color), alpha, surface)),
+      ]),
+    );
     return [
+      ...raised,
       ['solid', ratio(contrast, base)],
       ...SOLID_STATES.map(([name, pct]) => [
         `solid ${name}`,
@@ -102,8 +151,8 @@ export function checkContrast(root) {
   ];
   if (!presets.length) throw new Error(`No accent presets found in ${PRESETS}`);
   const problems = [];
-  const run = (mode, label, tokens, only) => {
-    for (const r of measure(tokens, mixes)) {
+  const run = (mode, label, tokens, only, overlay) => {
+    for (const r of measure(tokens, mixes, overlay)) {
       if (r.ratio < r.min && (!only || r.label.startsWith(only))) {
         problems.push(`${mode} ${label}: ${r.label} is ${r.ratio.toFixed(2)}:1 (min ${r.min}:1)`);
       }
@@ -118,6 +167,19 @@ export function checkContrast(root) {
         { ...tokens, '--fx-primary': mode === 'light' ? l : d },
         'primary',
       );
+  }
+  // Theme presets: a mode is the default theme with the preset's blocks on top (light block, then dark block).
+  const themes = readdirSync(join(root, THEMES_DIR)).filter((f) => f.endsWith('.css'));
+  for (const file of themes) {
+    const preset = parsePreset(file, readFileSync(join(root, THEMES_DIR, file), 'utf8'));
+    for (const mode of ['light', 'dark']) {
+      const tokens = { ...modes[mode], ...preset.light, ...(mode === 'dark' ? preset.dark : {}) };
+      const label = `theme ${preset.name}`;
+      run(mode, label, tokens, undefined, preset.overlay[mode]);
+      const [tabBg, tabFg] = ['--fx-tab-active-bg', '--fx-tab-active-fg'].map((t) => tokens[t]);
+      if (tabBg && tabFg && ratio(parseColor(tabFg), parseColor(tabBg)) < MIN)
+        problems.push(`${mode} ${label}: active tab text is below ${MIN}:1`);
+    }
   }
   if (problems.length) throw new Error(`Theme contrast below WCAG AA:\n- ${problems.join('\n- ')}`);
 }

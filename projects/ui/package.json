@@ -38,6 +38,10 @@
     "./theme.css": {
       "style": "./styles/theme.css",
       "default": "./styles/theme.css"
+    },
+    "./themes/relief.css": {
+      "style": "./styles/themes/relief.css",
+      "default": "./styles/themes/relief.css"
     }
   }
 }

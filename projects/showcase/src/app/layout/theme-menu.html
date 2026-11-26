@@ -37,13 +37,15 @@
       </fx-select-button>
     </div>
     <label class="flex flex-col gap-1.5">
-      <span class="text-fx-fg-muted">Radius: {{ theme.radius() }}px</span>
+      <span class="text-fx-fg-muted"
+        >Radius: {{ theme.radius() === null ? 'preset' : theme.radius() + 'px' }}</span
+      >
       <input
         type="range"
         min="0"
         max="16"
         class="accent-(--fx-primary)"
-        [value]="theme.radius()"
+        [value]="theme.radius() ?? 6"
         (input)="theme.radius.set(+$any($event.target).value)"
       />
     </label>
