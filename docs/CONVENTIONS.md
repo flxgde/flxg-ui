@@ -99,7 +99,8 @@ Layout and API conventions (docs layout milestone):
 
 - **Breakpoints** (Tailwind defaults, no custom ones): phone `< md` (768 px) – the sidebar is an off-canvas drawer
   (`fx-drawer`, opened from a sticky top bar, closes on navigation), main padding `px-4`, TOC hidden, API rows are
-  stacked cards; laptop `md`–`2xl`, TOC from `xl`; wide `>= 2xl` (1536 px) – content max width grows.
+  stacked cards; laptop `md`–`2xl`, TOC from `xl`; wide `>= 2xl` (1536 px) – content max width grows in steps (`2xl` 96rem, `min-[120rem]` 120rem for >= 1920 px,
+  `min-[160rem]` 160rem for >= 2560 px; arbitrary breakpoints, no custom theme breakpoints).
 - **Split view:** on `2xl` a demo with code shows preview and code side by side (decided with `matchMedia`, so the
   Preview tab disappears and only the code-language tabs remain); below `2xl` it uses tabs. Set `[split]="false"` on
   demos whose preview needs the full width (tables, wide toolbars); they keep the tab layout.
