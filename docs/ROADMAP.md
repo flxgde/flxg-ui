@@ -9,7 +9,7 @@ Status of @flxg/ui. Tick items off when done (lint + tests + build + showcase pa
 2. ~~Refine the app scan~~ done (2026-11-24), results under "App scan results" below.
 3. ~~Owner review of M5 and M6~~ done (2026-11-26): browser check of the table and datepicker pages incl. the date
    filter (Escape order fine in 4 runs); DatePicker marks the control dirty on invalid text; API tables wrap.
-4. Then plan M7 (Navigation & layout).
+4. ~~Plan M7~~ done: `docs/plans/M7.md` – next: implement it step by step (`milestone-implementer`).
 
 ## M0 – Workspace ✅
 
@@ -114,9 +114,13 @@ Plan: `docs/plans/M5.md` (scope from the app scan, see below).
 
 ## M7 – Navigation & layout
 
-- [ ] Stepper, Tabs
-- [ ] Inline dialog (`<p-dialog [(visible)]>`, 12 uses) – see open question
-- [ ] Drawer, Breadcrumb, Timeline, Inplace, Slider
+Plan: `docs/plans/M7.md`.
+
+- [ ] Inline dialog (`fx-inline-dialog`, built but discouraged) + Drawer (step 1)
+- [ ] Tabs (step 2)
+- [ ] Stepper (step 3)
+- [ ] ProgressBar + Breadcrumb (step 4)
+- Later (owner decision 2026-11-26, 1 use each): Slider, Inplace, Timeline
 
 ## M8 – Trees (rare, large)
 
