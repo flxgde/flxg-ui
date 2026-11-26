@@ -59,6 +59,10 @@ with tabs, preview (`flex flex-wrap gap-3 p-5`), code block; `sc-api` = one tabl
 4. **Page tabs "Examples | API"** in `sc-page`, query param, TOC per tab, search links to the API tab. Test (one):
    switching to the API tab shows the API sections and hides the demos, `?tab=api` opens it directly.
 5. **Nicer API formatting** (card per section, binding badges, inline code in descriptions).
+   Since step 2 the API markup exists twice in `api-table.html` (phone `<dl>` + `md` table): merge it into **one**
+   structure first (e.g. one row element that is a stacked card on phone and a grid row from `md`, or an
+   `sc-api-row` sub-component), with the section heading inside the card. Keep name and type distinguishable for
+   screen readers (type not inside the `dt`).
 6. **Theme designer two-column layout** with the sticky preview.
 7. **Wrap-up:** ROADMAP ticks, CONVENTIONS → Showcase (split opt-out, API tab), browser check of all pages at the three
    widths with `showcase-reviewer`.
