@@ -11,7 +11,7 @@ import {
   output,
 } from '@angular/core';
 import { FxCheckState, FxFlatNode } from '@flxg/ui';
-import { CHECKBOX_BOX, CHECKBOX_BOX_ON } from '@flxg/ui/checkbox';
+import { CHECKBOX_BOX, CHECKBOX_BOX_ON, CHECKBOX_GLYPH } from '@flxg/ui/checkbox';
 import { FxSpinner } from '@flxg/ui/spinner';
 import { FxTreeNodeContext, FxTreeSelectionMode } from './tree.types';
 
@@ -71,6 +71,7 @@ export class FxTreeNodeItem {
   protected readonly indent = computed(
     () => `calc(0.375rem + ${this.flat().level - 1} * var(--fx-tree-indent, 1.25rem))`,
   );
+  protected readonly glyphClass = CHECKBOX_GLYPH;
   protected readonly boxClasses = computed(
     () =>
       `${CHECKBOX_BOX} ${this.checkState() === 'unchecked' ? '' : CHECKBOX_BOX_ON} ${this.selectable() ? '' : 'opacity-60'}`,

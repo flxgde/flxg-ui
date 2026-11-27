@@ -1,3 +1,4 @@
+// Class constants of the table. Building block for flxg table components (e.g. the tree table).
 export const TABLE_HOST = 'block w-full';
 export const TABLE_SCROLL = 'overflow-x-auto';
 export const TABLE_ROOT =
