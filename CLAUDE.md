@@ -36,6 +36,9 @@ npm run build      # library (dist/ui) + showcase
 - Ask the owner for decisions with the AskUserQuestion prompt (concrete options, recommended first), never as a
   text list. When the owner is away: take the simplest recommended option, implement it and record it in
   `docs/plans/owner-questions.md` for later review.
+- When a task finishes (merged and verified, or blocked), ask the owner with AskUserQuestion what to start next:
+  open ROADMAP items and follow-ups that fit the free implementer slot, recommended first. Steps that are part of
+  an already approved plan (review → fix → merge, next step of the same plan) continue without asking.
 - Infrastructure around the library (agent docs, MCP, package metadata) mirrors Angular's own structure and naming –
   check `node_modules/@angular/*` before inventing a format.
 - If the owner's dev server on :4200 cannot be restarted (new `angular.json` assets), run a second one on another
