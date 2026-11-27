@@ -271,7 +271,7 @@ model, lenient filter, slim TreeTable, simple OrganizationChart).
 - [x] Theme designer: mode-independent tokens (radius, sizes, motion, typography) edited once for both modes
       (owner request 2026-11-27, `docs/plans/theme-designer-shared.md`; browser check still open – Chrome was not
       connected)
-- [ ] Theme designer: preset-only tokens are not editable (`--fx-button-radius` of Soft, `--fx-<sev>-shade` /
+- [x] (2026-11-27, `docs/plans/theme-designer-optional-tokens.md`) Theme designer: preset-only tokens are not editable (`--fx-button-radius` of Soft, `--fx-<sev>-shade` /
       `--fx-<sev>-text`) – add them to `THEME_TOKENS` or document why not
 - [x] Showcase API tab grouped (owner request 2026-11-27, `docs/plans/api-groups.md`): Inputs · Outputs · Methods ·
       Properties · Templates · CSS variables, explicit `kind` per row, groups in the TOC. "Properties" is a sixth group
