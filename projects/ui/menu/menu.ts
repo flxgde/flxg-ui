@@ -1,6 +1,13 @@
 import { NgTemplateOutlet } from '@angular/common';
-import { CdkMenu, CdkMenuItem } from '@angular/cdk/menu';
-import { ChangeDetectionStrategy, Component, TemplateRef, input, viewChild } from '@angular/core';
+import { CdkMenu, CdkMenuItem, CdkMenuTrigger } from '@angular/cdk/menu';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  TemplateRef,
+  booleanAttribute,
+  input,
+  viewChild,
+} from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { FX_OVERLAY_PANEL, injectId } from '@flxg/ui';
 import { FxMenuLink } from './menu-link';
@@ -9,7 +16,7 @@ import { FxMenuItem } from './menu.types';
 
 /**
  * Action menu built on `@angular/cdk/menu` (arrow keys, typeahead, Escape, focus handling).
- * Open it with `[fxMenuTrigger]`. Items with `items` render as groups; items with `routerLink` or `url` are links
+ * Open it with `[fxMenuTrigger]`. Items with `items` render as groups (or submenus with `tiered`); items with `routerLink` or `url` are links
  * (`routerLink` needs `provideRouter` only when such an item is rendered).
  *
  * ```html
@@ -22,7 +29,7 @@ import { FxMenuItem } from './menu.types';
   selector: 'fx-menu',
   changeDetection: ChangeDetectionStrategy.OnPush,
   exportAs: 'fxMenu',
-  imports: [CdkMenu, CdkMenuItem, RouterLink, NgTemplateOutlet, FxMenuLink],
+  imports: [CdkMenu, CdkMenuItem, CdkMenuTrigger, RouterLink, NgTemplateOutlet, FxMenuLink],
   templateUrl: './menu.html',
 })
 export class FxMenu {
@@ -30,6 +37,11 @@ export class FxMenu {
   protected readonly itemClass = MENU_ITEM;
   protected readonly id = injectId('fx-menu');
   readonly items = input.required<FxMenuItem[]>();
+  /**
+   * Items with `items` open a submenu (ArrowRight / ArrowLeft, any depth) instead of rendering as a group heading
+   * (PrimeNG `p-tieredMenu`). Children of a group that have `items` themselves are always submenus.
+   */
+  readonly tiered = input(false, { transform: booleanAttribute });
 
   /** @internal Used by `FxMenuTrigger`. */
   readonly template = viewChild.required<TemplateRef<unknown>>('menu');

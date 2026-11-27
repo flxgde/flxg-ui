@@ -6,7 +6,15 @@ export const MENU_API: ApiRow[] = [
     name: 'items',
     type: 'FxMenuItem[]',
     description:
-      '`FxMenuItem`: label, icon, command, disabled, visible, separator, danger, id, ariaLabel, `items` (group), routerLink, queryParams, fragment, url, target.',
+      '`FxMenuItem`: label, icon, command, disabled, visible, separator, danger, id, ariaLabel, `items` (group, or submenu with `tiered`), routerLink, queryParams, fragment, url, target.',
+  },
+  {
+    kind: 'input',
+    name: 'tiered',
+    type: 'boolean',
+    default: 'false',
+    description:
+      'Items with `items` open a submenu (`p-tieredMenu`) instead of rendering as a group heading. Group children with `items` are always submenus.',
   },
   {
     kind: 'property',
