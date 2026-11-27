@@ -124,3 +124,8 @@ Decisions taken while implementing (all in `projects/showcase/src/app/pages/them
   parent chip stands for its subtree. Taken: removing it unchecks the whole subtree (as before), `nodeUnselect`
   carries only the parent; documented in JSDoc, API row and MIGRATION. Alternative: emit `nodeUnselect` per removed
   node, or show every checked node again.
+- **Invalid state from ngModel / reactive forms (step 3)** – `FxFormControl` and `fxInput` read the bound `NgControl`
+  after the first render. Taken: swapping `[formControl]` to another control at runtime is not followed (documented
+  limitation, no DoCheck hook); no extra `data-fx-invalid` host attribute (`aria-invalid` is the styling hook);
+  FloatLabel / IftaLabel only turn red for controls that set `aria-invalid` (fxInput and our components), not for a
+  plain native input. Alternatives: follow control swaps via a check hook; keep a host attribute for apps.
