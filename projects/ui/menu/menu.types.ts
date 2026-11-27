@@ -1,6 +1,6 @@
 /** Argument of `FxMenuItem.command` (PrimeNG `MenuItemCommandEvent` shape). */
 export interface FxMenuItemCommandEvent {
-  /** The DOM event that triggered the item (click; Enter and Space dispatch a click too). */
+  /** The DOM event that triggered the item (always a click; on link items `fx-menu` turns Space into a click). */
   originalEvent: Event;
   item: FxMenuItem;
 }
@@ -23,7 +23,7 @@ export interface FxMenuItem {
   danger?: boolean;
   /**
    * Nested items. In `fx-menu` the item becomes a non-interactive **group**: its `label` is the group heading,
-   * followed by the children (one level deep, like `p-menu`).
+   * followed by the children (one level deep, like `p-menu`; items nested inside a group are handled by the tiered menu, step 2).
    */
   items?: FxMenuItem[];
   /** Router link (`RouterLink`); only needs `provideRouter` when such an item is rendered. */
@@ -32,6 +32,6 @@ export interface FxMenuItem {
   fragment?: string;
   /** Plain link. */
   url?: string;
-  /** Link target; `_blank` adds `rel="noopener"`. */
+  /** Link target; `_blank` always adds `rel="noopener"` (no opt-out). */
   target?: string;
 }

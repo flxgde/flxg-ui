@@ -17,7 +17,8 @@ Upgrade the workspace to 22 once all consumers are on 22.
 - Runtime: only `@angular/cdk` (peer) besides Angular itself. Overlays, a11y (focus trap, key managers, live
   announcer), dialog, table, virtual scrolling and selection come from the CDK.
 - `@angular/router` is a (non-optional) peer dependency because `fx-breadcrumb` uses `RouterLink` and needs `provideRouter`
-  (decided: no `href` fallback). Apps without a router do not use `@flxg/ui/breadcrumb`.
+  (decided: no `href` fallback). Apps without a router do not use `@flxg/ui/breadcrumb`. `fx-menu` also imports
+  `RouterLink` but only needs the router when an item with `routerLink` is rendered.
 - No date, icon or utility libraries. Dates/numbers use native `Date` + `Intl`; icons are inline SVG or projected.
 
 ## Package layout: secondary entry points

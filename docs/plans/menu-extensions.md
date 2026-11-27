@@ -62,4 +62,9 @@ page on your own dev server port (Chrome) if connected, otherwise say what was n
 
 ## Open questions
 
-- (fill in while implementing)
+- PrimeNG `MenuItem` fields not mapped (tooltip, badge, style/styleClass, title, queryParamsHandling,
+  routerLinkActiveOptions, state, expanded, escape, ...): not built; `id` / `ariaLabel` could not be verified against
+  an installed PrimeNG (`ariaLabel` is documented as an @flxg/ui addition).
+- Step 2 must handle `items` nested inside a group's children (step 1 renders them as plain items, no code yet).
+- Enter on link items relies on the browser's native click (CDK `eventDispatchesNativeClick`); synthetic untrusted
+  Enter events do not click, so only Space is covered by a unit test.

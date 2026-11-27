@@ -73,9 +73,9 @@ describe('FxMenu', () => {
     @Component({ template: '' })
     class Page {}
 
-    async function open(items: FxMenuItem[]) {
+    async function open(items: FxMenuItem[], router = true) {
       TestBed.configureTestingModule({
-        providers: [provideRouter([{ path: 'orders', component: Page }])],
+        providers: router ? [provideRouter([{ path: 'orders', component: Page }])] : [],
       });
       const fixture = TestBed.createComponent(Host);
       fixture.componentInstance.items = items;
@@ -90,6 +90,7 @@ describe('FxMenu', () => {
       await open([
         { label: 'Files', items: [{ label: 'Open' }, { label: 'Secret', visible: false }] },
         { label: 'Hidden group', visible: false, items: [{ label: 'Nope' }] },
+        { label: 'Empty group', items: [{ label: 'Gone', visible: false }] },
         { label: 'Quit' },
       ]);
       const group = document.querySelector<HTMLElement>('[role=group]')!;
@@ -98,6 +99,7 @@ describe('FxMenu', () => {
         document.getElementById(group.getAttribute('aria-labelledby')!)?.textContent?.trim(),
       ).toBe('Files');
       expect(entries().map((e) => e.textContent?.trim())).toEqual(['Open', 'Quit']);
+      expect(document.body.textContent).not.toContain('Empty group');
     });
 
     it('passes the event and the item to command', async () => {
@@ -119,6 +121,50 @@ describe('FxMenu', () => {
       orders.click();
       await fixture.whenStable();
       expect(TestBed.inject(Router).url).toBe('/orders');
+    });
+    it('runs command and navigation when Space is pressed on link items', async () => {
+      const command = vi.fn();
+      const fixture = await open([
+        { label: 'Orders', routerLink: ['/orders'], command },
+        { label: 'Top', url: '#top', command },
+      ]);
+      const space = () =>
+        new KeyboardEvent('keydown', { key: ' ', keyCode: 32, bubbles: true, cancelable: true });
+      entries()[0].dispatchEvent(space());
+      await fixture.whenStable();
+      expect(command).toHaveBeenCalledOnce();
+      expect(TestBed.inject(Router).url).toBe('/orders');
+
+      fixture.nativeElement.querySelector('button').click();
+      await fixture.whenStable();
+      entries()[1].dispatchEvent(space());
+      expect(command).toHaveBeenCalledTimes(2);
+    });
+
+    it('does nothing for disabled link items', async () => {
+      const command = vi.fn();
+      const fixture = await open([
+        { label: 'Orders', routerLink: ['/orders'], disabled: true, command },
+        { label: 'Top', url: '#top', disabled: true, command },
+      ]);
+      const [orders, top] = entries();
+      expect(top.getAttribute('href')).toBeNull();
+      orders.click();
+      top.click();
+      await fixture.whenStable();
+      expect(command).not.toHaveBeenCalled();
+      expect(TestBed.inject(Router).url).toBe('/');
+    });
+
+    it('renders url and command items without a router', async () => {
+      await open(
+        [
+          { label: 'Docs', url: '#docs' },
+          { label: 'Run', command: vi.fn() },
+        ],
+        false,
+      );
+      expect(entries().map((e) => e.textContent?.trim())).toEqual(['Docs', 'Run']);
     });
   });
 });

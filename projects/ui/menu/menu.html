@@ -8,18 +8,20 @@
     @for (item of items(); track $index; let i = $index) {
       @if (item.visible !== false) {
         @if (item.items) {
-          <div role="group" [attr.aria-labelledby]="id + '-g' + i">
-            <div
-              role="presentation"
-              class="mx-1 px-3 py-1.5 text-xs font-semibold text-fx-fg-muted"
-              [id]="id + '-g' + i"
-            >
-              {{ item.label }}
+          @if (hasVisibleChild(item)) {
+            <div role="group" [attr.aria-labelledby]="id + '-g' + i">
+              <div
+                role="presentation"
+                class="mx-1 px-3 py-1.5 text-xs font-semibold text-fx-fg-muted"
+                [id]="id + '-g' + i"
+              >
+                {{ item.label }}
+              </div>
+              @for (child of item.items; track $index) {
+                <ng-container *ngTemplateOutlet="entry; context: { $implicit: child }" />
+              }
             </div>
-            @for (child of item.items; track $index) {
-              <ng-container *ngTemplateOutlet="entry; context: { $implicit: child }" />
-            }
-          </div>
+          }
         } @else {
           <ng-container *ngTemplateOutlet="entry; context: { $implicit: item }" />
         }
@@ -29,8 +31,9 @@
       @if (item.visible !== false) {
         @if (item.separator) {
           <div role="separator" class="my-1 border-t border-fx-border"></div>
-        } @else if (item.routerLink !== undefined) {
+        } @else if (item.routerLink !== undefined && item.routerLink !== null) {
           <a
+            fxMenuLink
             cdkMenuItem
             [class]="itemClass"
             [class.text-fx-danger-text]="item.danger"
@@ -49,6 +52,7 @@
           </a>
         } @else if (item.url) {
           <a
+            fxMenuLink
             cdkMenuItem
             [class]="itemClass"
             [class.text-fx-danger-text]="item.danger"
