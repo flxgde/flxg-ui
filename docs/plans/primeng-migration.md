@@ -84,7 +84,9 @@ program, selectors/members via source scan, `todo` ids, and the coverage of MIGR
   Todo ids that no row uses fail the check. PrimeNG 21 has no `OrgChartNode` (checked in the
   `primeng@21.1.10` typings, the chart takes `TreeNode`), so there is no row for it.
 
-### Step 3 – TypeScript: imports and `imports: [...]`
+### Step 3 – TypeScript: imports and `imports: [...]` (done)
+
+Implemented in `projects/ui/schematics/primeng-migration/ts/` (`migrate-ts.ts` computes edits, `index.ts` applies them via `UpdateRecorder`; adjacent edits are merged first because the recorder drops text inserted at the border of a removed range). Services (`MessageService` …) keep their import without a TODO until Step 7; `primeng/config` is left to Step 6.
 
 - `import { ButtonModule } from 'primeng/button'` → `import { FxButton } from '@flxg/ui/button'` (bundle for
   multi-declarable entry points: `FX_TABLE`); merge with existing `@flxg/ui/*` imports; drop the PrimeNG import when
@@ -169,7 +171,9 @@ program, selectors/members via source scan, `todo` ids, and the coverage of MIGR
 
 ## Open questions
 
-- (fill in while implementing)
+- **Step 3, formatting of rebuilt imports:** a `primeng/*` import line that is only partly migrated is rewritten on one line (`import { A, B } from '…'`), multi-line formatting is lost (run prettier afterwards).
+- **Step 3, dropped modules used outside decorators:** `ToastModule` etc. are only removed when every reference is a direct element of a decorator `imports` / `exports` array; otherwise the import stays untouched (no TODO yet).
+- **Step 3, import order:** new `@flxg/ui/*` imports are inserted where the first migrated `primeng/*` import was, not sorted.
 
 ## Resolved questions of Step 2
 

@@ -1,0 +1,106 @@
+import * as ts from 'typescript';
+import { todos as todoTable } from '../mapping';
+import { arrayEdits } from './array-edits';
+import { todoEdit, type Edit } from './edit';
+import {
+  addName,
+  collectSpecs,
+  declarationEdits,
+  type Additions,
+  type PrimengSpec,
+} from './imports';
+import { keptSymbolTodo, moduleTodo, targetName } from './lookup';
+import { collectRefs } from './references';
+import { componentTemplates } from './template-text';
+
+export interface TsMigrationResult {
+  edits: Edit[];
+  /** Identifiers renamed or removed (imports themselves are not counted). */
+  rewrites: number;
+  todos: number;
+}
+
+export interface TsMigrationOptions {
+  insertTodos: boolean;
+  /** Reads a `templateUrl` relative to the component file. */
+  readTemplate: (relativePath: string) => string | undefined;
+}
+
+const todoText = (id: string): string => todoTable.find((todo) => todo.id === id)?.text ?? id;
+
+/** Computes the edits for one `.ts` file: PrimeNG imports, decorator arrays, type references. */
+export function migrateTs(source: string, options: TsMigrationOptions): TsMigrationResult {
+  const sf = ts.createSourceFile('file.ts', source, ts.ScriptTarget.ES2022, true);
+  const specs = collectSpecs(sf);
+  const result: TsMigrationResult = { edits: [], rewrites: 0, todos: 0 };
+  if (specs.length === 0) return result;
+
+  const refs = collectRefs(sf, new Set(specs.map((s) => s.local)));
+  const additions: Additions = new Map();
+  const migrated = new Set<PrimengSpec>();
+  const decisions = new Map<ts.Node, string | null>();
+  const arrays = new Set<ts.ArrayLiteralExpression>();
+  const declTodos = new Map<ts.ImportDeclaration, string[]>();
+  const propTodos = new Map<ts.Node, string[]>();
+  const noteDecl = (decl: ts.ImportDeclaration, text: string): void => {
+    declTodos.set(decl, [...(declTodos.get(decl) ?? []), text]);
+  };
+  let usesBreadcrumb: boolean | undefined;
+
+  for (const spec of specs) {
+    const own = refs.get(spec.local) ?? [];
+    const target = spec.target;
+    if (!target) {
+      noteDecl(
+        spec.decl,
+        `\`${spec.imported}\` has no @flxg/ui mapping, migrate it by hand (docs/MIGRATION.md).`,
+      );
+      continue;
+    }
+    const kept = keptSymbolTodo(target);
+    if (kept) noteDecl(spec.decl, todoText(kept));
+    const names = own.map((ref) => targetName(target, ref.ctx));
+    if (
+      names.includes(undefined) ||
+      (own.length === 0 && targetName(target, 'other') === undefined)
+    )
+      continue;
+    const dropped = targetName(target, 'other') === null;
+    if (dropped && !own.every((ref) => ref.array)) continue;
+    migrated.add(spec);
+    own.forEach((ref, i) => {
+      const name = names[i] as string | null;
+      result.rewrites++;
+      if (name) addName(additions, spec, name);
+      if (ref.array) {
+        arrays.add(ref.array);
+        decisions.set(ref.node, name);
+      } else {
+        result.edits.push({ pos: ref.node.getStart(), length: ref.node.getWidth(), text: name! });
+      }
+      const id = moduleTodo(target);
+      if (name === null && id) {
+        const prop = ref.array!.parent;
+        const text = `\`${spec.imported}\` was removed from imports (no element needed, \`provideFxUi()\` is enough). ${todoText(id)}`;
+        propTodos.set(prop, [...(propTodos.get(prop) ?? []), text]);
+      }
+    });
+    if (own.length && 'symbol' in target && target.symbol.todo === 'menuitem-breadcrumb') {
+      usesBreadcrumb ??= /<p-breadcrumb[\s/>]/.test(componentTemplates(sf, options.readTemplate));
+      if (usesBreadcrumb) noteDecl(spec.decl, todoText(target.symbol.todo));
+    }
+  }
+
+  for (const array of arrays) result.edits.push(...arrayEdits(array, decisions));
+  if (!options.insertTodos) {
+    declTodos.clear();
+    propTodos.clear();
+  }
+  for (const [prop, texts] of propTodos) {
+    result.todos += todoEdit(source, prop.getStart(), texts, result.edits);
+  }
+  const decl = declarationEdits(sf, specs, migrated, additions, declTodos);
+  result.edits.push(...decl.edits);
+  result.todos += decl.todos;
+  return result;
+}

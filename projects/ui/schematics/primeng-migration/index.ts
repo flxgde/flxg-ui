@@ -1,5 +1,8 @@
 import type { Rule, Tree } from '@angular-devkit/schematics';
+import { dirname, join, normalize } from '@angular-devkit/core';
 import type { PrimengMigrationOptions } from './schema';
+import { applyEdits } from './ts/edit';
+import { migrateTs } from './ts/migrate-ts';
 
 const SKIPPED_DIRS = ['/node_modules/', '/dist/', '/.angular/'];
 
@@ -13,11 +16,29 @@ export function collectFiles(tree: Tree, path: string): string[] {
   return files;
 }
 
-/** Entry point of `ng generate @flxg/ui:primeng-migration`. Currently a no-op that only reports. */
+/** Entry point of `ng generate @flxg/ui:primeng-migration`. */
 export function primengMigration(options: PrimengMigrationOptions): Rule {
   return (tree, context) => {
     const files = collectFiles(tree, options.path);
-    context.logger.info(`Scanned ${files.length} files, 0 files changed.`);
+    let changed = 0;
+    let rewrites = 0;
+    let todos = 0;
+    for (const file of files.filter((f) => f.endsWith('.ts'))) {
+      const result = migrateTs(tree.readText(file), {
+        insertTodos: options.insertTodos,
+        readTemplate: (url) => tree.read(join(dirname(normalize(file)), url))?.toString('utf8'),
+      });
+      if (result.edits.length === 0) continue;
+      const recorder = tree.beginUpdate(file);
+      applyEdits(recorder, result.edits);
+      tree.commitUpdate(recorder);
+      changed++;
+      rewrites += result.rewrites;
+      todos += result.todos;
+    }
+    context.logger.info(
+      `Scanned ${files.length} files, ${changed} files changed, ${rewrites} rewrites, ${todos} TODOs added.`,
+    );
     return tree;
   };
 }
