@@ -1,4 +1,9 @@
+import { elements } from './elements';
 import type { PropertyMapping } from './types';
+
+/** All PrimeNG spellings of the elements that map to one of the given `fx-` selectors. */
+const spellings = (...fx: string[]): string[] =>
+  elements.filter((e) => e.replaceWith && fx.includes(e.replaceWith)).map((e) => e.replace);
 
 const input = ['pInputText', 'pTextarea', 'pInputTextarea'];
 
@@ -19,6 +24,34 @@ export const inputs: PropertyMapping[] = [
     limitedTo: { elements: ['p-overlaybadge', 'p-overlayBadge'] },
   },
   { replace: 'ariaLabel', replaceWith: 'alt', limitedTo: { elements: ['p-avatar'] } },
+  // Our `ariaLabel` inputs are aliased: the template name is `aria-label` (rewriter: Step 4).
+  {
+    replace: 'ariaLabel',
+    replaceWith: 'aria-label',
+    limitedTo: {
+      elements: spellings(
+        'fx-checkbox',
+        'fx-toggle',
+        'fx-popover',
+        'fx-drawer',
+        'fx-select-button',
+        'fx-listbox',
+        'fx-tree',
+        'fx-tree-table',
+        'fx-tree-select',
+        'fx-organization-chart',
+        'fx-slider',
+        'fx-timeline',
+      ),
+    },
+  },
+  { replace: 'model', replaceWith: 'items', limitedTo: { elements: ['p-menu'] } },
+  // Generic: PrimeNG class names do not carry over, but the attribute does.
+  {
+    replace: 'styleClass',
+    replaceWith: 'class',
+    limitedTo: { elements: elements.filter((e) => e.replaceWith).map((e) => e.replace) },
+  },
   {
     replace: 'style',
     replaceWith: null,

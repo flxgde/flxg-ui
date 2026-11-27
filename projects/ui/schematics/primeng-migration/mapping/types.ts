@@ -62,8 +62,10 @@ export interface PropertyMapping {
 export interface ValueMapping {
   attribute: string;
   replace: string;
-  replaceWith: string;
+  /** `null` plus `todo`: the value has no equivalent, only the TODO is reported. */
+  replaceWith: string | null;
   limitedTo: LimitedTo;
+  todo?: string;
 }
 
 /**

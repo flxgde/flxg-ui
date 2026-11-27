@@ -18,6 +18,20 @@ const severe: LimitedTo = { elements: ['p-message', 'p-tag', 'p-overlaybadge', '
 export const values: ValueMapping[] = [
   { attribute: 'severity', replace: 'error', replaceWith: 'danger', limitedTo: severe },
   { attribute: 'severity', replace: 'warning', replaceWith: 'warn', limitedTo: severe },
+  {
+    attribute: 'severity',
+    replace: 'help',
+    replaceWith: null,
+    limitedTo: severe,
+    todo: 'severity-unsupported',
+  },
+  {
+    attribute: 'severity',
+    replace: 'contrast',
+    replaceWith: null,
+    limitedTo: severe,
+    todo: 'severity-unsupported',
+  },
   { attribute: 'size', replace: 'small', replaceWith: 'sm', limitedTo: sized },
   { attribute: 'size', replace: 'large', replaceWith: 'lg', limitedTo: sized },
   {

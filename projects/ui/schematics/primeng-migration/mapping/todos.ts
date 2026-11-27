@@ -37,11 +37,6 @@ export const todos: TodoPattern[] = [
     text: 'Wrap the former `[target]` in `<fx-block-ui [blocked]="…">`; without a target use `fullScreen`.',
   },
   {
-    id: 'tabview',
-    element: 'p-tabView',
-    text: 'Old API: build `<fx-tabs [(value)]>` with `fx-tablist` / `fx-tab` / `fx-tabpanels` / `fx-tabpanel`; the old index becomes the value.',
-  },
-  {
     id: 'tab-link',
     attribute: 'pTab',
     text: 'fx-tab is not a link: use a `<nav>` with `<a routerLink routerLinkActive>` or bind `[value]` to the URL.',
@@ -142,5 +137,14 @@ export const todos: TodoPattern[] = [
     id: 'severity-unsupported',
     attribute: 'severity',
     text: '`help` and `contrast` have no equivalent: use `secondary` or override a token.',
+  },
+  {
+    id: 'menuitem-breadcrumb',
+    element: 'p-breadcrumb',
+    text: 'Inside `<p-breadcrumb [model]>` use `FxBreadcrumbItem` (`@flxg/ui/breadcrumb`) instead of `FxMenuItem` (same fields plus `ariaLabel`).',
+  },
+  {
+    id: 'selectitem',
+    text: 'Replace `SelectItem` by `FxOptionItem` (`@flxg/ui/listbox`) or by plain objects with `optionLabel` / `optionValue`.',
   },
 ];

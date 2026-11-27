@@ -78,6 +78,11 @@ program, selectors/members via source scan, `todo` ids, and the coverage of MIGR
   there). Verify PrimeNG names against primeng.dev v21 where MIGRATION.md is unsure.
 - `scripts/check-migration-mapping.mjs` as described; add to `npm run lint`.
 - Tests: none for data; the check script is the test (it must fail when a row points to a missing export).
+- Known limits of the check: `hasMember` searches the whole entry point (a member of any component in it counts,
+  not only the target element); values (`values.ts`) are only checked for todo ids, not against the library's
+  accepted values; the MIGRATION.md coverage reads only the first column (PrimeNG side), not the target column.
+  Todo ids that no row uses fail the check. `OrgChartNode` → `FxTreeNode` assumes the import path
+  `primeng/organizationchart` (not verifiable offline, PrimeNG 21 itself uses `TreeNode`).
 
 ### Step 3 – TypeScript: imports and `imports: [...]`
 
@@ -94,6 +99,11 @@ program, selectors/members via source scan, `todo` ids, and the coverage of MIGR
 - External `templateUrl` files and inline `template:` strings (offsets inside the TS string).
 - Rename elements (incl. closing tags), attribute directives, inputs / outputs in all binding forms (`x`, `[x]`,
   `(x)`, `[(x)]`), static values from `values.ts`. Only on elements the mapping row is `limitedTo`.
+- Our `ariaLabel` inputs are declared with `alias: 'aria-label'`, so the mapped template name is `aria-label`:
+  the rewriter must emit `ariaLabel="x"` → `aria-label="x"` and `[ariaLabel]="x"` → `[aria-label]="x"` (no
+  `[attr.aria-label]`, it is a real input). `p-avatar` is the exception (`ariaLabel` → `alt`).
+- `styleClass` → `class` is a generic row (static and bound form); the `MenuItem` TODO (`menuitem-breadcrumb`) is
+  emitted only in files that also use `p-breadcrumb`; `severity="help|contrast"` rows only report a TODO.
 - Tests: one per binding form, a `limitedTo` case (no rename on a foreign element), inline template, idempotency.
 
 ### Step 5 – Templates: structural patterns and TODOs

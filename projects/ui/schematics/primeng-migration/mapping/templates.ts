@@ -36,7 +36,7 @@ export const templateMappings: TemplateMapping[] = [
   ...templates(['p-card'], 'container', { header: 'fxCardHeader', footer: 'fxCardFooter' }),
   ...templates(['p-panel'], 'container', { header: 'fxPanelHeader', icons: 'fxPanelActions' }),
   ...templates(['p-dialog'], 'container', { footer: 'fxDialogFooter' }),
-  ...templates(['p-drawer', 'p-sidebar'], 'container', { footer: 'fxDrawerFooter' }),
+  ...templates(['p-drawer'], 'container', { footer: 'fxDrawerFooter' }),
   ...templates(['p-blockui', 'p-blockUI'], 'container', { content: 'fxBlockUiContent' }),
   ...templates(['p-inplace'], 'directive', {
     display: 'fxInplaceDisplay',

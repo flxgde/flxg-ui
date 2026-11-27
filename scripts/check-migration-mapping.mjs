@@ -2,7 +2,7 @@
 // the library sources and docs/MIGRATION.md. Part of `npm run lint`.
 //  1. every target symbol is exported by its @flxg/ui entry point,
 //  2. every target element / attribute is a selector of the library, renamed inputs / outputs exist,
-//  3. every `todo` id exists,
+//  3. every `todo` id exists and every todo is used by a row,
 //  4. every PrimeNG module, element and attribute named in MIGRATION.md has a mapping row or TODO.
 import { execFileSync } from 'node:child_process';
 import { mkdtempSync, readFileSync, readdirSync, rmSync } from 'node:fs';
@@ -18,7 +18,14 @@ const fail = (message) => errors.push(message);
 const out = mkdtempSync(join(tmpdir(), 'fx-mapping-'));
 let map;
 try {
-  execFileSync('node', ['scripts/build-schematics.mjs', out], { stdio: 'inherit' });
+  try {
+    execFileSync(process.execPath, ['scripts/build-schematics.mjs', out], { stdio: 'inherit' });
+  } catch {
+    console.error(
+      'Migration mapping check failed: compiling the schematics (tsc) failed, see above.',
+    );
+    process.exit(1);
+  }
   map = createRequire(import.meta.url)(join(out, 'primeng-migration/mapping/index.js'));
 } finally {
   rmSync(out, { recursive: true, force: true });
@@ -79,8 +86,12 @@ function exported(entry) {
 
 // --- checks --------------------------------------------------------------------------------------
 const todoIds = new Set(map.todos.map((t) => t.id));
-const need = (todo, where) =>
-  todo && !todoIds.has(todo) && fail(`${where}: unknown todo "${todo}"`);
+const usedTodos = new Set();
+const need = (todo, where) => {
+  if (!todo) return;
+  usedTodos.add(todo);
+  if (!todoIds.has(todo)) fail(`${where}: unknown todo "${todo}"`);
+};
 const entryOf = (to) => (to === '@flxg/ui' ? 'src' : to.replace('@flxg/ui/', ''));
 
 function checkSymbol(name, to, where) {
@@ -147,6 +158,7 @@ for (const [kind, rows] of [
   for (const p of rows) {
     const where = `${kind} ${p.replace} on ${JSON.stringify(p.limitedTo)}`;
     need(p.todo, where);
+    if (p.replaceWith === 'class') continue; // generic `styleClass` row
     if (!p.replaceWith) {
       if (!p.todo) fail(`${where}: no replacement and no todo`);
       continue;
@@ -158,6 +170,13 @@ for (const [kind, rows] of [
     }
   }
 }
+
+for (const v of map.values) {
+  const where = `value ${v.attribute}="${v.replace}"`;
+  need(v.todo, where);
+  if (!v.replaceWith && !v.todo) fail(`${where}: no replacement and no todo`);
+}
+for (const id of todoIds) if (!usedTodos.has(id)) fail(`todo "${id}" is not used by any row`);
 
 // --- coverage of docs/MIGRATION.md ---------------------------------------------------------------
 const covered = new Set([
