@@ -252,6 +252,9 @@ model, lenient filter, slim TreeTable, simple OrganizationChart).
 - [ ] Table: inline cell editing (`pEditableColumn`, 7× in the app) and column reorder (`pReorderableColumn`, 4×) –
       owner 2026-11-27: build before the first 0.x release, plan `docs/plans/table-editing-reorder.md` (4 steps)
 - [x] Table: touch-friendly multi sort (2026-11-27, `docs/plans/table-touch-multisort.md`: `additiveSort` input)
+- [ ] FxDropdown (select with filter, multiselect, datepicker, tree-select): a mouse click on the trigger during the
+      ~200ms leave animation after Escape reopens the popup but focus stays on the trigger (keys do nothing); found
+      2026-11-27, exists before and after 13f8624 (A/B browser check). Keyboard reopen and select without filter are fine
 - [ ] Table: expose the multi sort priority to screen readers (config-mode badge is `aria-hidden`, template mode
       shows none) and optionally a priority badge in `fx-table-sort-icon`
 - [ ] Table: optional per-column comparator (`FxTableColumn.compare`) if the table-level `customSort` turns out to be too coarse
