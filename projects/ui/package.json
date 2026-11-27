@@ -51,5 +51,6 @@
       "style": "./styles/themes/sharp.css",
       "default": "./styles/themes/sharp.css"
     }
-  }
+  },
+  "schematics": "./schematics/collection.json"
 }

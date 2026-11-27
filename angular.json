@@ -36,7 +36,8 @@
           "builder": "@angular/build:unit-test",
           "options": {
             "tsConfig": "projects/ui/tsconfig.spec.json",
-            "include": ["**/*.spec.ts"]
+            "include": ["**/*.spec.ts"],
+            "exclude": ["projects/ui/schematics/**"]
           }
         },
         "lint": {

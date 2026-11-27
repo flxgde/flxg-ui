@@ -1,0 +1,19 @@
+{
+  "$schema": "http://json-schema.org/schema",
+  "$id": "FxUiPrimengMigration",
+  "title": "PrimeNG to @flxg/ui migration",
+  "type": "object",
+  "properties": {
+    "path": {
+      "type": "string",
+      "description": "Directory (relative to the workspace root) whose *.ts and *.html files are migrated.",
+      "default": "./",
+      "x-prompt": "Which directory should be migrated?"
+    },
+    "insertTodos": {
+      "type": "boolean",
+      "description": "Insert TODO(flxg-migration) comments where a construct cannot be converted automatically.",
+      "default": true
+    }
+  }
+}

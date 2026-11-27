@@ -453,6 +453,19 @@ the unlayered rules beat the layered library presets (`!important` only in the l
 `--fx-duration*` tokens also get a `prefers-reduced-motion` block setting them to `0ms`.
 The page is skipped by the agent docs generator.
 
+## Migration schematic
+
+`ng generate @flxg/ui:primeng-migration` (plan: `docs/plans/primeng-migration.md`) lives **inside** the package
+like the schematics of `@angular/cdk`: `projects/ui/schematics/` is no entry point (no `ng-package.json`), it is
+excluded from `tsconfig.lib.json` and from `ng test ui`, and nothing in library code may import it. It is compiled
+to CommonJS by `scripts/build-schematics.mjs` (part of `build:ui`) into `dist/ui/schematics`; `projects/ui/package.json`
+points to it with `"schematics"`. The tarball grows by a few KB, app bundles not. `@angular-devkit/*` and
+`typescript` come from the consumer's Angular CLI (not declared, as in CDK); templates will be parsed with
+`@angular/compiler`, which every Angular app has. The specs run with plain Vitest
+(`npm run test:schematics`); the schematic engine only `require`s JS, so a global setup compiles the schematics to
+`tmp/schematics` first. Fixtures under `schematics/primeng-migration/testing/sample-app` are not compiled, linted or
+formatted; golden output is regenerated with `UPDATE_GOLDEN=1`.
+
 ## Global config
 
 `provideFxUi()` sets defaults (control size, locale, UI labels). Everything works without it.

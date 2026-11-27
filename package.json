@@ -8,13 +8,14 @@
     "start": "ng serve showcase",
     "prebuild": "npm run search-index && npm run agent-docs && node scripts/check-contrast.mjs",
     "build": "npm run build:ui && ng build showcase",
-    "build:ui": "ng build ui && node scripts/build-agent-docs.mjs",
+    "build:ui": "ng build ui && node scripts/build-schematics.mjs && node scripts/build-agent-docs.mjs",
     "agent-docs": "node scripts/build-agent-docs.mjs",
     "watch:ui": "ng build ui --watch --configuration development",
-    "test": "ng test ui --watch=false && ng test showcase --watch=false",
+    "test": "ng test ui --watch=false && ng test showcase --watch=false && npm run test:schematics",
     "test:watch": "ng test ui",
     "lint": "ng lint && prettier --check .",
-    "format": "prettier --write ."
+    "format": "prettier --write .",
+    "test:schematics": "vitest run --config vitest.schematics.config.ts"
   },
   "private": true,
   "packageManager": "npm@12.2.0",
@@ -30,11 +31,14 @@
     "tslib": "^2.3.0"
   },
   "devDependencies": {
+    "@angular-devkit/core": "~21.2.31",
+    "@angular-devkit/schematics": "~21.2.31",
     "@angular/build": "~21.2.31",
     "@angular/cli": "~21.2.31",
     "@angular/compiler-cli": "~21.2.26",
     "@eslint/js": "^10.0.1",
     "@flxgde/gigamenu": "^0.8.2",
+    "@schematics/angular": "~21.2.31",
     "@shikijs/langs": "^4.6.0",
     "@shikijs/themes": "^4.6.0",
     "@tailwindcss/postcss": "^4.1.12",

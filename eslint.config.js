@@ -9,7 +9,15 @@ const BANNED_DECORATORS =
   'Input|Output|HostBinding|HostListener|ViewChild|ViewChildren|ContentChild|ContentChildren';
 
 module.exports = defineConfig([
-  { ignores: ['dist/**', 'out-tsc/**', '.angular/**', 'node_modules/**'] },
+  {
+    ignores: [
+      'projects/ui/schematics/**/testing/**',
+      'dist/**',
+      'out-tsc/**',
+      '.angular/**',
+      'node_modules/**',
+    ],
+  },
   {
     files: ['**/*.ts'],
     extends: [

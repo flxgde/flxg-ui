@@ -1,0 +1,16 @@
+{
+  "compilerOptions": {
+    "strict": true,
+    "noImplicitReturns": true,
+    "skipLibCheck": true,
+    "target": "ES2022",
+    "lib": ["ES2022"],
+    "module": "commonjs",
+    "moduleResolution": "node10",
+    "types": [],
+    "rootDir": ".",
+    "outDir": "../../../dist/ui/schematics"
+  },
+  "include": ["**/*.ts"],
+  "exclude": ["**/*.spec.ts", "**/testing/**", "vitest.global-setup.ts"]
+}
