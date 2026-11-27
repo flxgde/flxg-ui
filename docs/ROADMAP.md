@@ -304,8 +304,8 @@ self-contained `pages/<page>/examples/<name>.example.ts`; the code tab loads and
       (`imports: [FX_TABLE]`) and `NgModule` (`FxTableModule`). Plan: `docs/plans/component-bundles.md`. Applies to every entry point
       with more than one directive/component (table, tabs, stepper, dialog, menu, …); update examples and MIGRATION.
 - [ ] Row-level jump for API hits (currently the API section)
-- [ ] Markdown per docs page like primeng.dev (`/llms.txt`, `/llms/components/<page>.md`, "Copy as Markdown" in the
-      page header) – owner request 2026-11-27, plan `docs/plans/llms-docs.md`
+- [x] Markdown per docs page like primeng.dev (`/llms.txt`, `/llms/components/<page>.md`, "Copy as Markdown" in the
+      page header) – owner request 2026-11-27, plan `docs/plans/llms-docs.md`, done 2026-11-27 (browser check open)
 
 ## Known limitations
 
