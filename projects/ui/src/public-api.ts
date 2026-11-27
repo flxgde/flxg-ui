@@ -12,3 +12,5 @@ export * from './lib/overlay';
 export * from './lib/status-icon';
 export * from './lib/option';
 export * from './lib/selection';
+export * from './lib/tree';
+export * from './lib/tree-check';
