@@ -25,7 +25,7 @@
         <fx-chip
           class="text-xs"
           [label]="node.label ?? ''"
-          removable
+          [removable]="!isDisabled()"
           (removed)="removeNode(node)"
           (click)="$event.stopPropagation()"
         />

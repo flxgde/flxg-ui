@@ -5,7 +5,7 @@ export const TREE_SELECT_API: ApiRow[] = [
     name: '[(value)]',
     type: 'FxTreeNode | FxTreeNode[] | null',
     description:
-      'The node (`single`) or the nodes (`multiple` / `checkbox`), compared by `key`; also the `ngModel` / form value.',
+      'The node (`single`) or the nodes (`multiple` / `checkbox`), compared by `key` (keyless nodes by identity, so a re-fetched tree needs keys to keep its selection); also the `ngModel` / form value.',
   },
   {
     name: '[options]',
@@ -44,7 +44,12 @@ export const TREE_SELECT_API: ApiRow[] = [
     type: 'string',
     description: 'Accessible name of the trigger, also used as the name of the tree.',
   },
-  { name: '[inputId]', type: 'string', description: 'Id of the trigger, for `<label for>`.' },
+  {
+    name: '[inputId]',
+    type: 'string',
+    description:
+      'Id of the trigger element (a `div`, so use `aria-labelledby` for labels, not `<label for>`).',
+  },
   {
     name: '(nodeExpand)',
     type: 'FxTreeNodeEvent',

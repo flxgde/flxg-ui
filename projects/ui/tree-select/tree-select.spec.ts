@@ -114,7 +114,7 @@ describe('FxTreeSelect', () => {
     t.host.ctrl.setValue(NODES[1]);
     await t.stable();
     expect(triggers[1].textContent).toContain('Asia');
-    t.root.querySelector<HTMLElement>('button:not([role=combobox])')!.click();
+    t.root.querySelector<HTMLElement>('button[aria-label=Clear]')!.click();
     await t.stable();
     expect(t.host.model).toBeNull();
     (triggers[1] as HTMLElement).click();
@@ -123,5 +123,95 @@ describe('FxTreeSelect', () => {
     await t.stable();
     expect(t.host.ctrl.value).toBeNull();
     expect(t.host.ctrl.touched).toBe(true);
+  });
+
+  it('closes on Escape and returns focus; passes lazy expand events through', async () => {
+    @Component({
+      imports: [FxTreeSelect],
+      template: `<fx-tree-select
+        aria-label="Region"
+        [options]="lazy"
+        (nodeExpand)="expanded.push($event.node.label ?? '')"
+      />`,
+    })
+    class Host {
+      lazy: FxTreeNode[] = [{ key: 'l', label: 'Lazy', leaf: false }];
+      expanded: string[] = [];
+    }
+    const t = mount(Host);
+    await t.stable();
+    t.trigger().click();
+    await t.stable();
+    const row = t.item('Lazy');
+    row.focus();
+    row.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));
+    await t.stable();
+    expect(t.host.expanded).toEqual(['Lazy']);
+    document.body.dispatchEvent(
+      new KeyboardEvent('keydown', { key: 'Escape', keyCode: 27, bubbles: true }),
+    );
+    await t.stable();
+    expect(t.items().length).toBe(0);
+    expect(document.activeElement).toBe(t.trigger());
+  });
+
+  it('focuses the filter on open, ArrowDown moves into the tree', async () => {
+    @Component({
+      imports: [FxTreeSelect],
+      template: `<fx-tree-select aria-label="Region" filter [options]="nodes" />`,
+    })
+    class Host {
+      nodes = NODES;
+    }
+    const t = mount(Host);
+    await t.stable();
+    t.trigger().click();
+    await t.stable();
+    const input = document.querySelector<HTMLInputElement>('.cdk-overlay-container input')!;
+    expect(document.activeElement).toBe(input);
+    input.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true }));
+    await t.stable();
+    expect(t.items().some((i) => i === document.activeElement)).toBe(true);
+  });
+
+  it('removes a chip and emits nodeUnselect, but not when disabled', async () => {
+    @Component({
+      imports: [FxTreeSelect],
+      template: `
+        <fx-tree-select
+          aria-label="A"
+          selectionMode="multiple"
+          display="chip"
+          [options]="nodes"
+          [(value)]="picked"
+          (nodeUnselect)="unselected.push($event.node.label ?? '')"
+        />
+        <fx-tree-select
+          aria-label="B"
+          disabled
+          selectionMode="multiple"
+          display="chip"
+          [options]="nodes"
+          [(value)]="locked"
+        />
+      `,
+    })
+    class Host {
+      nodes = NODES;
+      readonly picked = signal<FxTreeSelection>([NODES[0], NODES[1]]);
+      readonly locked = signal<FxTreeSelection>([NODES[0]]);
+      unselected: string[] = [];
+    }
+    const t = mount(Host);
+    await t.stable();
+    const triggers = Array.from(t.root.querySelectorAll<HTMLElement>('[role=combobox]'));
+    expect(triggers[1].querySelector('button')).toBeNull();
+    triggers[1].click();
+    await t.stable();
+    expect(t.items().length).toBe(0);
+    triggers[0].querySelector<HTMLElement>('button')!.click();
+    await t.stable();
+    expect(t.host.unselected).toEqual(['Europe']);
+    expect(t.host.picked()).toEqual([NODES[1]]);
   });
 });
