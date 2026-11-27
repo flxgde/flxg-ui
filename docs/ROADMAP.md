@@ -251,6 +251,15 @@ model, lenient filter, slim TreeTable, simple OrganizationChart).
       `scripts/build-agent-docs.mjs` (part of `npm run build:ui`, `npm run agent-docs` alone regenerates them),
       announced in `package.json` under the `flxg` key (same shape as Angular's `angular` key); plan
       `docs/plans/agent-docs.md`
+- [ ] PrimeNG → @flxg/ui migration command (owner request 2026-11-27): converts a PrimeNG project "as well as
+      possible", shaped like Angular's own migrations – an `ng generate @flxg/ui:primeng-migration` schematic (see
+      `node_modules/@angular/core/schematics/collection.json`, e.g. `signal-input-migration`) with `--path`.
+      Rewrites imports / module imports, selectors and inputs / outputs from the `docs/MIGRATION.md` mapping
+      (ideally generated from one machine-readable mapping), `pTemplate` → our template directives, the theme setup;
+      everything it cannot convert gets a `// TODO(flxg-migration): …` comment plus a summary report. Plan first
+      (`docs/plans/primeng-migration.md`, after M8); open questions: separate package (`@flxg/ui-migrate`) vs. inside
+      `@flxg/ui` (would need `@angular-devkit/schematics` – no runtime dependency, but check), how far to go with
+      TS code (e.g. `MessageService` → `FxToast`, `node.expanded` → `expandedKeys`), test against a real app copy
 - [ ] Agent docs MCP server as a separate package (`@flxg/ui-mcp`, stdio, `@modelcontextprotocol/sdk` like `ng mcp`)
       with tools named after Angular's: `get_best_practices`, `list_components`, `get_component_docs`,
       `search_documentation`, `find_examples`; reads the installed, version-matched markdown files and stays inside
