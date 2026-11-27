@@ -15,8 +15,6 @@ export const TREE_TABLE_HEADER = `${TABLE_CELL_PADDING} ${TABLE_HEADER_CELL} tex
 
 export const TREE_TABLE_ROW =
   'focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-(--fx-ring-color)';
-export const TREE_TABLE_ROW_CLICKABLE = TABLE_ROW_SELECTABLE;
-export const TREE_TABLE_ROW_SELECTED = TABLE_ROW_SELECTED;
 
 export const TREE_TABLE_TOGGLE =
   'inline-flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-(--fx-radius-sm) border-0 bg-transparent p-0 text-inherit transition-colors hover:bg-fx-bg-muted';
