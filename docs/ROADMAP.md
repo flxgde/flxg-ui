@@ -262,7 +262,8 @@ model, lenient filter, slim TreeTable, simple OrganizationChart).
 - [ ] Float label for textareas and later for DatePicker (currently single-line fields; Select / MultiSelect work)
 - [ ] Menu: submenus, `routerLink` items, context menu trigger
 - [x] Toast: exit animation and pause on hover (motion, 2026-11-26)
-- [ ] Toast: custom content template
+- [x] Toast: custom content template (2026-11-27, `docs/plans/toast-template.md`; `template` + `data` options, no
+      headless mode; browser check open)
 - [ ] Optional facade service bundling toast/confirm/dialog (`inject(FxOverlay)`) – only if it proves useful
 - [ ] Signal Forms: switch boolean controls to `checked` / the pure signal contract once Angular 21 support is dropped
 - [x] Showcase: theme designer (2026-11-26, page `theme-designer`, plan `docs/plans/theme-designer.md`) – edit every theme token of `theme.css` (colors, radii, sizes, fonts, light + dark)

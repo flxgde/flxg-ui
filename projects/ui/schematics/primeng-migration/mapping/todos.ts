@@ -28,7 +28,7 @@ export const todos: TodoPattern[] = [
   {
     id: 'toast-element',
     element: 'p-toast',
-    text: 'Remove the element; show toasts with `this.toast.success(summary, detail)` (field `private readonly toast = inject(FxToast)`).',
+    text: 'Remove the element; show toasts with `this.toast.success(summary, detail)` (field `private readonly toast = inject(FxToast)`). A `#message` template becomes the `template` option: `this.toast.show({ summary, template, data })` (context: `$implicit` = message, `dismiss`).',
   },
   {
     id: 'confirm-element',

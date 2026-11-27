@@ -1,6 +1,6 @@
 # Toast custom content template: implementation plan
 
-Status: planned 2026-11-27. One step, runs in its own git worktree in parallel to the menu work. Read `CLAUDE.md`,
+Status: done 2026-11-27 (merged; browser check open – Chrome not connected). One step, runs in its own git worktree in parallel to the menu work. Read `CLAUDE.md`,
 `docs/CONVENTIONS.md`, `docs/TESTING.md`, `docs/ARCHITECTURE.md` and `docs/plans/M3.md` ("How to work" applies).
 
 ROADMAP item: "Toast: custom content template". Current state: `projects/ui/toast` – global service `FxToast`
@@ -44,8 +44,7 @@ let-closeFn="closeFn"` (everything custom). Apps pass extra data via `MessageSer
 ## Open questions
 
 - Headless mode (`#headless`, no frame) is not built; add a `headless` option if a migrated app needs it.
-- `projects/ui/schematics`: the migration's toast TODO text should mention the new `template` / `data` options for
-  `#message` / `pTemplate="message"` (not touched here, schematics are off limits for this step).
+- ~~Migration toast TODO should mention `template` / `data`~~ – done by the main session after the merge.
 - The template is rendered by `ngTemplateOutlet` in `fx-toast-item`; it keeps the declaring component's injector
   (inputs, pipes and DI of the caller work). A toast that outlives its declaring component (the template's view is
   destroyed with it) is not guarded against - callers should use sticky templates only from long-lived components.

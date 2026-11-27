@@ -37,7 +37,7 @@ Find them in the code with `grep -rn "TODO(flxg-migration)" src`.
 | `src/app/app.html` | 8 | `styleClass` was not renamed to `class` because the element already has `class`; merge them by hand. |
 | `src/app/app.html` | 13 | Replace `[style]="{ width }"` by `width` (or move the content into a component opened with `FxDialog`). |
 | `src/app/app.html` | 19 | Elements inside this i18n message were not renamed (renaming changes the i18n message id); migrate them by hand and update the translations. |
-| `src/app/app.html` | 22 | Remove the element; show toasts with `this.toast.success(summary, detail)` (field `private readonly toast = inject(FxToast)`). |
+| `src/app/app.html` | 22 | Remove the element; show toasts with `this.toast.success(summary, detail)` (field `private readonly toast = inject(FxToast)`). A `#message` template becomes the `template` option: `this.toast.show({ summary, template, data })` (context: `$implicit` = message, `dismiss`). |
 | `src/app/app.html` | 24 | Remove the element; use `if (await this.confirm.confirm({ message, header }))` (field `private readonly confirm = inject(FxConfirm)`). |
 | `src/app/app.html` | 29 | Replace by `<button fxButton (click)="…">Label</button>`: `label` becomes content, `(onClick)` becomes `(click)`, `icon` is projected content. |
 | `src/app/app.html` | 44 | The template `summary` of `p-table` has no equivalent; see docs/MIGRATION.md and migrate it by hand. |
