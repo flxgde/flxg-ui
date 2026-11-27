@@ -1,5 +1,6 @@
 import { elements } from './elements';
 import { cellEditingInputs } from './cell-editing';
+import { reorderInputs } from './reorder';
 import type { PropertyMapping } from './types';
 
 /** All PrimeNG spellings of the elements that map to one of the given `fx-` selectors. */
@@ -14,6 +15,7 @@ const input = ['pInputText', 'pTextarea', 'pInputTextarea'];
  */
 export const inputs: PropertyMapping[] = [
   ...cellEditingInputs,
+  ...reorderInputs,
   { replace: 'pSize', replaceWith: 'fxSize', limitedTo: { attributes: input } },
   {
     replace: 'showDelay',

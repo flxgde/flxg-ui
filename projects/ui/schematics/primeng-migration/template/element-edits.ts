@@ -1,22 +1,13 @@
 import type * as Compiler from '@angular/compiler';
 import { elements } from '../mapping';
 import type { Edit } from '../ts/edit';
+import { writtenAttributes, type Attr } from './written-attributes';
 import { findAttribute, findInput, findOutput, todoText, type ElementInfo } from './match';
+import { bindColumnField } from './key-edits';
 import { valueFor } from './value-edits';
 import { todoInsert, type TemplateSite } from './todo-comment';
 import { unknownBindingsNote, type Binding } from './unknown-bindings';
 import { bump, type RewriteKind, type Rewrites } from '../report/rewrites';
-
-type Attr =
-  Compiler.TmplAstTextAttribute | Compiler.TmplAstBoundAttribute | Compiler.TmplAstBoundEvent;
-
-/** One written attribute: name as in the source (without `[`, `(`, `[(`) and where it starts. */
-interface Written {
-  node: Attr;
-  kind: 'static' | 'input' | 'output';
-  name: string;
-  at: number;
-}
 
 export interface TemplateContext {
   text: string;
@@ -26,25 +17,6 @@ export interface TemplateContext {
   edits: Edit[];
   rewrites: Rewrites;
   todos: number;
-}
-
-const NAME = /^(\[\(|\[|\()?([^\s=[\]()]+)/;
-
-/** The written attributes of an element; `[(x)]` yields one entry (input and event share a span). */
-function writtenAttributes(el: Compiler.TmplAstElement, text: string): Written[] {
-  const result: Written[] = [];
-  const seen = new Set<number>();
-  const add = (node: Attr, kind: Written['kind']): void => {
-    const start = node.sourceSpan.start.offset;
-    if (seen.has(start)) return;
-    seen.add(start);
-    const match = NAME.exec(text.slice(start, node.sourceSpan.end.offset));
-    if (match) result.push({ node, kind, name: match[2], at: start + (match[1]?.length ?? 0) });
-  };
-  el.attributes.forEach((a) => add(a, 'static'));
-  el.inputs.forEach((a) => add(a, 'input'));
-  el.outputs.forEach((a) => add(a, 'output'));
-  return result;
 }
 
 /** True when a direct child is `<ng-template pTemplate="name">` or `<ng-template #name>`. */
@@ -69,7 +41,12 @@ function usesEvent(node: Attr): boolean {
 }
 
 /** Renames and TODOs for one element, relative to the template text. */
-export function elementEdits(el: Compiler.TmplAstElement, ctx: TemplateContext): void {
+export function elementEdits(
+  el: Compiler.TmplAstElement,
+  ctx: TemplateContext,
+  /** The column `field` expression of a surrounding column loop (`col.field`), see `ColumnLoops`. */
+  columnField?: string,
+): void {
   const written = writtenAttributes(el, ctx.text);
   const info: ElementInfo = { name: el.name, attrs: new Set(written.map((w) => w.name)) };
   const notes: string[] = [];
@@ -101,7 +78,17 @@ export function elementEdits(el: Compiler.TmplAstElement, ctx: TemplateContext):
     const attribute = w.kind === 'output' ? undefined : findAttribute(w.name);
     const match =
       w.kind === 'output' ? findOutput(w.name, info) : (attribute ?? findInput(w.name, info));
-    if (match?.todo) notes.push(todoText(match.todo));
+    const bare =
+      attribute?.columnField &&
+      w.kind === 'static' &&
+      !(w.node as Compiler.TmplAstTextAttribute).value;
+    const bound = bare && !!columnField && !info.attrs.has(attribute.replaceWith!);
+    if (match?.todo && !bound) notes.push(todoText(match.todo));
+    if (bound) {
+      bindColumnField(ctx, w.node, attribute.replaceWith!, columnField);
+      present.add(attribute.replaceWith!);
+      continue;
+    }
     const withEvent = w.kind === 'output' ? findOutput(w.name, info)?.todoWithEvent : undefined;
     if (withEvent && usesEvent(w.node)) notes.push(todoText(withEvent));
     if (match?.replaceWith) {

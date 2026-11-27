@@ -4,9 +4,9 @@ Written by `ng g @flxg/ui:primeng-migration`. A later run overwrites this file; 
 
 - Files scanned: 10
 - Files changed: 11
-- Rewrites: 362
-- TODOs added by this run: 83
-- TODOs open in the migrated files: 83
+- Rewrites: 372
+- TODOs added by this run: 87
+- TODOs open in the migrated files: 87
 - Warnings: 2
 
 ## Changed files
@@ -17,7 +17,7 @@ Written by `ng g @flxg/ui:primeng-migration`. A later run overwrites this file; 
 | `src/app/app.html` | 0 | 0 | 0 | 28 | 5 | 6 | 5 | 4 | 6 | 0 | 0 | 0 | 20 |
 | `src/app/app.ts` | 7 | 6 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 5 |
 | `src/app/components.component.ts` | 40 | 38 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| `src/app/components.html` | 0 | 0 | 0 | 107 | 18 | 8 | 17 | 2 | 18 | 2 | 0 | 0 | 29 |
+| `src/app/components.html` | 0 | 0 | 0 | 109 | 20 | 9 | 18 | 2 | 20 | 4 | 0 | 0 | 33 |
 | `src/app/dialog.component.ts` | 1 | 3 | 0 | 4 | 0 | 0 | 0 | 2 | 0 | 0 | 0 | 0 | 3 |
 | `src/app/edge-cases.component.ts` | 3 | 3 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 4 |
 | `src/app/services.component.ts` | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 18 |
@@ -72,20 +72,24 @@ Find them in the code with `grep -rn "TODO(flxg-migration)" src`.
 | `src/app/components.html` | 109 | Only cell editing exists and `editMode` is gone: remove it (row editing, `editMode="row"`, is not built). |
 | `src/app/components.html` | 110 | Row editing is not built (only cell editing: `fxEditableCell`): edit in your own way. |
 | `src/app/components.html` | 111 | `(editInit)` / `(editComplete)` / `(editCancel)` emit `{ row, field, index, originalEvent }`: the PrimeNG `data` is `row`, `index` is the index within the page (`-1` when the row left the page) and `originalEvent` is also set on `editInit`. |
-| `src/app/components.html` | 114 | Row editing is not built (only cell editing: `fxEditableCell`): edit in your own way. |
-| `src/app/components.html` | 116 | Not built: the first input, textarea, select, button, combobox or focusable element of the editor gets the focus. |
-| `src/app/components.html` | 117 | Not needed: the table provides the row index in the edit events. |
-| `src/app/components.html` | 127 | Only cell editing exists and `editMode` is gone: remove it (row editing, `editMode="row"`, is not built). |
-| `src/app/components.html` | 134 | A filter template with a multiselect becomes `filter: 'options'` (column config) or `<fx-table-filter type="options" [options]>`. |
-| `src/app/components.html` | 135 | `[showMenu]` has no @flxg/ui equivalent on `<fx-table-filter>` – remove it or check docs/MIGRATION.md |
-| `src/app/components.html` | 138 | `(valueChange)` emits the new value itself, not `{ originalEvent, value }` (`itemValue` of p-multiselect is gone): replace `$event.value` by `$event`. `(valueChange)` also fires on programmatic writes (`writeValue`, the `ngModel` init, `reset()`, `setValue()`), the PrimeNG `onChange` only on user interaction. |
-| `src/app/components.html` | 149 | `dataKey` has no @flxg/ui equivalent on `<fx-tree-table>` – remove it or check docs/MIGRATION.md |
-| `src/app/components.html` | 152 | `row.level` is 1-based (PrimeNG `rowNode.level` is 0-based): check the arithmetic that uses it. |
-| `src/app/components.html` | 161 | `appendTo` has no @flxg/ui equivalent on `<fx-datepicker>` – remove it or check docs/MIGRATION.md |
-| `src/app/components.html` | 163 | Range values are `FxDateRange { start, end }` instead of `[from, to]`. |
-| `src/app/components.html` | 164 | Inline calendar: use `<fx-calendar>` (import `FxCalendar` from `@flxg/ui/datepicker`). |
-| `src/app/components.html` | 172 | Replace `[style]="{ width }"` by `width` (or move the content into a component opened with `FxDialog`). |
-| `src/app/components.html` | 176 | `icon` and `(onHover)` have no @flxg/ui equivalent on `<fx-tag>` – remove them or check docs/MIGRATION.md |
+| `src/app/components.html` | 113 | `index` counts within the current page; PrimeNG `rowIndex` included the page offset (`first`) when the table had a paginator: add the offset yourself if you need the position in `value`. |
+| `src/app/components.html` | 115 | Row editing is not built (only cell editing: `fxEditableCell`): edit in your own way. |
+| `src/app/components.html` | 117 | Not built: the first input, textarea, select, button, combobox or focusable element of the editor gets the focus. |
+| `src/app/components.html` | 118 | Not needed: the table provides the row index in the edit events. |
+| `src/app/components.html` | 128 | Only cell editing exists and `editMode` is gone: remove it (row editing, `editMode="row"`, is not built). |
+| `src/app/components.html` | 130 | `(columnReorder)` emits `{ previousIndex, currentIndex, columns }`, PrimeNG `(onColReorder)` emitted `{ dragIndex, dropIndex, columns }`: rename the properties you read (`dragIndex` -> `previousIndex`, `dropIndex` -> `currentIndex`). |
+| `src/app/components.html` | 135 | Set the column `field`: `<th [fxReorderableColumn]="column.field">` (PrimeNG `pReorderableColumn` has no value) inside a header that loops over the `columns` of the `fxTableHeader` context. |
+| `src/app/components.html` | 139 | `index` counts within the current page; PrimeNG `rowIndex` included the page offset (`first`) when the table had a paginator: add the offset yourself if you need the position in `value`. |
+| `src/app/components.html` | 149 | A filter template with a multiselect becomes `filter: 'options'` (column config) or `<fx-table-filter type="options" [options]>`. |
+| `src/app/components.html` | 150 | `[showMenu]` has no @flxg/ui equivalent on `<fx-table-filter>` – remove it or check docs/MIGRATION.md |
+| `src/app/components.html` | 153 | `(valueChange)` emits the new value itself, not `{ originalEvent, value }` (`itemValue` of p-multiselect is gone): replace `$event.value` by `$event`. `(valueChange)` also fires on programmatic writes (`writeValue`, the `ngModel` init, `reset()`, `setValue()`), the PrimeNG `onChange` only on user interaction. |
+| `src/app/components.html` | 164 | `dataKey` has no @flxg/ui equivalent on `<fx-tree-table>` – remove it or check docs/MIGRATION.md |
+| `src/app/components.html` | 167 | `row.level` is 1-based (PrimeNG `rowNode.level` is 0-based): check the arithmetic that uses it. |
+| `src/app/components.html` | 176 | `appendTo` has no @flxg/ui equivalent on `<fx-datepicker>` – remove it or check docs/MIGRATION.md |
+| `src/app/components.html` | 178 | Range values are `FxDateRange { start, end }` instead of `[from, to]`. |
+| `src/app/components.html` | 179 | Inline calendar: use `<fx-calendar>` (import `FxCalendar` from `@flxg/ui/datepicker`). |
+| `src/app/components.html` | 187 | Replace `[style]="{ width }"` by `width` (or move the content into a component opened with `FxDialog`). |
+| `src/app/components.html` | 191 | `icon` and `(onHover)` have no @flxg/ui equivalent on `<fx-tag>` – remove them or check docs/MIGRATION.md |
 | `src/app/dialog.component.ts` | 14 | `help` and `contrast` have no equivalent: use `secondary` or override a token. |
 | `src/app/dialog.component.ts` | 17 | This inline template contains `${}` substitutions and was not migrated; migrate it by hand (docs/MIGRATION.md). |
 | `src/app/dialog.component.ts` | 25 | This `templateUrl` points outside the migrated path or is not an .html file; migrate that template by hand (docs/MIGRATION.md). |

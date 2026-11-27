@@ -1,7 +1,9 @@
 import type * as Compiler from '@angular/compiler';
 import { eolOf, type Edit } from '../ts/edit';
-import { treeTableBodyContext } from '../mapping';
+import { tableBodyContext, treeTableBodyContext } from '../mapping';
+import { ColumnLoops } from './column-loops';
 import { contextEdits } from './context-edits';
+import { keyEdits } from './key-edits';
 import { elementEdits, type TemplateContext } from './element-edits';
 import { elementTemplateTodo, templateEdits } from './template-edits';
 import { registerExisting, type Frame } from './frames';
@@ -72,6 +74,9 @@ export function migrateTemplate(
   const isReferenced = (name: string): boolean =>
     queried.has(name) || mentions(expressionText(compiler, parsed.nodes, name), name);
   const frame = (name?: string): Frame => ({ name, converted: new Set() });
+  const columns = new ColumnLoops(compiler);
+  const isTemplateOf = (template: Compiler.TmplAstTemplate, directive: string, applied?: string) =>
+    applied === directive || template.attributes.some((a) => a.name === directive);
 
   class Visitor extends compiler.TmplAstRecursiveVisitor {
     constructor(
@@ -84,25 +89,41 @@ export function migrateTemplate(
     override visitTemplate(template: Compiler.TmplAstTemplate): void {
       const applied = templateEdits(template, this.frames, this.target, isReferenced);
       const parent = this.frames.at(-1);
-      const context = treeTableBodyContext;
-      if (
-        this.guardI18n &&
-        parent?.name &&
-        context.hosts.includes(parent.name) &&
-        (applied === context.directive ||
-          template.attributes.some((a) => a.name === context.directive))
-      ) {
-        contextEdits(compiler, template, context, this.target);
+      if (this.guardI18n && parent?.name) {
+        const directive = (name: string): boolean => isTemplateOf(template, name, applied);
+        const tree = treeTableBodyContext;
+        if (tree.hosts.includes(parent.name) && directive(tree.directive))
+          contextEdits(compiler, template, tree, this.target);
+        if (tableBodyContext.hosts.includes(parent.name) && directive(tableBodyContext.directive))
+          keyEdits(template, tableBodyContext, this.target);
       }
+      if (parent?.name === 'p-table' && isTemplateOf(template, 'fxTableHeader', applied))
+        columns.enterHeader(template.variables);
+      else columns.enterTemplate(template);
       registerExisting(this.frames, template.attributes);
       // A real `<ng-template>` is a new scope; structural wrappers (`*ngIf`) are transparent.
       const scope = template.tagName === 'ng-template';
       if (scope) this.frames.push(frame());
       super.visitTemplate(template);
       if (scope) this.frames.pop();
+      columns.exit();
+    }
+    override visitForLoopBlock(block: Compiler.TmplAstForLoopBlock): void {
+      columns.enterFor(block);
+      compiler.tmplAstVisitAll(this, block.children);
+      columns.exit();
+      block.empty?.visit(this);
+    }
+    override visitIfBlockBranch(branch: Compiler.TmplAstIfBlockBranch): void {
+      columns.enterOther(branch.expressionAlias ? [branch.expressionAlias.name] : []);
+      super.visitIfBlockBranch(branch);
+      columns.exit();
+    }
+    override visitLetDeclaration(declaration: Compiler.TmplAstLetDeclaration): void {
+      columns.declare(declaration.name);
     }
     override visitElement(element: Compiler.TmplAstElement): void {
-      elementEdits(element, this.target);
+      elementEdits(element, this.target, columns.field());
       elementTemplateTodo(element, this.frames, this.target);
       registerExisting(this.frames, element.attributes);
       if (!this.guardI18n || !hasI18n(element)) {

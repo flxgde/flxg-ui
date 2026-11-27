@@ -69,7 +69,7 @@ PrimeNG 21 API (checked by the main session in the `primeng@21.1.10` typings):
   does not move. Drag & drop itself is checked in the browser (CDK covers the mechanics).
 - Showcase: "Column reorder" demo; MIGRATION rows for `reorderableColumns` / `pReorderableColumn` / `onColReorder`.
 
-## Step 4 – Migration mapping
+## Step 4 – Migration mapping (done 2026-11-27)
 
 - `projects/ui/schematics/primeng-migration/mapping`: `pEditableColumn` → `fxEditableCell` (+ `pEditableColumnField`
   → `fxEditableCellField`, `pEditableColumnDisabled`, `pEditableColumnRowIndex` → TODO if not needed), `p-cellEditor`
@@ -98,5 +98,8 @@ server port with Chrome (connected; :4300 runs from main and watches files – n
   body cells live would need a custom sort strategy. Decide whether that is enough.
 - Step 3: the drop list has no `withScrollableParents`, so a header drag does not auto-scroll a horizontally
   scrolling table. Not verified with a wide table.
-- Step 3: `fxReorderableColumn` takes the field as value (PrimeNG `pReorderableColumn` has none); the schematic only
-  leaves a TODO for it (step 4 decides whether a mapping with the column field is possible).
+- Step 4: the field of `pReorderableColumn` is derived only from a loop (`@for` / `*ngFor`) over the `columns` variable
+  of the header template; a loop over the component's own column array gets the rename plus a TODO (it cannot be known
+  that its items have a `field`). Even a derived `col.field` assumes the columns are `{ field, … }` objects.
+- Step 4: PrimeNG `rowIndex` includes the page offset (`first + i` with a paginator), our `index` is within the page;
+  the schematic only notes it (a TODO on every rewritten template).

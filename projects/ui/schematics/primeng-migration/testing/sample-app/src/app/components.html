@@ -107,6 +107,17 @@
   </ng-template>
 </p-table>
 <p-table [value]="rows" editMode="row"></p-table>
+<p-table [value]="rows" [columns]="cols" [reorderableColumns]="true" (onColReorder)="moved($event.dragIndex, $event.dropIndex)">
+  <ng-template pTemplate="header" let-columns>
+    <tr>
+      <th *ngFor="let col of columns" pReorderableColumn [pReorderableColumnDisabled]="col.locked">{{ col.header }}</th>
+      <th pReorderableColumn>Fixed</th>
+    </tr>
+  </ng-template>
+  <ng-template pTemplate="body" let-row let-columns="columns" let-rowIndex="rowIndex">
+    <tr><td *ngFor="let col of columns">{{ rowIndex }} {{ row[col.field] }}</td></tr>
+  </ng-template>
+</p-table>
 <p-table [value]="rows">
   <ng-template pTemplate="header">
     <tr>

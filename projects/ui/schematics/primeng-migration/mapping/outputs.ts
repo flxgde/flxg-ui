@@ -31,6 +31,12 @@ export const outputs: PropertyMapping[] = [
   valueChange(['p-toggleswitch', 'p-toggleSwitch'], 'change-event-checked'),
   valueChange(['p-datepicker', 'p-datePicker'], 'select-event-date', 'onSelect'),
   { replace: 'onLazyLoad', replaceWith: 'lazyLoad', limitedTo: { elements: ['p-table'] } },
+  {
+    replace: 'onColReorder',
+    replaceWith: 'columnReorder',
+    limitedTo: { elements: ['p-table'] },
+    todoWithEvent: 'column-reorder-event',
+  },
   ...(['Init', 'Complete', 'Cancel'] as const).map((name) => ({
     replace: `onEdit${name}`,
     replaceWith: `edit${name}`,

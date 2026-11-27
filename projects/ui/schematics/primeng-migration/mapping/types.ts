@@ -50,6 +50,11 @@ export interface AttributeMapping {
   replace: string;
   replaceWith: string | null;
   todo?: string;
+  /**
+   * The directive takes the column `field` as value (PrimeNG has none): bound to `<item>.field` when the element
+   * sits in a loop over the `columns` of the header template, else renamed and reported with the `column-field` TODO.
+   */
+  columnField?: boolean;
 }
 
 /** An input or output rename; matches `x`, `[x]`, `(x)` and `[(x)]` on the limited elements. */
