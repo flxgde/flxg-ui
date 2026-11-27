@@ -1,6 +1,6 @@
 # Table: cell editing and column reorder: implementation plan
 
-Status: planned 2026-11-27. Written for `milestone-implementer`, one step per run, steps in order (they share the
+Status: done 2026-11-27 (all 4 steps reviewed; open: Alt+ArrowLeft vs. Chrome Back on a real key press). Written for `milestone-implementer`, one step per run, steps in order (they share the
 table files, so no parallel worktrees). Read `CLAUDE.md`, `docs/CONVENTIONS.md`, `docs/TESTING.md`,
 `docs/ARCHITECTURE.md` (table section), `docs/plans/M5.md` and `docs/plans/M3.md` ("How to work" applies: one commit
 per step, only the listed tests, each test must fail without its feature, stop and report instead of guessing).

@@ -125,7 +125,7 @@ Plan: `docs/plans/M5.md` (scope from the app scan, see below).
 - [x] Row expansion (`expandedRowKeys`, `fxRowExpansion`) (step 4b)
 - [x] Lazy mode (`lazy`, `lazyLoad`, `totalRecords`) and `stateStorage` (step 6a)
 - [x] Scroll height + virtual scroll (step 6b; native CDK table virtual scrolling, not `keepIndexInView`)
-- Not needed for now (owner decision): inline editing (7×), column reorder (4×) – see Open TODOs
+- Inline cell editing (7×) and column reorder (4×): built 2026-11-27 (`docs/plans/table-editing-reorder.md`)
 - Dropped (1 use each, rebuild in the app): row grouping, resizable columns, frozen columns, `metaKeySelection`
 
 ## M6 – DatePicker ✅
@@ -249,8 +249,8 @@ model, lenient filter, slim TreeTable, simple OrganizationChart).
 - [x] Table filter panel (all filters in one panel over the left edge of the table, not off canvas): plan `docs/plans/table-filter-panel.md` (steps 1-3 and 3b done, browser check 2026-11-26)
 - [x] Table filter panel step 3b: built-in `filter: 'options'` (checkbox list from `filterOptions`, match mode `in`, search from 8 options)
 - [ ] Table: removable chips of the active filters above the table (later, owner decision)
-- [ ] Table: inline cell editing (`pEditableColumn`, 7× in the app) and column reorder (`pReorderableColumn`, 4×) –
-      owner 2026-11-27: build before the first 0.x release, plan `docs/plans/table-editing-reorder.md` (4 steps)
+- [x] Table: inline cell editing (`pEditableColumn`, 7× in the app) and column reorder (`pReorderableColumn`, 4×) –
+      done 2026-11-27 (`docs/plans/table-editing-reorder.md`, 4 steps incl. migration; `rowIndex` in the row context).
 - [x] Table: touch-friendly multi sort (2026-11-27, `docs/plans/table-touch-multisort.md`: `additiveSort` input)
 - [ ] FxDropdown (select with filter, multiselect, datepicker, tree-select): a mouse click on the trigger during the
       ~200ms leave animation after Escape reopens the popup but focus stays on the trigger (keys do nothing); found
