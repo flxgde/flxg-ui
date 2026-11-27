@@ -43,4 +43,9 @@ let-closeFn="closeFn"` (everything custom). Apps pass extra data via `MessageSer
 
 ## Open questions
 
-- (fill in while implementing)
+- Headless mode (`#headless`, no frame) is not built; add a `headless` option if a migrated app needs it.
+- `projects/ui/schematics`: the migration's toast TODO text should mention the new `template` / `data` options for
+  `#message` / `pTemplate="message"` (not touched here, schematics are off limits for this step).
+- The template is rendered by `ngTemplateOutlet` in `fx-toast-item`; it keeps the declaring component's injector
+  (inputs, pipes and DI of the caller work). A toast that outlives its declaring component (the template's view is
+  destroyed with it) is not guarded against - callers should use sticky templates only from long-lived components.

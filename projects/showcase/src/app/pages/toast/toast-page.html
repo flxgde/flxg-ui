@@ -1,4 +1,4 @@
-<sc-page title="Toast" importPath="@flxg/ui/toast" symbols="FxToast">
+<sc-page title="Toast" importPath="@flxg/ui/toast" symbols="FxToast, FxToastTemplateContext">
   <span intro>
     Global notifications via a service. No <code>&lt;p-toast&gt;</code> in the template and no
     <code>MessageService</code> provider – the container is attached automatically on first use.
@@ -12,6 +12,14 @@
 
   <sc-demo title="Sticky & options" example="toast/options">
     <sc-toast-options-example />
+  </sc-demo>
+
+  <sc-demo
+    title="Custom content"
+    example="toast/template"
+    description="Pass an ng-template as the template option and any data as data. The toast keeps its frame (severity stripe, close button, life bar); the template replaces summary and detail and receives dismiss. summary is still required: it is announced to screen readers."
+  >
+    <sc-toast-template-example />
   </sc-demo>
 
   <sc-demo
