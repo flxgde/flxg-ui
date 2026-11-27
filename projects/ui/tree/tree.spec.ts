@@ -55,14 +55,24 @@ describe('FxTree', () => {
       await fixture.whenStable();
     };
     const chevron = async (label: string) => {
-      row(label).querySelector<HTMLElement>('[tabindex="-1"]')!.click();
+      row(label).querySelector<HTMLElement>('[aria-hidden="true"]')!.click();
       await fixture.whenStable();
     };
     const click = async (label: string) => {
       row(label).click();
       await fixture.whenStable();
     };
-    return { fixture, host: fixture.componentInstance, root, labels, row, press, chevron, click };
+    return {
+      fixture,
+      host: fixture.componentInstance,
+      root,
+      rows,
+      labels,
+      row,
+      press,
+      chevron,
+      click,
+    };
   }
 
   it('expands with the chevron and keeps the state in expandedKeys', async () => {
@@ -98,6 +108,18 @@ describe('FxTree', () => {
     expect(row('Documents').getAttribute('aria-expanded')).toBe('false');
     await press('End');
     expect(document.activeElement).toBe(row('Locked'));
+  });
+
+  it('keeps one row in the tab order and moves it with the focus', async () => {
+    const { row, rows, press, chevron } = await setup();
+    const tabbable = () => rows().filter((r) => r.tabIndex === 0);
+    expect(tabbable()).toEqual([row('Documents')]);
+    row('Documents').focus();
+    await press('ArrowDown');
+    expect(tabbable()).toEqual([row('Music')]);
+    await chevron('Lazy');
+    expect(tabbable()).toEqual([row('Lazy')]);
+    expect(document.activeElement).toBe(row('Lazy'));
   });
 
   it('checks descendants and shows the partial state of the parent', async () => {

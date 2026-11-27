@@ -7,20 +7,21 @@ import {
   computed,
   contentChildren,
   inject,
-  isDevMode,
   input,
   model,
   output,
   signal,
   viewChildren,
 } from '@angular/core';
-import { FxFlatNode, FxTreeNode, checkStates, flattenTree, injectFxConfig } from '@flxg/ui';
+import { FxFlatNode, FxTreeNode, flattenTree, injectFxConfig, injectId } from '@flxg/ui';
 import { FxInput } from '@flxg/ui/input';
 import { FxSpinner } from '@flxg/ui/spinner';
 import { FxTreeNodeItem } from './tree-node';
-import { FxTreeNodeTemplate } from './tree-node-template';
+import { FxTreeNodeTemplate, treeTemplateFor } from './tree-node-template';
 import { FxTreeKeyAction, treeKeyAction, createTypeahead } from './tree-keys';
-import { selectedKeys, selectionList, toggleSelection } from './tree-selection';
+import { selectionState, toggleSelection } from './tree-selection';
+import { warnMissingTreeName } from './tree-dev';
+import { TREE_FRAME } from './tree.styles';
 import { FxTreeNodeEvent, FxTreeSelection, FxTreeSelectionMode } from './tree.types';
 
 /**
@@ -34,7 +35,8 @@ import { FxTreeNodeEvent, FxTreeSelection, FxTreeSelectionMode } from './tree.ty
  * <fx-tree [value]="files" aria-label="Files" selectionMode="checkbox" filter [(expandedKeys)]="open" />
  * ```
  *
- * CSS variables: `--fx-tree-indent` (indent per level), `--fx-tree-radius`.
+ * CSS variables: `--fx-tree-indent` (indent per level, default `1.25rem`; a row's `padding-inline-start` is
+ * `0.375rem + (level - 1) * indent`), `--fx-tree-radius`.
  */
 @Component({
   selector: 'fx-tree',
@@ -42,14 +44,14 @@ import { FxTreeNodeEvent, FxTreeSelection, FxTreeSelectionMode } from './tree.ty
   imports: [FxTreeNodeItem, FxInput, FxSpinner],
   host: {
     '(keydown)': 'handleKeydown($event)',
-    class:
-      'relative block rounded-[var(--fx-tree-radius,var(--fx-radius))] border border-(--fx-control-border) bg-(--fx-control-bg)',
+    '[class]': "'relative block ' + (plain() ? '' : frame)",
   },
   templateUrl: './tree.html',
 })
 export class FxTree {
   protected readonly config = injectFxConfig();
   private readonly dir = inject(Directionality);
+  protected readonly frame = TREE_FRAME;
 
   /** Root nodes. */
   readonly value = input<FxTreeNode[] | null | undefined>([]);
@@ -62,6 +64,10 @@ export class FxTree {
   /** Shows a search field (lenient: matches are shown with their ancestors and children). */
   readonly filter = input(false, { transform: booleanAttribute });
   readonly filterPlaceholder = input<string>();
+  /** Drops the border, background and radius of the host (for example inside a popup). */
+  readonly plain = input(false, { transform: booleanAttribute });
+  /** Id of the `role="tree"` element, for `aria-controls` of a trigger. */
+  readonly treeId = input(injectId('tree'));
   /** Shows a spinner over the tree and sets `aria-busy`. */
   readonly loading = input(false, { transform: booleanAttribute });
   /** Text of an empty tree, default `labels.noOptions`. */
@@ -81,7 +87,7 @@ export class FxTree {
   protected readonly query = signal('');
   /** Expansion made while a filter is active; reset with every filter change, never persisted. */
   private readonly filterExpanded = signal<Record<string, boolean>>({});
-  private readonly activeKey = signal<string | null>(null);
+  protected readonly activeKey = signal<string | null>(null);
   private readonly typeahead = createTypeahead();
 
   protected readonly filtering = computed(() => this.query().trim() !== '');
@@ -91,17 +97,10 @@ export class FxTree {
       locale: this.config.locale,
     }),
   );
-  private readonly selectedList = computed(() => selectionList(this.selection()));
-  protected readonly checked = computed(() =>
-    this.selectionMode() === 'checkbox'
-      ? checkStates(this.value() ?? [], this.selectedList())
-      : null,
+  private readonly state = computed(() =>
+    selectionState(this.selectionMode(), this.value() ?? [], this.selection()),
   );
-  private readonly selectedSet = computed(() =>
-    this.selectionMode() === 'checkbox'
-      ? new Set<string>()
-      : selectedKeys(this.value() ?? [], this.selectedList()),
-  );
+  protected readonly checked = computed(() => this.state().checked);
   /** The one row in the tab order: last focused, else the first selected, else the first. */
   protected readonly tabKey = computed(() => {
     const rows = this.flat();
@@ -109,31 +108,25 @@ export class FxTree {
     if (own && rows.some((r) => r.key === own)) return own;
     return (rows.find((r) => this.isSelected(r.key)) ?? rows[0])?.key ?? null;
   });
-  private readonly templateByType = computed(
-    () => new Map(this.templates().map((t) => [t.type(), t.template])),
-  );
 
   constructor() {
-    afterNextRender(() => {
-      if (isDevMode() && !this.ariaLabel() && !this.ariaLabelledby()) {
-        console.warn('[fx-tree] Set `aria-label` or `aria-labelledby` so the tree has a name.');
-      }
-    });
+    afterNextRender(() => warnMissingTreeName(this.ariaLabel(), this.ariaLabelledby()));
   }
 
   protected templateFor(node: FxTreeNode) {
-    const map = this.templateByType();
-    return map.get(node.type) ?? map.get(undefined);
+    return treeTemplateFor(this.templates(), node);
   }
 
   protected isSelected(key: string): boolean {
-    const states = this.checked();
-    return states ? states.get(key) === 'checked' : this.selectedSet().has(key);
+    const { checked, selected } = this.state();
+    return checked ? checked.get(key) === 'checked' : selected.has(key);
   }
 
   protected setQuery(text: string): void {
+    const was = this.filtering();
     this.query.set(text);
-    this.filterExpanded.set({});
+    // The filter-time expansion lives from the first character to clearing the field.
+    if (was !== this.filtering()) this.filterExpanded.set({});
   }
 
   protected choose(row: FxFlatNode): void {
@@ -144,12 +137,21 @@ export class FxTree {
     (was ? this.nodeUnselect : this.nodeSelect).emit({ node: row.node });
   }
 
-  protected setActive(key: string): void {
-    this.activeKey.set(key);
+  /** A chevron click moves the focus to its row. */
+  protected toggleRow(row: FxFlatNode): void {
+    this.setExpanded([row], !row.expanded);
+    this.focusKey(row.key);
+  }
+
+  /** Focuses the first selected node, else the first node (call it once the tree is rendered). */
+  focus(): void {
+    const rows = this.flat();
+    const key = (rows.find((r) => this.isSelected(r.key)) ?? rows[0])?.key;
+    if (key) this.focusKey(key);
   }
 
   private focusKey(key: string): void {
-    this.setActive(key);
+    this.activeKey.set(key);
     this.rows()
       .find((r) => r.flat().key === key)
       ?.focus();

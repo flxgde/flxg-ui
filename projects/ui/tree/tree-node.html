@@ -4,7 +4,7 @@
   <span
     class="inline-flex size-4 shrink-0 cursor-pointer items-center justify-center text-fx-fg-muted"
     aria-hidden="true"
-    tabindex="-1"
+    (mousedown)="$event.preventDefault()"
     (click)="toggle($event)"
   >
     <svg [class]="chevronClasses()" viewBox="0 0 16 16" fill="none">
@@ -21,13 +21,7 @@
   <span class="size-4 shrink-0" aria-hidden="true"></span>
 }
 @if (checkbox()) {
-  <span
-    class="inline-flex size-4.5 shrink-0 items-center justify-center rounded-fx-sm border border-(--fx-control-border) bg-(--fx-control-bg)"
-    [class.border-fx-primary]="checkState() !== 'unchecked'"
-    [class.bg-fx-primary]="checkState() !== 'unchecked'"
-    [class.opacity-60]="!selectable()"
-    aria-hidden="true"
-  >
+  <span [class]="boxClasses()" aria-hidden="true">
     @if (checkState() === 'checked') {
       <svg class="size-3 text-fx-primary-contrast" viewBox="0 0 16 16" fill="none">
         <path

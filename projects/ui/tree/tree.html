@@ -16,6 +16,7 @@
 
 <div
   role="tree"
+  [id]="treeId()"
   class="flex flex-col p-1"
   [attr.aria-label]="ariaLabel() || null"
   [attr.aria-labelledby]="ariaLabelledby() || null"
@@ -30,9 +31,9 @@
       [checkState]="checked()?.get(row.key) ?? 'unchecked'"
       [active]="tabKey() === row.key"
       [template]="templateFor(row.node)"
-      (toggled)="setExpanded([row], !row.expanded)"
+      (toggled)="toggleRow(row)"
       (chosen)="choose(row)"
-      (focused)="setActive(row.key)"
+      (focused)="activeKey.set(row.key)"
     />
   }
 </div>

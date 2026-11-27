@@ -1,7 +1,6 @@
 export * from './tree';
 export * from './tree.types';
-export * from './tree-node';
 export * from './tree-node-template';
-export * from './tree-keys';
-export * from './tree-selection';
 export * from './tree.module';
+export { treeKeyAction, type FxTreeKeyAction } from './tree-keys';
+export { sameNode, selectedKeys, selectionList, toggleSelection } from './tree-selection';

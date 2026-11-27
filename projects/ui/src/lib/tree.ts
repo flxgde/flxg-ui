@@ -61,9 +61,14 @@ export interface FxFlattenOptions {
   locale?: string;
 }
 
+const warnedKeys = new Set<string>();
+
 function warnDuplicateKey(key: string, seen: Set<string>): void {
   if (typeof ngDevMode !== 'undefined' && ngDevMode) {
-    if (seen.has(key)) console.warn(`[fx-tree] Duplicate node key "${key}"; keys must be unique.`);
+    if (seen.has(key) && !warnedKeys.has(key)) {
+      warnedKeys.add(key);
+      console.warn(`[fx-tree] Duplicate node key "${key}"; keys must be unique.`);
+    }
     seen.add(key);
   }
 }
