@@ -177,10 +177,11 @@ source code without building the library.
 - **Error state = `invalid && touched`** (`errorState`), so untouched required fields are not red on load. This
   matches angular.dev's Signal Forms guidance (`touched() && invalid()`). The source is the `invalid` / `touched`
   inputs (Signal Forms) _or_ the bound `NgControl` (ngModel, reactive forms), read by `injectNgControlInvalid()`.
-  `errorState` drives `aria-invalid` and the `data-fx-invalid` host attribute; styles only use `aria-invalid`, never
+  `errorState` drives `aria-invalid`; styles only use `aria-invalid`, never
   per-component `ng-invalid.ng-touched` selectors. `NgControl` is looked up lazily in `afterNextRender` (injecting it in
   the constructor is a cycle with `NG_VALUE_ACCESSOR`); classic controls are followed via `control.events`, the Signal
-  Forms interop control is signal based. Consequence: no error state before the first render (SSR).
+  Forms interop control is signal based. Consequences: no error state before the first render (SSR), and swapping the bound control at runtime
+  (`[formControl]="a"` to `"b"`, changed `formControlName`) is not followed.
 
 ### Signal Forms (`[formField]`)
 

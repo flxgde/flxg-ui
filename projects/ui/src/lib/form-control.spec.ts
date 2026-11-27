@@ -77,9 +77,6 @@ describe('FxFormControl error state from the bound NgControl', () => {
     fixture.componentInstance.ctrl.markAsTouched();
     await fixture.whenStable();
     expect(input.getAttribute('aria-invalid')).toBe('true');
-    expect(
-      fixture.nativeElement.querySelector('fx-test-control').hasAttribute('data-fx-invalid'),
-    ).toBe(true);
 
     fixture.componentInstance.ctrl.setValue('ok');
     await fixture.whenStable();

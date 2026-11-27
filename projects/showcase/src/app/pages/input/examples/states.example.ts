@@ -10,7 +10,7 @@ import { FxInput } from '@flxg/ui/input';
     <input fxInput placeholder="Disabled" disabled />
     <input fxInput value="Readonly" readonly />
     <input fxInput placeholder="Invalid" invalid touched />
-    <!-- ng-invalid + ng-touched (and Signal Forms) set the error state automatically -->
+    <!-- an invalid + touched ngModel / reactive / Signal Forms control sets the error state automatically -->
     <input fxInput placeholder="Required (focus & leave)" [formControl]="required" />
   `,
 })

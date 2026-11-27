@@ -17,7 +17,8 @@ import { AbstractControl, NgControl } from '@angular/forms';
  * `NgControl` is looked up lazily after the first render: it injects `NG_VALUE_ACCESSOR`, which is the component
  * being constructed, so injecting it in the constructor would be a cycle. Classic controls are not signal based and
  * are followed through `control.events`; the Signal Forms interop control reads signals, so the `computed` tracks it.
- * Call in an injection context.
+ * Limitation: the control is read once after the first render. Swapping the bound control at runtime
+ * (`[formControl]="a"` to `"b"`, a changed `formControlName`) is not followed. Call in an injection context.
  */
 export function injectNgControlInvalid(): Signal<boolean> {
   const injector = inject(Injector);

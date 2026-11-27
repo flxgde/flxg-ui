@@ -31,7 +31,6 @@ import { injectNgControlInvalid } from './ng-control-state';
  */
 @Directive({
   host: {
-    '[attr.data-fx-invalid]': 'errorState() ? "" : null',
     '(focusin)': 'focusedState.set(true)',
     '(focusout)': 'handleFocusOut($event)',
   },
@@ -59,7 +58,7 @@ export abstract class FxFormControl<T> implements ControlValueAccessor, FxField 
   /**
    * Error state shown to the user: invalid *and* touched, so untouched required fields are not
    * red on load. Comes from the `invalid` / `touched` inputs (Signal Forms) or from the bound `NgControl`
-   * (ngModel, reactive forms). Drives `aria-invalid`, the `data-fx-invalid` host attribute and the error styling.
+   * (ngModel, reactive forms). Drives `aria-invalid`, and the error styling.
    */
   readonly errorState = computed(
     () => (this.invalid() && this.touched()) || this.ngControlInvalid(),

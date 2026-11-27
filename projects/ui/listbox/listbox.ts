@@ -36,6 +36,7 @@ import { FxOptionsControl } from './options-control';
       [filter]="filter()"
       [filterPlaceholder]="filterPlaceholder()"
       [aria-label]="ariaLabel()"
+      [invalid]="errorState()"
       [optionTemplate]="optionTemplate()?.template"
       [groupTemplate]="groupTemplate()?.template"
       [emptyMessage]="emptyMessage() ?? config.labels.noOptions"
