@@ -107,6 +107,11 @@ export const todos: TodoPattern[] = [
     text: 'Rename `[model]` to `[items]` and `[popup]` + `menu.toggle($event)` to `[fxMenuTrigger]="menu"`.',
   },
   {
+    id: 'tiered-menu',
+    element: 'p-tieredMenu',
+    text: 'Add the `tiered` input to `<fx-menu>` (submenus); `[popup]` + `menu.toggle($event)` becomes `[fxMenuTrigger]="menu"` on the trigger.',
+  },
+  {
     id: 'table-scrollable',
     element: 'p-table',
     text: 'There is no `scrollable` input: remove it, `scrollHeight` alone makes the body scroll (`virtualScroll` needs `scrollHeight`).',

@@ -46,6 +46,7 @@
 <p-popover #op>Popover body</p-popover>
 <button pButton type="button" (click)="menu.toggle($event)">Actions</button>
 <p-menu #menu [model]="items" [popup]="true" />
+<p-tieredMenu #tiered [model]="items" [popup]="true" />
 <p-skeleton width="10rem" height="1rem" shape="circle" animation="wave" />
 <p-divider layout="vertical" type="dashed" align="center">or</p-divider>
 <p-iconfield iconPosition="left">

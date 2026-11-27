@@ -39,6 +39,7 @@ export const modules: ModuleMapping[] = [
   row('TooltipModule', 'tooltip', 'tooltip', 'FxTooltip'),
   row('PopoverModule', 'popover', 'popover', 'FX_POPOVER', 'FxPopoverModule'),
   row('MenuModule', 'menu', 'menu', 'FX_MENU', 'FxMenuModule'),
+  row('TieredMenuModule', 'tieredmenu', 'menu', 'FX_MENU', 'FxMenuModule'),
   row('MessageModule', 'message', 'message', 'FxMessage'),
   row('SkeletonModule', 'skeleton', 'skeleton', 'FxSkeleton'),
   row('DividerModule', 'divider', 'divider', 'FxDivider'),

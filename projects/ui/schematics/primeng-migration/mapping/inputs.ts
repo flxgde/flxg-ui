@@ -57,7 +57,11 @@ export const inputs: PropertyMapping[] = [
     limitedTo: { elements: ['p-table'] },
     todo: 'table-scrollable',
   },
-  { replace: 'model', replaceWith: 'items', limitedTo: { elements: ['p-menu'] } },
+  {
+    replace: 'model',
+    replaceWith: 'items',
+    limitedTo: { elements: ['p-menu', 'p-tieredMenu', 'p-tieredmenu', 'p-tiered-menu'] },
+  },
   // Generic: PrimeNG class names do not carry over, but the attribute does.
   {
     replace: 'styleClass',

@@ -4,9 +4,9 @@ Written by `ng g @flxg/ui:primeng-migration`. A later run overwrites this file; 
 
 - Files scanned: 10
 - Files changed: 11
-- Rewrites: 341
-- TODOs added by this run: 69
-- TODOs open in the migrated files: 69
+- Rewrites: 343
+- TODOs added by this run: 70
+- TODOs open in the migrated files: 70
 - Warnings: 2
 
 ## Changed files
@@ -17,7 +17,7 @@ Written by `ng g @flxg/ui:primeng-migration`. A later run overwrites this file; 
 | `src/app/app.html` | 0 | 0 | 0 | 28 | 5 | 6 | 5 | 4 | 6 | 0 | 0 | 0 | 19 |
 | `src/app/app.ts` | 7 | 6 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 5 |
 | `src/app/components.component.ts` | 40 | 38 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| `src/app/components.html` | 0 | 0 | 0 | 98 | 16 | 4 | 14 | 2 | 15 | 2 | 0 | 0 | 16 |
+| `src/app/components.html` | 0 | 0 | 0 | 99 | 16 | 5 | 14 | 2 | 15 | 2 | 0 | 0 | 17 |
 | `src/app/dialog.component.ts` | 1 | 3 | 0 | 4 | 0 | 0 | 0 | 2 | 0 | 0 | 0 | 0 | 3 |
 | `src/app/edge-cases.component.ts` | 3 | 3 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 4 |
 | `src/app/services.component.ts` | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 18 |
@@ -61,17 +61,18 @@ Find them in the code with `grep -rn "TODO(flxg-migration)" src`.
 | `src/app/components.html` | 28 | fx-tab is not a link: use a `<nav>` with `<a routerLink routerLinkActive>` or bind `[value]` to the URL. |
 | `src/app/components.html` | 49 | Replace `(click)="op.toggle($event)"` by `[fxPopoverTrigger]="op"`; `op.hide()` becomes `op.close()`. |
 | `src/app/components.html` | 52 | Rename `[model]` to `[items]` and `[popup]` + `menu.toggle($event)` to `[fxMenuTrigger]="menu"`. |
-| `src/app/components.html` | 56 | `iconPosition` moves to the icon: `<fx-input-icon position="start\|end">`. |
-| `src/app/components.html` | 58 | The icon is projected content: `<fx-input-icon><i class="pi pi-search"></i></fx-input-icon>`. |
-| `src/app/components.html` | 80 | `(valueChange)` emits the new value itself, not `{ originalEvent, value }` (`itemValue` of p-multiselect is gone): replace `$event.value` by `$event`. `(valueChange)` also fires on programmatic writes (`writeValue`, the `ngModel` init, `reset()`, `setValue()`), the PrimeNG `onChange` only on user interaction. |
+| `src/app/components.html` | 54 | Add the `tiered` input to `<fx-menu>` (submenus); `[popup]` + `menu.toggle($event)` becomes `[fxMenuTrigger]="menu"` on the trigger. |
+| `src/app/components.html` | 58 | `iconPosition` moves to the icon: `<fx-input-icon position="start\|end">`. |
+| `src/app/components.html` | 60 | The icon is projected content: `<fx-input-icon><i class="pi pi-search"></i></fx-input-icon>`. |
 | `src/app/components.html` | 82 | `(valueChange)` emits the new value itself, not `{ originalEvent, value }` (`itemValue` of p-multiselect is gone): replace `$event.value` by `$event`. `(valueChange)` also fires on programmatic writes (`writeValue`, the `ngModel` init, `reset()`, `setValue()`), the PrimeNG `onChange` only on user interaction. |
-| `src/app/components.html` | 101 | There is no `scrollable` input: remove it, `scrollHeight` alone makes the body scroll (`virtualScroll` needs `scrollHeight`). |
-| `src/app/components.html` | 110 | A filter template with a multiselect becomes `filter: 'options'` (column config) or `<fx-table-filter type="options" [options]>`. |
-| `src/app/components.html` | 113 | `(valueChange)` emits the new value itself, not `{ originalEvent, value }` (`itemValue` of p-multiselect is gone): replace `$event.value` by `$event`. `(valueChange)` also fires on programmatic writes (`writeValue`, the `ngModel` init, `reset()`, `setValue()`), the PrimeNG `onChange` only on user interaction. |
-| `src/app/components.html` | 126 | `row.level` is 1-based (PrimeNG `rowNode.level` is 0-based): check the arithmetic that uses it. |
-| `src/app/components.html` | 136 | Range values are `FxDateRange { start, end }` instead of `[from, to]`. |
-| `src/app/components.html` | 137 | Inline calendar: use `<fx-calendar>` (import `FxCalendar` from `@flxg/ui/datepicker`). |
-| `src/app/components.html` | 145 | Replace `[style]="{ width }"` by `width` (or move the content into a component opened with `FxDialog`). |
+| `src/app/components.html` | 84 | `(valueChange)` emits the new value itself, not `{ originalEvent, value }` (`itemValue` of p-multiselect is gone): replace `$event.value` by `$event`. `(valueChange)` also fires on programmatic writes (`writeValue`, the `ngModel` init, `reset()`, `setValue()`), the PrimeNG `onChange` only on user interaction. |
+| `src/app/components.html` | 103 | There is no `scrollable` input: remove it, `scrollHeight` alone makes the body scroll (`virtualScroll` needs `scrollHeight`). |
+| `src/app/components.html` | 112 | A filter template with a multiselect becomes `filter: 'options'` (column config) or `<fx-table-filter type="options" [options]>`. |
+| `src/app/components.html` | 115 | `(valueChange)` emits the new value itself, not `{ originalEvent, value }` (`itemValue` of p-multiselect is gone): replace `$event.value` by `$event`. `(valueChange)` also fires on programmatic writes (`writeValue`, the `ngModel` init, `reset()`, `setValue()`), the PrimeNG `onChange` only on user interaction. |
+| `src/app/components.html` | 128 | `row.level` is 1-based (PrimeNG `rowNode.level` is 0-based): check the arithmetic that uses it. |
+| `src/app/components.html` | 138 | Range values are `FxDateRange { start, end }` instead of `[from, to]`. |
+| `src/app/components.html` | 139 | Inline calendar: use `<fx-calendar>` (import `FxCalendar` from `@flxg/ui/datepicker`). |
+| `src/app/components.html` | 147 | Replace `[style]="{ width }"` by `width` (or move the content into a component opened with `FxDialog`). |
 | `src/app/dialog.component.ts` | 14 | `help` and `contrast` have no equivalent: use `secondary` or override a token. |
 | `src/app/dialog.component.ts` | 17 | This inline template contains `${}` substitutions and was not migrated; migrate it by hand (docs/MIGRATION.md). |
 | `src/app/dialog.component.ts` | 25 | This `templateUrl` points outside the migrated path or is not an .html file; migrate that template by hand (docs/MIGRATION.md). |

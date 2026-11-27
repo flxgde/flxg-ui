@@ -48,6 +48,7 @@ export const elements: ElementMapping[] = [
   ...rename(['p-breadcrumb'], 'fx-breadcrumb'),
   ...rename(['p-popover'], 'fx-popover', 'popover-trigger'),
   ...rename(['p-menu'], 'fx-menu', 'menu-trigger'),
+  ...rename(['p-tieredMenu', 'p-tieredmenu', 'p-tiered-menu'], 'fx-menu', 'tiered-menu'),
   ...rename(['p-message'], 'fx-message'),
   ...rename(['p-skeleton'], 'fx-skeleton'),
   ...rename(['p-divider'], 'fx-divider'),
