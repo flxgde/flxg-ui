@@ -28,6 +28,16 @@ mapping, templates it cannot parse. The comment is `TODO(flxg-migration): …` (
 grep -rn "TODO(flxg-migration)" src
 ```
 
+**Unknown inputs and outputs:** every binding on a migrated element (`fx-*` element that came from a mapping row,
+also on a re-run) that is neither an input / output of the @flxg/ui element nor native (`class`, `style`, `id`,
+`aria-*`, `data-*`, `[attr.*]` / `[class.*]` / `[style.*]`, DOM events like `(click)` or `(keydown.enter)`) nor a
+directive (`ngModel`, `formControlName`, `formField`, `ngClass`, `routerLink`, `fx*`, ...) nor already covered by a
+mapping row gets one TODO above the element listing all of them
+(`` `[showMenu]` has no @flxg/ui equivalent on `<fx-table-filter>` ``). The binding stays; remove it (the TODO comes
+back on every run while it exists). The input table is generated from the library sources at build time. Limits:
+attribute directives on native elements (`<input fxInput [x]>`) are not checked, and elements whose mapping row has
+its own TODO (`p-menu`, `p-radiobutton`, ...) are skipped, because that TODO already describes the manual work.
+
 **Report:** every run writes `flxg-migration-report.md` to the workspace root (changed files with rewrites per kind,
 open TODOs with file and line, warnings such as a `templateUrl` outside `--path`, syntax errors, skipped inline
 templates or a theme import that could not be added). It is overwritten each time, not written when nothing changed and

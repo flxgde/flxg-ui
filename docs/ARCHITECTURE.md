@@ -501,7 +501,12 @@ prettier when it is installed (no flag), so output is prettier-formatted; the sp
 `tmp/schematics` first (emptied on every build, like `dist/ui/schematics`). Fixtures under
 `schematics/primeng-migration/testing/sample-app` (one usage of every MIGRATION.md component row) are not compiled,
 linted or formatted; the golden output `sample-app.migrated` (including the report) is regenerated with
-`UPDATE_GOLDEN=1` and reviewed by hand. The agent guide `resources/guides/migration.md` is hand-written;
+`UPDATE_GOLDEN=1` and reviewed by hand. Unknown inputs / outputs of migrated elements (`template/unknown-bindings.ts`) are checked against
+`mapping/fx-api.generated.ts`, the template names of every element selector of the library. `scripts/build-schematic-api.mjs`
+generates it with the TypeScript parser (no type checker: members are recognised by their `input()` / `model()` /
+`output()` call; aliases, `model` → `<name>Change`, base classes and exposed `hostDirectives` are resolved), runs at
+the start of `build-schematics.mjs`, and the committed file is checked for freshness by `npm run lint`
+(`check-migration-mapping.mjs` runs it with `--check`). The agent guide `resources/guides/migration.md` is hand-written;
 `scripts/build-agent-docs.mjs` merges `projects/ui/resources/guides/*.md` into the generated guides and indexes.
 
 ## Global config

@@ -1,6 +1,6 @@
 # Migration: TODO for unknown inputs and outputs: implementation plan
 
-Status: planned 2026-11-27. One step (plus a review fix commit). Read `CLAUDE.md`, `docs/CONVENTIONS.md`,
+Status: implemented 2026-11-27. One step (plus a review fix commit). Read `CLAUDE.md`, `docs/CONVENTIONS.md`,
 `docs/TESTING.md`, `docs/ARCHITECTURE.md` (→ Migration schematic) and `docs/plans/primeng-migration.md` (all
 decisions there still apply, especially idempotency, the i18n skip rule, TODO dedup and the report).
 
@@ -52,4 +52,9 @@ unchanged (no deletion).
 
 ## Open questions
 
-- (fill in while implementing)
+- Attribute directives on native elements (`<input fxInput [x]>`) are not checked (native properties would give
+  false positives); only `fx-*` elements. Is that enough, or should a native-property list be added?
+- Elements whose element row has a TODO (`fx-menu`, `fx-radio`, `fx-input-icon`, ...) are skipped completely, so the
+  generic TODO does not repeat the specific one (and re-runs stay stable). The check could be narrowed per input.
+- Generated table is committed (`fx-api.generated.ts`, max-lines off for `*.generated.ts`); stale = lint failure.
+- The `[(x)]` two-way form is checked as input `x` only (the `xChange` output of a model is not needed for that).

@@ -4,9 +4,9 @@ Written by `ng g @flxg/ui:primeng-migration`. A later run overwrites this file; 
 
 - Files scanned: 10
 - Files changed: 11
-- Rewrites: 345
-- TODOs added by this run: 71
-- TODOs open in the migrated files: 71
+- Rewrites: 346
+- TODOs added by this run: 76
+- TODOs open in the migrated files: 76
 - Warnings: 2
 
 ## Changed files
@@ -14,10 +14,10 @@ Written by `ng g @flxg/ui:primeng-migration`. A later run overwrites this file; 
 | File | imports | decorators | symbols | elements | attributes | inputs | outputs | values | templates | contexts | providers | stylesheet | TODOs added |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | `src/app/app.config.ts` | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 1 |
-| `src/app/app.html` | 0 | 0 | 0 | 28 | 5 | 6 | 5 | 4 | 6 | 0 | 0 | 0 | 19 |
+| `src/app/app.html` | 0 | 0 | 0 | 28 | 5 | 6 | 5 | 4 | 6 | 0 | 0 | 0 | 20 |
 | `src/app/app.ts` | 7 | 6 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 5 |
 | `src/app/components.component.ts` | 40 | 38 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| `src/app/components.html` | 0 | 0 | 0 | 100 | 16 | 6 | 14 | 2 | 15 | 2 | 0 | 0 | 18 |
+| `src/app/components.html` | 0 | 0 | 0 | 101 | 16 | 6 | 14 | 2 | 15 | 2 | 0 | 0 | 22 |
 | `src/app/dialog.component.ts` | 1 | 3 | 0 | 4 | 0 | 0 | 0 | 2 | 0 | 0 | 0 | 0 | 3 |
 | `src/app/edge-cases.component.ts` | 3 | 3 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 4 |
 | `src/app/services.component.ts` | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 18 |
@@ -50,7 +50,8 @@ Find them in the code with `grep -rn "TODO(flxg-migration)" src`.
 | `src/app/app.html` | 70 | Range values are `FxDateRange { start, end }` instead of `[from, to]`. |
 | `src/app/app.html` | 72 | `(valueChange)` emits the whole value (`Date`, an `FxDateRange` with `selectionMode="range"` or `null`) and also fires when the value is cleared or typed: check the use of `$event`. `(valueChange)` also fires on programmatic writes (`writeValue`, the `ngModel` init, `reset()`, `setValue()`), the PrimeNG `onChange` only on user interaction. |
 | `src/app/app.html` | 79 | A filter template with a multiselect becomes `filter: 'options'` (column config) or `<fx-table-filter type="options" [options]>`. |
-| `src/app/app.html` | 88 | `caption` of `p-table` is not a direct child of it; move it into the host and migrate it by hand (docs/MIGRATION.md). |
+| `src/app/app.html` | 80 | `display` has no @flxg/ui equivalent on `<fx-table-filter>` – remove it or check docs/MIGRATION.md |
+| `src/app/app.html` | 89 | `caption` of `p-table` is not a direct child of it; move it into the host and migrate it by hand (docs/MIGRATION.md). |
 | `src/app/app.ts` | 6 | Inside `<p-breadcrumb [model]>` use `FxBreadcrumbItem` (`@flxg/ui/breadcrumb`) instead of `FxMenuItem` (same fields plus `ariaLabel`). |
 | `src/app/app.ts` | 7 | Replace `SelectItem` by `FxOptionItem` (`@flxg/ui/listbox`) or by plain objects with `optionLabel` / `optionValue`. |
 | `src/app/app.ts` | 10 | `Ripple` has no @flxg/ui mapping, migrate it by hand (docs/MIGRATION.md). |
@@ -69,11 +70,15 @@ Find them in the code with `grep -rn "TODO(flxg-migration)" src`.
 | `src/app/components.html` | 86 | `(valueChange)` emits the new value itself, not `{ originalEvent, value }` (`itemValue` of p-multiselect is gone): replace `$event.value` by `$event`. `(valueChange)` also fires on programmatic writes (`writeValue`, the `ngModel` init, `reset()`, `setValue()`), the PrimeNG `onChange` only on user interaction. |
 | `src/app/components.html` | 105 | There is no `scrollable` input: remove it, `scrollHeight` alone makes the body scroll (`virtualScroll` needs `scrollHeight`). |
 | `src/app/components.html` | 114 | A filter template with a multiselect becomes `filter: 'options'` (column config) or `<fx-table-filter type="options" [options]>`. |
-| `src/app/components.html` | 117 | `(valueChange)` emits the new value itself, not `{ originalEvent, value }` (`itemValue` of p-multiselect is gone): replace `$event.value` by `$event`. `(valueChange)` also fires on programmatic writes (`writeValue`, the `ngModel` init, `reset()`, `setValue()`), the PrimeNG `onChange` only on user interaction. |
-| `src/app/components.html` | 130 | `row.level` is 1-based (PrimeNG `rowNode.level` is 0-based): check the arithmetic that uses it. |
-| `src/app/components.html` | 140 | Range values are `FxDateRange { start, end }` instead of `[from, to]`. |
-| `src/app/components.html` | 141 | Inline calendar: use `<fx-calendar>` (import `FxCalendar` from `@flxg/ui/datepicker`). |
-| `src/app/components.html` | 149 | Replace `[style]="{ width }"` by `width` (or move the content into a component opened with `FxDialog`). |
+| `src/app/components.html` | 115 | `[showMenu]` has no @flxg/ui equivalent on `<fx-table-filter>` – remove it or check docs/MIGRATION.md |
+| `src/app/components.html` | 118 | `(valueChange)` emits the new value itself, not `{ originalEvent, value }` (`itemValue` of p-multiselect is gone): replace `$event.value` by `$event`. `(valueChange)` also fires on programmatic writes (`writeValue`, the `ngModel` init, `reset()`, `setValue()`), the PrimeNG `onChange` only on user interaction. |
+| `src/app/components.html` | 129 | `dataKey` has no @flxg/ui equivalent on `<fx-tree-table>` – remove it or check docs/MIGRATION.md |
+| `src/app/components.html` | 132 | `row.level` is 1-based (PrimeNG `rowNode.level` is 0-based): check the arithmetic that uses it. |
+| `src/app/components.html` | 141 | `appendTo` has no @flxg/ui equivalent on `<fx-datepicker>` – remove it or check docs/MIGRATION.md |
+| `src/app/components.html` | 143 | Range values are `FxDateRange { start, end }` instead of `[from, to]`. |
+| `src/app/components.html` | 144 | Inline calendar: use `<fx-calendar>` (import `FxCalendar` from `@flxg/ui/datepicker`). |
+| `src/app/components.html` | 152 | Replace `[style]="{ width }"` by `width` (or move the content into a component opened with `FxDialog`). |
+| `src/app/components.html` | 156 | `icon` and `(onHover)` have no @flxg/ui equivalent on `<fx-tag>` – remove them or check docs/MIGRATION.md |
 | `src/app/dialog.component.ts` | 14 | `help` and `contrast` have no equivalent: use `secondary` or override a token. |
 | `src/app/dialog.component.ts` | 17 | This inline template contains `${}` substitutions and was not migrated; migrate it by hand (docs/MIGRATION.md). |
 | `src/app/dialog.component.ts` | 25 | This `templateUrl` points outside the migrated path or is not an .html file; migrate that template by hand (docs/MIGRATION.md). |

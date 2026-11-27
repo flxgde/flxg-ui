@@ -112,6 +112,7 @@
       <th>
         <fx-table-filter field="joined" type="date" />
         <!-- TODO(flxg-migration): A filter template with a multiselect becomes `filter: 'options'` (column config) or `<fx-table-filter type="options" [options]>`. -->
+        <!-- TODO(flxg-migration): `[showMenu]` has no @flxg/ui equivalent on `<fx-table-filter>` – remove it or check docs/MIGRATION.md -->
         <fx-table-filter field="team" matchMode="in" [showMenu]="false">
           <ng-template pTemplate="filter" let-value let-filter="filterCallback">
             <!-- TODO(flxg-migration): `(valueChange)` emits the new value itself, not `{ originalEvent, value }` (`itemValue` of p-multiselect is gone): replace `$event.value` by `$event`. `(valueChange)` also fires on programmatic writes (`writeValue`, the `ngModel` init, `reset()`, `setValue()`), the PrimeNG `onChange` only on user interaction. -->
@@ -125,6 +126,7 @@
 <fx-tree [value]="nodes" selectionMode="single" [(selection)]="selected" [filter]="true" filterPlaceholder="Find" [loading]="blocked" emptyMessage="None" aria-label="Tree" (nodeExpand)="load($event)" (nodeSelect)="load($event)">
   <ng-template fxTreeNode let-node>{{ node.label }}</ng-template>
 </fx-tree>
+<!-- TODO(flxg-migration): `dataKey` has no @flxg/ui equivalent on `<fx-tree-table>` – remove it or check docs/MIGRATION.md -->
 <fx-tree-table [value]="nodes" selectionMode="checkbox" [(selection)]="selected" dataKey="key" [loading]="blocked">
   <ng-template fxTreeTableHeader><tr><th>Name</th></tr></ng-template>
   <!-- TODO(flxg-migration): `row.level` is 1-based (PrimeNG `rowNode.level` is 0-based): check the arithmetic that uses it. -->
@@ -136,6 +138,7 @@
 <fx-organization-chart [value]="nodes" selectionMode="single" [collapsible]="true" [(selection)]="selected" (nodeSelect)="load($event)">
   <ng-template fxTreeNode let-node>{{ node.label }}</ng-template>
 </fx-organization-chart>
+<!-- TODO(flxg-migration): `appendTo` has no @flxg/ui equivalent on `<fx-datepicker>` – remove it or check docs/MIGRATION.md -->
 <fx-datepicker [(ngModel)]="selected" dateFormat="dd.mm.yy" [showTime]="true" [showButtonBar]="true" [showClear]="true" placeholder="Date" appendTo="body" />
 <!-- TODO(flxg-migration): Range values are `FxDateRange { start, end }` instead of `[from, to]`. -->
 <!-- TODO(flxg-migration): Inline calendar: use `<fx-calendar>` (import `FxCalendar` from `@flxg/ui/datepicker`). -->
@@ -150,3 +153,5 @@
 <fx-inline-dialog [(visible)]="drawer" header="Full" [closable]="true" [closeOnEscape]="true" [dismissableMask]="true" [style]="{ width: '30rem' }" (shown)="load($event)" (hidden)="load($event)">
   Body
 </fx-inline-dialog>
+<!-- TODO(flxg-migration): `icon` and `(onHover)` have no @flxg/ui equivalent on `<fx-tag>` – remove them or check docs/MIGRATION.md -->
+<fx-tag value="Beta" icon="pi pi-star" [rounded]="true" (onHover)="peek()" />

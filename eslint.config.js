@@ -67,6 +67,10 @@ module.exports = defineConfig([
     },
   },
   {
+    files: ['projects/ui/schematics/**/*.generated.ts'],
+    rules: { 'max-lines': 'off' },
+  },
+  {
     files: ['**/*.spec.ts'],
     rules: {
       'max-lines': 'off',

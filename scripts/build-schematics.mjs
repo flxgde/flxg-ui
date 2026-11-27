@@ -6,6 +6,9 @@ import { appendFileSync, cpSync, existsSync, mkdirSync, readFileSync, rmSync } f
 const src = 'projects/ui/schematics';
 const out = process.argv[2] ?? 'dist/ui/schematics';
 
+// The API table of the library's elements is generated from the sources (committed, checked by `npm run lint`).
+execFileSync(process.execPath, ['scripts/build-schematic-api.mjs'], { stdio: 'inherit' });
+
 // tsc never empties outDir: start clean so removed sources leave no stale JS behind.
 rmSync(out, { recursive: true, force: true });
 execFileSync('npx', ['tsc', '-p', `${src}/tsconfig.schematics.json`, '--outDir', out], {

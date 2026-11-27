@@ -91,3 +91,9 @@ export interface TodoPattern {
   attribute?: string;
   text: string;
 }
+
+/** Template names of the inputs and outputs of one @flxg/ui element (generated, see `fx-api.generated.ts`). */
+export interface ElementApi {
+  inputs: readonly string[];
+  outputs: readonly string[];
+}

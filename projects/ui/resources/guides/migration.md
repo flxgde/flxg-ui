@@ -25,6 +25,8 @@ grep -rn "TODO(flxg-migration)" src
 
 `flxg-migration-report.md` in the workspace root lists the changed files (rewrites per kind), every open TODO with file and line, and warnings (a `templateUrl` outside `--path`, syntax errors, skipped inline templates, a theme import that could not be added). It is overwritten by every run and not written when a run changed nothing and no TODO is open.
 
+Bindings on a migrated `fx-*` element that the @flxg/ui element does not have (and that are not native attributes, events or directives) get one TODO listing them (`` `[showMenu]` has no @flxg/ui equivalent on `<fx-table-filter>` ``); the binding stays, remove it. Attribute directives on native elements are not checked.
+
 ## Good to know
 
 - Re-running is safe: a second run changes no source file. Fix the TODOs, delete the comments, run again for the rest.

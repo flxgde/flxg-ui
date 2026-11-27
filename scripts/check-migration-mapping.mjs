@@ -15,6 +15,15 @@ const lib = 'projects/ui';
 const errors = [];
 const fail = (message) => errors.push(message);
 
+// The generated API table must match the library (build-schematics regenerates it below, so check first).
+try {
+  execFileSync(process.execPath, ['scripts/build-schematic-api.mjs', '--check'], {
+    stdio: 'inherit',
+  });
+} catch {
+  process.exit(1);
+}
+
 const out = mkdtempSync(join(tmpdir(), 'fx-mapping-'));
 let map;
 try {

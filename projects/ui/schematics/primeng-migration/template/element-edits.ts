@@ -4,6 +4,7 @@ import type { Edit } from '../ts/edit';
 import { findAttribute, findInput, findOutput, todoText, type ElementInfo } from './match';
 import { valueFor } from './value-edits';
 import { todoInsert, type TemplateSite } from './todo-comment';
+import { unknownBindingsNote, type Binding } from './unknown-bindings';
 import { bump, type RewriteKind, type Rewrites } from '../report/rewrites';
 
 type Attr =
@@ -94,6 +95,7 @@ export function elementEdits(el: Compiler.TmplAstElement, ctx: TemplateContext):
     }
   }
 
+  const bindings: Binding[] = [];
   for (const w of written) {
     const attribute = w.kind === 'output' ? undefined : findAttribute(w.name);
     const match =
@@ -115,6 +117,11 @@ export function elementEdits(el: Compiler.TmplAstElement, ctx: TemplateContext):
         );
       }
     }
+    if (!attribute && !match?.todo) {
+      const renamed = match?.replaceWith && !info.attrs.has(match.replaceWith);
+      const open = ctx.text.slice(w.node.sourceSpan.start.offset, w.at);
+      bindings.push({ kind: w.kind, name: renamed ? match.replaceWith! : w.name, open });
+    }
     if (w.kind !== 'output') {
       const attr = w.node as Compiler.TmplAstTextAttribute | Compiler.TmplAstBoundAttribute;
       const value = valueFor(ctx.text, attr, w.kind === 'static', w.name, info);
@@ -122,6 +129,10 @@ export function elementEdits(el: Compiler.TmplAstElement, ctx: TemplateContext):
       if (value.rename) rename(value.rename.at, value.rename.from, value.rename.to, 'values');
     }
   }
+
+  const tag = target?.replaceWith ?? el.name;
+  const unknown = unknownBindingsNote(tag, bindings, info);
+  if (unknown) notes.push(unknown);
 
   if (!ctx.insertTodos) return;
   const insert = todoInsert(ctx.text, el.startSourceSpan.start.offset, notes, ctx.site, ctx.eol);
