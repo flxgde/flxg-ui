@@ -463,7 +463,7 @@ points to it with `"schematics"`. The tarball grows by a few KB, app bundles not
 `typescript` come from the consumer's Angular CLI (not declared, as in CDK); templates will be parsed with
 `@angular/compiler`, which every Angular app has. The specs run with plain Vitest
 (`npm run test:schematics`); the schematic engine only `require`s JS, so a global setup compiles the schematics to
-`tmp/schematics` first. Fixtures under `schematics/primeng-migration/testing/sample-app` are not compiled, linted or
+`tmp/schematics` first (emptied on every build, like `dist/ui/schematics`). Fixtures under `schematics/primeng-migration/testing/sample-app` are not compiled, linted or
 formatted; golden output is regenerated with `UPDATE_GOLDEN=1`.
 
 ## Global config

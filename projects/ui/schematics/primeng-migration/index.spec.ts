@@ -4,7 +4,8 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSy
 import { dirname, join, relative, resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
-const collection = resolve(process.cwd(), 'tmp/schematics/collection.json');
+// Compiled by vitest.global-setup.ts into <repo>/tmp/schematics.
+const collection = resolve(__dirname, '../../../../tmp/schematics/collection.json');
 const testing = resolve(__dirname, 'testing');
 
 function readDir(root: string): Map<string, string> {
