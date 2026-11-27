@@ -6,6 +6,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import ts from 'typescript';
 import {
+  groupApiRows,
   migrationRowsFor,
   parseBlocks,
   parseMigration,
@@ -77,13 +78,19 @@ async function demoMarkdown(page, block) {
 function apiMarkdown(page, block, apiConsts) {
   const rows = apiConsts[page.fields[block.rows]];
   if (!rows) fail(page.item.path, `no API rows for [rows]="${block.rows}"`);
-  const lines = rows.map(
-    (r) =>
-      `| ${code(r.name)} | ${code(r.type)} | ${code(r.default) || '–'} | ${cell(r.description)} |`,
-  );
-  const table =
-    '| Name | Type | Default | Description |\n| --- | --- | --- | --- |\n' + lines.join('\n');
-  return block.title === 'API' ? table : [`### ${block.title}`, table].join('\n\n');
+  const table = (list) =>
+    '| Name | Type | Default | Description |\n| --- | --- | --- | --- |\n' +
+    list
+      .map(
+        (r) =>
+          `| ${code(r.name)} | ${code(r.type)} | ${code(r.default) || '–'} | ${cell(r.description)} |`,
+      )
+      .join('\n');
+  const level = block.title === 'API' ? '###' : '####';
+  const groups = groupApiRows(rows).map((g) => `${level} ${g.title}\n\n${table(g.rows)}`);
+  return block.title === 'API'
+    ? groups.join('\n\n')
+    : [`### ${block.title}`, ...groups].join('\n\n');
 }
 
 /** The light and dark token blocks of theme.css, for the theming guide (the page itself only shows swatches). */

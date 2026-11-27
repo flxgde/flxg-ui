@@ -360,7 +360,7 @@ Gigamenu is themed through its `--gm-*` variables, mapped to our `--fx-*` tokens
 
 Known limitations:
 
-- API hits jump to the API section of the page, not to the row.
+- API hits jump to the group (Inputs, Outputs, …) of the API table, not to the row.
 - Sections have no category of their own (they share the list with pages and API members).
 - `ng serve` run directly does not regenerate the index; run `npm run search-index` first.
 

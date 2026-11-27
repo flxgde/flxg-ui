@@ -2,17 +2,20 @@ import { ApiRow } from '../../shared';
 
 export const FORMS_API: ApiRow[] = [
   {
+    kind: 'input',
     name: '[(value)]',
     type: 'model<T>',
     description: 'Value of the control (two-way).',
   },
   {
+    kind: 'input',
     name: 'disabled',
     type: 'boolean',
     default: 'false',
     description: 'Combined with the disabled state of a bound form control.',
   },
   {
+    kind: 'input',
     name: 'invalid',
     type: 'boolean',
     default: 'false',
@@ -20,12 +23,14 @@ export const FORMS_API: ApiRow[] = [
       'Error styling + aria-invalid once touched. Set automatically by [formField], pass it yourself with reactive forms.',
   },
   {
+    kind: 'input',
     name: '[(touched)]',
     type: 'model<boolean>',
     default: 'false',
     description: 'Set on blur; reported to the bound form.',
   },
   {
+    kind: 'input',
     name: 'required',
     type: 'boolean',
     default: 'false',
@@ -33,6 +38,7 @@ export const FORMS_API: ApiRow[] = [
       'Sets aria-required. Set automatically by [formField] from required() in the schema.',
   },
   {
+    kind: 'property',
     name: 'ControlValueAccessor',
     type: 'NG_VALUE_ACCESSOR',
     description:

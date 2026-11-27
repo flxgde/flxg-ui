@@ -41,4 +41,7 @@ export class ScPage {
   private readonly allSections = contentChildren(ScSection, { descendants: true });
   /** Sections of the active tab, for the table of contents. */
   protected readonly sections = computed(() => this.allSections().filter((s) => !s.inactive()));
+  protected readonly hasToc = computed(
+    () => this.sections().length > 1 || this.sections().some((s) => s.subsections().length > 1),
+  );
 }

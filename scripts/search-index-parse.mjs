@@ -18,6 +18,25 @@ const decode = (s) =>
     .replace(/&gt;/g, '>')
     .replace(/&quot;/g, '"');
 
+/** API groups of the showcase (`API_KINDS` in shared/api-groups.ts), in display order. */
+export const API_KINDS = [
+  { kind: 'input', title: 'Inputs' },
+  { kind: 'output', title: 'Outputs' },
+  { kind: 'method', title: 'Methods' },
+  { kind: 'property', title: 'Properties' },
+  { kind: 'template', title: 'Templates' },
+  { kind: 'css', title: 'CSS variables' },
+];
+
+/** Rows by group in display order; empty groups are left out. */
+export function groupApiRows(rows) {
+  return API_KINDS.map(({ kind, title }) => ({
+    kind,
+    title,
+    rows: rows.filter((r) => r.kind === kind),
+  })).filter((g) => g.rows.length);
+}
+
 /** String literal pattern (single, double or backtick quotes); `group` = number of its own quote group. */
 const str = (g) => `(['"\`])((?:\\\\.|(?!\\${g})[^\\\\])*)\\${g}`;
 
@@ -66,7 +85,7 @@ export function parseApiFields(source) {
 /**
  * Rows of every `export const X_API: ApiRow[] = [ … ];` in the given sources. Spreads (`...OPTION_API`) are
  * resolved against all constants of all sources (and `known`), independent of file or declaration order.
- * Returns `{ NAME: [{ name, type, default?, description }] }`.
+ * Returns `{ NAME: [{ kind, name, type, default?, description }] }`.
  */
 export function parseApiRowsOf(sources, known = {}) {
   const bodies = {};
@@ -81,8 +100,9 @@ export function parseApiRowsOf(sources, known = {}) {
     if (resolving.has(constName)) throw new Error(`${constName}: circular spread`);
     resolving.add(constName);
     const rows = [];
+    let kind = '';
     const tokenRe = new RegExp(
-      String.raw`\.\.\.(\w+)|\bname:\s*${str(2)}|\bdescription:\s*${str(4)}|\btype:\s*${str(6)}|\bdefault:\s*${str(8)}`,
+      String.raw`\.\.\.(\w+)|\bkind:\s*'(\w+)'|\bname:\s*${str(3)}|\bdescription:\s*${str(5)}|\btype:\s*${str(7)}|\bdefault:\s*${str(9)}`,
       'g',
     );
     for (const m of bodies[constName].matchAll(tokenRe)) {
@@ -91,13 +111,19 @@ export function parseApiRowsOf(sources, known = {}) {
         if (!spread) throw new Error(`${constName}: unknown spread ...${m[1]}`);
         rows.push(...spread);
       } else if (m[2]) {
-        rows.push({ name: unescape(m[3]), type: '', description: '' });
-      } else if (m[4]) {
-        rows[rows.length - 1].description = unescape(m[5]);
-      } else if (m[6]) {
-        rows[rows.length - 1].type = unescape(m[7]);
+        kind = m[2];
+      } else if (m[3]) {
+        if (!API_KINDS.some((k) => k.kind === kind)) {
+          throw new Error(`${constName}: row "${m[4]}" has no valid kind (got "${kind}")`);
+        }
+        rows.push({ kind, name: unescape(m[4]), type: '', description: '' });
+        kind = '';
+      } else if (m[5]) {
+        rows[rows.length - 1].description = unescape(m[6]);
+      } else if (m[7]) {
+        rows[rows.length - 1].type = unescape(m[8]);
       } else {
-        rows[rows.length - 1].default = unescape(m[9]);
+        rows[rows.length - 1].default = unescape(m[10]);
       }
     }
     if (!rows.length) throw new Error(`${constName} has no rows`);

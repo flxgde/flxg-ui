@@ -61,7 +61,7 @@ for (const { item, html, fields } of pages) {
         label: `${item.label} › ${row.name}`,
         description: row.description.replace(/`/g, ''),
         path,
-        fragment: section.id,
+        fragment: `${section.id}-${row.kind}`,
         keywords: [item.label, ...nameTerms(row.name)],
       });
     }

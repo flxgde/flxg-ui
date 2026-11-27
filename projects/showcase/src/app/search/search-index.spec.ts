@@ -1,5 +1,7 @@
+import { API_KINDS } from '../shared/api-groups';
 import { slugify } from '../shared/section';
 import {
+  API_KINDS as indexApiKinds,
   parseApiFields,
   parseApiRows,
   parseSections,
@@ -18,11 +20,12 @@ describe('search index parser', () => {
     expect(indexSlugify('Éclair: 1. Über (x)')).toBe(slugify('Éclair: 1. Über (x)'));
 
     const base = parseApiRows(`export const BASE_API: ApiRow[] = [
-  { name: 'filter', type: 'boolean', description: 'Filter input.' },
+  { kind: 'input', name: 'filter', type: 'boolean', description: 'Filter input.' },
 ];`);
     const rows = parseApiRows(
       `export const FOO_API: ApiRow[] = [
   {
+    kind: 'input',
     name: '[(value)]',
     type: 'unknown',
     description: 'The "selected" value, \`null\` if none.',
@@ -33,9 +36,26 @@ export class Page { fooApi = FOO_API; }`,
       base,
     );
     expect(rows['FOO_API']).toEqual([
-      { name: '[(value)]', type: 'unknown', description: 'The "selected" value, `null` if none.' },
-      { name: 'filter', type: 'boolean', description: 'Filter input.' },
+      {
+        kind: 'input',
+        name: '[(value)]',
+        type: 'unknown',
+        description: 'The "selected" value, `null` if none.',
+      },
+      { kind: 'input', name: 'filter', type: 'boolean', description: 'Filter input.' },
     ]);
     expect(parseApiFields('protected readonly fooApi = FOO_API;')).toEqual({ fooApi: 'FOO_API' });
+  });
+
+  it('keeps the API groups of the script and the showcase in sync', () => {
+    expect(indexApiKinds).toEqual(API_KINDS);
+  });
+
+  it('rejects API rows without a valid kind', () => {
+    const rows = (kind: string) =>
+      `export const X_API: ApiRow[] = [\n  { ${kind}name: 'a', type: 'b', description: 'c' },\n];`;
+    expect(() => parseApiRows(rows(''))).toThrow(/kind/);
+    expect(() => parseApiRows(rows("kind: 'bogus', "))).toThrow(/kind/);
+    expect(parseApiRows(rows("kind: 'input', "))['X_API'][0].kind).toBe('input');
   });
 });
