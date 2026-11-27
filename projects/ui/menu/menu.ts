@@ -16,7 +16,7 @@ import { FxMenuItem } from './menu.types';
 
 /**
  * Action menu built on `@angular/cdk/menu` (arrow keys, typeahead, Escape, focus handling).
- * Open it with `[fxMenuTrigger]`. Items with `items` render as groups (or submenus with `tiered`); items with `routerLink` or `url` are links
+ * Open it with `[fxMenuTrigger]` (or `[fxContextMenuTrigger]`, always tiered). Items with `items` render as groups (or submenus with `tiered`); items with `routerLink` or `url` are links
  * (`routerLink` needs `provideRouter` only when such an item is rendered).
  *
  * ```html

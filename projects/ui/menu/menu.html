@@ -1,4 +1,4 @@
-<ng-template #menu let-menuPath>
+<ng-template #menu let-menuPath let-contextual="tiered">
   @let path = menuPath ?? [];
   <div
     cdkMenu
@@ -9,7 +9,7 @@
   >
     @for (item of listAt(path); track $index; let i = $index) {
       @if (item.visible !== false) {
-        @if (item.items && !tiered() && path.length === 0) {
+        @if (item.items && !(tiered() || contextual) && path.length === 0) {
           @if (hasVisibleChild(item)) {
             <div role="group" [attr.aria-labelledby]="id + '-g' + i">
               <div

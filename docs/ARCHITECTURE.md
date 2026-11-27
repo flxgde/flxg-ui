@@ -379,7 +379,11 @@ complex cases (M4).
   it must stay one template that holds `cdkMenu` itself (not wrapped in an `ngTemplateOutlet`), because the CDK passes
   the menu stack through the portal injector, which nested outlet views do not see (the menu then never closes). The CDK caches the first `cdkMenuTriggerData`, so it carries only the index path;
   the children are read lazily from `items()`. Disabled submenu triggers get no `cdkMenuTriggerFor` (the CDK has no
-  disabled guard).
+  disabled guard). `FxContextMenuTrigger` hosts the CDK `CdkContextMenuTrigger` (handles `contextmenu`, which browsers
+  also fire for Shift+F10 / the menu key) and passes `menuData: { tiered: true }` (read by the root of the menu template), so
+  the same `fx-menu` stays untiered for `[fxMenuTrigger]`. `CdkContextMenuTrigger` never restores focus (the regular
+  `CdkMenuTrigger` does), so the directive refocuses its host when focus was inside the menu as it closed (Escape,
+  command), not after a click elsewhere. A non-focusable host gets `tabindex="0"` so Shift+F10 / the menu key reach it.
 - Placements (`FxPlacement`) map to CDK positions with the opposite side as fallback (`fxConnectedPositions`).
 - Enter animations use Tailwind's `starting:` variant (`@starting-style`), no animation package.
 - The table filter panel (`filterDisplay="panel"`) is deliberately **not** an overlay: no CDK overlay, no viewport
