@@ -1,6 +1,6 @@
 import { Component, model, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { FormControl, ReactiveFormsModule } from '@angular/forms';
+import { FormControl, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { FormField, disabled, form, required } from '@angular/forms/signals';
 import { FX_FIELD_CONTROL } from './field';
 import { FxFormControl, provideFxValueAccessor } from './form-control';
@@ -57,6 +57,51 @@ describe('FxFormControl contract', () => {
     ctrl.disable();
     await fixture.whenStable();
     expect(input.disabled).toBe(true);
+  });
+});
+
+describe('FxFormControl error state from the bound NgControl', () => {
+  it('sets aria-invalid for an invalid and touched reactive control', async () => {
+    @Component({
+      imports: [TestControl, ReactiveFormsModule],
+      template: `<fx-test-control [formControl]="ctrl" />`,
+    })
+    class Host {
+      ctrl = new FormControl('', Validators.required);
+    }
+    const fixture = TestBed.createComponent(Host);
+    await fixture.whenStable();
+    const input: HTMLInputElement = fixture.nativeElement.querySelector('input');
+    expect(input.hasAttribute('aria-invalid')).toBe(false);
+
+    fixture.componentInstance.ctrl.markAsTouched();
+    await fixture.whenStable();
+    expect(input.getAttribute('aria-invalid')).toBe('true');
+    expect(
+      fixture.nativeElement.querySelector('fx-test-control').hasAttribute('data-fx-invalid'),
+    ).toBe(true);
+
+    fixture.componentInstance.ctrl.setValue('ok');
+    await fixture.whenStable();
+    expect(input.hasAttribute('aria-invalid')).toBe(false);
+  });
+
+  it('sets aria-invalid for an invalid and touched ngModel control', async () => {
+    @Component({
+      imports: [TestControl, FormsModule],
+      template: `<fx-test-control [(ngModel)]="text" required />`,
+    })
+    class Host {
+      text = '';
+    }
+    const fixture = TestBed.createComponent(Host);
+    await fixture.whenStable();
+    const input: HTMLInputElement = fixture.nativeElement.querySelector('input');
+    expect(input.hasAttribute('aria-invalid')).toBe(false);
+
+    input.dispatchEvent(new Event('blur'));
+    await fixture.whenStable();
+    expect(input.getAttribute('aria-invalid')).toBe('true');
   });
 });
 

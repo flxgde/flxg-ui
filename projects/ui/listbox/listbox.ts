@@ -23,7 +23,7 @@ import { FxOptionsControl } from './options-control';
   providers: [provideFxValueAccessor(() => FxListbox)],
   host: {
     class:
-      'block overflow-hidden rounded-[var(--fx-input-radius,var(--fx-radius))] border border-(--fx-control-border) bg-(--fx-control-bg) [--fx-option-list-max-height:var(--fx-listbox-max-height,15rem)] [&.ng-invalid.ng-touched]:border-fx-danger has-[[role=listbox]:focus-visible]:shadow-[0_0_0_var(--fx-ring-width)_var(--fx-ring-color)]',
+      'block overflow-hidden rounded-[var(--fx-input-radius,var(--fx-radius))] border border-(--fx-control-border) bg-(--fx-control-bg) [--fx-option-list-max-height:var(--fx-listbox-max-height,15rem)] has-[[role=listbox]:focus-visible]:shadow-[0_0_0_var(--fx-ring-width)_var(--fx-ring-color)]',
     '[class.border-fx-danger]': 'errorState()',
   },
   template: `

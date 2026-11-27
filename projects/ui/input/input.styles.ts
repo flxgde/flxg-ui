@@ -12,7 +12,7 @@ export const INPUT_BASE =
   'focus:shadow-[0_0_0_var(--fx-ring-width)_var(--fx-ring-color)] ' +
   'disabled:cursor-not-allowed disabled:bg-(--fx-control-disabled-bg) disabled:text-fx-fg-muted disabled:hover:border-(--fx-control-border) ' +
   'read-only:bg-fx-bg-muted ' +
-  'aria-invalid:border-fx-danger [&.ng-invalid.ng-touched]:border-fx-danger';
+  'aria-invalid:border-fx-danger';
 
 /** Height and font size per `FxSize` (see `INPUT_BASE`). */
 export const INPUT_SIZES: Record<FxSize, string> = {

@@ -2,7 +2,7 @@ import { InjectionToken, Signal } from '@angular/core';
 
 /**
  * What wrapper components (float label, icon field, …) need to know about the field inside them.
- * Error and disabled styling stay CSS based (`aria-invalid`, `.ng-invalid.ng-touched`, `:disabled`),
+ * Error and disabled styling stay CSS based (`aria-invalid`, `:disabled`),
  * because reactive forms only expose the error state as classes.
  *
  * Provided by `FxFormControl` subclasses (via `provideFxValueAccessor`) and by `fxInput`.

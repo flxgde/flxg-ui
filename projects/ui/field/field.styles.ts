@@ -38,7 +38,7 @@ const FLOAT_LABEL =
   '[&>label]:-translate-y-1/2 [&>label]:text-sm [&>label]:leading-none [&>label]:whitespace-nowrap ' +
   '[&>label]:text-fx-fg-subtle [&>label]:transition-[top,translate,font-size,color,inset-inline-start,padding-inline,background-color] [&>label]:duration-fx [&>label]:ease-fx ' +
   '[&:focus-within>label]:text-fx-primary-text ' +
-  '[&:has([aria-invalid=true])>label]:text-fx-danger-text [&:has(.ng-invalid.ng-touched)>label]:text-fx-danger-text ' +
+  '[&:has([aria-invalid=true])>label]:text-fx-danger-text ' +
   '[&>input]:placeholder:text-transparent [&[data-active]>input]:placeholder:text-fx-fg-subtle ' +
   '[&:not([data-active])_[data-placeholder]]:text-transparent';
 
@@ -57,7 +57,7 @@ export const IFTA_LABEL =
   'relative block [&>label]:pointer-events-none [&>label]:absolute [&>label]:start-3 [&>label]:top-1.5 ' +
   '[&>label]:text-xs [&>label]:leading-none [&>label]:text-fx-fg-muted ' +
   '[&:focus-within>label]:text-fx-primary-text ' +
-  '[&:has([aria-invalid=true])>label]:text-fx-danger-text [&:has(.ng-invalid.ng-touched)>label]:text-fx-danger-text ' +
+  '[&:has([aria-invalid=true])>label]:text-fx-danger-text ' +
   '[&>input]:h-auto [&>input]:pt-5 [&>input]:pb-1.5 [&>select]:h-auto [&>select]:pt-5 [&>select]:pb-1.5 ' +
   `${SELECT_IN} ` +
   '[&>textarea]:pt-6';
