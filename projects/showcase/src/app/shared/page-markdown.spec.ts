@@ -37,6 +37,26 @@ describe('ScPageMarkdown', () => {
     );
   });
 
+  it('writes a text/plain blob with ClipboardItem, whatever type the server sends', async () => {
+    const fetchMock = vi.fn().mockResolvedValue({ ok: true, text: async () => '# Button' });
+    const write = vi.fn().mockResolvedValue(undefined);
+    vi.stubGlobal('fetch', fetchMock);
+    vi.stubGlobal('navigator', { clipboard: { write } });
+    vi.stubGlobal(
+      'ClipboardItem',
+      class {
+        constructor(readonly items: Record<string, Promise<Blob>>) {}
+      },
+    );
+    const el = await render('button');
+
+    (el.querySelector('sc-page-markdown button') as HTMLButtonElement).click();
+    await vi.waitFor(() => expect(write).toHaveBeenCalled());
+    const blob = await write.mock.calls[0][0][0].items['text/plain'];
+    expect(blob.type).toBe('text/plain');
+    expect(blob.size).toBe('# Button'.length); // jsdom's Blob has no text()
+  });
+
   it('offers no markdown on the theme designer', async () => {
     const el = await render('theme-designer');
     expect(el.querySelector('sc-page-markdown')).toBeNull();

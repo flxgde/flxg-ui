@@ -48,11 +48,15 @@ export class ScPageMarkdown {
         if (!r.ok) throw new Error(String(r.status));
         return r;
       });
-      if (typeof ClipboardItem === 'undefined') {
-        await navigator.clipboard.writeText(await (await response).text());
+      const text = response.then((r) => r.text());
+      if (!navigator.clipboard) {
+        copyViaSelection(await text); // insecure context (dev server opened by IP): no Clipboard API
+      } else if (typeof ClipboardItem === 'undefined') {
+        await navigator.clipboard.writeText(await text);
       } else {
-        // Safari only allows the write inside the click, so the clipboard gets the pending blob.
-        const blob = response.then((r) => r.blob());
+        // Safari only allows the write inside the click, so the clipboard gets the pending blob. The blob is
+        // re-typed: Chrome rejects a blob whose type (`text/markdown` from the server) differs from the key.
+        const blob = text.then((t) => new Blob([t], { type: 'text/plain' }));
         await navigator.clipboard.write([new ClipboardItem({ 'text/plain': blob })]);
       }
     } catch {
@@ -64,4 +68,17 @@ export class ScPageMarkdown {
     clearTimeout(this.timer);
     this.timer = setTimeout(() => this.copied.set(false), 2000);
   }
+}
+
+/** Legacy copy through a hidden textarea, for contexts without `navigator.clipboard`. */
+function copyViaSelection(text: string): void {
+  const area = document.createElement('textarea');
+  area.value = text;
+  area.setAttribute('readonly', '');
+  area.style.cssText = 'position:fixed;opacity:0';
+  document.body.append(area);
+  area.select();
+  const ok = document.execCommand('copy');
+  area.remove();
+  if (!ok) throw new Error('copy command failed');
 }
