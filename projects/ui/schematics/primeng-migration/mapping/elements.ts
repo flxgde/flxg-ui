@@ -69,6 +69,7 @@ export const elements: ElementMapping[] = [
     'column-filter-template',
     'filter',
   ),
+  ...rename(['p-cellEditor', 'p-celleditor', 'p-cell-editor'], 'fx-cell-editor'),
   ...rename(['p-tableCheckbox'], 'fx-table-checkbox'),
   ...rename(['p-tableHeaderCheckbox'], 'fx-table-header-checkbox'),
   ...rename(['p-select'], 'fx-select'),

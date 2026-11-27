@@ -30,6 +30,7 @@ export const fxApi: Readonly<Record<string, ElementApi>> = {
   },
   'fx-calendar-time': { inputs: ['value'], outputs: ['timeChange'] },
   'fx-card': { inputs: ['header', 'subheader'], outputs: [] },
+  'fx-cell-editor': { inputs: [], outputs: [] },
   'fx-checkbox': {
     inputs: [
       'aria-label',
@@ -358,6 +359,9 @@ export const fxApi: Readonly<Record<string, ElementApi>> = {
       'virtualScrollItemSize',
     ],
     outputs: [
+      'editCancel',
+      'editComplete',
+      'editInit',
       'expandedRowKeysChange',
       'filterPanelOpenChange',
       'lazyLoad',
@@ -507,10 +511,16 @@ export const fxDirectives: Readonly<Record<string, ElementApi>> = {
   fxCardFooter: { inputs: [], outputs: [] },
   fxCardHeader: { inputs: [], outputs: [] },
   fxCell: { inputs: ['fxCell'], outputs: [] },
+  fxCellInput: { inputs: [], outputs: [] },
+  fxCellOutput: { inputs: [], outputs: [] },
   fxContextMenuTrigger: { inputs: ['fxContextMenuDisabled', 'fxContextMenuTrigger'], outputs: [] },
   fxDialogContent: { inputs: [], outputs: [] },
   fxDialogFooter: { inputs: [], outputs: [] },
   fxDrawerFooter: { inputs: [], outputs: [] },
+  fxEditableCell: {
+    inputs: ['fxEditableCell', 'fxEditableCellDisabled', 'fxEditableCellField'],
+    outputs: [],
+  },
   fxFilter: { inputs: ['fxFilter'], outputs: [] },
   fxInplaceContent: { inputs: [], outputs: [] },
   fxInplaceDisplay: { inputs: [], outputs: [] },

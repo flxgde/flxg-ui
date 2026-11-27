@@ -1,6 +1,7 @@
 import { InjectionToken, TemplateRef, inject } from '@angular/core';
 import { FxTableColumn } from './column';
 import { FxTableFilterContext } from './table-filter-template';
+import { FxEditCell, FxTableEditEvent } from './table-edit-event';
 import { FxSelectionMode } from './table-selection';
 import { FxSortOrder } from './table-sort';
 
@@ -54,6 +55,11 @@ export interface FxTableApi {
   isExpanded(row: unknown): boolean;
   toggleExpanded(row: unknown): void;
   detailId(row: unknown): string;
+  /** Index of the row within the current page. */
+  rowIndex(row: unknown): number;
+  isEditing(cell: FxEditCell): boolean;
+  beginEdit(cell: FxEditCell, event: FxTableEditEvent): void;
+  endEdit(cell: FxEditCell, completed: boolean, event: FxTableEditEvent): void;
 }
 
 /** Provided by `fx-table` for everything inside it (header and row templates included). */

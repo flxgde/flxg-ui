@@ -16,6 +16,10 @@ import { FxTableCheckbox } from './table-checkbox';
 import { FxTableHeaderCheckbox } from './table-header-checkbox';
 import { FxSelectableRow } from './table-selectable-row';
 import { FxRowToggler } from './table-row-toggler';
+import { FxEditableCell } from './table-editable-cell';
+import { FxCellEditor } from './table-cell-editor';
+import { FxCellInput } from './table-cell-input';
+import { FxCellOutput } from './table-cell-output';
 
 /**
  * All template-facing table declarables as one standalone import.
@@ -43,6 +47,10 @@ export const FX_TABLE = [
   FxTableHeaderCheckbox,
   FxSelectableRow,
   FxRowToggler,
+  FxEditableCell,
+  FxCellEditor,
+  FxCellInput,
+  FxCellOutput,
 ] as const;
 
 /** NgModule form of `FX_TABLE` for NgModule-based apps (PrimeNG migration: `TableModule` becomes `FxTableModule`). */

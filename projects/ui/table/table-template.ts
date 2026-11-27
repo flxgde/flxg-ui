@@ -12,7 +12,7 @@ import { FxTableApi } from './table-api';
 import { FxTableCaption } from './table-caption';
 import { FxTableColgroup } from './table-colgroup';
 import { FxTableEmpty } from './table-empty';
-import { FxTableExpansion } from './table-expansion';
+import { FxTableEditing } from './table-editing';
 import { FxTableFilterTemplate } from './table-filter-template';
 import { FxTableHeaderTemplate } from './table-header-template';
 import { FxSortMeta } from './table-sort';
@@ -21,7 +21,7 @@ import { FxTableRowContext, FxTableRowTemplate } from './table-row-template';
 
 /** Template mode of `FxTable`: the custom templates and the `FxTableApi` handed to the building blocks. */
 @Directive()
-export abstract class FxTableTemplate<T> extends FxTableExpansion<T> {
+export abstract class FxTableTemplate<T> extends FxTableEditing<T> {
   private readonly header = contentChild(FxTableHeaderTemplate);
   private readonly row = contentChild(FxTableRowTemplate);
   private readonly caption = contentChild(FxTableCaption);
@@ -91,6 +91,10 @@ export abstract class FxTableTemplate<T> extends FxTableExpansion<T> {
     isExpanded: (row) => this.isExpanded(row),
     toggleExpanded: (row) => this.toggleExpanded(row),
     detailId: (row) => this.detailId(row),
+    rowIndex: (row) => this.rowIndexes().get(row) ?? 0,
+    isEditing: (cell) => this.isEditing(cell),
+    beginEdit: (cell, event) => this.beginEdit(cell, event),
+    endEdit: (cell, completed, event) => this.endEdit(cell, completed, event),
   };
 
   protected rowContext(row: unknown): FxTableRowContext {

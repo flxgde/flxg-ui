@@ -10,6 +10,7 @@ export const attributes: AttributeMapping[] = [
   { replace: 'pSortableColumn', replaceWith: 'fxSortable' },
   { replace: 'pSelectableRow', replaceWith: 'fxSelectableRow' },
   { replace: 'pRowToggler', replaceWith: 'fxRowToggler' },
+  { replace: 'pEditableColumn', replaceWith: 'fxEditableCell' },
   { replace: 'pTab', replaceWith: null, todo: 'tab-link' },
   { replace: 'pBadge', replaceWith: null, todo: 'badge-directive' },
 ];

@@ -79,4 +79,53 @@ export const TABLE_TEMPLATE_API: ApiRow[] = [
     description:
       'Turns a button into the expand / collapse toggle of a row (PrimeNG `pRowToggler`): `aria-expanded`, `aria-controls`; needs `dataKey`, hidden for rows without a key. Give it an `aria-label`.',
   },
+  {
+    kind: 'input',
+    name: 'td[fxEditableCell]',
+    type: 'T',
+    description:
+      'Makes a cell of a custom row editable (PrimeNG `pEditableColumn`): focusable, announces `labels.editCell`. Click, Enter or F2 open it, Enter commits, Escape cancels, Tab / Shift+Tab move on, a click outside commits. Rows are not selected by clicks on it.',
+  },
+  {
+    kind: 'input',
+    name: 'fxEditableCellField',
+    type: 'string',
+    description:
+      'Dotted field the editor changes (PrimeNG `pEditableColumnField`); Escape restores its value from before the edit and `field` is part of the event.',
+  },
+  {
+    kind: 'input',
+    name: 'fxEditableCellDisabled',
+    type: 'boolean',
+    default: 'false',
+    description: 'Turns editing off for this cell (PrimeNG `pEditableColumnDisabled`).',
+  },
+  {
+    kind: 'template',
+    name: 'fx-cell-editor',
+    type: 'component',
+    description:
+      'Inside the editable cell (PrimeNG `p-cellEditor`): shows `ng-template[fxCellInput]` (PrimeNG `#input`, focus goes to its first input) while editing, otherwise `ng-template[fxCellOutput]` (`#output`).',
+  },
+  {
+    kind: 'output',
+    name: '(editInit)',
+    type: 'FxTableEditEvent',
+    description:
+      'A cell opened. `{ row, field, index (within the page), originalEvent }` (PrimeNG `{ data, field, index }`).',
+  },
+  {
+    kind: 'output',
+    name: '(editComplete)',
+    type: 'FxTableEditEvent',
+    description:
+      'The edit was committed (Enter, Tab, click outside, another cell opened); the row already holds the value.',
+  },
+  {
+    kind: 'output',
+    name: '(editCancel)',
+    type: 'FxTableEditEvent',
+    description:
+      'Escape: the value from before the edit is restored on the row (needs `fxEditableCellField`).',
+  },
 ];

@@ -1,4 +1,5 @@
 import { elements } from './elements';
+import { cellEditingInputs } from './inputs-cell-editing';
 import type { PropertyMapping } from './types';
 
 /** All PrimeNG spellings of the elements that map to one of the given `fx-` selectors. */
@@ -12,6 +13,7 @@ const input = ['pInputText', 'pTextarea', 'pInputTextarea'];
  * need no row. `replaceWith: null` plus `todo` marks inputs that need a manual change.
  */
 export const inputs: PropertyMapping[] = [
+  ...cellEditingInputs,
   { replace: 'pSize', replaceWith: 'fxSize', limitedTo: { attributes: input } },
   {
     replace: 'showDelay',

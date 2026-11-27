@@ -36,6 +36,8 @@ export interface FxLabels {
   /** Table expansion toggle `aria-label` while the row is collapsed / expanded. */
   expandRow: string;
   collapseRow: string;
+  /** Table: `aria-description` of an editable cell. */
+  editCell: string;
   /** Clear button of select / multiselect. */
   clear: string;
   /** Multiselect summary, `{0}` = count. */
@@ -127,6 +129,7 @@ export const FX_DEFAULT_CONFIG: FxConfig = {
     expansionColumn: 'Row expansion',
     expandRow: 'Expand row',
     collapseRow: 'Collapse row',
+    editCell: 'Press Enter to edit',
     clear: 'Clear',
     itemsSelected: '{0} items selected',
     pagination: 'Pagination',

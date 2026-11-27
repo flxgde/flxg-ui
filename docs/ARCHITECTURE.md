@@ -285,6 +285,13 @@ out of the core bundle.
   is passed to it with `ngTemplateOutletInjector` (`FxTableScroll.viewportInjector`). Not combined with template
   mode or row expansion (the CDK rejects conditional row defs inside the viewport, so the detail row def and the
   toggle are not rendered). Needs `scrollHeight` and a fixed row height (`virtualScrollItemSize`).
+- **Cell editing:** `FxTableEditing` (layer between expansion and template mode) only knows the one open cell (an
+  `FxEditCell` handle with `finish()`) and emits `editInit` / `editComplete` / `editCancel`; `td[fxEditableCell]` owns
+  the behavior (keys, focus, value restore, outside click as a document `click` listener that ignores clicks inside
+  `.cdk-overlay-container`) and `fx-cell-editor` switches between the `fxCellInput` / `fxCellOutput` templates. Values
+  are not managed (PrimeNG-like): the editor mutates the row, Escape writes the stored value back with `assignField`.
+  Opening a cell commits the one that is open. Tab moves by clicking the next `[data-fx-editable]` cell of the same
+  table (document order).
 
 ## Trees (M8)
 

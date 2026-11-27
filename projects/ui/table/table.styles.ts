@@ -94,3 +94,9 @@ export const TABLE_STYLES = {
   scroll: TABLE_SCROLL,
   toolbar: TABLE_TOOLBAR,
 };
+
+/** An editable cell (`td[fxEditableCell]`): focusable and clickable. */
+export const TABLE_EDITABLE_CELL =
+  'cursor-pointer hover:bg-fx-bg-muted focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-(--fx-ring-color)';
+/** The cell while its editor is open. */
+export const TABLE_EDITING_CELL = 'outline-2 -outline-offset-2 outline-(--fx-ring-color)';
