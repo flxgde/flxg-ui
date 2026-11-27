@@ -3,6 +3,12 @@ import { FxTreeNode } from '@flxg/ui';
 import { FxTree, FxTreeNodeEvent } from '@flxg/ui/tree';
 import { FxButton } from '@flxg/ui/button';
 
+/** Distinct demo labels per level; the first child of each top-level folder can be expanded once more. */
+const LAZY_CHILDREN: Record<string, string[]> = {
+  a: ['2024', '2025', 'Notes.txt'],
+  b: ['Daily', 'Weekly', 'Manifest.json'],
+};
+
 @Component({
   selector: 'sc-tree-lazy-example',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -24,10 +30,11 @@ export class TreeLazyExample {
     if (node.children?.length) return;
     this.patch(node.key!, { loading: true });
     setTimeout(() => {
-      const children = ['Alpha', 'Beta', 'Gamma'].map((name) => ({
+      const names = LAZY_CHILDREN[node.key!] ?? ['Q1', 'Q2', 'Q3', 'Q4'];
+      const children = names.map((name, i) => ({
         key: `${node.key}/${name}`,
         label: name,
-        leaf: name !== 'Alpha',
+        leaf: i !== 0 || node.key!.includes('/'),
       }));
       this.patch(node.key!, { loading: false, children });
     }, 700);

@@ -81,7 +81,7 @@ export const ORGANIZATION_CHART_API: ApiRow[] = [
     kind: 'css',
     name: '--fx-org-chart-line',
     type: 'CSS variable',
-    description: 'Color of the connector lines, default `--fx-border`.',
+    description: 'Color of the connector lines, default `--fx-border-strong`.',
   },
   {
     kind: 'css',

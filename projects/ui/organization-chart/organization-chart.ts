@@ -34,7 +34,7 @@ import { FxOrgChartContext } from './organization-chart.context';
  * </fx-organization-chart>
  * ```
  *
- * CSS variables: `--fx-org-chart-line` (connector color, default `--fx-border`), `--fx-org-chart-radius`.
+ * CSS variables: `--fx-org-chart-line` (connector color, default `--fx-border-strong`), `--fx-org-chart-radius`.
  */
 @Component({
   selector: 'fx-organization-chart',
