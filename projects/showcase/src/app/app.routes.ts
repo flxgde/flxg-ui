@@ -23,6 +23,7 @@ export const routes: Routes = [
     path: 'select-button',
     loadComponent: () => import('./pages/select-button/select-button-page'),
   },
+  { path: 'tree-select', loadComponent: () => import('./pages/tree-select/tree-select-page') },
   { path: 'listbox', loadComponent: () => import('./pages/listbox/listbox-page') },
   { path: 'toggle', loadComponent: () => import('./pages/toggle/toggle-page') },
   { path: 'datepicker', loadComponent: () => import('./pages/datepicker/datepicker-page') },

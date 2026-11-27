@@ -205,6 +205,11 @@
               },
               {
                 "glob": "*.example.ts",
+                "input": "projects/showcase/src/app/pages/tree-select/examples",
+                "output": "examples/tree-select"
+              },
+              {
+                "glob": "*.example.ts",
                 "input": "projects/showcase/src/app/pages/organization-chart/examples",
                 "output": "examples/organization-chart"
               },

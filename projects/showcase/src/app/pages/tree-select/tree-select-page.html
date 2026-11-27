@@ -1,0 +1,30 @@
+<sc-page
+  title="TreeSelect"
+  importPath="@flxg/ui/tree-select"
+  symbols="FX_TREE_SELECT, FxTreeSelect, FxTreeNodeTemplate, FxTreeNode"
+>
+  <span intro>
+    Dropdown that selects from a tree (<code>p-treeselect</code>). The popup is an
+    <code>fx-tree</code>, so nodes, selection modes, filter, lazy loading and
+    <code>expandedKeys</code> work as there. The value is the node (single) or an array of nodes. It
+    works with <code>ngModel</code>, reactive forms and Signal Forms like Select.
+  </span>
+
+  <sc-demo title="Single selection" example="tree-select/basic">
+    <sc-tree-select-basic-example />
+  </sc-demo>
+
+  <sc-demo title="Checkboxes: comma list and chips" example="tree-select/checkbox">
+    <sc-tree-select-checkbox-example />
+  </sc-demo>
+
+  <sc-demo title="Filter, multiple selection and expandedKeys" example="tree-select/filter">
+    <sc-tree-select-filter-example />
+  </sc-demo>
+
+  <sc-demo title="Node templates by type" example="tree-select/templates">
+    <sc-tree-select-templates-example />
+  </sc-demo>
+
+  <sc-api [rows]="api" />
+</sc-page>

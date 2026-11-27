@@ -2,6 +2,7 @@ import { Directionality } from '@angular/cdk/bidi';
 import {
   ChangeDetectionStrategy,
   Component,
+  ElementRef,
   afterNextRender,
   booleanAttribute,
   computed,
@@ -11,6 +12,7 @@ import {
   model,
   output,
   signal,
+  viewChild,
   viewChildren,
 } from '@angular/core';
 import { FxFlatNode, FxTreeNode, flattenTree, injectFxConfig, injectId } from '@flxg/ui';
@@ -83,6 +85,7 @@ export class FxTree {
 
   protected readonly templates = contentChildren(FxTreeNodeTemplate);
   private readonly rows = viewChildren(FxTreeNodeItem);
+  private readonly filterField = viewChild<ElementRef<HTMLInputElement>>('filterInput');
 
   protected readonly query = signal('');
   /** Expansion made while a filter is active; reset with every filter change, never persisted. */
@@ -145,9 +148,13 @@ export class FxTree {
 
   /** Focuses the first selected node, else the first node (call it once the tree is rendered). */
   focus(): void {
-    const rows = this.flat();
-    const key = (rows.find((r) => this.isSelected(r.key)) ?? rows[0])?.key;
+    const key = (this.flat().find((r) => this.isSelected(r.key)) ?? this.flat()[0])?.key;
     if (key) this.focusKey(key);
+  }
+
+  /** Focuses the search field (`filter`); ArrowDown there moves into the tree. */
+  focusFilter(): void {
+    this.filterField()?.nativeElement.focus();
   }
 
   private focusKey(key: string): void {
