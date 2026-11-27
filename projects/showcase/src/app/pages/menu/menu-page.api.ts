@@ -41,7 +41,7 @@ export const MENU_API: ApiRow[] = [
     name: '[fxContextMenuTrigger]',
     type: 'FxMenu',
     description:
-      'Opens the menu at the pointer (right click, Shift+F10, context menu key); always tiered. Give a non-button host `tabindex="0"` so focus returns to it.',
+      'Opens the menu at the pointer (right click, Shift+F10, context menu key); always tiered. A non-focusable host gets `tabindex="0"`; focus returns to it after Escape / a command.',
   },
   {
     kind: 'input',

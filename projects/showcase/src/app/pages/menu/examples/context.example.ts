@@ -8,7 +8,6 @@ import { FxToast } from '@flxg/ui/toast';
   imports: [FxMenu, FxContextMenuTrigger],
   template: `
     <div
-      tabindex="0"
       class="rounded-fx border border-fx-border p-6 text-center text-sm text-fx-fg-muted outline-none focus-visible:ring-2 focus-visible:ring-fx-primary"
       [fxContextMenuTrigger]="menu"
     >

@@ -1,15 +1,19 @@
 import { CdkContextMenuTrigger } from '@angular/cdk/menu';
-import { Directive, ElementRef, effect, inject, input } from '@angular/core';
+import { DestroyRef, Directive, ElementRef, effect, inject, input } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FxMenu } from './menu';
 
+const FOCUSABLE =
+  'button, a[href], input, select, textarea, summary, [contenteditable], [tabindex]';
+
 /**
  * Opens an `fx-menu` at the pointer on right click, Shift+F10 or the context menu key (browsers fire `contextmenu`
- * for both keys). The menu is always tiered; ARIA state, focus and Escape are handled by the CDK.
+ * for both keys). The menu is always tiered (the same `fx-menu` may also be used by `[fxMenuTrigger]`, which keeps
+ * its own behavior). A host that is not focusable gets `tabindex="0"` so the keyboard reaches it.
  * `[fxContextMenuDisabled]` keeps the native browser menu.
  *
  * ```html
- * <div [fxContextMenuTrigger]="menu" tabindex="0">Right click me</div>
+ * <div [fxContextMenuTrigger]="menu">Right click me</div>
  * <fx-menu #menu [items]="items" />
  * ```
  */
@@ -18,26 +22,28 @@ import { FxMenu } from './menu';
   hostDirectives: [
     { directive: CdkContextMenuTrigger, inputs: ['cdkContextMenuDisabled: fxContextMenuDisabled'] },
   ],
+  host: { '[attr.tabindex]': 'tabindex' },
 })
 export class FxContextMenuTrigger {
   readonly menu = input.required<FxMenu>({ alias: 'fxContextMenuTrigger' });
+  private readonly host: HTMLElement = inject(ElementRef).nativeElement;
+  protected readonly tabindex = this.host.matches(FOCUSABLE) ? null : '0';
 
   constructor() {
     const trigger = inject(CdkContextMenuTrigger, { self: true });
-    effect(() => {
-      const menu = this.menu();
-      menu.contextual.set(true);
-      trigger.menuTemplateRef = menu.template();
+    // Read by the root of the menu template (`tiered`); the regular trigger passes no data.
+    trigger.menuData = { tiered: true };
+    effect(() => (trigger.menuTemplateRef = this.menu().template()));
+
+    // `CdkContextMenuTrigger` never restores focus (the regular `CdkMenuTrigger` does). When focus was inside
+    // the menu as it closed (Escape, command), put it back on the host. After a click outside it is already
+    // elsewhere (or on the body) and stays there.
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    trigger.closed.pipe(takeUntilDestroyed()).subscribe(() => {
+      if (document.activeElement?.closest('[role=menu]')) {
+        timer = setTimeout(() => this.host.focus());
+      }
     });
-    // The CDK only returns focus for button triggers. Once the menu is gone and focus fell back to the page
-    // (Escape, item chosen), put it back on the host; a click on another element has moved it by then.
-    const host: HTMLElement = inject(ElementRef).nativeElement;
-    trigger.closed.pipe(takeUntilDestroyed()).subscribe(() =>
-      setTimeout(() => {
-        if (!document.activeElement || document.activeElement === document.body) {
-          host.focus();
-        }
-      }),
-    );
+    inject(DestroyRef).onDestroy(() => clearTimeout(timer));
   }
 }

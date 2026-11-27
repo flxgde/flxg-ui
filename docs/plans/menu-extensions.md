@@ -71,6 +71,7 @@ page on your own dev server port (Chrome) if connected, otherwise say what was n
 - Step 3: `p-contextMenu` has no own MIGRATION row / schematic mapping (documented in the `p-menu` row; the main
   session adds the mapping). `global` is not built (workaround: directive on a wrapper element). Shift+F10 / menu key
   rely on the browser firing `contextmenu`; only the synthetic event is unit-tested. Focus return after close is
-  our own addition (CDK does it only for button triggers).
+  our own addition (`CdkContextMenuTrigger` never restores focus, the regular trigger does); only done when focus
+  was inside the menu as it closed. A non-focusable host gets `tabindex="0"`.
 - Enter on link items relies on the browser's native click (CDK `eventDispatchesNativeClick`); synthetic untrusted
   Enter events do not click, so only Space is covered by a unit test.
