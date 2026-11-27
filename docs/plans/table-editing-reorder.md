@@ -35,7 +35,7 @@ PrimeNG 21 API (checked by the main session in the `primeng@21.1.10` typings):
   position 2 of 5"). The order is part of the table state (so `stateStorage` keeps it). Works when the columns come
   from `columns` (config mode, or template mode looping over the table's ordered columns), like PrimeNG.
 
-## Step 1 – Cell editing (template mode)
+## Step 1 – Cell editing (template mode) (done 2026-11-27, reviewed, browser-checked)
 
 - Directives / components (names follow the table's existing ones – check `fxSortable`, `fxSelectableRow` …):
   `td[fxEditableCell]="row"` + `fxEditableCellField` (+ `fxEditableCellDisabled`), `fx-cell-editor` with
@@ -78,6 +78,8 @@ PrimeNG 21 API (checked by the main session in the `primeng@21.1.10` typings):
   `editMode="row"` / row-editing directives → TODO; `pReorderableColumn` → `fxReorderableColumn`,
   `(onColReorder)` → `(columnReorder)` + `$event` TODO. Sample app + golden files, mapping check, CLI run.
 - Remove the "not needed for now" TODOs for these from the mapping.
+- The cell-editing part was pulled forward into the step 1 fix (b31179f); step 4 covers reorder plus the existing
+  gap `let-rowIndex="rowIndex"` in p-table body templates (our context names it `index` – check and map).
 
 ## Done means
 
