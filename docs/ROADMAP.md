@@ -267,6 +267,9 @@ model, lenient filter, slim TreeTable, simple OrganizationChart).
       connected)
 - [ ] Theme designer: preset-only tokens are not editable (`--fx-button-radius` of Soft, `--fx-<sev>-shade` /
       `--fx-<sev>-text`) – add them to `THEME_TOKENS` or document why not
+- [x] Showcase API tab grouped (owner request 2026-11-27, `docs/plans/api-groups.md`): Inputs · Outputs · Methods ·
+      Properties · Templates · CSS variables, explicit `kind` per row, groups in the TOC. "Properties" is a sixth group
+      added by the main session for read-only state (`isOpen`, `ref.result`, …) – owner may veto. Browser check open.
 - [ ] PrimeNG → @flxg/ui migration command (owner request 2026-11-27): converts a PrimeNG project "as well as
       possible", shaped like Angular's own migrations – an `ng generate @flxg/ui:primeng-migration` schematic (see
       `node_modules/@angular/core/schematics/collection.json`, e.g. `signal-input-migration`) with `--path`.
