@@ -18,11 +18,12 @@ describe('search index parser', () => {
     expect(indexSlugify('Éclair: 1. Über (x)')).toBe(slugify('Éclair: 1. Über (x)'));
 
     const base = parseApiRows(`export const BASE_API: ApiRow[] = [
-  { name: 'filter', type: 'boolean', description: 'Filter input.' },
+  { kind: 'input', name: 'filter', type: 'boolean', description: 'Filter input.' },
 ];`);
     const rows = parseApiRows(
       `export const FOO_API: ApiRow[] = [
   {
+    kind: 'input',
     name: '[(value)]',
     type: 'unknown',
     description: 'The "selected" value, \`null\` if none.',
@@ -33,8 +34,13 @@ export class Page { fooApi = FOO_API; }`,
       base,
     );
     expect(rows['FOO_API']).toEqual([
-      { name: '[(value)]', type: 'unknown', description: 'The "selected" value, `null` if none.' },
-      { name: 'filter', type: 'boolean', description: 'Filter input.' },
+      {
+        kind: 'input',
+        name: '[(value)]',
+        type: 'unknown',
+        description: 'The "selected" value, `null` if none.',
+      },
+      { kind: 'input', name: 'filter', type: 'boolean', description: 'Filter input.' },
     ]);
     expect(parseApiFields('protected readonly fooApi = FOO_API;')).toEqual({ fooApi: 'FOO_API' });
   });

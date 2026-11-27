@@ -10,30 +10,45 @@ export const TOAST_CODE = {
 
 export const TOAST_API: ApiRow[] = [
   {
+    kind: 'method',
     name: 'success / info / warn / error',
     type: '(summary, detail?, options?) => id',
     description: 'Shows a toast with the given severity.',
   },
   {
+    kind: 'method',
     name: 'show',
     type: '(FxToastOptions) => id',
     description: 'Full control: summary, detail, severity, life, closable.',
   },
-  { name: 'dismiss / clear', type: '(id) / ()', description: 'Removes one or all toasts.' },
-  { name: 'messages', type: 'Signal<FxToastMessage[]>', description: 'Currently visible toasts.' },
   {
+    kind: 'method',
+    name: 'dismiss / clear',
+    type: '(id) / ()',
+    description: 'Removes one or all toasts.',
+  },
+  {
+    kind: 'input',
+    name: 'messages',
+    type: 'Signal<FxToastMessage[]>',
+    description: 'Currently visible toasts.',
+  },
+  {
+    kind: 'input',
     name: 'config.toast.position',
     type: "'top-right' | 'bottom-center' | …",
     default: "'top-right'",
     description: 'Position of the stack.',
   },
   {
+    kind: 'input',
     name: 'config.toast.life',
     type: 'number (ms)',
     default: '8000',
     description: 'Default display time, 0 = until closed.',
   },
   {
+    kind: 'css',
     name: '--fx-toast-width / -radius',
     type: 'CSS',
     default: '22rem / var(--fx-radius-lg)',

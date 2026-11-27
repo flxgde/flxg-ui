@@ -2,12 +2,20 @@ import { ApiRow, OPTION_API } from '../../shared';
 
 export const LISTBOX_API: ApiRow[] = [
   {
+    kind: 'input',
     name: '[(value)]',
     type: 'unknown',
     description: 'Single: the option value or `null`. Multiple: an array.',
   },
-  { name: 'multiple', type: 'boolean', default: 'false', description: 'Array value.' },
   {
+    kind: 'input',
+    name: 'multiple',
+    type: 'boolean',
+    default: 'false',
+    description: 'Array value.',
+  },
+  {
+    kind: 'input',
     name: 'checkbox',
     type: 'boolean',
     default: 'false',
@@ -15,6 +23,7 @@ export const LISTBOX_API: ApiRow[] = [
   },
   ...OPTION_API,
   {
+    kind: 'css',
     name: '--fx-listbox-max-height',
     type: 'CSS',
     default: '15rem',

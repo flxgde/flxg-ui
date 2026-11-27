@@ -11,6 +11,7 @@ export interface ParsedSection {
   rows?: string;
 }
 export interface ParsedRow {
+  kind: string;
   name: string;
   type: string;
   default?: string;
@@ -59,3 +60,8 @@ export function migrationRowsFor(
 export function plainText(html: string): string;
 export function parsePageHeader(html: string): PageHeader;
 export function parseBlocks(html: string): ParsedBlock[];
+
+export const API_KINDS: readonly { kind: string; title: string }[];
+export function groupApiRows(
+  rows: readonly ParsedRow[],
+): { kind: string; title: string; rows: ParsedRow[] }[];

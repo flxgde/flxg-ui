@@ -2,6 +2,7 @@ import { ScApi } from './api-table';
 import { ScDemo } from './demo';
 import { ScPage } from './page';
 
+export * from './api-groups';
 export * from './api-row';
 export * from './code';
 export * from './option-api';

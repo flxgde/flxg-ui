@@ -16,6 +16,27 @@
           [attr.aria-current]="active() === section.id() ? 'location' : null"
           >{{ section.title() }}</a
         >
+        @if (section.subsections().length > 1) {
+          <ul class="m-0 flex list-none flex-col p-0">
+            @for (sub of section.subsections(); track sub.id) {
+              <li>
+                <a
+                  routerLink="."
+                  queryParamsHandling="preserve"
+                  [fragment]="sub.id"
+                  class="-ml-px block border-l-2 py-1 pl-6 no-underline hover:text-fx-fg"
+                  [class]="
+                    active() === sub.id
+                      ? 'border-fx-primary text-fx-primary-text'
+                      : 'border-transparent text-fx-fg-muted'
+                  "
+                  [attr.aria-current]="active() === sub.id ? 'location' : null"
+                  >{{ sub.title }}</a
+                >
+              </li>
+            }
+          </ul>
+        }
       </li>
     }
   </ul>

@@ -6,11 +6,12 @@ import {
   inject,
   input,
 } from '@angular/core';
+import { groupApiRows } from './api-groups';
 import { ApiRow } from './api-row';
 import { apiBadge, splitApiText } from './api-text';
 import { ScSection, slugify } from './section';
 
-/** API reference table. Appears in the page's table of contents. */
+/** API reference table. Rows are grouped by `kind`; the groups appear in the page's table of contents. */
 @Component({
   selector: 'sc-api',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -30,6 +31,12 @@ export class ScApi extends ScSection {
   protected readonly parts = splitApiText;
 
   readonly id = computed(() => slugify(this.title()));
+  protected readonly groups = computed(() =>
+    groupApiRows(this.rows()).map((group) => ({ ...group, id: `${this.id()}-${group.kind}` })),
+  );
+  override readonly subsections = computed(() =>
+    this.groups().map(({ id, title }) => ({ id, title })),
+  );
 
   constructor() {
     super();

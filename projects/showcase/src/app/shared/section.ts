@@ -1,4 +1,4 @@
-import { Signal, computed, inject } from '@angular/core';
+import { Signal, computed, inject, signal } from '@angular/core';
 import { ScPageTab, ScPageTabId } from './page-tab';
 
 /**
@@ -8,6 +8,8 @@ import { ScPageTab, ScPageTabId } from './page-tab';
 export abstract class ScSection {
   abstract readonly id: Signal<string>;
   abstract readonly title: Signal<string>;
+  /** Anchors inside the section, listed below it in the table of contents. */
+  readonly subsections: Signal<readonly { id: string; title: string }[]> = signal([]);
   /** Page tab the section belongs to. */
   abstract readonly tabId: ScPageTabId;
 

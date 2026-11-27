@@ -30,7 +30,10 @@ export class ScToc {
 
     // Re-observe whenever the set of sections changes (after it is rendered).
     afterRenderEffect(() => {
-      const ids = this.sections().map((s) => s.id());
+      const ids = this.sections().flatMap((s) => [
+        s.id(),
+        ...(s.subsections().length > 1 ? s.subsections().map((sub) => sub.id) : []),
+      ]);
       // The highlighted section may be gone after a tab switch.
       untracked(() => this.active.update((id) => (id && ids.includes(id) ? id : null)));
       this.observer?.disconnect();

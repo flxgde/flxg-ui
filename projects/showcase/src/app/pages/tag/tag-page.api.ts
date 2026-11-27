@@ -1,20 +1,29 @@
 import { ApiRow } from '../../shared';
 
 export const TAG_API: ApiRow[] = [
-  { name: 'severity', type: 'FxSeverity', default: "'primary'", description: 'Color.' },
   {
+    kind: 'input',
+    name: 'severity',
+    type: 'FxSeverity',
+    default: "'primary'",
+    description: 'Color.',
+  },
+  {
+    kind: 'input',
     name: 'variant',
     type: "'subtle' | 'solid' | 'outlined'",
     default: "'subtle'",
     description: 'Appearance.',
   },
   {
+    kind: 'input',
     name: 'value',
     type: 'string | number',
     description: 'Text (alternatively projected content).',
   },
-  { name: 'rounded', type: 'boolean', default: 'false', description: 'Pill shape.' },
+  { kind: 'input', name: 'rounded', type: 'boolean', default: 'false', description: 'Pill shape.' },
   {
+    kind: 'css',
     name: '--fx-tag-radius',
     type: 'CSS',
     default: 'var(--fx-radius-sm)',
@@ -23,18 +32,48 @@ export const TAG_API: ApiRow[] = [
 ];
 
 export const TAG_BADGE_API: ApiRow[] = [
-  { name: 'value', type: 'string | number', description: 'Without a value a dot is shown.' },
-  { name: 'severity', type: 'FxSeverity', default: "'primary'", description: 'Color.' },
-  { name: 'size', type: "'sm' | 'md' | 'lg'", default: "'md'", description: 'Size.' },
+  {
+    kind: 'input',
+    name: 'value',
+    type: 'string | number',
+    description: 'Without a value a dot is shown.',
+  },
+  {
+    kind: 'input',
+    name: 'severity',
+    type: 'FxSeverity',
+    default: "'primary'",
+    description: 'Color.',
+  },
+  {
+    kind: 'input',
+    name: 'size',
+    type: "'sm' | 'md' | 'lg'",
+    default: "'md'",
+    description: 'Size.',
+  },
 ];
 
 export const TAG_OVERLAY_API: ApiRow[] = [
   {
+    kind: 'input',
     name: 'value',
     type: 'string | number',
     description:
       'Without a value a dot is shown. The badge sits on the top right corner of the content.',
   },
-  { name: 'severity', type: 'FxSeverity', default: "'primary'", description: 'Color.' },
-  { name: 'size', type: "'sm' | 'md' | 'lg'", default: "'md'", description: 'Size.' },
+  {
+    kind: 'input',
+    name: 'severity',
+    type: 'FxSeverity',
+    default: "'primary'",
+    description: 'Color.',
+  },
+  {
+    kind: 'input',
+    name: 'size',
+    type: "'sm' | 'md' | 'lg'",
+    default: "'md'",
+    description: 'Size.',
+  },
 ];
