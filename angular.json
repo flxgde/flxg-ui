@@ -225,6 +225,11 @@
               },
               {
                 "glob": "*.example.ts",
+                "input": "projects/showcase/src/app/pages/timeline/examples",
+                "output": "examples/timeline"
+              },
+              {
+                "glob": "*.example.ts",
                 "input": "projects/showcase/src/app/pages/block-ui/examples",
                 "output": "examples/block-ui"
               },

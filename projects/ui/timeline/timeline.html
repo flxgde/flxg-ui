@@ -1,0 +1,49 @@
+<ol
+  role="list"
+  [class]="cls().list"
+  [attr.aria-label]="ariaLabel()"
+  [attr.aria-labelledby]="ariaLabelledby()"
+>
+  @for (event of value(); track event) {
+    @let side = sideOf($index);
+    @let ctx = { $implicit: event, index: $index };
+    <li [class]="cls().item(side)">
+      <ng-template #oppositePart>
+        @if (cls().symmetric) {
+          <div [class]="cls().opposite(side)">
+            @if (opposite(); as o) {
+              <ng-container [ngTemplateOutlet]="o.template" [ngTemplateOutletContext]="ctx" />
+            }
+          </div>
+        }
+      </ng-template>
+      <ng-template #contentPart>
+        <div [class]="cls().content(side)">
+          @if (content(); as c) {
+            <ng-container [ngTemplateOutlet]="c.template" [ngTemplateOutletContext]="ctx" />
+          }
+        </div>
+      </ng-template>
+      @if (side === 'end') {
+        <ng-container *ngTemplateOutlet="oppositePart" />
+      } @else {
+        <ng-container *ngTemplateOutlet="contentPart" />
+      }
+      <div [class]="cls().separator" aria-hidden="true">
+        @if (marker(); as m) {
+          <ng-container [ngTemplateOutlet]="m.template" [ngTemplateOutletContext]="ctx" />
+        } @else {
+          <span [class]="cls().dot"></span>
+        }
+        @if (!$last) {
+          <span [class]="cls().connector"></span>
+        }
+      </div>
+      @if (side === 'end') {
+        <ng-container *ngTemplateOutlet="contentPart" />
+      } @else {
+        <ng-container *ngTemplateOutlet="oppositePart" />
+      }
+    </li>
+  }
+</ol>

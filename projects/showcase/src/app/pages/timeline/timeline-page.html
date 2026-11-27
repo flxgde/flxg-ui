@@ -1,0 +1,31 @@
+<sc-page
+  title="Timeline"
+  importPath="@flxg/ui/timeline"
+  bundle="FX_TIMELINE"
+  symbols="FX_TIMELINE, FxTimelineModule, FxTimeline, FxTimelineContent, FxTimelineOpposite, FxTimelineMarker"
+>
+  <span intro>
+    A chain of events along a line (<code>p-timeline</code>). The events are an ordered list; the
+    line and the markers are decorative, so put the information into the content.
+  </span>
+
+  <sc-demo title="Basic" example="timeline/basic"><sc-timeline-basic-example /></sc-demo>
+
+  <sc-demo title="Alignment" example="timeline/alignment" [split]="false">
+    <sc-timeline-alignment-example />
+  </sc-demo>
+
+  <sc-demo title="Opposite content" example="timeline/opposite">
+    <sc-timeline-opposite-example />
+  </sc-demo>
+
+  <sc-demo title="Custom markers" example="timeline/markers">
+    <sc-timeline-markers-example />
+  </sc-demo>
+
+  <sc-demo title="Horizontal" example="timeline/horizontal" [split]="false">
+    <sc-timeline-horizontal-example />
+  </sc-demo>
+
+  <sc-api [rows]="api" />
+</sc-page>
