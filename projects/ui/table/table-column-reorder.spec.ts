@@ -5,6 +5,10 @@ import { FxTable } from './table';
 import { FxTableColumn } from './column';
 import { FxColumnReorderEvent } from './table-column-reorder-event';
 import { FxTableState } from './table-state';
+import { FxTableHeaderTemplate } from './table-header-template';
+import { FxTableRowTemplate } from './table-row-template';
+import { FxReorderableColumn } from './table-reorderable-column';
+import { orderColumns } from './table-column-order';
 
 interface Row {
   name: string;
@@ -92,5 +96,86 @@ describe('FxTable column reorder', () => {
     );
     const { headers } = await setup();
     expect(headers()).toEqual(['Selection', 'Age', 'Name', 'City']);
+  });
+});
+
+describe('FxTable column reorder: locked columns, focus, lazy', () => {
+  @Component({
+    imports: [FxTable, FxTableHeaderTemplate, FxTableRowTemplate, FxReorderableColumn],
+    template: `
+      <fx-table
+        [value]="rows"
+        [columns]="columns"
+        reorderableColumns
+        [lazy]="true"
+        [totalRecords]="1"
+        (lazyLoad)="loads.push($event)"
+      >
+        <ng-template fxTableHeader let-cols>
+          <tr>
+            @for (col of cols; track col.field) {
+              <th
+                [fxReorderableColumn]="col.field"
+                [fxReorderableColumnDisabled]="col.field === 'a'"
+              >
+                {{ col.header }}
+              </th>
+            }
+          </tr>
+        </ng-template>
+        <ng-template fxTableRow let-row let-cols="columns">
+          <tr>
+            @for (col of cols; track col.field) {
+              <td>{{ row[col.field] }}</td>
+            }
+          </tr>
+        </ng-template>
+      </fx-table>
+    `,
+  })
+  class LockedHost {
+    readonly rows = [{ a: 1, b: 2, c: 3 }];
+    readonly columns: FxTableColumn[] = [
+      { field: 'a', header: 'A' },
+      { field: 'b', header: 'B' },
+      { field: 'c', header: 'C' },
+    ];
+    readonly loads: unknown[] = [];
+  }
+
+  it('keeps a locked column in place, keeps the focus on the moved header and does not reload lazy data', async () => {
+    const fixture = TestBed.createComponent(LockedHost);
+    await fixture.whenStable();
+    await fixture.whenStable();
+    const root: HTMLElement = fixture.nativeElement;
+    document.body.appendChild(root);
+    const ths = () => Array.from(root.querySelectorAll<HTMLElement>('thead th'));
+    const names = () => ths().map((th) => th.textContent!.trim());
+    const press = async (key: string) => {
+      (document.activeElement as HTMLElement).dispatchEvent(
+        new KeyboardEvent('keydown', { key, altKey: true, bubbles: true }),
+      );
+      await fixture.whenStable();
+      await fixture.whenStable();
+    };
+    const loadsBefore = fixture.componentInstance.loads.length;
+
+    ths()[1].focus();
+    expect(document.activeElement).toBe(ths()[1]);
+    await press('ArrowLeft'); // would pass the locked A
+    expect(names()).toEqual(['A', 'B', 'C']);
+    await press('ArrowRight');
+    expect(names()).toEqual(['A', 'C', 'B']);
+    expect(document.activeElement).toBe(ths()[2]);
+    await press('ArrowLeft');
+    expect(names()).toEqual(['A', 'B', 'C']);
+    expect(document.activeElement).toBe(ths()[1]);
+    expect(fixture.componentInstance.loads.length).toBe(loadsBefore);
+  });
+
+  it('orderColumns never moves locked fields, whatever the order says (drag shifts everything in between)', () => {
+    const cols: FxTableColumn[] = [{ field: 'a' }, { field: 'b' }, { field: 'c' }];
+    const out = orderColumns(cols, ['b', 'a', 'c'], new Set(['a']));
+    expect(out.map((c) => c.field)).toEqual(['a', 'b', 'c']);
   });
 });

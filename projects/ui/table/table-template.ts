@@ -94,7 +94,7 @@ export abstract class FxTableTemplate<T> extends FxTableEditing<T> {
     rowIndex: (row) => this.rowIndexes().get(row) ?? -1,
     isReorderable: (field) => this.isReorderable(field),
     registerColumnDrag: (drag, cell) => this.registerColumnDrag(drag, cell),
-    takeColumnFocus: (field) => this.takeColumnFocus(field),
+    lockColumn: (field) => this.lockColumn(field),
     moveColumn: (field, delta) => this.moveColumn(field, delta),
     isEditing: (cell) => this.isEditing(cell),
     beginEdit: (cell, event) => this.beginEdit(cell, event),

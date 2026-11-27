@@ -68,7 +68,13 @@ export abstract class FxTableSource<T> implements OnInit {
     return size > 0 ? size : undefined;
   });
   private readonly lazyEvent = computed<FxTableLazyLoadEvent>(
-    () => ({ ...this.state(), first: this.state()?.first ?? 0, rows: this.pageSize() }),
+    // The column order is a view detail: reordering must not reload lazy data.
+    () => ({
+      ...this.state(),
+      columnOrder: undefined,
+      first: this.state()?.first ?? 0,
+      rows: this.pageSize(),
+    }),
     { equal: (a, b) => JSON.stringify(a) === JSON.stringify(b) },
   );
   private storage?: Storage;

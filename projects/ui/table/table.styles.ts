@@ -23,7 +23,7 @@ export const TABLE_ALIGN = {
 
 /** Fills the whole header cell (the cell has no padding then), so the entire cell is the click target. */
 export const TABLE_SORT_BUTTON =
-  `${TABLE_CELL_PADDING} flex min-w-0 flex-1 cursor-pointer items-center gap-1 border-0 bg-transparent font-[inherit] text-inherit ` +
+  `${TABLE_CELL_PADDING} flex min-w-0 flex-1 cursor-pointer items-center gap-1 border-0 bg-transparent font-[inherit] text-inherit [text-transform:inherit] [letter-spacing:inherit] ` +
   'transition-colors hover:bg-[color-mix(in_oklab,currentColor_7%,transparent)] focus-visible:outline-2 focus-visible:-outline-offset-2 ' +
   'focus-visible:outline-(--fx-ring-color)';
 
@@ -109,5 +109,5 @@ export const TABLE_REORDERABLE_CELL =
   'cursor-grab [&.cdk-drag-placeholder]:opacity-40 [&.cdk-drag-preview]:cursor-grabbing ' +
   // The CDK resets the preview (`@layer cdk-resets` wins over utilities), so these need `!`.
   '[&.cdk-drag-preview]:bg-fx-bg-muted! [&.cdk-drag-preview]:text-fx-fg! [&.cdk-drag-preview]:shadow-lg! ' +
-  '[&.cdk-drag-preview]:px-(--fx-table-cell-padding-x,0.75rem)! [&.cdk-drag-preview]:py-(--fx-table-cell-padding-y,0.625rem)! ' +
+  '[&.cdk-drag-preview]:text-[length:var(--fx-table-font-size,0.875rem)]! [&.cdk-drag-preview]:px-(--fx-table-cell-padding-x,0.75rem)! [&.cdk-drag-preview]:py-(--fx-table-cell-padding-y,0.625rem)! ' +
   'focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-(--fx-ring-color)';

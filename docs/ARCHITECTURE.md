@@ -321,7 +321,8 @@ out of the core bundle.
   `id`) and the CDK wants the items to be direct children of the list element. `th[fxReorderableColumn]` creates its
   `DragRef` in the constructor but registers in `afterNextRender` (the cell has no parent row before that). Only the
   header moves while dragging; the body follows on drop. Alt + Arrow moves by one data column (RTL flips it), the
-  re-created cell takes the focus back (`takeColumnFocus`). The CDK's `cdk-drag-preview` reset lives in
+  moved header gets the focus back after the render (found by its `data-fx-column` attribute, the cell may be re-created). The announcement counts all header cells, the selection column included ("position 3 of 4" matches what a screen reader walks through).
+  Locked columns (`fxReorderableColumnDisabled`) register with the table (`lockColumn`) and are fixed slots like selection / expansion columns in `orderColumns`, keyboard and drag alike (CDK `moveItemInArray` shifts everything in between; `orderColumns` puts the fixed ones back). `columnOrder` is excluded from the `lazyLoad` event. The drag preview is rendered in the header row (`previewContainer: 'parent'`) so table CSS variables apply; the drop list gets its scroll containers (`withScrollableParents`) for auto-scroll. `Alt + Arrow` relies on `preventDefault` of the keydown (Chrome's Back shortcut). The CDK's `cdk-drag-preview` reset lives in
   `@layer cdk-resets`, which beats Tailwind utilities, so the preview classes use `!`.
 
 ## Trees (M8)

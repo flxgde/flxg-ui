@@ -11,6 +11,7 @@ import {
   inject,
   input,
 } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { createDragRef } from '@angular/cdk/drag-drop';
 import { Directionality } from '@angular/cdk/bidi';
 import { injectFxConfig } from '@flxg/ui';
@@ -38,6 +39,7 @@ import { TABLE_REORDERABLE_CELL } from './table.styles';
   host: {
     '[class]': 'styles()',
     '[attr.aria-description]': 'enabled() ? labels.reorderColumn : null',
+    '[attr.data-fx-column]': 'field()',
     '(keydown)': 'onKey($event)',
   },
 })
@@ -62,16 +64,20 @@ export class FxReorderableColumn {
   protected readonly styles = computed(() => (this.enabled() ? TABLE_REORDERABLE_CELL : ''));
 
   constructor() {
-    const drag = createDragRef<string>(this.injector, this.cell).withDirection(this.dir.value);
+    const drag = createDragRef<string>(this.injector, this.cell)
+      .withDirection(this.dir.value)
+      .withPreviewContainer('parent');
     let unregister: (() => void) | undefined;
     // The cell is attached to its header row only after the directive was created.
-    afterNextRender(() => {
-      unregister = this.table.registerColumnDrag(drag, this.cell);
-      if (this.table.takeColumnFocus(this.field())) this.focusCell();
-    });
+    afterNextRender(() => (unregister = this.table.registerColumnDrag(drag, this.cell)));
+    this.dir.change.pipe(takeUntilDestroyed()).subscribe((value) => drag.withDirection(value));
     inject(DestroyRef).onDestroy(() => {
       unregister?.();
       drag.dispose();
+    });
+    effect((onCleanup) => {
+      if (!this.disabled()) return;
+      onCleanup(this.table.lockColumn(this.field()));
     });
     effect(() => {
       drag.data = this.field();
@@ -93,19 +99,11 @@ export class FxReorderableColumn {
     });
   }
 
-  private focusCell(): void {
-    const inner = this.cell.querySelector<HTMLElement>('button, a[href], [tabindex]');
-    (inner ?? this.cell).focus();
-  }
-
   protected onKey(event: KeyboardEvent): void {
     const arrow = event.key === 'ArrowLeft' ? -1 : event.key === 'ArrowRight' ? 1 : 0;
     if (!arrow || !event.altKey || !this.enabled()) return;
     if ((event.target as HTMLElement).closest('input, textarea, select')) return;
     event.preventDefault();
     this.table.moveColumn(this.field(), this.dir.value === 'rtl' ? -arrow : arrow);
-    // Moving the cell in the DOM drops the focus; hand it back once the new order is rendered.
-    const target = event.target as HTMLElement;
-    afterNextRender(() => target.isConnected && target.focus(), { injector: this.injector });
   }
 }

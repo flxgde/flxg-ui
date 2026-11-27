@@ -63,8 +63,8 @@ export interface FxTableApi {
   isReorderable(field: string): boolean;
   /** Adds a header cell as drag item of the column reorder; returns the function that removes it. */
   registerColumnDrag(drag: DragRef<string>, cell: HTMLElement): () => void;
-  /** True once for the column just moved by keyboard (its header cell restores the focus). */
-  takeColumnFocus(field: string): boolean;
+  /** Keeps the column in place (`fxReorderableColumnDisabled`); returns the function that unlocks it. */
+  lockColumn(field: string): () => void;
   /** Moves the column `delta` data columns left (negative) or right and announces it. */
   moveColumn(field: string, delta: number): void;
   isEditing(cell: FxEditCell): boolean;

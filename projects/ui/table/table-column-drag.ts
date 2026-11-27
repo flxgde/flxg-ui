@@ -57,7 +57,9 @@ export class FxColumnDragLists {
     entry.ref.withOrientation('horizontal').withDirection(this.direction);
     // A column cannot be dropped on a slot of a fixed (disabled) column.
     entry.ref.sortPredicate = (index) => !sorted()[index]?.disabled;
-    entry.ref.beforeStarted.subscribe(() => entry.ref.withItems(sorted()));
+    entry.ref.beforeStarted.subscribe(() => {
+      entry.ref.withItems(sorted()).withScrollableParents(scrollParents(row));
+    });
     entry.ref.dropped.subscribe((event) =>
       this.onDrop({
         fields: sorted().map((drag) => String(drag.data)),
@@ -77,4 +79,14 @@ export class FxColumnDragLists {
         : 1,
     );
   }
+}
+
+/** The scroll containers around `element` (for auto-scroll while dragging, e.g. a horizontally scrolling table). */
+function scrollParents(element: HTMLElement): HTMLElement[] {
+  const parents: HTMLElement[] = [];
+  for (let el = element.parentElement; el; el = el.parentElement) {
+    const { overflowX, overflowY } = getComputedStyle(el);
+    if (/auto|scroll/.test(overflowX + overflowY)) parents.push(el);
+  }
+  return parents;
 }
