@@ -1,6 +1,6 @@
 # M8 follow-ups: implementation plan
 
-Status: planned (2026-11-27). Written for `milestone-implementer`, one step per run. "How to work" of
+Status: done (2026-11-27), steps 1–4 merged; browser check open. Written for `milestone-implementer`, one step per run. "How to work" of
 `docs/plans/M3.md` applies (steps in order, one commit per step, only the listed tests, each test must fail without
 its feature, browser check when Chrome is connected, stop and report instead of guessing).
 

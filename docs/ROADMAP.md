@@ -204,8 +204,10 @@ model, lenient filter, slim TreeTable, simple OrganizationChart).
       without `collapsible` always fully open)
 - [x] Browser check of tree / tree-select / tree-table / organization-chart, theme designer, API groups (2026-11-27,
       main features OK, findings and unchecked parts in `docs/plans/m8-followups.md` step 4) (Chrome was not connected on 2026-11-27)
-- [ ] M8 follow-ups (owner 2026-11-27, plan `docs/plans/m8-followups.md`): TreeSelect shows top-most checked nodes,
-      sticky filter, shared tree/table building blocks, generic invalid state (`aria-invalid`) of form controls
+- [x] M8 follow-ups (owner 2026-11-27, plan `docs/plans/m8-followups.md`, done 2026-11-27): TreeSelect shows top-most
+      checked nodes, sticky filter, shared tree/table building blocks, generic invalid state (`aria-invalid`) of form
+      controls, org chart connectors. **Browser check open** (Chrome could not reach a second dev server; needs a
+      restart of the owner's :4200 server, which also serves the new `/llms.txt`)
 - [ ] Keyboard removal of chips (TreeSelect, MultiSelect) – not now (owner 2026-11-27)
 
 ## Not planned
