@@ -20,5 +20,6 @@ export class App {
   crumbs: FxMenuItem[] = [{ label: 'Home' }];
   options: SelectItem[] = [];
 
+  // TODO(flxg-migration): Replace `MessageService.add({ severity, summary, detail })` by `inject(FxToast).success(summary, detail)`.
   constructor(private readonly messages: MessageService) {}
 }

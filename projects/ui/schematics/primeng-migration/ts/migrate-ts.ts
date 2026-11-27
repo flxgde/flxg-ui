@@ -11,6 +11,7 @@ import {
 } from './imports';
 import { keptSymbolTodo, moduleTodo, targetName } from './lookup';
 import { collectRefs } from './references';
+import { serviceTodos } from './service-calls';
 import { componentTemplates } from './template-text';
 import { unsupportedEdits } from './unsupported';
 
@@ -104,6 +105,7 @@ export function migrateTs(source: string, options: TsMigrationOptions): TsMigrat
     }
   }
 
+  if (options.insertTodos) result.todos += serviceTodos(sf, specs, refs, result.edits);
   for (const array of arrays) result.edits.push(...arrayEdits(array, decisions));
   if (!options.insertTodos) {
     declTodos.clear();

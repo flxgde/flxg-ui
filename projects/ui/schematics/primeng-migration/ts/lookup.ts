@@ -4,7 +4,7 @@ import type { ModuleMapping, SymbolMapping } from '../mapping';
 /** What a PrimeNG import maps to: an NgModule row or a standalone class / type / service row. */
 export type Target = { module: ModuleMapping } | { symbol: SymbolMapping };
 
-/** Symbols whose TODO belongs to the service-call step (Step 7), not to the import. */
+/** Symbols whose TODO belongs to the service-call step (`service-calls.ts`), not to the import. */
 const DEFERRED_TODOS = new Set([
   'toast-service',
   'confirm-service',

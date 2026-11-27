@@ -86,7 +86,7 @@ program, selectors/members via source scan, `todo` ids, and the coverage of MIGR
 
 ### Step 3 – TypeScript: imports and `imports: [...]` (done)
 
-Implemented in `projects/ui/schematics/primeng-migration/ts/` (`migrate-ts.ts` computes edits, `index.ts` applies them via `UpdateRecorder`; adjacent edits are merged first because the recorder drops text inserted at the border of a removed range). Services (`MessageService` …) keep their import without a TODO until Step 7; `primeng/config` is left to Step 6.
+Implemented in `projects/ui/schematics/primeng-migration/ts/` (`migrate-ts.ts` computes edits, `index.ts` applies them via `UpdateRecorder`; adjacent edits are merged first because the recorder drops text inserted at the border of a removed range). Services (`MessageService` …) keep their import; their TODOs come from `ts/service-calls.ts` (Step 7); `primeng/config` is left to Step 6.
 
 - `import { ButtonModule } from 'primeng/button'` → `import { FxButton } from '@flxg/ui/button'` (bundle for
   multi-declarable entry points: `FX_TABLE`); merge with existing `@flxg/ui/*` imports; drop the PrimeNG import when

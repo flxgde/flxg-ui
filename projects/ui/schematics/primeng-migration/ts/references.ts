@@ -45,7 +45,7 @@ function decoratorKind(array: ts.ArrayLiteralExpression): RefContext {
 }
 
 /** A checker for the single file, without module resolution: imports stay unresolved aliases. */
-function createChecker(sf: ts.SourceFile): ts.TypeChecker {
+export function createChecker(sf: ts.SourceFile): ts.TypeChecker {
   const options: ts.CompilerOptions = { noResolve: true, noLib: true, types: [] };
   const host: ts.CompilerHost = {
     getSourceFile: (name) => (name === sf.fileName ? sf : undefined),
