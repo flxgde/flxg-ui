@@ -45,3 +45,4 @@ the page header offers "Copy as Markdown" and "View as Markdown". The content is
 ## Open questions
 
 - Step 1: `llms.txt` has no `llms-full.txt` and no per-group headings; summaries are the first intro sentence of each page.
+- Step 2: the markdown URL is derived in `ScPage` from the route path (`llms/components|guides/<path>.md`, folder by `importPath`), so no page file changed. Not checked in a browser (copy, dark mode, phone width).
