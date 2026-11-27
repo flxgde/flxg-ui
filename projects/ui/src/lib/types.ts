@@ -32,3 +32,9 @@ export type FxPlacement =
 /** Screen corner / edge for toasts. */
 export type FxToastPosition =
   'top-left' | 'top-center' | 'top-right' | 'bottom-left' | 'bottom-center' | 'bottom-right';
+
+export interface FxToastConfig {
+  position: FxToastPosition;
+  /** Default display time in ms; `0` keeps toasts until dismissed. */
+  life: number;
+}

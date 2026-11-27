@@ -33,6 +33,8 @@ export * from './table-header-checkbox';
 export * from './table-row-toggler';
 export * from './table-edit-event';
 export * from './table-editable-cell';
+export * from './table-reorderable-column';
+export * from './table-column-reorder-event';
 export * from './table-cell-editor';
 export * from './table-cell-input';
 export * from './table-cell-output';

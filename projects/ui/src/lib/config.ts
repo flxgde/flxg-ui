@@ -4,7 +4,7 @@ import {
   inject,
   makeEnvironmentProviders,
 } from '@angular/core';
-import { FxSize, FxToastPosition } from './types';
+import { FxSize, FxToastConfig } from './types';
 
 /** User-facing texts used inside components (screen reader labels, default buttons …). */
 export interface FxLabels {
@@ -38,6 +38,10 @@ export interface FxLabels {
   collapseRow: string;
   /** Table: `aria-description` of an editable cell. */
   editCell: string;
+  /** Table: `aria-description` of a reorderable column header. */
+  reorderColumn: string;
+  /** Table: live announcement after a column moved, `{0}` = column, `{1}` = new position, `{2}` = column count. */
+  columnMoved: string;
   /** Clear button of select / multiselect. */
   clear: string;
   /** Multiselect summary, `{0}` = count. */
@@ -90,12 +94,6 @@ export interface FxLabels {
   sliderMax: string;
 }
 
-export interface FxToastConfig {
-  position: FxToastPosition;
-  /** Default display time in ms; `0` keeps toasts until dismissed. */
-  life: number;
-}
-
 export interface FxConfig {
   /** Default size for controls that do not set `size` explicitly. */
   size: FxSize;
@@ -130,6 +128,8 @@ export const FX_DEFAULT_CONFIG: FxConfig = {
     expandRow: 'Expand row',
     collapseRow: 'Collapse row',
     editCell: 'Press Enter to edit',
+    reorderColumn: 'Press Alt and the left or right arrow key to move the column',
+    columnMoved: '{0} moved to position {1} of {2}',
     clear: 'Clear',
     itemsSelected: '{0} items selected',
     pagination: 'Pagination',

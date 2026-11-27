@@ -4,6 +4,7 @@ import { TABLE_FILTER_API } from './table-page-filter.api';
 import { TABLE_LAZY_API } from './table-page-lazy.api';
 import { TABLE_PANEL_API } from './table-page-panel.api';
 import { TABLE_SELECTION_API } from './table-page-selection.api';
+import { TABLE_REORDER_API } from './table-page-reorder.api';
 import { TABLE_TEMPLATE_API } from './table-page-template.api';
 
 export const TABLE_API: ApiRow[] = [
@@ -140,4 +141,5 @@ export const TABLE_API: ApiRow[] = [
   ...TABLE_SCROLL_API,
   ...TABLE_SELECTION_API,
   ...TABLE_TEMPLATE_API,
+  ...TABLE_REORDER_API,
 ];

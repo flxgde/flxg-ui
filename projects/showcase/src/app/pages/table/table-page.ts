@@ -19,6 +19,8 @@ import { TableLoadingExample } from './examples/loading.example';
 import { TableEmptyExample } from './examples/empty.example';
 import { TableCellEditingExample } from './examples/cell-editing.example';
 import { TableConfigCellEditingExample } from './examples/config-cell-editing.example';
+import { TableColumnReorderExample } from './examples/column-reorder.example';
+import { TableTemplateColumnReorderExample } from './examples/template-column-reorder.example';
 import { TABLE_API } from './table-page.api';
 
 @Component({
@@ -44,6 +46,8 @@ import { TABLE_API } from './table-page.api';
     TableEmptyExample,
     TableCellEditingExample,
     TableConfigCellEditingExample,
+    TableColumnReorderExample,
+    TableTemplateColumnReorderExample,
   ],
   templateUrl: './table-page.html',
 })

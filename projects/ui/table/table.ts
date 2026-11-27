@@ -34,6 +34,7 @@ import { FxTableColumn } from './column';
 import { FxTableCell, FxTableCellContext } from './table-cell';
 import { FxColumnEditor, FxColumnEditorContext, warnEditableColumns } from './table-column-editor';
 import { FxEditableCell } from './table-editable-cell';
+import { FxReorderableColumn } from './table-reorderable-column';
 import { FxTableColumnFilter } from './table-column-filter';
 import { FxTableFilterPanel } from './table-filter-panel';
 import { FxTableFilterToggle } from './table-filter-toggle';
@@ -87,6 +88,7 @@ import { TABLE_DETAIL_BODY, TABLE_DETAIL_ENTER, TABLE_HOST, TABLE_STYLES } from 
     FxCheckbox,
     FxTableExpandToggle,
     FxEditableCell,
+    FxReorderableColumn,
   ],
   providers: [{ provide: FX_TABLE_API, useFactory: () => inject(FxTable).api }],
   host: { class: TABLE_HOST },
@@ -120,7 +122,9 @@ export class FxTable<T = unknown> extends FxTableScroll<T> {
         ? this.pageRows()
         : this.withDetails(this.pageRows()),
   );
-  protected readonly columnNames = computed(() => this.columns().map((column) => column.field));
+  protected readonly columnNames = computed(() =>
+    this.orderedColumns().map((column) => column.field),
+  );
   private readonly templates = computed(
     () => new Map(this.cells().map((cell) => [cell.field(), cell.template])),
   );

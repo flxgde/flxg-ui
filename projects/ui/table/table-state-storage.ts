@@ -31,6 +31,9 @@ function sanitizeState(raw: Record<string, unknown>): FxTableState {
       (m): m is FxSortMeta => isObject(m) && typeof m['field'] === 'string' && isOrder(m['order']),
     );
   }
+  if (Array.isArray(raw['columnOrder'])) {
+    state.columnOrder = raw['columnOrder'].filter((f): f is string => typeof f === 'string');
+  }
   if (isObject(raw['filters'])) state.filters = raw['filters'];
   if (typeof raw['globalFilter'] === 'string') state.globalFilter = raw['globalFilter'];
   return state;

@@ -23,7 +23,7 @@
         <ng-container *ngTemplateOutlet="colgroupTemplate() ?? null" />
         <thead #head [class]="scrollHeight() ? 'sticky top-0 z-[1]' : ''">
           <ng-container
-            *ngTemplateOutlet="headerTemplate() ?? null; context: { $implicit: columns() }"
+            *ngTemplateOutlet="headerTemplate() ?? null; context: { $implicit: orderedColumns() }"
           />
         </thead>
         <tbody [class.opacity-60]="loading() && !skeleton()">
@@ -100,6 +100,7 @@
           cdk-header-cell
           *cdkHeaderCellDef
           scope="col"
+          [fxReorderableColumn]="column.field"
           [class]="
             styles.header +
             ' ' +

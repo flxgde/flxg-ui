@@ -341,6 +341,7 @@ export const fxApi: Readonly<Record<string, ElementApi>> = {
       'loading',
       'loadingRows',
       'removableSort',
+      'reorderableColumns',
       'reportTemplate',
       'rows',
       'rowsPerPageOptions',
@@ -359,6 +360,7 @@ export const fxApi: Readonly<Record<string, ElementApi>> = {
       'virtualScrollItemSize',
     ],
     outputs: [
+      'columnReorder',
       'editCancel',
       'editComplete',
       'editInit',
@@ -534,6 +536,10 @@ export const fxDirectives: Readonly<Record<string, ElementApi>> = {
   fxPanelActions: { inputs: [], outputs: [] },
   fxPanelHeader: { inputs: [], outputs: [] },
   fxPopoverTrigger: { inputs: ['fxPopoverTrigger'], outputs: [] },
+  fxReorderableColumn: {
+    inputs: ['fxReorderableColumn', 'fxReorderableColumnDisabled'],
+    outputs: [],
+  },
   fxRowExpansion: { inputs: [], outputs: [] },
   fxRowToggler: { inputs: ['fxRowToggler'], outputs: [] },
   fxSelectableRow: { inputs: ['fxSelectableRow'], outputs: [] },

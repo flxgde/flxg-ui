@@ -92,6 +92,10 @@ export abstract class FxTableTemplate<T> extends FxTableEditing<T> {
     toggleExpanded: (row) => this.toggleExpanded(row),
     detailId: (row) => this.detailId(row),
     rowIndex: (row) => this.rowIndexes().get(row) ?? -1,
+    isReorderable: (field) => this.isReorderable(field),
+    registerColumnDrag: (drag, cell) => this.registerColumnDrag(drag, cell),
+    takeColumnFocus: (field) => this.takeColumnFocus(field),
+    moveColumn: (field, delta) => this.moveColumn(field, delta),
     isEditing: (cell) => this.isEditing(cell),
     beginEdit: (cell, event) => this.beginEdit(cell, event),
     endEdit: (cell, completed, event) => this.endEdit(cell, completed, event),
@@ -103,7 +107,7 @@ export abstract class FxTableTemplate<T> extends FxTableEditing<T> {
       index: this.rowIndexes().get(row) ?? 0,
       selected: this.isRowSelected(row),
       expanded: this.isExpanded(row),
-      columns: this.columns() as FxTableRowContext['columns'],
+      columns: this.orderedColumns() as FxTableRowContext['columns'],
     };
   }
 

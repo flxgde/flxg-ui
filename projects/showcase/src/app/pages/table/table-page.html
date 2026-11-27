@@ -2,7 +2,7 @@
   title="Table"
   importPath="@flxg/ui/table"
   bundle="FX_TABLE"
-  symbols="FX_TABLE, FxTableModule, FxTable, FxTableCell, FxTableColumn, FxTableState, FxTableLazyLoadEvent, FxTableFilterTemplate, FxTableHeaderTemplate, FxTableRowTemplate, FxTableCaption, FxTableEmpty, FxTableColgroup, FxTableFilter, FxTableSortIcon, FxTableCheckbox, FxTableHeaderCheckbox, FxSortable, FxSelectableRow, FxRowExpansion, FxRowToggler, FxEditableCell, FxCellEditor, FxCellInput, FxCellOutput, FxColumnEditor, FxTableEditEvent"
+  symbols="FX_TABLE, FxTableModule, FxTable, FxTableCell, FxTableColumn, FxTableState, FxTableLazyLoadEvent, FxTableFilterTemplate, FxTableHeaderTemplate, FxTableRowTemplate, FxTableCaption, FxTableEmpty, FxTableColgroup, FxTableFilter, FxTableSortIcon, FxTableCheckbox, FxTableHeaderCheckbox, FxSortable, FxSelectableRow, FxRowExpansion, FxRowToggler, FxEditableCell, FxReorderableColumn, FxColumnReorderEvent, FxCellEditor, FxCellInput, FxCellOutput, FxColumnEditor, FxTableEditEvent"
 >
   <span intro>
     Data table on top of the CDK table. This is config mode: pass <code>[value]</code> and
@@ -169,6 +169,24 @@
     example="table/config-cell-editing"
   >
     <sc-table-config-cell-editing-example />
+  </sc-demo>
+
+  <sc-demo
+    [split]="false"
+    title="Column reorder"
+    description="reorderableColumns: drag a header cell, or focus a header and press Alt + Arrow left / right (announced to screen readers). The selection column stays in place and the order is part of the state (here kept in sessionStorage). The sort button still sorts on a click."
+    example="table/column-reorder"
+  >
+    <sc-table-column-reorder-example />
+  </sc-demo>
+
+  <sc-demo
+    [split]="false"
+    title="Column reorder in template mode"
+    description="th[fxReorderableColumn] (PrimeNG pReorderableColumn) inside an fxTableHeader that loops over the columns of the template context; the row template loops over the same columns. The Name column is disabled and stays in place."
+    example="table/template-column-reorder"
+  >
+    <sc-table-template-column-reorder-example />
   </sc-demo>
 
   <sc-api [rows]="api" />

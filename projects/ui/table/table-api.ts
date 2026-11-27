@@ -1,4 +1,5 @@
 import { InjectionToken, TemplateRef, inject } from '@angular/core';
+import { DragRef } from '@angular/cdk/drag-drop';
 import { FxTableColumn } from './column';
 import { FxTableFilterContext } from './table-filter-template';
 import { FxEditCell } from './table-edit-cell';
@@ -58,6 +59,14 @@ export interface FxTableApi {
   detailId(row: unknown): string;
   /** Index of the row within the current page. */
   rowIndex(row: unknown): number;
+  /** Whether the header cell of `field` can be reordered (`reorderableColumns` on, a data column). */
+  isReorderable(field: string): boolean;
+  /** Adds a header cell as drag item of the column reorder; returns the function that removes it. */
+  registerColumnDrag(drag: DragRef<string>, cell: HTMLElement): () => void;
+  /** True once for the column just moved by keyboard (its header cell restores the focus). */
+  takeColumnFocus(field: string): boolean;
+  /** Moves the column `delta` data columns left (negative) or right and announces it. */
+  moveColumn(field: string, delta: number): void;
   isEditing(cell: FxEditCell): boolean;
   beginEdit(cell: FxEditCell, event: FxTableEditEvent): void;
   endEdit(cell: FxEditCell, completed: boolean, event: FxTableEditEvent): void;

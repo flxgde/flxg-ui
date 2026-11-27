@@ -20,6 +20,11 @@ export interface FxTableState {
   sortOrder?: FxSortOrder;
   /** Sort columns in priority order (`multiSortMeta` in PrimeNG). */
   multiSort?: FxSortMeta[];
+  /**
+   * Column `field`s in display order, set by `reorderableColumns`. Fields that are no longer columns are ignored,
+   * new columns are appended; selection and expansion columns keep their position.
+   */
+  columnOrder?: string[];
 }
 
 export type FxSortMode = 'single' | 'multiple';

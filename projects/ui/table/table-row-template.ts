@@ -10,7 +10,7 @@ export interface FxTableRowContext {
   index: number;
   selected: boolean;
   expanded: boolean;
-  /** The `columns` input (empty in pure template mode). */
+  /** The `columns` input in display order (`reorderableColumns` applied); empty in pure template mode. */
   columns: readonly FxTableColumn[];
 }
 

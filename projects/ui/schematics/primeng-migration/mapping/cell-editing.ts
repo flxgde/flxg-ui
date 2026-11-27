@@ -1,4 +1,5 @@
 import type { AttributeMapping, PropertyMapping, TodoPattern } from './types';
+import { reorderTodos } from './reorder';
 
 const ROW_EDITING = ['pEditableRow', 'pInitEditableRow', 'pSaveEditableRow', 'pCancelEditableRow'];
 const onCell = { attributes: ['pEditableColumn'] };
@@ -37,6 +38,7 @@ const rowEditing =
   'Row editing is not built (only cell editing: `fxEditableCell`): edit in your own way.';
 
 export const cellEditingTodos: TodoPattern[] = [
+  ...reorderTodos,
   {
     id: 'edit-event',
     text: '`(editInit)` / `(editComplete)` / `(editCancel)` emit `{ row, field, index, originalEvent }`: the PrimeNG `data` is `row`, `index` is the index within the page (`-1` when the row left the page) and `originalEvent` is also set on `editInit`.',

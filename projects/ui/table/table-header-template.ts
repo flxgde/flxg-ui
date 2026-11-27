@@ -3,7 +3,7 @@ import { FxTableColumn } from './column';
 
 /** Context of `ng-template[fxTableHeader]`. */
 export interface FxTableHeaderContext {
-  /** The `columns` input (empty in pure template mode). */
+  /** The `columns` input in display order (`reorderableColumns` applied); empty in pure template mode. */
   $implicit: readonly FxTableColumn[];
 }
 

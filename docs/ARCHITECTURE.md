@@ -313,6 +313,16 @@ out of the core bundle.
     another cell is being edited; `data-fx-editable` is in the table's INTERACTIVE list, so clicks on it never
     toggle a selectable row. The cell's own focus outline is off while editing (the input shows the ring).
   - A cell that leaves the page while editing (page change, filter) commits from its destroy hook with `index: -1`.
+- **Column reorder:** `FxTableColumnOrder` (layer after `FxTableData`) keeps the order in `state.columnOrder`;
+  `orderColumns` applies it to `columns` (selection / expansion columns keep their slot, unknown fields are dropped,
+  new columns are appended) and `orderedColumns` feeds `columnNames`, the header / row template contexts. The drag
+  uses the CDK `DragRef` / `DropListRef` API (`FxColumnDragLists`, one drop list per header `tr`), not the
+  `cdkDrag` / `cdkDropList` directives: the drop list cannot be the table host (`CdkDropList` binds the host
+  `id`) and the CDK wants the items to be direct children of the list element. `th[fxReorderableColumn]` creates its
+  `DragRef` in the constructor but registers in `afterNextRender` (the cell has no parent row before that). Only the
+  header moves while dragging; the body follows on drop. Alt + Arrow moves by one data column (RTL flips it), the
+  re-created cell takes the focus back (`takeColumnFocus`). The CDK's `cdk-drag-preview` reset lives in
+  `@layer cdk-resets`, which beats Tailwind utilities, so the preview classes use `!`.
 
 ## Trees (M8)
 

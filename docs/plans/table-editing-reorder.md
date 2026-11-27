@@ -56,7 +56,7 @@ PrimeNG 21 API (checked by the main session in the `primeng@21.1.10` typings):
   events and restore as step 1 (share the logic, no copy).
 - Tests: one config-mode test (open, commit, cancel). Showcase: extend the demo or a second example.
 
-## Step 3 – Column reorder
+## Step 3 – Column reorder (done 2026-11-27, browser-checked, not yet reviewed)
 
 - Table input `reorderableColumns`, `th[fxReorderableColumn]` (+ `fxReorderableColumnDisabled`) for template mode,
   automatic for config-mode headers; state `columnOrder` (field list) in `FxTableState` incl. `stateStorage` restore
@@ -94,3 +94,9 @@ server port with Chrome (connected; :4300 runs from main and watches files – n
   check (PrimeNG refuses to close a cell whose `ngModel` is invalid). Decide with the owner whether any is needed.
 - Shift+Tab on the first editable cell lands on the cell itself (it precedes its input in the tab order); a second
   press leaves the table.
+- Step 3: during a drag only the header cell moves (CDK sorts the `th`s); the body columns follow on drop. Moving the
+  body cells live would need a custom sort strategy. Decide whether that is enough.
+- Step 3: the drop list has no `withScrollableParents`, so a header drag does not auto-scroll a horizontally
+  scrolling table. Not verified with a wide table.
+- Step 3: `fxReorderableColumn` takes the field as value (PrimeNG `pReorderableColumn` has none); the schematic only
+  leaves a TODO for it (step 4 decides whether a mapping with the column field is possible).

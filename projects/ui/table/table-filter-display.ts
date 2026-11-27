@@ -1,7 +1,7 @@
 import { Directive, computed, model, input } from '@angular/core';
 import { injectId } from '@flxg/ui';
 import { FxTableColumn } from './column';
-import { FxTableData } from './table-data';
+import { FxTableColumnOrder } from './table-column-reorder';
 import { isFilterActive } from './table-filter';
 import { FILTER_PANEL_HOST, FILTER_PANEL_HOST_OPEN } from './table-filter-panel.styles';
 
@@ -10,7 +10,7 @@ export type FxFilterDisplay = 'menu' | 'panel';
 
 /** Filter panel state of `FxTable`: display mode, open flag, active filter count and the toggle button to focus. */
 @Directive()
-export abstract class FxTableFilterDisplay<T> extends FxTableData<T> {
+export abstract class FxTableFilterDisplay<T> extends FxTableColumnOrder<T> {
   /**
    * `menu`: a funnel with a popover in every filterable column header. `panel`: no funnels, a "Filters" button
    * opens one panel with all filters over the left edge of the table.

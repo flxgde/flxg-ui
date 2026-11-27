@@ -18,6 +18,7 @@ import { FxSelectableRow } from './table-selectable-row';
 import { FxRowToggler } from './table-row-toggler';
 import { FxColumnEditor } from './table-column-editor';
 import { FxEditableCell } from './table-editable-cell';
+import { FxReorderableColumn } from './table-reorderable-column';
 import { FxCellEditor } from './table-cell-editor';
 import { FxCellInput } from './table-cell-input';
 import { FxCellOutput } from './table-cell-output';
@@ -49,6 +50,7 @@ export const FX_TABLE = [
   FxSelectableRow,
   FxRowToggler,
   FxEditableCell,
+  FxReorderableColumn,
   FxCellEditor,
   FxCellInput,
   FxCellOutput,

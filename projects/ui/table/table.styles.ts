@@ -100,3 +100,14 @@ export const TABLE_EDITABLE_CELL =
   'cursor-pointer hover:bg-fx-bg-muted focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-(--fx-ring-color)';
 /** The cell while its editor is open: the input shows the focus ring, not the cell. */
 export const TABLE_EDITING_CELL = 'outline-none';
+
+/**
+ * A reorderable header cell (`th[fxReorderableColumn]`): grab cursor, the placeholder dims, the drag preview
+ * (a clone of the cell inside `body`) gets a surface and shadow.
+ */
+export const TABLE_REORDERABLE_CELL =
+  'cursor-grab [&.cdk-drag-placeholder]:opacity-40 [&.cdk-drag-preview]:cursor-grabbing ' +
+  // The CDK resets the preview (`@layer cdk-resets` wins over utilities), so these need `!`.
+  '[&.cdk-drag-preview]:bg-fx-bg-muted! [&.cdk-drag-preview]:text-fx-fg! [&.cdk-drag-preview]:shadow-lg! ' +
+  '[&.cdk-drag-preview]:px-(--fx-table-cell-padding-x,0.75rem)! [&.cdk-drag-preview]:py-(--fx-table-cell-padding-y,0.625rem)! ' +
+  'focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-(--fx-ring-color)';
