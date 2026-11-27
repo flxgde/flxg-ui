@@ -35,3 +35,4 @@ export * from './table-filter-display';
 export * from './table-filter-panel';
 export * from './table-filter-toggle';
 export * from './table.module';
+export * from './table.styles';

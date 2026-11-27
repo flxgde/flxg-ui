@@ -41,6 +41,20 @@ class Host {
   ];
 }
 
+@Component({
+  imports: [FxTreeTable],
+  template: `<fx-tree-table [value]="nodes" [columns]="columns" [(expandedKeys)]="expanded" />`,
+})
+class SiblingsHost {
+  readonly expanded = signal<Record<string, boolean>>({});
+  readonly columns: FxTreeTableColumn[] = [{ field: 'name', header: 'Name' }];
+  readonly nodes: FxTreeNode[] = ['a', 'b', 'c'].map((key) => ({
+    key,
+    data: { name: key },
+    children: [{ key: key + '1', data: { name: key + '1' } }],
+  }));
+}
+
 async function mount() {
   const fixture = TestBed.createComponent(Host);
   const root: HTMLElement = fixture.nativeElement;
@@ -133,5 +147,18 @@ describe('FxTreeTable', () => {
     await t.stable();
     expect((t.host.selection() as FxTreeNode).key).toBe('readme');
     expect(t.rows()[1].getAttribute('aria-selected')).toBe('true');
+  });
+
+  it('expands all collapsed siblings of the focused row with *', async () => {
+    const fixture = TestBed.createComponent(SiblingsHost);
+    await fixture.whenStable();
+    const rows = () =>
+      fixture.nativeElement.querySelectorAll('tbody tr') as NodeListOf<HTMLElement>;
+    rows()[1].focus();
+    press(rows()[1], '*');
+    await fixture.whenStable();
+    await fixture.whenStable();
+    expect(fixture.componentInstance.expanded()).toEqual({ a: true, b: true, c: true });
+    expect(document.activeElement).toBe(rows()[2]);
   });
 });
