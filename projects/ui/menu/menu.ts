@@ -39,16 +39,60 @@ export class FxMenu {
   readonly items = input.required<FxMenuItem[]>();
   /**
    * Items with `items` open a submenu (ArrowRight / ArrowLeft, any depth) instead of rendering as a group heading
-   * (PrimeNG `p-tieredMenu`). Children of a group that have `items` themselves are always submenus.
+   * (PrimeNG `p-tieredMenu`). Without it only the root list renders groups; every `items` below is a submenu.
    */
   readonly tiered = input(false, { transform: booleanAttribute });
 
   /** @internal Used by `FxMenuTrigger`. */
   readonly template = viewChild.required<TemplateRef<unknown>>('menu');
 
-  /** A group without a visible child is hidden together with its heading. */
+  private readonly submenuContexts = new Map<string, { $implicit: number[] }>();
+
+  /** Children of the (sub)menu at `path` (indexes into the nested `items`); read lazily so reassigned items show up. */
+  protected listAt(path: number[]): FxMenuItem[] {
+    let list = this.items();
+    for (const index of path) {
+      list = list[index]?.items ?? [];
+    }
+    return list;
+  }
+
+  protected at(path: number[], ...index: number[]): number[] {
+    return [...path, ...index];
+  }
+
+  /** Stable per path: the CDK caches the first `menuData` of a trigger, so it only carries the path. */
+  protected submenuData(path: number[]): { $implicit: number[] } {
+    const key = path.join('.');
+    let data = this.submenuContexts.get(key);
+    if (!data) {
+      data = { $implicit: path };
+      this.submenuContexts.set(key, data);
+    }
+    return data;
+  }
+
+  protected triggerId(path: number[]): string {
+    return `${this.id}-t${path.join('-')}`;
+  }
+
+  /** Id of the trigger item that names the submenu at `path` (`null` for the root menu). */
+  protected labelId(path: number[]): string | null {
+    if (!path.length) {
+      return null;
+    }
+    const parent = this.listAt(path.slice(0, -1))[path[path.length - 1]];
+    return parent?.id ?? this.triggerId(path);
+  }
+
+  /** A group or submenu without a visible entry (recursively) is hidden together with its heading / trigger. */
   protected hasVisibleChild(group: FxMenuItem): boolean {
-    return !!group.items?.some((child) => child.visible !== false && !child.separator);
+    return !!group.items?.some(
+      (child) =>
+        child.visible !== false &&
+        !child.separator &&
+        (!child.items || this.hasVisibleChild(child)),
+    );
   }
 
   protected run(event: Event, item: FxMenuItem): void {

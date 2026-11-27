@@ -23,8 +23,8 @@ export interface FxMenuItem {
   danger?: boolean;
   /**
    * Nested items. In `fx-menu` the item becomes a non-interactive **group**: its `label` is the group heading,
-   * followed by the children (one level deep, like `p-menu`). With `tiered` on `fx-menu`, or nested inside a group, the item opens a submenu
-   * instead (any depth).
+   * followed by the children (one level deep, like `p-menu`). With `tiered` on `fx-menu`, or anywhere below the root list (inside a group or a
+   * submenu), the item opens a submenu instead (any depth).
    */
   items?: FxMenuItem[];
   /** Router link (`RouterLink`); only needs `provideRouter` when such an item is rendered. */

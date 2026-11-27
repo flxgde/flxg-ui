@@ -14,7 +14,7 @@ export const MENU_API: ApiRow[] = [
     type: 'boolean',
     default: 'false',
     description:
-      'Items with `items` open a submenu (`p-tieredMenu`) instead of rendering as a group heading. Group children with `items` are always submenus.',
+      'Items with `items` open a submenu (`p-tieredMenu`) instead of rendering as a group heading. Without it only the root list renders groups; every `items` below is a submenu.',
   },
   {
     kind: 'property',

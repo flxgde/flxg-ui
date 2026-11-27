@@ -65,7 +65,8 @@ page on your own dev server port (Chrome) if connected, otherwise say what was n
 - PrimeNG `MenuItem` fields not mapped (tooltip, badge, style/styleClass, title, queryParamsHandling,
   routerLinkActiveOptions, state, expanded, escape, ...): not built; `id` exists in PrimeNG 21's `MenuItem` (checked in
   the `primeng@21.1.10` typings by the main session), `ariaLabel` does not (documented as an @flxg/ui addition).
-- `items` nested inside a group's children are always submenus (also without `tiered`); a non-tiered root item with `items` stays a group. Groups inside submenus are not built (in tiered mode every `items` is a submenu).
+- Only the root list of a non-tiered menu renders groups; every `items` below the root (inside a group or a submenu) is a submenu.
+- `p-tieredMenu` has no own MIGRATION row / schematic mapping yet (the mapping lives in `projects/ui/schematics`, off-limits here; documented in the `p-menu` row). The main session adds the mapping after the merge.
 - Step 2 tests cover ArrowRight/ArrowLeft and nested command closing; Escape comes from the CDK and is not unit-tested.
 - Enter on link items relies on the browser's native click (CDK `eventDispatchesNativeClick`); synthetic untrusted
   Enter events do not click, so only Space is covered by a unit test.
