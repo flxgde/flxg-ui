@@ -54,6 +54,14 @@ export const TABLE_API: ApiRow[] = [
   },
   {
     kind: 'input',
+    name: 'additiveSort',
+    type: 'boolean',
+    default: 'false',
+    description:
+      'With `sortMode="multiple"`, every click or Enter / Space on a sortable header adds or cycles the column like ctrl / meta (for touch); no effect in `single` mode.',
+  },
+  {
+    kind: 'input',
     name: 'removableSort',
     type: 'boolean',
     default: 'false',

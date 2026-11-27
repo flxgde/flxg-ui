@@ -5,7 +5,7 @@ import { TABLE_SORTABLE_CELL } from './table.styles';
 
 /**
  * Makes a header cell of a custom header (`fxTableHeader`) sort by `field` (PrimeNG: `pSortableColumn`): click,
- * Enter / Space, `aria-sort`, ctrl / meta click for multi sort. Clicks on controls inside the cell (a filter
+ * Enter / Space, `aria-sort`, ctrl / meta click for multi sort (every click with `additiveSort`). Clicks on controls inside the cell (a filter
  * button) do not sort. Put `fx-table-sort-icon` inside to show the direction.
  *
  * ```html

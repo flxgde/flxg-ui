@@ -325,6 +325,7 @@ export const fxApi: Readonly<Record<string, ElementApi>> = {
   'fx-tab': { inputs: ['disabled', 'value'], outputs: [] },
   'fx-table': {
     inputs: [
+      'additiveSort',
       'columns',
       'customSort',
       'dataKey',

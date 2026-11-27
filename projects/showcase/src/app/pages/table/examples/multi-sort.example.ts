@@ -1,5 +1,6 @@
 import { JsonPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { FxCheckbox } from '@flxg/ui/checkbox';
 import { FxTable, FxTableColumn, FxTableState } from '@flxg/ui/table';
 
 interface User {
@@ -13,15 +14,19 @@ interface User {
 @Component({
   selector: 'sc-table-multi-sort-example',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [FxTable, JsonPipe],
+  imports: [FxTable, FxCheckbox, JsonPipe],
   template: `
     <div class="flex w-full flex-col gap-2">
+      <fx-checkbox [(value)]="additive"
+        >Additive sort (plain clicks add columns, for touch)</fx-checkbox
+      >
       <fx-table
         [value]="users"
         [columns]="columns"
         [(state)]="state"
         sortMode="multiple"
         removableSort
+        [additiveSort]="additive()"
         label="Users"
       />
       <code class="text-xs text-fx-fg-muted">{{ state() | json }}</code>
@@ -59,5 +64,6 @@ export class TableMultiSortExample {
     { field: 'address.city', header: 'City' },
   ];
   // sortMode="multiple" stores the sort in `multiSort`, highest priority first.
+  protected readonly additive = signal(false);
   protected readonly state = signal<FxTableState | undefined>(undefined);
 }

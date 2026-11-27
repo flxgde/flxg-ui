@@ -16,9 +16,15 @@ export abstract class FxTableData<T> extends FxTableSource<T> {
   /** Column definitions of config mode. */
   readonly columns = input<readonly FxTableColumn<T>[]>([]);
   /**
-   * `single`: one sorted column. `multiple`: ctrl / meta click adds columns, a plain click sorts by that column only.
+   * `single`: one sorted column. `multiple`: ctrl / meta click adds columns, a plain click sorts by that column only
+   * (see `additiveSort`).
    */
   readonly sortMode = input<FxSortMode>('single');
+  /**
+   * With `sortMode="multiple"`, every click / Enter / Space on a sortable header adds or cycles the column as if ctrl
+   * / meta were pressed (for touch devices). No effect with `sortMode="single"`.
+   */
+  readonly additiveSort = input(false, { transform: booleanAttribute });
   /** A third click on a sorted column removes the sort instead of starting over with ascending. */
   readonly removableSort = input(false, { transform: booleanAttribute });
   /** Sorts empty values (`null`, `undefined`, `NaN`) last in both directions. Default: like PrimeNG (first when ascending). */
@@ -93,7 +99,7 @@ export abstract class FxTableData<T> extends FxTableSource<T> {
   protected toggleSort(field: string, event: Pick<MouseEvent, 'ctrlKey' | 'metaKey'>): void {
     const mode = this.sortMode();
     const next = nextSortMeta(this.sortMeta(), field, {
-      additive: mode === 'multiple' && (event.ctrlKey || event.metaKey),
+      additive: mode === 'multiple' && (this.additiveSort() || event.ctrlKey || event.metaKey),
       removable: this.removableSort(),
     });
     this.state.update((state) => this.toFirstPage(withSortMeta(state, next, mode)));

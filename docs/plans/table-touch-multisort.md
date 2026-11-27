@@ -34,4 +34,4 @@ PrimeNG equivalent – an @flxg/ui addition), `docs/ARCHITECTURE.md` (table sect
 
 ## Open questions
 
-- (fill in while implementing)
+- Clearing all sort columns: no dedicated API; apps set `state` (e.g. `{ ...state, multiSort: [] }`) – nothing added. Header shows no order badges for multi sort (unchanged).

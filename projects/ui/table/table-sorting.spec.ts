@@ -21,7 +21,8 @@ interface Row {
       [(state)]="state"
       [sortMode]="mode()"
       [customSort]="custom()"
-      [removableSort]="true"
+      [removableSort]="removable()"
+      [additiveSort]="additive()"
     />
   `,
 })
@@ -38,6 +39,8 @@ class Host {
     { field: 'note', header: 'Note' },
   ];
   readonly state = signal<FxTableState | undefined>(undefined);
+  readonly removable = signal(true);
+  readonly additive = signal(false);
   readonly mode = signal<'single' | 'multiple'>('single');
   readonly custom = signal<
     ((rows: readonly Row[], sort: readonly FxSortMeta[]) => Row[]) | undefined
@@ -115,6 +118,32 @@ describe('FxTable sorting', () => {
     });
     await t.stable();
     expect(t.names()).toEqual(['ä', 'a', 'c', 'b']);
+  });
+
+  it('additiveSort: plain clicks add columns and cycle them, removable ends in removed', async () => {
+    const t = await mount('en');
+    t.host.mode.set('multiple');
+    t.host.additive.set(true);
+    await t.stable();
+    await t.click(1);
+    await t.click(0);
+    expect(t.host.state()?.multiSort).toEqual([
+      { field: 'team', order: 1 },
+      { field: 'name', order: 1 },
+    ]);
+    await t.click(1);
+    expect(t.host.state()?.multiSort).toEqual([
+      { field: 'team', order: -1 },
+      { field: 'name', order: 1 },
+    ]);
+    await t.click(1);
+    expect(t.host.state()?.multiSort).toEqual([{ field: 'name', order: 1 }]);
+
+    t.host.removable.set(false);
+    await t.stable();
+    await t.click(0);
+    await t.click(0);
+    expect(t.host.state()?.multiSort).toEqual([{ field: 'name', order: 1 }]);
   });
 
   it('customSort replaces the built-in comparison and receives the sort columns', async () => {
