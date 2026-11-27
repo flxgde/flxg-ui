@@ -1,0 +1,28 @@
+<sc-page title="Slider" importPath="@flxg/ui/slider" symbols="FxSlider, FxSliderValue">
+  <span intro>
+    Single or range slider with <code>role="slider"</code> thumbs – replaces p-slider. Arrow keys
+    change the value by <code>step</code>, PageUp/PageDown by ten steps, Home/End jump to the ends.
+  </span>
+
+  <sc-demo
+    title="Basic"
+    description="slideEnded fires when a drag or click ends or a key is pressed, valueChange on every move."
+    example="slider/basic"
+  >
+    <sc-slider-basic-example />
+  </sc-demo>
+
+  <sc-demo title="Range" example="slider/range"><sc-slider-range-example /></sc-demo>
+
+  <sc-demo title="Step and decimals" example="slider/step"><sc-slider-step-example /></sc-demo>
+
+  <sc-demo title="Vertical" example="slider/vertical"><sc-slider-vertical-example /></sc-demo>
+
+  <sc-demo title="States & size via CSS variables" example="slider/states">
+    <sc-slider-states-example />
+  </sc-demo>
+
+  <sc-demo title="Forms integration" example="slider/forms"><sc-slider-forms-example /></sc-demo>
+
+  <sc-api [rows]="api" />
+</sc-page>
