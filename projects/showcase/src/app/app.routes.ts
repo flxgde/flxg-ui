@@ -36,6 +36,7 @@ export const routes: Routes = [
   { path: 'skeleton', loadComponent: () => import('./pages/skeleton/skeleton-page') },
   { path: 'table', loadComponent: () => import('./pages/table/table-page') },
   { path: 'divider', loadComponent: () => import('./pages/divider/divider-page') },
+  { path: 'tree', loadComponent: () => import('./pages/tree/tree-page') },
   { path: 'card', loadComponent: () => import('./pages/card/card-page') },
   { path: 'panel', loadComponent: () => import('./pages/panel/panel-page') },
   { path: 'tabs', loadComponent: () => import('./pages/tabs/tabs-page') },

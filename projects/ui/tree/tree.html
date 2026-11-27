@@ -1,0 +1,52 @@
+@if (filter()) {
+  <div class="border-b border-fx-border p-2">
+    <input
+      #filterInput
+      fxInput
+      type="text"
+      class="w-full"
+      autocomplete="off"
+      [attr.aria-label]="config.labels.filter"
+      [attr.placeholder]="filterPlaceholder() || null"
+      [value]="query()"
+      (input)="setQuery(filterInput.value)"
+    />
+  </div>
+}
+
+<div
+  role="tree"
+  class="flex flex-col p-1"
+  [attr.aria-label]="ariaLabel() || null"
+  [attr.aria-labelledby]="ariaLabelledby() || null"
+  [attr.aria-multiselectable]="selectionMode() && selectionMode() !== 'single' ? true : null"
+  [attr.aria-busy]="loading() || null"
+>
+  @for (row of flat(); track row.key) {
+    <fx-tree-node
+      [flat]="row"
+      [mode]="selectionMode()"
+      [selected]="isSelected(row.key)"
+      [checkState]="checked()?.get(row.key) ?? 'unchecked'"
+      [active]="tabKey() === row.key"
+      [template]="templateFor(row.node)"
+      (toggled)="setExpanded([row], !row.expanded)"
+      (chosen)="choose(row)"
+      (focused)="setActive(row.key)"
+    />
+  }
+</div>
+
+@if (!flat().length && !loading()) {
+  <div class="px-3 py-2 text-sm text-fx-fg-muted">
+    {{ filtering() ? config.labels.noResults : (emptyMessage() ?? config.labels.noOptions) }}
+  </div>
+}
+
+@if (loading()) {
+  <div
+    class="absolute inset-0 flex items-center justify-center rounded-[inherit] bg-fx-bg/60 text-fx-primary"
+  >
+    <fx-spinner size="1.5rem" />
+  </div>
+}

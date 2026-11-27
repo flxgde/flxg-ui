@@ -1,0 +1,33 @@
+<sc-page
+  title="Tree"
+  importPath="@flxg/ui/tree"
+  symbols="FX_TREE, FxTree, FxTreeNodeTemplate, FxTreeNode, FxTreeSelection, FxTreeNodeEvent"
+>
+  <span intro>
+    A tree for hierarchical data (<code>p-tree</code>). It uses the same <code>TreeNode</code> shape
+    as PrimeNG. Expansion is the two-way model <code>expandedKeys</code> and nodes are never
+    mutated. Arrow keys, Home / End, <code>*</code> and type-ahead follow the WAI-ARIA tree pattern.
+  </span>
+
+  <sc-demo title="Single selection" example="tree/basic">
+    <sc-tree-basic-example />
+  </sc-demo>
+
+  <sc-demo title="Checkboxes with partial state" example="tree/checkbox">
+    <sc-tree-checkbox-example />
+  </sc-demo>
+
+  <sc-demo title="Lazy loading" example="tree/lazy">
+    <sc-tree-lazy-example />
+  </sc-demo>
+
+  <sc-demo title="Filter and multiple selection" example="tree/filter">
+    <sc-tree-filter-example />
+  </sc-demo>
+
+  <sc-demo title="Templates by type and expandedKeys" example="tree/templates">
+    <sc-tree-templates-example />
+  </sc-demo>
+
+  <sc-api [rows]="api" />
+</sc-page>

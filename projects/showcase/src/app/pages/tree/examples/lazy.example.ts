@@ -1,0 +1,54 @@
+import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { FxTreeNode } from '@flxg/ui';
+import { FxTree, FxTreeNodeEvent } from '@flxg/ui/tree';
+import { FxButton } from '@flxg/ui/button';
+
+@Component({
+  selector: 'sc-tree-lazy-example',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [FxTree, FxButton],
+  template: `
+    <div class="flex max-w-sm flex-col gap-2">
+      <fx-tree aria-label="Lazy folders" [value]="nodes()" (nodeExpand)="load($event)" />
+      <div>
+        <button fxButton variant="outlined" size="sm" (click)="reset()">Reset</button>
+      </div>
+    </div>
+  `,
+})
+export class TreeLazyExample {
+  protected readonly nodes = signal<FxTreeNode[]>(this.initial());
+
+  /** Nodes with `leaf: false` show a chevron before their children exist. */
+  protected load({ node }: FxTreeNodeEvent): void {
+    if (node.children?.length) return;
+    this.patch(node.key!, { loading: true });
+    setTimeout(() => {
+      const children = ['Alpha', 'Beta', 'Gamma'].map((name) => ({
+        key: `${node.key}/${name}`,
+        label: name,
+        leaf: name !== 'Alpha',
+      }));
+      this.patch(node.key!, { loading: false, children });
+    }, 700);
+  }
+
+  protected reset(): void {
+    this.nodes.set(this.initial());
+  }
+
+  private patch(key: string, change: Partial<FxTreeNode>): void {
+    const apply = (list: FxTreeNode[]): FxTreeNode[] =>
+      list.map((n) =>
+        n.key === key ? { ...n, ...change } : { ...n, children: n.children && apply(n.children) },
+      );
+    this.nodes.update(apply);
+  }
+
+  private initial(): FxTreeNode[] {
+    return [
+      { key: 'a', label: 'Archive', leaf: false },
+      { key: 'b', label: 'Backups', leaf: false },
+    ];
+  }
+}
