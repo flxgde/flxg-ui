@@ -161,7 +161,7 @@ for (const page of pages) {
   const { item } = page;
   if (item.path === 'theme-designer') continue; // interactive tool page, nothing for agents to read
   const header = parsePageHeader(page.html);
-  // The getting-started intro ends with a hint for the showcase's search; it means nothing in a package.
+  // The getting-started intro ends with hints for the showcase (search, /llms.txt); cut on purpose, they mean nothing in a package.
   header.intro = header.intro.replace(/\s*Press `?Ctrl.*$/, '').replace(/\s*Press Ctrl.*$/, '');
   const isGuide = !header.importPath;
   if (!header.intro) fail(item.path, 'no <span intro>');
@@ -235,22 +235,17 @@ if (orphans.length) {
 }
 
 /** llms.txt in llmstxt.org format: links are relative to the site root (`llms/...`). */
-const llmsList = (rows) =>
-  rows.map(
-    ({ item, summary }) => `- [${item.label}](llms/${rows.folder}/${item.path}.md): ${summary}`,
-  );
+const llmsList = (rows, folder) =>
+  rows.map(({ item, summary }) => `- [${item.label}](llms/${folder}/${item.path}.md): ${summary}`);
 const llmsIndex = [
   '# @flxg/ui',
   '> Lightweight, signal-only Angular component library (Angular CDK + Tailwind CSS 4), a replacement for PrimeNG. One secondary entry point per component.',
   '[Best practices](llms/best-practices.md): rules for using the library in an application.',
-  [
-    '## Components',
-    ...llmsList(Object.assign(indexRows.components, { folder: 'components' })),
-  ].join('\n'),
-  ['## Guides', ...llmsList(Object.assign(indexRows.guides, { folder: 'guides' }))].join('\n'),
+  ['## Components', ...llmsList(indexRows.components, 'components')].join('\n'),
+  ['## Guides', ...llmsList(indexRows.guides, 'guides')].join('\n'),
 ].join('\n\n');
 
-/** Replaces the generated folders of one target; `other` files (best-practices.md) are kept or rewritten by the caller. */
+/** Recreates the `components` and `guides` folders of one target and writes the rendered files into it. */
 function writeTarget(dir, files) {
   for (const folder of ['components', 'guides']) {
     rmSync(join(dir, folder), { recursive: true, force: true });
