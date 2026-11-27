@@ -1,6 +1,6 @@
 # PrimeNG → @flxg/ui migration command: implementation plan
 
-Status: planned 2026-11-27, **waiting for owner decisions** (see "Open questions"). Written for an implementing agent
+Status: planned 2026-11-27, owner decisions taken 2026-11-27 (see "Decisions"). Written for an implementing agent
 (`milestone-implementer`, one step per run). Read `CLAUDE.md`, `docs/CONVENTIONS.md`, `docs/TESTING.md`,
 `docs/ARCHITECTURE.md` and `docs/plans/M3.md` ("How to work" applies: steps in order, one commit per step, only the
 listed tests, each test must fail without its feature, stop and report instead of guessing).
@@ -64,7 +64,8 @@ Both libraries can coexist (MIGRATION.md), so the migration may stop at any comp
   runs it.
 - Verify by hand: `npm run build:ui`, then in a scratch Angular app
   `npm i <abs path>/dist/ui && ng g @flxg/ui:primeng-migration` runs and prints the report.
-- Tests: one – the schematic runs on a `HostTree` with one file and leaves it unchanged.
+- Tests: one – the schematic runs on a `HostTree` with one file and leaves it unchanged. Sample app skeleton +
+  golden-file spec (decision 4).
 - Docs: ARCHITECTURE.md → "Migration schematic" (why inside the package, why `@angular/compiler`).
 
 ### Step 2 – Mapping data + consistency check
@@ -105,12 +106,12 @@ Both libraries can coexist (MIGRATION.md), so the migration may stop at any comp
   stylesheet from `angular.json`; leave `primeicons`.
 - Tests: app config with and without remaining PrimeNG usages; stylesheet import added once.
 
-### Step 7 – Services in TS code (scope depends on open question 3)
+### Step 7 – TODOs for service calls (decision 3)
 
-- `MessageService.add({ severity, summary, detail })` → `inject(FxToast).<severity>(summary, detail)`;
-  `ConfirmationService.confirm({ accept, reject })` and `DialogService.open` → TODO with the target snippet from
-  MIGRATION.md (callback → `await` cannot be rewritten safely).
-- Tests: `add` with literal severity, with a variable severity (→ TODO), constructor injection.
+- Calls of `MessageService.add`, `ConfirmationService.confirm`, `DialogService.open` and injections of these
+  services (constructor or `inject()`) get a TODO with the target snippet from MIGRATION.md (e.g.
+  `inject(FxToast).success(summary, detail)`); the code itself stays unchanged.
+- Tests: one TODO per service, constructor injection and `inject()`.
 
 ### Step 8 – Report, docs, real-app trial
 
@@ -118,15 +119,28 @@ Both libraries can coexist (MIGRATION.md), so the migration may stop at any comp
   workspace root).
 - Docs: MIGRATION.md "Automatic migration" section at the top, README, ROADMAP; `resources/guides/migration.md`
   for the agent docs.
-- Trial on a copy of the consumer app (owner provides the path), record the remaining TODOs and fix the top
-  findings in the mapping.
+- Complete the sample app (decision 4) with every MIGRATION.md row, review the golden output by hand, record the
+  remaining TODOs in this plan and fix the top findings in the mapping. Hand-check once: `npm pack` the built
+  library into a scratch Angular app and run `ng g @flxg/ui:primeng-migration` there.
 
-## Open questions (owner)
+## Decisions (owner, 2026-11-27 – do not change without asking)
 
-1. **Location:** inside `@flxg/ui` like `@angular/cdk` (proposed – no new runtime dependency, the CLI provides the
-   devkit) or a separate package `@flxg/ui-migrate`?
-2. **Template parser:** `@angular/compiler` (proposed, always installed in an Angular app) vs. `parse5` (what the CDK
-   uses – a new dependency, against the "no runtime deps" rule) vs. regex (fragile).
-3. **TS code scope:** imports + `imports` arrays + providers only, TODOs for service calls (proposed for v1), or also
-   rewrite `MessageService` / `ConfirmationService` / `DialogService` calls (Step 7 in full)?
-4. **Consumer app for the trial:** path of a copy on this machine, or skip the trial until the first publish?
+1. **Location: inside `@flxg/ui`** (like `@angular/cdk`). Owner asked whether this grows the package: the npm
+   tarball grows by the compiled schematics (some 10 KB), app bundles do not – the schematics are no entry point and
+   are only loaded by the CLI in Node. Keep it that way: nothing under `projects/ui/schematics` may be imported from
+   library code.
+2. **Template parser: `@angular/compiler`** (`parseTemplate`, dynamic `import()`).
+3. **TS scope v1: imports + `imports` arrays + types + providers**; service calls (`MessageService`,
+   `ConfirmationService`, `DialogService`) get a TODO with the target snippet. Step 7 shrinks to "TODOs for service
+   calls"; rewriting `MessageService.add` is a later ROADMAP item.
+4. **Trial on a small sample app in this repo** instead of the consumer app. Decided by the main session (simplest
+   option): `projects/ui/schematics/primeng-migration/testing/sample-app/` holds plain source files of a small
+   PrimeNG 21 app (standalone component + one NgModule, external and inline templates, table, card with footer,
+   toast via `MessageService`, dialog, `app.config.ts` with `providePrimeNG`, `styles.css`). PrimeNG is **not**
+   installed – the files are fixtures. A spec runs the migration on them and compares with
+   `testing/sample-app.migrated/` (golden files, regenerated with `UPDATE_GOLDEN=1`). The sample grows with each step
+   (Step 1 adds the skeleton, every later step adds the patterns it handles). Step 8 replaces the real-app trial.
+
+## Open questions
+
+- (fill in while implementing)

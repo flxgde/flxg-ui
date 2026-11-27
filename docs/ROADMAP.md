@@ -31,8 +31,8 @@ Status of @flxg/ui. Tick items off when done (lint + tests + build + showcase pa
 12. **M8 done (2026-11-27)** – Tree, TreeSelect, TreeTable, OrganizationChart (steps 2+4 and 3+5 in parallel
     worktrees). Also done: theme designer shared tokens, API tab groups. **Next:** browser check of all new pages
     (Chrome was not connected), owner decisions on the M8 open questions, then the PrimeNG migration command plan.
-13. **PrimeNG migration command planned (2026-11-27)** – `docs/plans/primeng-migration.md`, 8 steps; waiting for the
-    owner decisions on its open questions (location, template parser, TS scope, trial app).
+13. **PrimeNG migration command planned (2026-11-27)** – `docs/plans/primeng-migration.md`, 8 steps; owner decisions
+    taken (inside `@flxg/ui`, `@angular/compiler`, TS v1 = imports + TODOs, sample app fixture). Step 1 next.
 
 ## M0 – Workspace ✅
 
@@ -293,6 +293,7 @@ model, lenient filter, slim TreeTable, simple OrganizationChart).
       (`node_modules/@schematics/angular/ai-config`). Decided: SKILL.md stays short (rules + workflow) and reads the
       installed, version-matched docs in `node_modules/@flxg/ui/resources` (best-practices, components, guides)
       instead of copying them.
+- [ ] Migration: rewrite `MessageService.add` calls to `FxToast` (v1 only adds TODOs, owner 2026-11-27)
 - [ ] Agent docs MCP server as a separate package (`@flxg/ui-mcp`, stdio, `@modelcontextprotocol/sdk` like `ng mcp`)
       with tools named after Angular's: `get_best_practices`, `list_components`, `get_component_docs`,
       `search_documentation`, `find_examples`; reads the installed, version-matched markdown files and stays inside
