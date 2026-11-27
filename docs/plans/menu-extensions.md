@@ -24,7 +24,7 @@ p-contextmenu) before writing MIGRATION rows; inputs not listed here go to "Open
 infrastructure, `projects/ui/schematics/**`, `docs/ROADMAP.md`, `docs/plans/owner-questions.md`. If one of those
 seems necessary, stop and write it into "Open questions".
 
-## Step 1 – Item model, groups, links
+## Step 1 – Item model, groups, links (done 2026-11-27, browser check open – Chrome not connected)
 
 - `FxMenuItem` gains: `items?: FxMenuItem[]`, `routerLink?: string | unknown[]`, `queryParams`, `fragment`, `url`,
   `target`, `visible?: boolean` (false hides), `id`, `ariaLabel` (if the PrimeNG `MenuItem` has them – check), and
@@ -63,8 +63,8 @@ page on your own dev server port (Chrome) if connected, otherwise say what was n
 ## Open questions
 
 - PrimeNG `MenuItem` fields not mapped (tooltip, badge, style/styleClass, title, queryParamsHandling,
-  routerLinkActiveOptions, state, expanded, escape, ...): not built; `id` / `ariaLabel` could not be verified against
-  an installed PrimeNG (`ariaLabel` is documented as an @flxg/ui addition).
+  routerLinkActiveOptions, state, expanded, escape, ...): not built; `id` exists in PrimeNG 21's `MenuItem` (checked in
+  the `primeng@21.1.10` typings by the main session), `ariaLabel` does not (documented as an @flxg/ui addition).
 - Step 2 must handle `items` nested inside a group's children (step 1 renders them as plain items, no code yet).
 - Enter on link items relies on the browser's native click (CDK `eventDispatchesNativeClick`); synthetic untrusted
   Enter events do not click, so only Space is covered by a unit test.
