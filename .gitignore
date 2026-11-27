@@ -46,5 +46,9 @@ Thumbs.db
 # Generated docs search index (scripts/build-search-index.mjs)
 /projects/showcase/public/search-index.json
 
+# Generated markdown docs for the showcase (scripts/build-agent-docs.mjs)
+/projects/showcase/public/llms.txt
+/projects/showcase/public/llms/
+
 # agent worktrees (parallel work)
 /.claude/worktrees/
