@@ -82,4 +82,78 @@ describe('primeng-migration: templates, structure', () => {
     });
     expect(run('/a.ts')).toContain('<div fxCardFooter>x</div>');
   });
+
+  describe('review fixes', () => {
+    it('keeps a referenced #x (expression, *ngTemplateOutlet, component query) and adds a TODO', async () => {
+      const a = await html(
+        '<p-card><ng-template #footer>f</ng-template></p-card>\n<ng-container *ngTemplateOutlet="footer" />',
+      );
+      expect(a).toContain('<ng-template #footer>f</ng-template>');
+      expect(a).toContain('`#footer` is referenced elsewhere');
+      const b = await html(
+        '<p-card><ng-template #footer>f</ng-template></p-card>\n<button (click)="open(footer)"></button>',
+      );
+      expect(b).toContain('<ng-template #footer>');
+      const run = await migrate({
+        '/c.ts':
+          "import { Component, viewChild } from '@angular/core';\n@Component({ selector: 'c', templateUrl: './c.html' })\nexport class C { footer = viewChild('footer'); }\n",
+        '/c.html': '<p-card><ng-template #footer>f</ng-template></p-card>',
+      });
+      expect(run('/c.html')).toContain('<ng-template #footer>f</ng-template>');
+      expect(run('/c.html')).toContain('referenced elsewhere');
+      expect(await html('<p-card><ng-template #footer>f</ng-template></p-card>')).toContain(
+        '<div fxCardFooter>f</div>',
+      );
+    });
+
+    it('does not convert templates with i18n', async () => {
+      const out = await html(
+        '<p-card><ng-template pTemplate="footer" i18n>f</ng-template></p-card>',
+      );
+      expect(out).toContain('<ng-template pTemplate="footer" i18n>');
+      expect(todos(out)).toBe(1);
+    });
+
+    it('does not see the outer host from a nested template, but keeps *ngIf working', async () => {
+      const out = await html(
+        '<p-table>\n<ng-template pTemplate="body"><ng-template pTemplate="header">x</ng-template></ng-template>\n<ng-template pTemplate="footer" *ngIf="a">y</ng-template>\n<p-card *ngIf="b"><ng-template pTemplate="footer" *ngIf="c">z</ng-template></p-card>\n</p-table>',
+      );
+      expect(out).toContain('<ng-template fxTableRow><ng-template pTemplate="header">');
+      expect(out).toContain('<div fxCardFooter *ngIf="c">z</div>');
+      expect(out).toContain('<ng-template pTemplate="footer" *ngIf="a">');
+    });
+
+    it('converts only the first of two templates with the same name', async () => {
+      const out = await html(
+        '<p-card>\n@if (a) {\n<ng-template pTemplate="footer">1</ng-template>\n} @else {\n<ng-template #footer>2</ng-template>\n}\n</p-card>',
+      );
+      expect(out).toContain('<div fxCardFooter>1</div>');
+      expect(out).toContain('<ng-template #footer>2</ng-template>');
+      expect(todos(out)).toBe(1);
+    });
+
+    it('reports element TODOs only when the attribute is present', async () => {
+      const without = await html(
+        '<p-checkbox /><p-datepicker /><p-iconfield /><p-columnFilter field="a" />',
+      );
+      expect(todos(without)).toBe(0);
+      const withAttrs = await html(
+        '<p-checkbox [binary]="true" /><p-datepicker selectionMode="range" />\n<p-columnFilter field="a"><ng-template pTemplate="filter">x</ng-template></p-columnFilter>',
+      );
+      expect(todos(withAttrs)).toBe(3);
+      const style = await html('<p-dialog [style]="{ width: 1 }" /><p-drawer [style]="s" />');
+      expect(todos(style)).toBe(2);
+    });
+
+    it('adds TODOs for wrapped templates, pTemplate on other elements and unmapped #names', async () => {
+      const out = await html(
+        '<p-table>\n<div><ng-template pTemplate="header">a</ng-template></div>\n<div pTemplate="body">b</div>\n<ng-template #summary>s</ng-template>\n<ng-template #local>l</ng-template>\n</p-table>',
+      );
+      expect(out).toContain('<ng-template pTemplate="header">');
+      expect(out).toContain('is not a direct child');
+      expect(out).toContain('only works on an `<ng-template>`');
+      expect(out).toContain('The template `summary`');
+      expect(todos(out)).toBe(3);
+    });
+  });
 });

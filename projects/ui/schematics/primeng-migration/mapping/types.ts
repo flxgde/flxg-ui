@@ -41,6 +41,8 @@ export interface ElementMapping {
   replace: string;
   replaceWith: string | null;
   todo?: string;
+  /** The `todo` is only reported when the element has a direct `<ng-template pTemplate="x">` / `#x` child. */
+  todoWhenTemplate?: string;
 }
 
 /** A template attribute directive (`pInputText` → `fxInput`). */

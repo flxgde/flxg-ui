@@ -6,6 +6,7 @@ import { migrateTemplate } from './template/migrate-template';
 import { loadCompiler } from './template/load-compiler';
 import { applyEdits } from './ts/edit';
 import { migrateInlineTemplates } from './ts/migrate-inline';
+import { componentQueries } from './ts/queried-refs';
 import { templateUrlTodos } from './ts/template-urls';
 import { migrateTs, type TsMigrationResult } from './ts/migrate-ts';
 
@@ -51,6 +52,7 @@ export function primengMigration(options: PrimengMigrationOptions): Rule {
       rewrites += result.rewrites;
       todos += result.todos;
     };
+    const queriedRefs = new Map<string, Set<string>>();
     // `.ts` first: the breadcrumb TODO looks at the still unmigrated external template.
     for (const file of files.filter((f) => f.endsWith('.ts'))) {
       const source = tree.readText(file);
@@ -58,6 +60,11 @@ export function primengMigration(options: PrimengMigrationOptions): Rule {
         insertTodos: options.insertTodos,
         readTemplate: (url) => tree.read(join(dirname(normalize(file)), url))?.toString('utf8'),
       });
+      const queries = componentQueries(source);
+      for (const url of queries.templateUrls) {
+        const key = join(dirname(normalize(file)), url);
+        queriedRefs.set(key, new Set([...(queriedRefs.get(key) ?? []), ...queries.refs]));
+      }
       const inline = migrateInlineTemplates(source, compiler, options.insertTodos);
       const urls = templateUrlTodos(
         source,
@@ -81,6 +88,7 @@ export function primengMigration(options: PrimengMigrationOptions): Rule {
         tree.readText(file),
         { quote: 'file' },
         options.insertTodos,
+        queriedRefs.get(file),
       );
       if (result.parseError) context.logger.warn(`${file}: syntax error: ${result.parseError}`);
       apply(file, result);

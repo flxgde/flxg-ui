@@ -64,3 +64,6 @@ export const templateMappings: TemplateMapping[] = [
   ...templates(options.slice(0, 4), 'directive', { group: 'fxOptionGroup' }),
   ...templates(['p-select'], 'directive', { selectedItem: 'fxSelected' }),
 ];
+
+/** PrimeNG template names without an equivalent: `pTemplate="x"` and a plain `#x` get a TODO on a host. */
+export const unmappedTemplates = ['summary', 'paginatorleft', 'paginatorright'];

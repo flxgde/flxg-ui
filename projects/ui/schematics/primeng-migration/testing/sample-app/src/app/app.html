@@ -40,3 +40,32 @@
 </p-timeline>
 <p-radiobutton name="size" value="s" [(ngModel)]="pick" />
 <p-blockui [target]="panel" [blocked]="busy" />
+<p-card header="Referenced">
+  <ng-template #footer>Shared footer</ng-template>
+</p-card>
+<ng-container *ngTemplateOutlet="footer" />
+<p-card header="Twice">
+  @if (compact) {
+    <ng-template pTemplate="footer">Compact</ng-template>
+  } @else {
+    <ng-template pTemplate="footer">Full</ng-template>
+  }
+</p-card>
+<p-checkbox [binary]="true" [(ngModel)]="agreed" />
+<p-datepicker [(ngModel)]="range" selectionMode="range" />
+<p-datepicker [(ngModel)]="day" />
+<p-table [value]="rows">
+  <ng-template pTemplate="header">
+    <tr>
+      <th>
+        Name
+        <p-columnFilter field="name" display="menu">
+          <ng-template pTemplate="filter" let-value let-filter="filterCallback">
+            <input pInputText [ngModel]="value" (ngModelChange)="filter($event)" />
+          </ng-template>
+        </p-columnFilter>
+      </th>
+    </tr>
+  </ng-template>
+  <div><ng-template pTemplate="caption">Wrapped</ng-template></div>
+</p-table>

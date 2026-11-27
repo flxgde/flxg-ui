@@ -55,8 +55,26 @@ export const inputs: PropertyMapping[] = [
   {
     replace: 'style',
     replaceWith: null,
-    limitedTo: { elements: ['p-dialog', 'p-drawer'] },
+    limitedTo: { elements: ['p-dialog'] },
     todo: 'dialog-style',
+  },
+  {
+    replace: 'style',
+    replaceWith: null,
+    limitedTo: { elements: ['p-drawer'] },
+    todo: 'drawer-style',
+  },
+  {
+    replace: 'binary',
+    replaceWith: null,
+    limitedTo: { elements: ['p-checkbox'] },
+    todo: 'checkbox',
+  },
+  {
+    replace: 'selectionMode',
+    replaceWith: null,
+    limitedTo: { elements: ['p-datepicker', 'p-datePicker'] },
+    todo: 'datepicker-range',
   },
   {
     replace: 'fullScreen',

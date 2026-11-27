@@ -45,6 +45,21 @@ function writtenAttributes(el: Compiler.TmplAstElement, text: string): Written[]
   return result;
 }
 
+/** True when a direct child is `<ng-template pTemplate="name">` or `<ng-template #name>`. */
+function hasTemplate(el: Compiler.TmplAstElement, name: string): boolean {
+  return el.children.some(
+    (child) =>
+      'tagName' in child &&
+      child.tagName === 'ng-template' &&
+      ((child as Compiler.TmplAstTemplate).attributes.some(
+        (a) => a.name === 'pTemplate' && a.value === name,
+      ) ||
+        (child as Compiler.TmplAstTemplate).references.some(
+          (r) => r.name === name && r.value === '',
+        )),
+  );
+}
+
 /** Renames and TODOs for one element, relative to the template text. */
 export function elementEdits(el: Compiler.TmplAstElement, ctx: TemplateContext): void {
   const written = writtenAttributes(el, ctx.text);
@@ -57,7 +72,9 @@ export function elementEdits(el: Compiler.TmplAstElement, ctx: TemplateContext):
   };
 
   const row = elements.find((r) => r.replace === el.name);
-  if (row?.todo) notes.push(todoText(row.todo));
+  if (row?.todo && (!row.todoWhenTemplate || hasTemplate(el, row.todoWhenTemplate))) {
+    notes.push(todoText(row.todo));
+  }
   const target = row?.replaceWith ? row : undefined;
   if (target) {
     const open = el.startSourceSpan.start.offset + 1;

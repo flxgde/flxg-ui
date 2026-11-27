@@ -1,23 +1,28 @@
 import type { ElementMapping } from './types';
 
 /** One row per spelling PrimeNG accepts (`p-progressSpinner`, `p-progress-spinner`, ...). */
-function rename(spellings: string[], replaceWith: string | null, todo?: string): ElementMapping[] {
-  return spellings.map((replace) => ({ replace, replaceWith, todo }));
+function rename(
+  spellings: string[],
+  replaceWith: string | null,
+  todo?: string,
+  todoWhenTemplate?: string,
+): ElementMapping[] {
+  return spellings.map((replace) => ({ replace, replaceWith, todo, todoWhenTemplate }));
 }
 
 /** Source: docs/MIGRATION.md; spellings from the selectors of primeng@21.1.10. */
 export const elements: ElementMapping[] = [
   // Structural conversions: the schematic only leaves a TODO (or renames and adds one).
   ...rename(['p-button'], null, 'button-label'),
-  ...rename(['p-checkbox'], 'fx-checkbox', 'checkbox'),
+  ...rename(['p-checkbox'], 'fx-checkbox'),
   ...rename(['p-radiobutton', 'p-radioButton'], 'fx-radio', 'radiobutton'),
   ...rename(['p-toast'], null, 'toast-element'),
   ...rename(['p-confirmDialog', 'p-confirmdialog'], null, 'confirm-element'),
   ...rename(['p-blockui', 'p-blockUI'], null, 'blockui'),
-  ...rename(['p-datepicker', 'p-datePicker'], 'fx-datepicker', 'datepicker-range'),
+  ...rename(['p-datepicker', 'p-datePicker'], 'fx-datepicker'),
   ...rename(['p-treetable-checkbox', 'p-treeTableCheckbox'], null, 'treetable-checkbox'),
   ...rename(['p-inputicon', 'p-inputIcon'], 'fx-input-icon', 'inputicon-class'),
-  ...rename(['p-iconfield', 'p-iconField'], 'fx-icon-field', 'iconfield-position'),
+  ...rename(['p-iconfield', 'p-iconField'], 'fx-icon-field'),
   // Plain renames.
   ...rename(['p-toggleswitch', 'p-toggleSwitch'], 'fx-toggle'),
   ...rename(['p-tag'], 'fx-tag'),
@@ -27,8 +32,8 @@ export const elements: ElementMapping[] = [
   ...rename(['p-card'], 'fx-card'),
   ...rename(['p-panel'], 'fx-panel'),
   ...rename(['p-inplace'], 'fx-inplace'),
-  ...rename(['p-dialog'], 'fx-inline-dialog', 'dialog-style'),
-  ...rename(['p-drawer'], 'fx-drawer', 'drawer-style'),
+  ...rename(['p-dialog'], 'fx-inline-dialog'),
+  ...rename(['p-drawer'], 'fx-drawer'),
   ...rename(['p-tabs'], 'fx-tabs'),
   ...rename(['p-tablist'], 'fx-tablist'),
   ...rename(['p-tab'], 'fx-tab'),
@@ -60,6 +65,7 @@ export const elements: ElementMapping[] = [
     ['p-columnFilter', 'p-columnfilter', 'p-column-filter'],
     'fx-table-filter',
     'column-filter-template',
+    'filter',
   ),
   ...rename(['p-tableCheckbox'], 'fx-table-checkbox'),
   ...rename(['p-tableHeaderCheckbox'], 'fx-table-header-checkbox'),
@@ -67,7 +73,7 @@ export const elements: ElementMapping[] = [
   ...rename(['p-multiselect', 'p-multiSelect', 'p-multi-select'], 'fx-multiselect'),
   ...rename(['p-selectbutton', 'p-selectButton', 'p-select-button'], 'fx-select-button'),
   ...rename(['p-tree'], 'fx-tree'),
-  ...rename(['p-treetable', 'p-treeTable', 'p-tree-table'], 'fx-tree-table', 'selection-keys'),
+  ...rename(['p-treetable', 'p-treeTable', 'p-tree-table'], 'fx-tree-table'),
   ...rename(['p-treetable-toggler', 'p-treeTableToggler'], 'fx-tree-table-toggler'),
   ...rename(['p-treeselect', 'p-treeSelect', 'p-tree-select'], 'fx-tree-select'),
   ...rename(

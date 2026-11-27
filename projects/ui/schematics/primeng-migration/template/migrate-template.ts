@@ -1,7 +1,9 @@
 import type * as Compiler from '@angular/compiler';
 import { eolOf, type Edit } from '../ts/edit';
 import { elementEdits, type TemplateContext } from './element-edits';
-import { templateEdits } from './template-edits';
+import { elementTemplateTodo, templateEdits } from './template-edits';
+import { registerExisting, type Frame } from './frames';
+import { expressionText, mentions } from './references';
 import type { AngularCompiler } from './load-compiler';
 import { todoInsert, type TemplateSite } from './todo-comment';
 
@@ -33,6 +35,8 @@ export function migrateTemplate(
   text: string,
   site: TemplateSite,
   insertTodos: boolean,
+  /** Reference names used by `viewChild` / `contentChild` queries of the owning component. */
+  queried: ReadonlySet<string> = new Set(),
 ): TemplateMigrationResult {
   const eol = eolOf(text);
   const context = (todos: boolean): TemplateContext => ({
@@ -62,29 +66,40 @@ export function migrateTemplate(
     return result;
   }
 
+  const expressions = expressionText(compiler, parsed.nodes);
+  const isReferenced = (name: string): boolean => queried.has(name) || mentions(expressions, name);
+  const frame = (name?: string): Frame => ({ name, converted: new Set() });
+
   class Visitor extends compiler.TmplAstRecursiveVisitor {
     constructor(
       private readonly target: TemplateContext,
       private readonly guardI18n: boolean,
-      private readonly parents: string[] = [],
+      private readonly frames: Frame[] = [],
     ) {
       super();
     }
     override visitTemplate(template: Compiler.TmplAstTemplate): void {
-      templateEdits(template, this.parents.at(-1), this.target);
+      templateEdits(template, this.frames, this.target, isReferenced);
+      registerExisting(this.frames, template.attributes);
+      // A real `<ng-template>` is a new scope; structural wrappers (`*ngIf`) are transparent.
+      const scope = template.tagName === 'ng-template';
+      if (scope) this.frames.push(frame());
       super.visitTemplate(template);
+      if (scope) this.frames.pop();
     }
     override visitElement(element: Compiler.TmplAstElement): void {
       elementEdits(element, this.target);
+      elementTemplateTodo(element, this.frames, this.target);
+      registerExisting(this.frames, element.attributes);
       if (!this.guardI18n || !hasI18n(element)) {
-        this.parents.push(element.name);
+        this.frames.push(frame(element.name));
         super.visitElement(element);
-        this.parents.pop();
+        this.frames.pop();
         return;
       }
       // Children of an i18n host stay as they are; only report that something would change.
       const dry = context(false);
-      compiler.tmplAstVisitAll(new Visitor(dry, false, [element.name]), element.children);
+      compiler.tmplAstVisitAll(new Visitor(dry, false, [frame(element.name)]), element.children);
       if (dry.edits.length === 0 || !insertTodos) return;
       const insert = todoInsert(text, element.startSourceSpan.start.offset, [I18N_TODO], site, eol);
       if (insert) {

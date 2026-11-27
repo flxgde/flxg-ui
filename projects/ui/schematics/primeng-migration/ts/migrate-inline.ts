@@ -3,6 +3,7 @@ import { migrateTemplate, parseErrorTodo } from '../template/migrate-template';
 import type { AngularCompiler } from '../template/load-compiler';
 import { todoEdit } from './edit';
 import { inlineTemplates } from './inline-templates';
+import { componentQueries } from './queried-refs';
 import type { TsMigrationResult } from './migrate-ts';
 
 const NOT_MIGRATED = {
@@ -18,6 +19,7 @@ export function migrateInlineTemplates(
 ): TsMigrationResult {
   const sf = ts.createSourceFile('file.ts', source, ts.ScriptTarget.ES2022, true);
   const result: TsMigrationResult = { edits: [], rewrites: 0, todos: 0 };
+  const queried = componentQueries(source).refs;
   for (const template of inlineTemplates(sf)) {
     if (!template.migratable) {
       if (insertTodos && /<p-/.test(template.text)) {
@@ -32,7 +34,7 @@ export function migrateInlineTemplates(
       }
       continue;
     }
-    const inner = migrateTemplate(compiler, template.text, template.site, insertTodos);
+    const inner = migrateTemplate(compiler, template.text, template.site, insertTodos, queried);
     if (inner.parseError && insertTodos && /<p-/.test(template.text)) {
       result.todos += todoEdit(
         source,

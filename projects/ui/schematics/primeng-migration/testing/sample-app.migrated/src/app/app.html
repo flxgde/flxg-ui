@@ -51,3 +51,37 @@
 <fx-radio name="size" value="s" [(ngModel)]="pick" />
 <!-- TODO(flxg-migration): Wrap the former `[target]` in `<fx-block-ui [blocked]="…">`; without a target use `fullScreen`. -->
 <p-blockui [target]="panel" [blocked]="busy" />
+<fx-card header="Referenced">
+  <!-- TODO(flxg-migration): `#footer` is referenced elsewhere (expression or view/content query), so it was not converted; use `fxCardFooter` and update the references by hand. -->
+  <ng-template #footer>Shared footer</ng-template>
+</fx-card>
+<ng-container *ngTemplateOutlet="footer" />
+<fx-card header="Twice">
+  @if (compact) {
+    <div fxCardFooter>Compact</div>
+  } @else {
+    <!-- TODO(flxg-migration): `p-card` already has a `footer` template; only the first was converted, merge this one by hand. -->
+    <ng-template pTemplate="footer">Full</ng-template>
+  }
+</fx-card>
+<!-- TODO(flxg-migration): fx-checkbox is boolean only (drop `[binary]`); the label is projected content. -->
+<fx-checkbox [binary]="true" [(ngModel)]="agreed" />
+<!-- TODO(flxg-migration): Range values are `FxDateRange { start, end }` instead of `[from, to]`. -->
+<fx-datepicker [(ngModel)]="range" selectionMode="range" />
+<fx-datepicker [(ngModel)]="day" />
+<fx-table [value]="rows">
+  <ng-template fxTableHeader>
+    <tr>
+      <th>
+        Name
+        <!-- TODO(flxg-migration): A filter template with a multiselect becomes `filter: 'options'` (column config) or `<fx-table-filter type="options" [options]>`. -->
+        <fx-table-filter field="name" display="menu">
+          <ng-template pTemplate="filter" let-value let-filter="filterCallback">
+            <input fxInput [ngModel]="value" (ngModelChange)="filter($event)" />
+          </ng-template>
+        </fx-table-filter>
+      </th>
+    </tr>
+  </ng-template>
+  <div><!-- TODO(flxg-migration): `caption` of `p-table` is not a direct child of it; move it into the host and migrate it by hand (docs/MIGRATION.md). --><ng-template pTemplate="caption">Wrapped</ng-template></div>
+</fx-table>

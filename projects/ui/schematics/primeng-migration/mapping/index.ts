@@ -5,7 +5,7 @@ export { inputs } from './inputs';
 export { modules } from './modules';
 export { outputs } from './outputs';
 export { symbols } from './symbols';
-export { templateMappings } from './templates';
+export { templateMappings, unmappedTemplates } from './templates';
 export { todos } from './todos';
 export { values } from './values';
 export type * from './types';
