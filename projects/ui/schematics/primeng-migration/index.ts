@@ -1,19 +1,34 @@
 import type { Rule, Tree } from '@angular-devkit/schematics';
 import { dirname, join, normalize } from '@angular-devkit/core';
+import { SchematicsException } from '@angular-devkit/schematics';
 import type { PrimengMigrationOptions } from './schema';
 import { migrateTemplate } from './template/migrate-template';
 import { loadCompiler } from './template/load-compiler';
 import { applyEdits } from './ts/edit';
 import { migrateInlineTemplates } from './ts/migrate-inline';
+import { templateUrlTodos } from './ts/template-urls';
 import { migrateTs, type TsMigrationResult } from './ts/migrate-ts';
 
-const SKIPPED_DIRS = ['/node_modules/', '/dist/', '/.angular/'];
+const BUILD_DIRS = ['dist', '.angular'];
 
-/** Collects the `*.ts` / `*.html` files below `path`, skipping build output and dependencies. */
+/**
+ * Collects the `*.ts` / `*.html` files below `path` (or the single file `path` names). Skips
+ * `node_modules` anywhere, `dist` / `.angular` only at the workspace root or directly under `path`.
+ */
 export function collectFiles(tree: Tree, path: string): string[] {
+  if (path && tree.exists(path)) {
+    if (!/\.(ts|html)$/.test(path)) {
+      throw new SchematicsException(`"${path}" is neither a directory nor a .ts / .html file.`);
+    }
+    return [normalize('/' + path)];
+  }
+  const dir = tree.getDir(path || '/');
+  const base = dir.path.split('/').filter(Boolean).length;
   const files: string[] = [];
-  tree.getDir(path || '/').visit((file) => {
-    if (SKIPPED_DIRS.some((dir) => file.includes(dir))) return;
+  dir.visit((file) => {
+    const folders = file.split('/').filter(Boolean).slice(0, -1);
+    if (folders.includes('node_modules')) return;
+    if (BUILD_DIRS.includes(folders[0]) || BUILD_DIRS.includes(folders[base])) return;
     if (file.endsWith('.ts') || file.endsWith('.html')) files.push(file);
   });
   return files;
@@ -44,10 +59,20 @@ export function primengMigration(options: PrimengMigrationOptions): Rule {
         readTemplate: (url) => tree.read(join(dirname(normalize(file)), url))?.toString('utf8'),
       });
       const inline = migrateInlineTemplates(source, compiler, options.insertTodos);
+      const urls = templateUrlTodos(
+        source,
+        (url) => files.includes(join(dirname(normalize(file)), url)),
+        options.insertTodos,
+      );
+      for (const url of urls.skipped) {
+        context.logger.warn(
+          `${file}: templateUrl "${url}" is outside the migrated path or not .html.`,
+        );
+      }
       apply(file, {
-        edits: [...ts.edits, ...inline.edits],
+        edits: [...ts.edits, ...inline.edits, ...urls.edits],
         rewrites: ts.rewrites + inline.rewrites,
-        todos: ts.todos + inline.todos,
+        todos: ts.todos + inline.todos + urls.todos,
       });
     }
     for (const file of files.filter((f) => f.endsWith('.html'))) {
@@ -57,6 +82,7 @@ export function primengMigration(options: PrimengMigrationOptions): Rule {
         { quote: 'file' },
         options.insertTodos,
       );
+      if (result.parseError) context.logger.warn(`${file}: syntax error: ${result.parseError}`);
       apply(file, result);
     }
     context.logger.info(

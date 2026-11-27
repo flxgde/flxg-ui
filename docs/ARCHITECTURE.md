@@ -466,6 +466,10 @@ points to it with `"schematics"`. The tarball grows by a few KB, app bundles not
 `tmp/schematics` first (emptied on every build, like `dist/ui/schematics`). Fixtures under `schematics/primeng-migration/testing/sample-app` are not compiled, linted or
 formatted; golden output is regenerated with `UPDATE_GOLDEN=1`.
 
+Every `.html` file under `path` is migrated, whether or not a component references it (orphan files included); a
+`templateUrl` that points elsewhere only gets a TODO. Elements inside `i18n` messages are never renamed (the message id
+depends on tag names) – the host gets a TODO instead.
+
 ## Global config
 
 `provideFxUi()` sets defaults (control size, locale, UI labels). Everything works without it.

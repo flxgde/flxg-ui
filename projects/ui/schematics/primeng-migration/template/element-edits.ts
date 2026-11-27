@@ -1,15 +1,8 @@
 import type * as Compiler from '@angular/compiler';
 import { elements } from '../mapping';
 import type { Edit } from '../ts/edit';
-import {
-  applies,
-  findAttribute,
-  findInput,
-  findOutput,
-  findValue,
-  todoText,
-  type ElementInfo,
-} from './match';
+import { findAttribute, findInput, findOutput, todoText, type ElementInfo } from './match';
+import { valueFor } from './value-edits';
 import { todoInsert, type TemplateSite } from './todo-comment';
 
 type Attr =
@@ -90,14 +83,11 @@ export function elementEdits(el: Compiler.TmplAstElement, ctx: TemplateContext):
         rename(w.at, w.name, row.replaceWith);
       }
     }
-    const attr = w.node as Compiler.TmplAstTextAttribute;
-    const span = w.kind === 'static' ? attr.valueSpan : undefined;
-    if (span) {
-      const value = findValue(w.name, attr.value, info);
-      if (value?.todo) notes.push(todoText(value.todo));
-      if (value?.replaceWith && applies(value.limitedTo, info)) {
-        rename(span.start.offset, attr.value, value.replaceWith);
-      }
+    if (w.kind !== 'output') {
+      const attr = w.node as Compiler.TmplAstTextAttribute | Compiler.TmplAstBoundAttribute;
+      const value = valueFor(ctx.text, attr, w.kind === 'static', w.name, info);
+      notes.push(...value.notes);
+      if (value.rename) rename(value.rename.at, value.rename.from, value.rename.to);
     }
   }
 

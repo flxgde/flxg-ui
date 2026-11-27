@@ -6,12 +6,12 @@ import { describe, expect, it } from 'vitest';
 const collection = resolve(__dirname, '../../../../tmp/schematics/collection.json');
 
 /** Runs the migration twice and checks that the second run changes nothing (idempotency). */
-async function run(files: Record<string, string>) {
+async function run(files: Record<string, string>, options: Record<string, unknown> = {}) {
   const tree = new HostTree();
   for (const [path, content] of Object.entries(files)) tree.create(path, content);
   const runner = new SchematicTestRunner('@flxg/ui', collection);
-  const first = await runner.runSchematic('primeng-migration', { path: '/' }, tree);
-  const second = await runner.runSchematic('primeng-migration', { path: '/' }, first);
+  const first = await runner.runSchematic('primeng-migration', { path: '/', ...options }, tree);
+  const second = await runner.runSchematic('primeng-migration', { path: '/', ...options }, first);
   for (const path of Object.keys(files)) expect(second.readText(path)).toBe(first.readText(path));
   return (path: string) => first.readText(path);
 }
@@ -104,5 +104,89 @@ describe('primeng-migration: templates', () => {
   it('migrates elements inside control flow blocks and structural directives', async () => {
     const out = await html('@if (x) {\n  <p-tag *ngIf="y" value="a" />\n}');
     expect(out).toBe('@if (x) {\n  <fx-tag *ngIf="y" value="a" />\n}');
+  });
+
+  it('does not rename elements inside i18n messages, a TODO goes above the host', async () => {
+    const out = await html(
+      '<p-card>\n  <p i18n>Hello <p-tag value="a" severity="error" /> there</p>\n  <p-tag i18n severity="error" />\n</p-card>',
+    );
+    expect(out).toContain('<p-tag value="a" severity="error" /> there');
+    expect(out).toContain('<!-- TODO(flxg-migration): ');
+    expect(out).toContain('message id');
+    expect(out).toContain('<fx-card>');
+    expect(out).toContain('<fx-tag i18n severity="danger" />');
+    expect(out.match(/message id/g)).toHaveLength(1);
+  });
+
+  it('adds a TODO for inline templates with ${} substitutions', async () => {
+    const read = await run({
+      '/a.ts': '@Component({ template: `<p-tag value="${x}" />` })\nclass A {}',
+    });
+    expect(read('/a.ts')).toContain('// TODO(flxg-migration): ');
+    expect(read('/a.ts')).toContain('<p-tag');
+  });
+
+  it('adds a TODO for templates with syntax errors (file and inline)', async () => {
+    const read = await run({
+      '/a.html': '<p-tag severity="error">\n<div></span>',
+      '/b.ts': '@Component({ template: \'<p-tag severity="error"></div>\' })\nclass B {}',
+      '/c.html': '<div></span>',
+    });
+    expect(read('/a.html')).toMatch(/^<!-- TODO\(flxg-migration\): .*syntax error/);
+    expect(read('/a.html')).toContain('<p-tag severity="error">');
+    expect(read('/b.ts')).toMatch(/\/\/ TODO\(flxg-migration\): .*syntax error/);
+    expect(read('/c.html')).toBe('<div></span>');
+  });
+
+  it('adds a TODO above templateUrl outside of path or not ending in .html', async () => {
+    const read = await run(
+      {
+        '/app/a.ts': "@Component({ templateUrl: '../other/a.html' })\nclass A {}",
+        '/app/b.ts': "@Component({ templateUrl: './b.html' })\nclass B {}",
+        '/app/b.html': '<p-tag />',
+        '/app/c.ts': "@Component({ templateUrl: './c.tpl' })\nclass C {}",
+      },
+      { path: '/app' },
+    );
+    expect(read('/app/a.ts')).toContain('// TODO(flxg-migration): ');
+    expect(read('/app/c.ts')).toContain('// TODO(flxg-migration): ');
+    expect(read('/app/b.ts')).not.toContain('TODO');
+    expect(read('/app/b.html')).toBe('<fx-tag />');
+  });
+
+  it('renames bound string literals like static values, other expressions stay', async () => {
+    const out = await html(
+      `<p-message [severity]="'error'" [size]='"small"' /><p-message [severity]="a ? 'error' : 'info'" />`,
+    );
+    expect(out).toContain(`<fx-message [severity]="'danger'" [size]='"sm"' />`);
+    expect(out).toContain(`[severity]="a ? 'error' : 'info'"`);
+  });
+
+  it('adds a TODO instead of skipping values with HTML entities', async () => {
+    const out = await html('<p-message severity="&#101;rror" />');
+    expect(out).toContain('severity="&#101;rror"');
+    expect(out).toContain('<!-- TODO(flxg-migration): ');
+    expect(out).toContain('<fx-message');
+  });
+
+  it('migrates a single file when path points to a file', async () => {
+    const read = await run({ '/a.html': '<p-tag />', '/b.html': '<p-tag />' }, { path: '/a.html' });
+    expect(read('/a.html')).toBe('<fx-tag />');
+    expect(read('/b.html')).toBe('<p-tag />');
+  });
+
+  it('skips node_modules anywhere, dist and .angular only at the root', async () => {
+    const read = await run({
+      '/node_modules/x/a.html': '<p-tag />',
+      '/libs/node_modules/a.html': '<p-tag />',
+      '/dist/a.html': '<p-tag />',
+      '/.angular/a.html': '<p-tag />',
+      '/libs/dist/a.html': '<p-tag />',
+    });
+    expect(read('/node_modules/x/a.html')).toBe('<p-tag />');
+    expect(read('/libs/node_modules/a.html')).toBe('<p-tag />');
+    expect(read('/dist/a.html')).toBe('<p-tag />');
+    expect(read('/.angular/a.html')).toBe('<p-tag />');
+    expect(read('/libs/dist/a.html')).toBe('<fx-tag />');
   });
 });

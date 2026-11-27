@@ -13,3 +13,13 @@ export class Inline {}
 
 @Component({ selector: 'app-oneline', imports: [TagModule], template: '<p-tag severity="help" />' })
 export class OneLine {}
+
+@Component({
+  selector: 'app-substitution',
+  imports: [TagModule],
+  template: `<p-tag [value]="'${label}'" severity="error" />`,
+})
+export class Substitution {}
+
+@Component({ selector: 'app-external', templateUrl: '../../shared/external.html' })
+export class External {}

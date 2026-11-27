@@ -2,18 +2,30 @@ import type * as Compiler from '@angular/compiler';
 import { eolOf, type Edit } from '../ts/edit';
 import { elementEdits, type TemplateContext } from './element-edits';
 import type { AngularCompiler } from './load-compiler';
-import type { TemplateSite } from './todo-comment';
+import { todoInsert, type TemplateSite } from './todo-comment';
 
 export interface TemplateMigrationResult {
   /** Positions relative to the template text. */
   edits: Edit[];
   rewrites: number;
   todos: number;
+  /** First parser message when the template has syntax errors (nothing was migrated). */
+  parseError?: string;
 }
+
+const I18N_TODO =
+  'Elements inside this i18n message were not renamed (renaming changes the i18n message id); migrate them by hand and update the translations.';
+const PARSE_TODO = 'This template has a syntax error and was not migrated: ';
+
+/** The text of the parse-error TODO (also used above inline `template:` properties). */
+export const parseErrorTodo = (message: string): string => PARSE_TODO + message;
+
+const hasI18n = (el: Compiler.TmplAstElement): boolean =>
+  el.i18n !== undefined || el.attributes.some((attr) => attr.name === 'i18n');
 
 /**
  * Computes the edits for one template (elements, attributes, inputs, outputs, static values).
- * Templates with syntax errors are left alone.
+ * Templates with syntax errors are left alone, a TODO is added at the top of an external file.
  */
 export function migrateTemplate(
   compiler: AngularCompiler,
@@ -21,24 +33,55 @@ export function migrateTemplate(
   site: TemplateSite,
   insertTodos: boolean,
 ): TemplateMigrationResult {
-  const ctx: TemplateContext = {
+  const eol = eolOf(text);
+  const context = (todos: boolean): TemplateContext => ({
     text,
     site,
-    eol: eolOf(text),
-    insertTodos,
+    eol,
+    insertTodos: todos,
     edits: [],
     rewrites: 0,
     todos: 0,
-  };
+  });
+  const ctx = context(insertTodos);
   const parsed = compiler.parseTemplate(text, 'template.html', { preserveWhitespaces: true });
-  if (parsed.errors?.length) return { edits: [], rewrites: 0, todos: 0 };
+  if (parsed.errors?.length) {
+    const message = parsed.errors[0].msg.split('\n')[0].trim();
+    const result: TemplateMigrationResult = {
+      edits: [],
+      rewrites: 0,
+      todos: 0,
+      parseError: message,
+    };
+    const comment = `<!-- TODO(flxg-migration): ${parseErrorTodo(message).replace(/--/g, '- -')} -->`;
+    if (insertTodos && site.quote === 'file' && /<p-/.test(text) && !text.startsWith(comment)) {
+      result.edits.push({ pos: 0, length: 0, text: comment + eol });
+      result.todos = 1;
+    }
+    return result;
+  }
 
   class Visitor extends compiler.TmplAstRecursiveVisitor {
+    constructor(
+      private readonly target: TemplateContext,
+      private readonly guardI18n: boolean,
+    ) {
+      super();
+    }
     override visitElement(element: Compiler.TmplAstElement): void {
-      elementEdits(element, ctx);
-      super.visitElement(element);
+      elementEdits(element, this.target);
+      if (!this.guardI18n || !hasI18n(element)) return super.visitElement(element);
+      // Children of an i18n host stay as they are; only report that something would change.
+      const dry = context(false);
+      compiler.tmplAstVisitAll(new Visitor(dry, false), element.children);
+      if (dry.edits.length === 0 || !insertTodos) return;
+      const insert = todoInsert(text, element.startSourceSpan.start.offset, [I18N_TODO], site, eol);
+      if (insert) {
+        ctx.edits.push({ pos: insert.pos, length: 0, text: insert.text });
+        ctx.todos += insert.count;
+      }
     }
   }
-  compiler.tmplAstVisitAll(new Visitor(), parsed.nodes);
+  compiler.tmplAstVisitAll(new Visitor(ctx, true), parsed.nodes);
   return { edits: ctx.edits, rewrites: ctx.rewrites, todos: ctx.todos };
 }

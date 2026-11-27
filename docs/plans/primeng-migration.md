@@ -112,6 +112,8 @@ Implemented in `projects/ui/schematics/primeng-migration/template/` (`migrate-te
 
 ### Step 5 – Templates: structural patterns and TODOs
 
+- **Must cover before the migration is usable:** Step 4 leaves the TODOs of _element_ rows (`<p-toast />`, `<p-button>`, `<p-confirmdialog>`, …, rows with `todo`) and `styleClass` on elements whose row has `replaceWith: null` untouched. Without them the elements stay `<p-…>` with no hint.
+
 - `pTemplate="x"` / `#x` templates → our template directives per host (card footer, table header/body, …).
 - Patterns from `todos.ts` get a TODO comment above the element, e.g. `<p-blockui [target]>` (needs wrapping),
   `<p-radiobutton>` groups (need `fx-radio-group`), `<p-tabView>` old API, `[style]="{ width }"` on dialogs.
@@ -174,8 +176,10 @@ Implemented in `projects/ui/schematics/primeng-migration/template/` (`migrate-te
 ## Open questions
 
 - **Step 4, TODOs of input/output/value/attribute rows are emitted already** (e.g. `[style]` on `p-dialog`, `severity="help"`), as HTML comments above the element (inline templates: directly before it when the element does not start its line or the literal is quoted). TODOs of _element_ rows (`p-button` → `button-label`, `p-toast`, …) and `pTemplate` are left to Step 5.
-- **Step 4, inline templates with escape sequences** (`\n`, `\'`) are not parsed; a TODO is put above `template:` when they contain `<p-`. Templates with `${}` substitutions are ignored (as in Step 3).
-- **Step 4, rename conflicts:** if the target name already exists on the element (`styleClass` + `class`, `ariaLabel` + `aria-label`) nothing is renamed and a TODO is added. Templates with syntax errors are skipped silently.
+- **Step 4, inline templates with escape sequences** (`\n`, `\'`) or `${}` substitutions are not parsed; a TODO is put above `template:` when they contain `<p-`.
+- **Step 4, rename conflicts:** if the target name already exists on the element (`styleClass` + `class`, `ariaLabel` + `aria-label`) nothing is renamed and a TODO is added.
+- **Step 4, review fixes:** descendants of an element with `i18n` are not renamed (the message id depends on tag names), a TODO goes above the host. Templates with syntax errors get a TODO (top of the `.html` file, above `template:`) and a log warning, only when they contain `<p-`. Bound single string literals (`[size]="'small'"`) follow the value rows; other expressions are not touched. Static values written with HTML entities get a TODO. A `templateUrl` outside `path` or not `.html` gets a TODO and a warning. `path` may name a single `.ts` / `.html` file. `node_modules` is skipped anywhere, `dist` / `.angular` at the workspace root or directly under `path`.
+- **Step 4, open (ICU):** ICU messages (`{count, plural, …}`) and `<!-- i18n -->` comment blocks are not detected, elements inside them are renamed. Also open: `i18n-*` attributes and `@i18n` blocks are ignored.
 
 - **Step 3, formatting of rebuilt imports:** a `primeng/*` import line that is only partly migrated is rewritten on one line (`import { A, B } from '…'`), multi-line formatting is lost (run prettier afterwards).
 - **Step 3, dropped modules used outside decorators:** `ToastModule` etc. are only removed when every reference is a direct element of a decorator `imports` / `exports` array; otherwise the import stays untouched (no TODO yet).

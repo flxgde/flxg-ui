@@ -15,3 +15,6 @@
   </fx-inline-dialog>
 }
 <fx-breadcrumb [model]="crumbs" />
+<!-- TODO(flxg-migration): Elements inside this i18n message were not renamed (renaming changes the i18n message id); migrate them by hand and update the translations. -->
+<p i18n="@@greeting">Hello <p-tag value="x" severity="error" /></p>
+<fx-message [severity]="'warn'" [size]="'sm'" text="Bound" />
