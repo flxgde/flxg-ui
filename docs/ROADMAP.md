@@ -309,6 +309,10 @@ self-contained `pages/<page>/examples/<name>.example.ts`; the code tab loads and
       (`imports: [FX_TABLE]`) and `NgModule` (`FxTableModule`). Plan: `docs/plans/component-bundles.md`. Applies to every entry point
       with more than one directive/component (table, tabs, stepper, dialog, menu, …); update examples and MIGRATION.
 - [ ] Row-level jump for API hits (currently the API section)
+- [ ] Page header import line (owner 2026-11-27): show only the bundle import (`import { FX_TABLE } from
+      '@flxg/ui/table'`, plain symbol for entry points without a bundle) instead of every symbol; a click reveals the
+      full list of single imports. Build it with the planned **Inplace** component (`fx-inplace`, M7 "later") – Inplace
+      first, then use it in `ScPage`.
 - [x] Markdown per docs page like primeng.dev (`/llms.txt`, `/llms/components/<page>.md`, "Copy as Markdown" in the
       page header) – owner request 2026-11-27, plan `docs/plans/llms-docs.md`, done 2026-11-27 (browser check open)
 
