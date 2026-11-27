@@ -68,7 +68,11 @@ Both libraries can coexist (MIGRATION.md), so the migration may stop at any comp
   golden-file spec (decision 4).
 - Docs: ARCHITECTURE.md → "Migration schematic" (why inside the package, why `@angular/compiler`).
 
-### Step 2 – Mapping data + consistency check
+### Step 2 – Mapping data + consistency check (done)
+
+Implemented in `projects/ui/schematics/primeng-migration/mapping/` (`types.ts` documents the shape) and
+`scripts/check-migration-mapping.mjs` (builds the schematics into a temp dir, checks exports via the TypeScript
+program, selectors/members via source scan, `todo` ids, and the coverage of MIGRATION.md; part of `npm run lint`).
 
 - Fill the mapping tables from MIGRATION.md (all component rows, module table, inputs/outputs/value renames listed
   there). Verify PrimeNG names against primeng.dev v21 where MIGRATION.md is unsure.
@@ -143,4 +147,21 @@ Both libraries can coexist (MIGRATION.md), so the migration may stop at any comp
 
 ## Open questions
 
-- (fill in while implementing)
+- **Step 2, PrimeNG 21 has no `primeng/tabview`, `primeng/sidebar`, `primeng/inputswitch`, `primeng/overlaypanel`**
+  (checked in the `primeng@21.1.10` tarball, `types/`). MIGRATION.md still lists them. The mapping keeps element
+  rows for `p-tabView`, `p-sidebar`, `p-inputSwitch`, `p-overlayPanel` (apps may still carry old templates) but no
+  module rows. Drop them from MIGRATION.md or keep them as legacy?
+- **Step 2, `p-organizationChart` `selectionKeys` / `collapsedKeys`** (MIGRATION.md) do not exist in PrimeNG 21.1.10
+  (inputs: `value`, `selectionMode`, `collapsible`, `preserveSpace`, `selection`). No mapping row; the MIGRATION.md
+  row is probably written for a newer PrimeNG.
+- **Step 2, `MenuItem`** maps to `FxMenuItem`; inside `<p-breadcrumb [model]>` it should be `FxBreadcrumbItem`
+  (MIGRATION.md: "same fields plus `ariaLabel`"). Needs a context rule in Step 3 or a TODO. Nested `items`,
+  `routerLink` etc. of PrimeNG's `MenuItem` are not covered by `FxMenuItem`.
+- **Step 2, `SelectItem`** (`primeng/api`) has no mapping (MIGRATION.md is silent; `FxOptionItem` may fit).
+- **Step 2, `styleClass`** (`[styleClass]` → `class`) is not mapped: MIGRATION.md only says "put `class` on the
+  element", and PrimeNG class names (`p-button-danger`) do not carry over. Add a generic row?
+- **Step 2, `ToastModule`, `ConfirmDialogModule`, `DynamicDialogModule`** are dropped from `imports` (`bundle: null`)
+  with a TODO, because the library has no template element for them. Confirm that dropping is wanted.
+- **Step 2, values** `severity="error"` → `danger` and `size="small"` → `sm` are limited to the elements named in
+  MIGRATION.md (message, tag, overlay badge / select family, avatar). `p-button` is not in the list because its
+  conversion is a TODO (Step 5).

@@ -13,7 +13,7 @@
     "watch:ui": "ng build ui --watch --configuration development",
     "test": "ng test ui --watch=false && ng test showcase --watch=false && npm run test:schematics",
     "test:watch": "ng test ui",
-    "lint": "ng lint && prettier --check .",
+    "lint": "ng lint && prettier --check . && node scripts/check-migration-mapping.mjs",
     "format": "prettier --write .",
     "test:schematics": "vitest run --config vitest.schematics.config.ts"
   },
