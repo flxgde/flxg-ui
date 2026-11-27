@@ -14,7 +14,7 @@ export const ORG_CHART_TOGGLE =
 
 /** Vertical stub from a card down to the row of its children. */
 export const ORG_CHART_CHILDREN =
-  'relative flex justify-center pt-3 before:absolute before:top-0 before:start-1/2 before:h-3 before:border-s before:border-[var(--fx-org-chart-line,var(--fx-border))] before:content-[""]';
+  'relative flex justify-center pt-5 before:absolute before:top-0 before:start-1/2 before:h-5 before:border-s before:border-[var(--fx-org-chart-line,var(--fx-border-strong))] before:content-[""]';
 
 const ITEM = 'relative flex flex-col items-center px-2 ';
 
@@ -25,6 +25,6 @@ export const ORG_CHART_ROOT = ITEM;
 export const ORG_CHART_CHILD =
   ITEM +
   'pt-3 ' +
-  'before:absolute before:top-0 before:start-0 before:h-3 before:w-1/2 before:border-t before:border-e before:border-[var(--fx-org-chart-line,var(--fx-border))] before:content-[""] ' +
-  'after:absolute after:top-0 after:end-0 after:h-3 after:w-1/2 after:border-t after:border-[var(--fx-org-chart-line,var(--fx-border))] after:content-[""] ' +
+  'before:absolute before:top-0 before:start-0 before:h-3 before:w-1/2 before:border-t before:border-e before:border-[var(--fx-org-chart-line,var(--fx-border-strong))] before:content-[""] ' +
+  'after:absolute after:top-0 after:end-0 after:h-3 after:w-1/2 after:border-t after:border-[var(--fx-org-chart-line,var(--fx-border-strong))] after:content-[""] ' +
   '[&:first-child:not(:only-child)]:before:hidden first:after:border-s last:after:hidden only:before:border-t-0!';
