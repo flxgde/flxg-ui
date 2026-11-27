@@ -206,8 +206,11 @@ model, lenient filter, slim TreeTable, simple OrganizationChart).
       main features OK, findings and unchecked parts in `docs/plans/m8-followups.md` step 4) (Chrome was not connected on 2026-11-27)
 - [x] M8 follow-ups (owner 2026-11-27, plan `docs/plans/m8-followups.md`, done 2026-11-27): TreeSelect shows top-most
       checked nodes, sticky filter, shared tree/table building blocks, generic invalid state (`aria-invalid`) of form
-      controls, org chart connectors. **Browser check open** (Chrome could not reach a second dev server; needs a
-      restart of the owner's :4200 server, which also serves the new `/llms.txt`)
+      controls, org chart connectors. Browser check 2026-11-27 OK (tree-select display + chip removal, tree/tree-table
+      checkboxes, `*`, lazy demo, invalid state on input/forms/datepicker, org chart, llms links + header layout).
+      Unchecked: sticky filter while scrolling (demo too short), Soft preset for tree boxes, invalid transitions on
+      select/multiselect/listbox/field (no required demo); "Copy as Markdown" failed in the automated tab (clipboard
+      permission/focus? – owner to try by hand)
 - [ ] Keyboard removal of chips (TreeSelect, MultiSelect) – not now (owner 2026-11-27)
 
 ## Not planned
