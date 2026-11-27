@@ -11,13 +11,7 @@ export const symbols: SymbolMapping[] = [
     todo: 'menuitem-breadcrumb',
   },
   { replace: 'SelectItem', from: 'primeng/api', to: null, replaceWith: null, todo: 'selectitem' },
-  // MIGRATION.md names `OrgChartNode`; PrimeNG 21 itself uses `TreeNode`, so the import path is a guess.
-  {
-    replace: 'OrgChartNode',
-    from: 'primeng/organizationchart',
-    to: '@flxg/ui',
-    replaceWith: 'FxTreeNode',
-  },
+  // PrimeNG 21 has no `OrgChartNode`: `p-organization-chart` takes `TreeNode` too.
   { replace: 'TreeNode', from: 'primeng/api', to: '@flxg/ui', replaceWith: 'FxTreeNode' },
   // Services stay in the code (decision 3: v1 only reports them with the target snippet).
   {

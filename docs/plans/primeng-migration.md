@@ -81,8 +81,8 @@ program, selectors/members via source scan, `todo` ids, and the coverage of MIGR
 - Known limits of the check: `hasMember` searches the whole entry point (a member of any component in it counts,
   not only the target element); values (`values.ts`) are only checked for todo ids, not against the library's
   accepted values; the MIGRATION.md coverage reads only the first column (PrimeNG side), not the target column.
-  Todo ids that no row uses fail the check. `OrgChartNode` → `FxTreeNode` assumes the import path
-  `primeng/organizationchart` (not verifiable offline, PrimeNG 21 itself uses `TreeNode`).
+  Todo ids that no row uses fail the check. PrimeNG 21 has no `OrgChartNode` (checked in the
+  `primeng@21.1.10` typings, the chart takes `TreeNode`), so there is no row for it.
 
 ### Step 3 – TypeScript: imports and `imports: [...]`
 
