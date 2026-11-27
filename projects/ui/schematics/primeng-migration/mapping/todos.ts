@@ -1,3 +1,4 @@
+import { cellEditingTodos } from './cell-editing';
 import { eventTodos } from './event-todos';
 import { serviceTodos } from './service-todos';
 import type { TodoPattern } from './types';
@@ -10,6 +11,7 @@ import type { TodoPattern } from './types';
 export const todos: TodoPattern[] = [
   ...serviceTodos,
   ...eventTodos,
+  ...cellEditingTodos,
   {
     id: 'button-label',
     element: 'p-button',

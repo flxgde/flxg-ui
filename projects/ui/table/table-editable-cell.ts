@@ -1,4 +1,5 @@
 import {
+  ApplicationRef,
   DestroyRef,
   Directive,
   ElementRef,
@@ -13,7 +14,8 @@ import {
 import { DOCUMENT } from '@angular/common';
 import { injectFxConfig } from '@flxg/ui';
 import { injectTable } from './table-api';
-import { FxEditCell, FxTableEditEvent } from './table-edit-event';
+import { FxEditCell } from './table-edit-cell';
+import { FxTableEditEvent } from './table-edit-event';
 import { assignField, resolveField } from './table-field';
 import { TABLE_EDITABLE_CELL, TABLE_EDITING_CELL } from './table.styles';
 
@@ -51,6 +53,7 @@ export class FxEditableCell implements FxEditCell {
   private readonly cell = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   private readonly injector = inject(Injector);
   private readonly document = inject(DOCUMENT);
+  private readonly app = inject(ApplicationRef);
   protected readonly labels = injectFxConfig().labels;
   private original: unknown;
 
@@ -80,8 +83,19 @@ export class FxEditableCell implements FxEditCell {
           this.finish(true, event, false);
         }
       };
+      // Escape runs on the document: popups of the editor (select) handle and `preventDefault()` it first.
+      const escape = (event: KeyboardEvent) => {
+        if (event.key !== 'Escape' || event.defaultPrevented) return;
+        if (!this.cell.contains(event.target as Node)) return;
+        event.preventDefault();
+        this.finish(false, event);
+      };
       this.document.addEventListener('click', outside);
-      onCleanup(() => this.document.removeEventListener('click', outside));
+      this.document.addEventListener('keydown', escape);
+      onCleanup(() => {
+        this.document.removeEventListener('click', outside);
+        this.document.removeEventListener('keydown', escape);
+      });
     });
     inject(DestroyRef).onDestroy(() => this.finish(true, undefined, false));
   }
@@ -92,7 +106,9 @@ export class FxEditableCell implements FxEditCell {
     const field = this.field();
     this.original = field ? resolveField(this.row(), field) : undefined;
     this.table.beginEdit(this, this.eventOf(event));
-    afterNextRender(() => this.focusEditor(), { injector: this.injector });
+    // Render the editor now, so the input has focus before the next key press.
+    this.app.tick();
+    this.focusEditor();
   }
 
   finish(completed: boolean, event?: Event, restoreFocus = true): void {
@@ -106,38 +122,39 @@ export class FxEditableCell implements FxEditCell {
 
   protected onKey(event: KeyboardEvent): void {
     if (!this.enabled()) return;
+    const target = event.target as Element;
     if (!this.editing()) {
-      if (event.target === this.cell && (event.key === 'Enter' || event.key === 'F2')) {
+      if (target === this.cell && (event.key === 'Enter' || event.key === 'F2')) {
         event.preventDefault();
         this.open(event);
       }
-    } else if (event.key === 'Escape') {
-      event.preventDefault();
-      this.finish(false, event);
     } else if (event.key === 'Tab') {
-      event.preventDefault();
       this.moveTo(event.shiftKey ? -1 : 1, event);
     } else if (event.key === 'Enter' && !event.defaultPrevented && !event.shiftKey) {
-      if ((event.target as Element).tagName === 'TEXTAREA') return;
+      // Enter belongs to buttons, links and text areas inside the editor.
+      if (target.closest('textarea, button, a[href]')) return;
       event.preventDefault();
       this.finish(true, event);
     }
   }
 
-  /** Commits and opens the neighbouring editable cell of the table (none: focus stays on this cell). */
+  /**
+   * Commits and opens the neighbouring editable cell of the rendered page. At the edge the key is left alone, so
+   * the browser moves the focus on.
+   */
   private moveTo(step: 1 | -1, event: Event): void {
     const cells = Array.from(
       this.cell.closest('table')?.querySelectorAll<HTMLElement>('[data-fx-editable]') ?? [],
     );
     const next = cells[cells.indexOf(this.cell) + step];
-    this.finish(true, event, !next);
+    if (next) event.preventDefault();
+    this.finish(true, event, false);
     next?.click();
   }
 
   private focusEditor(): void {
     const target = this.cell.querySelector<HTMLElement>(EDITOR_FOCUS);
     target?.focus();
-    if (target instanceof HTMLInputElement) target.select();
   }
 
   private eventOf(event?: Event): FxTableEditEvent {

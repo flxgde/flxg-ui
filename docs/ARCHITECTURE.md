@@ -286,12 +286,23 @@ out of the core bundle.
   mode or row expansion (the CDK rejects conditional row defs inside the viewport, so the detail row def and the
   toggle are not rendered). Needs `scrollHeight` and a fixed row height (`virtualScrollItemSize`).
 - **Cell editing:** `FxTableEditing` (layer between expansion and template mode) only knows the one open cell (an
-  `FxEditCell` handle with `finish()`) and emits `editInit` / `editComplete` / `editCancel`; `td[fxEditableCell]` owns
-  the behavior (keys, focus, value restore, outside click as a document `click` listener that ignores clicks inside
-  `.cdk-overlay-container`) and `fx-cell-editor` switches between the `fxCellInput` / `fxCellOutput` templates. Values
-  are not managed (PrimeNG-like): the editor mutates the row, Escape writes the stored value back with `assignField`.
-  Opening a cell commits the one that is open. Tab moves by clicking the next `[data-fx-editable]` cell of the same
-  table (document order).
+  internal `FxEditCell` handle with `finish()`, not exported) and emits `editInit` / `editComplete` / `editCancel`;
+  `td[fxEditableCell]` owns the behavior and `fx-cell-editor` switches between the `fxCellInput` / `fxCellOutput`
+  templates. Values are not managed (PrimeNG-like): the editor mutates the row, Escape writes the stored value back
+  with `assignField`. Opening a cell commits the one that is open, and renders the editor synchronously
+  (`ApplicationRef.tick()` in the click handler) so the input has focus before the next key press; no text is
+  selected (PrimeNG only focuses).
+  - **Escape** is a `document` keydown listener while editing (registered in an `effect`): popups of the editor
+    (`fx-select`) handle Escape on `body` via the CDK overlay dispatcher and call `preventDefault()`, so the first
+    Escape closes only the popup. A "some overlay is open" check would be wrong (toasts are overlays too).
+  - **Outside click** is a `document` click listener; clicks inside any `.cdk-overlay-container` (select popups, but
+    also toasts) never count as outside.
+  - **Tab** moves by clicking the next `[data-fx-editable]` cell of the same rendered table (document order, so
+    only within the current page, like PrimeNG); at the edge the key is not prevented and the browser moves on.
+  - **Focus:** every editable cell keeps `tabindex="0"` (one tab stop per cell, like `fxSelectableRow`), also while
+    another cell is being edited; `data-fx-editable` is in the table's INTERACTIVE list, so clicks on it never
+    toggle a selectable row. The cell's own focus outline is off while editing (the input shows the ring).
+  - A cell that leaves the page while editing (page change, filter) commits from its destroy hook with `index: -1`.
 
 ## Trees (M8)
 

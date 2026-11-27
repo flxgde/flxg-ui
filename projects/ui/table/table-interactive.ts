@@ -13,6 +13,7 @@ const INTERACTIVE = [
   'label',
   'summary',
   '[contenteditable="true"]',
+  '[data-fx-editable]',
   '[tabindex]:not([tabindex^="-"])',
   ...[
     'button',

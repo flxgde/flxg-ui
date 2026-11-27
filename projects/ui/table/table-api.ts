@@ -1,7 +1,8 @@
 import { InjectionToken, TemplateRef, inject } from '@angular/core';
 import { FxTableColumn } from './column';
 import { FxTableFilterContext } from './table-filter-template';
-import { FxEditCell, FxTableEditEvent } from './table-edit-event';
+import { FxEditCell } from './table-edit-cell';
+import { FxTableEditEvent } from './table-edit-event';
 import { FxSelectionMode } from './table-selection';
 import { FxSortOrder } from './table-sort';
 

@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { FxInput } from '@flxg/ui/input';
+import { FxSelect } from '@flxg/ui/select';
 import { FX_TABLE, FxTableEditEvent } from '@flxg/ui/table';
 
 interface Person {
@@ -10,11 +11,12 @@ interface Person {
   locked: boolean;
 }
 
-// Click, Enter or F2 opens a cell, Enter commits, Escape cancels, Tab moves on, a click outside commits.
+// Click, Enter or F2 opens a cell, Enter commits, Escape cancels (first closes the select popup), Tab moves on,
+// a click outside commits.
 @Component({
   selector: 'sc-table-cell-editing-example',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [FormsModule, FxInput, FX_TABLE],
+  imports: [FormsModule, FxInput, FxSelect, FX_TABLE],
   template: `
     <div class="flex w-full flex-col gap-2">
       <fx-table
@@ -47,7 +49,7 @@ interface Person {
             >
               <fx-cell-editor>
                 <ng-template fxCellInput>
-                  <input fxInput aria-label="City" [(ngModel)]="person.city" />
+                  <fx-select aria-label="City" [options]="cities" [(ngModel)]="person.city" />
                 </ng-template>
                 <ng-template fxCellOutput>{{ person.city }}</ng-template>
               </fx-cell-editor>
@@ -65,6 +67,7 @@ export class TableCellEditingExample {
     { id: 2, name: 'Alan Turing', city: 'Wilmslow', locked: true },
     { id: 3, name: 'Grace Hopper', city: 'New York', locked: false },
   ];
+  protected readonly cities = ['London', 'Wilmslow', 'New York', 'Berlin'];
   protected readonly last = signal('none');
 
   protected log(kind: string, event: FxTableEditEvent<Person>): void {

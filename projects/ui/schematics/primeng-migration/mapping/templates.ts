@@ -55,6 +55,10 @@ export const templateMappings: TemplateMapping[] = [
     emptymessage: 'fxTableEmpty',
     colgroup: 'fxTableColgroup',
   }),
+  ...templates(['p-cellEditor', 'p-celleditor', 'p-cell-editor'], 'directive', {
+    input: 'fxCellInput',
+    output: 'fxCellOutput',
+  }),
   ...templates(['p-treetable', 'p-treeTable'], 'directive', {
     header: 'fxTreeTableHeader',
     body: 'fxTreeTableRow',

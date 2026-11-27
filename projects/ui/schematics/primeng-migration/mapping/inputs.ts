@@ -1,5 +1,5 @@
 import { elements } from './elements';
-import { cellEditingInputs } from './inputs-cell-editing';
+import { cellEditingInputs } from './cell-editing';
 import type { PropertyMapping } from './types';
 
 /** All PrimeNG spellings of the elements that map to one of the given `fx-` selectors. */

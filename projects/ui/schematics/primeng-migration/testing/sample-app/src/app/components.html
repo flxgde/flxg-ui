@@ -94,6 +94,19 @@
 <p-table [value]="rows" [scrollable]="true" scrollHeight="400px" [virtualScroll]="true" [virtualScrollItemSize]="46">
   <ng-template pTemplate="colgroup"><colgroup><col /></colgroup></ng-template>
 </p-table>
+<p-table [value]="rows" editMode="cell" [editingRowKeys]="editing" (onEditInit)="started($event)" (onEditComplete)="saved($event.data)" (onEditCancel)="cancelled()">
+  <ng-template pTemplate="body" let-row let-index="rowIndex">
+    <tr [pEditableRow]="row">
+      <td [pEditableColumn]="row" pEditableColumnField="name" [pEditableColumnDisabled]="!row.open" [pEditableColumnRowIndex]="index" pFocusCellSelector="input">
+        <p-cellEditor>
+          <ng-template pTemplate="input"><input pInputText [(ngModel)]="row.name" /></ng-template>
+          <ng-template #output>{{ row.name }}</ng-template>
+        </p-cellEditor>
+      </td>
+    </tr>
+  </ng-template>
+</p-table>
+<p-table [value]="rows" editMode="row"></p-table>
 <p-table [value]="rows">
   <ng-template pTemplate="header">
     <tr>

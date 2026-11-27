@@ -86,4 +86,9 @@ server port with Chrome (connected; :4300 runs from main and watches files – n
 
 ## Open questions
 
-- (fill in while implementing)
+- Step 1 does not build: `pFocusCellSelector` (the first input, textarea, select, button, combobox or focusable
+  element of the editor gets the focus; a selector input could follow if the app needs it), arrow-key navigation
+  between cells (PrimeNG moves with ArrowUp / Down / Left / Right inside editors), and the `isEditingCellValid`
+  check (PrimeNG refuses to close a cell whose `ngModel` is invalid). Decide with the owner whether any is needed.
+- Shift+Tab on the first editable cell lands on the cell itself (it precedes its input in the tab order); a second
+  press leaves the table.

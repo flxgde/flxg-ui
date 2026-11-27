@@ -106,6 +106,26 @@
 <fx-table [value]="rows" [scrollable]="true" scrollHeight="400px" [virtualScroll]="true" [virtualScrollItemSize]="46">
   <ng-template fxTableColgroup><colgroup><col /></colgroup></ng-template>
 </fx-table>
+<!-- TODO(flxg-migration): Only cell editing exists and `editMode` is gone: remove it (row editing, `editMode="row"`, is not built). -->
+<!-- TODO(flxg-migration): Row editing is not built (only cell editing: `fxEditableCell`): edit in your own way. -->
+<!-- TODO(flxg-migration): `(editInit)` / `(editComplete)` / `(editCancel)` emit `{ row, field, index, originalEvent }`: the PrimeNG `data` is `row`, `index` is the index within the page (`-1` when the row left the page) and `originalEvent` is also set on `editInit`. -->
+<fx-table [value]="rows" editMode="cell" [editingRowKeys]="editing" (editInit)="started($event)" (editComplete)="saved($event.data)" (editCancel)="cancelled()">
+  <ng-template fxTableRow let-row let-index="rowIndex">
+    <!-- TODO(flxg-migration): Row editing is not built (only cell editing: `fxEditableCell`): edit in your own way. -->
+    <tr [pEditableRow]="row">
+      <!-- TODO(flxg-migration): Not built: the first input, textarea, select, button, combobox or focusable element of the editor gets the focus. -->
+      <!-- TODO(flxg-migration): Not needed: the table provides the row index in the edit events. -->
+      <td [fxEditableCell]="row" fxEditableCellField="name" [fxEditableCellDisabled]="!row.open" [pEditableColumnRowIndex]="index" pFocusCellSelector="input">
+        <fx-cell-editor>
+          <ng-template fxCellInput><input fxInput [(ngModel)]="row.name" /></ng-template>
+          <ng-template fxCellOutput>{{ row.name }}</ng-template>
+        </fx-cell-editor>
+      </td>
+    </tr>
+  </ng-template>
+</fx-table>
+<!-- TODO(flxg-migration): Only cell editing exists and `editMode` is gone: remove it (row editing, `editMode="row"`, is not built). -->
+<fx-table [value]="rows" editMode="row"></fx-table>
 <fx-table [value]="rows">
   <ng-template fxTableHeader>
     <tr>

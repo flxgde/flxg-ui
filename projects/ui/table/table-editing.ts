@@ -1,5 +1,6 @@
 import { Directive, output, signal } from '@angular/core';
-import { FxEditCell, FxTableEditEvent } from './table-edit-event';
+import { FxEditCell } from './table-edit-cell';
+import { FxTableEditEvent } from './table-edit-event';
 import { FxTableExpansion } from './table-expansion';
 
 /** Cell editing of `FxTable`: which cell is in edit mode, and the three edit events. */
@@ -7,7 +8,7 @@ import { FxTableExpansion } from './table-expansion';
 export abstract class FxTableEditing<T> extends FxTableExpansion<T> {
   /** A cell (`td[fxEditableCell]`) switched to its editor. */
   readonly editInit = output<FxTableEditEvent<T>>();
-  /** The edit was committed (Enter, Tab, click outside, another cell opened). The row already holds the value. */
+  /** The edit was committed (Enter, Tab, click outside, another cell opened, or the cell left the page while editing: `index` is `-1`). The row already holds the value. */
   readonly editComplete = output<FxTableEditEvent<T>>();
   /** The edit was cancelled with Escape; the row holds the value from before the edit again. */
   readonly editCancel = output<FxTableEditEvent<T>>();

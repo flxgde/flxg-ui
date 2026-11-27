@@ -1,5 +1,6 @@
 import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
+import { FxSelect } from '@flxg/ui/select';
 import { FxTable } from './table';
 import { FxCellEditor } from './table-cell-editor';
 import { FxCellInput } from './table-cell-input';
@@ -7,6 +8,8 @@ import { FxCellOutput } from './table-cell-output';
 import { FxTableEditEvent } from './table-edit-event';
 import { FxEditableCell } from './table-editable-cell';
 import { FxTableRowTemplate } from './table-row-template';
+import { FxSelectableRow } from './table-selectable-row';
+import { FxTableState } from './table-state';
 
 interface Row {
   id: number;
@@ -19,6 +22,8 @@ interface Row {
   template: `
     <fx-table
       [value]="rows()"
+      [rows]="pageSize()"
+      [(state)]="state"
       (editInit)="log('init', $event)"
       (editComplete)="log('complete', $event)"
       (editCancel)="log('cancel', $event)"
@@ -57,6 +62,8 @@ class Host {
     { id: 1, name: 'Ada', city: 'London' },
     { id: 2, name: 'Bob', city: 'Paris' },
   ]);
+  readonly pageSize = signal<number | undefined>(undefined);
+  readonly state = signal<FxTableState | undefined>(undefined);
   readonly events: string[] = [];
   log(kind: string, event: FxTableEditEvent) {
     this.events.push(`${kind}:${event.field}:${event.index}:${event.row.id}`);
@@ -90,9 +97,10 @@ describe('FxTable cell editing', () => {
     const t = await mount();
     expect(t.input()).toBeNull();
     t.cells()[0].click();
+    // no await: a key press right after the click must already land in the input
+    expect(document.activeElement).toBe(t.input());
     await t.stable();
     expect(t.input()).not.toBeNull();
-    expect(document.activeElement).toBe(t.input());
     await t.type('Alan');
     await t.key(t.input()!, 'Enter');
     expect(t.input()).toBeNull();
@@ -139,5 +147,105 @@ describe('FxTable cell editing', () => {
     await t.stable();
     expect(t.input()).toBeNull();
     expect(t.host.events).toEqual(['init:name:0:1', 'complete:name:0:1']);
+  });
+
+  it('Tab at the edge commits and lets the browser move on; a page change commits with index -1', async () => {
+    const t = await mount();
+    t.cells()[3].click();
+    await t.stable();
+    const tab = new KeyboardEvent('keydown', { key: 'Tab', bubbles: true, cancelable: true });
+    t.input()!.dispatchEvent(tab);
+    await t.stable();
+    expect(tab.defaultPrevented).toBe(false);
+    expect(t.host.events).toEqual(['init:name:1:2', 'complete:name:1:2']);
+
+    t.host.events.length = 0;
+    t.host.pageSize.set(1);
+    await t.stable();
+    t.cells()[0].click();
+    await t.stable();
+    t.host.state.set({ first: 1, rows: 1 });
+    await t.stable();
+    expect(t.host.events).toEqual(['init:name:0:1', 'complete:name:-1:1']);
+    expect(t.input()).toBeNull();
+  });
+});
+
+@Component({
+  imports: [
+    FxTable,
+    FxTableRowTemplate,
+    FxEditableCell,
+    FxCellEditor,
+    FxCellInput,
+    FxCellOutput,
+    FxSelect,
+    FxSelectableRow,
+  ],
+  template: `
+    <fx-table [value]="rows" selectionMode="single" [(selection)]="selected">
+      <ng-template fxTableRow let-row>
+        <tr [fxSelectableRow]="row">
+          <td [fxEditableCell]="row" fxEditableCellField="city">
+            <fx-cell-editor>
+              <ng-template fxCellInput>
+                <fx-select
+                  [options]="cities"
+                  [value]="row.city"
+                  (valueChange)="row.city = $event"
+                />
+                <button type="button" (click)="clicks = clicks + 1">go</button>
+              </ng-template>
+              <ng-template fxCellOutput>{{ row.city }}</ng-template>
+            </fx-cell-editor>
+          </td>
+        </tr>
+      </ng-template>
+    </fx-table>
+  `,
+})
+class SelectHost {
+  readonly rows = [{ id: 1, name: 'Ada', city: 'Berlin' }];
+  readonly cities = ['Berlin', 'Vienna'];
+  readonly selected = signal<unknown>(null);
+  clicks = 0;
+}
+
+describe('FxTable cell editing with other controls', () => {
+  it('Escape closes the select popup first and cancels on the second press; Enter on a button does not commit', async () => {
+    const fixture = TestBed.createComponent(SelectHost);
+    const root: HTMLElement = fixture.nativeElement;
+    const stable = async () => {
+      await fixture.whenStable();
+      await fixture.whenStable();
+    };
+    await stable();
+    const cell = root.querySelector<HTMLElement>('tbody td')!;
+    cell.click();
+    await stable();
+    // the click on the cell does not select the row
+    expect(root.querySelector('tbody tr')!.getAttribute('aria-selected')).toBe('false');
+    const trigger = () => root.querySelector<HTMLElement>('[role=combobox]')!;
+    const key = async (target: Element, name: string) => {
+      target.dispatchEvent(
+        new KeyboardEvent('keydown', { key: name, bubbles: true, cancelable: true }),
+      );
+      await stable();
+    };
+    const button = root.querySelector<HTMLElement>('button:not([role])')!;
+    const enter = new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true });
+    button.dispatchEvent(enter);
+    await stable();
+    expect(enter.defaultPrevented).toBe(false);
+    expect(trigger()).not.toBeNull();
+
+    trigger().click();
+    await stable();
+    expect(trigger().getAttribute('aria-expanded')).toBe('true');
+    await key(trigger(), 'Escape');
+    expect(trigger().getAttribute('aria-expanded')).toBe('false');
+    expect(trigger()).not.toBeNull();
+    await key(trigger(), 'Escape');
+    expect(root.querySelector('[role=combobox]')).toBeNull();
   });
 });

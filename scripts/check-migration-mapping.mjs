@@ -193,6 +193,7 @@ const covered = new Set([
   ...map.modules.map((m) => m.replace),
   ...map.elements.map((e) => e.replace),
   ...map.attributes.map((a) => a.replace),
+  ...map.inputs.map((i) => i.replace),
   ...map.todos.flatMap((t) => [t.element, t.attribute]),
 ]);
 const docRows = readFileSync('docs/MIGRATION.md', 'utf8')
