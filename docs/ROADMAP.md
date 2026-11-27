@@ -251,6 +251,11 @@ model, lenient filter, slim TreeTable, simple OrganizationChart).
       `scripts/build-agent-docs.mjs` (part of `npm run build:ui`, `npm run agent-docs` alone regenerates them),
       announced in `package.json` under the `flxg` key (same shape as Angular's `angular` key); plan
       `docs/plans/agent-docs.md`
+- [x] Theme designer: mode-independent tokens (radius, sizes, motion, typography) edited once for both modes
+      (owner request 2026-11-27, `docs/plans/theme-designer-shared.md`; browser check still open – Chrome was not
+      connected)
+- [ ] Theme designer: preset-only tokens are not editable (`--fx-button-radius` of Soft, `--fx-<sev>-shade` /
+      `--fx-<sev>-text`) – add them to `THEME_TOKENS` or document why not
 - [ ] PrimeNG → @flxg/ui migration command (owner request 2026-11-27): converts a PrimeNG project "as well as
       possible", shaped like Angular's own migrations – an `ng generate @flxg/ui:primeng-migration` schematic (see
       `node_modules/@angular/core/schematics/collection.json`, e.g. `signal-input-migration`) with `--path`.
