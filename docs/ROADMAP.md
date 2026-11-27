@@ -202,7 +202,8 @@ model, lenient filter, slim TreeTable, simple OrganizationChart).
 - [x] TreeTable (slim `fx-tree-table`, 2026-11-27)
 - [x] OrganizationChart (2026-11-27; owner: nested list + card buttons with `aria-pressed`, no `role="tree"`;
       without `collapsible` always fully open)
-- [ ] Browser check of tree / tree-select / tree-table / organization-chart (incl. TreeSelect in a dialog) (Chrome was not connected on 2026-11-27)
+- [x] Browser check of tree / tree-select / tree-table / organization-chart, theme designer, API groups (2026-11-27,
+      main features OK, findings and unchecked parts in `docs/plans/m8-followups.md` step 4) (Chrome was not connected on 2026-11-27)
 - [ ] M8 follow-ups (owner 2026-11-27, plan `docs/plans/m8-followups.md`): TreeSelect shows top-most checked nodes,
       sticky filter, shared tree/table building blocks, generic invalid state (`aria-invalid`) of form controls
 - [ ] Keyboard removal of chips (TreeSelect, MultiSelect) – not now (owner 2026-11-27)

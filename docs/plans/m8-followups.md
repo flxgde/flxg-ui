@@ -57,6 +57,17 @@ true })` – beware of the value-accessor cycle, check how `provideFxValueAccess
 - Tests: one test per form API (ngModel, reactive) that an invalid + touched control has `aria-invalid="true"`.
   Update ARCHITECTURE (form controls section).
 
+### Step 4 – Browser check findings (2026-11-27)
+
+- OrganizationChart: below the collapse toggle only a few px of connector remain visible (the 20px toggle sits on
+  the 12px stub), and `--fx-border` is very light – a single child looks unconnected. Make the vertical gap larger
+  (e.g. `pt-4` on the children list + matching stub height) and consider `--fx-border-strong` as the default of
+  `--fx-org-chart-line`. Check in light and dark.
+- Tree showcase lazy demo: loaded children repeat the parent's names (Archive > Alpha > Alpha, Beta, Gamma) – use
+  distinct demo labels.
+- Not yet checked in the browser: dark mode of tree / tree-table / organization-chart, RTL, tree-select disabled and
+  inside a dialog, 1280 / 1920 widths, /button after a shared radius change.
+
 ## Open questions
 
 - (fill in while implementing)
