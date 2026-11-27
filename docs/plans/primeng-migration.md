@@ -145,7 +145,23 @@ program, selectors/members via source scan, `todo` ids, and the coverage of MIGR
    `testing/sample-app.migrated/` (golden files, regenerated with `UPDATE_GOLDEN=1`). The sample grows with each step
    (Step 1 adds the skeleton, every later step adds the patterns it handles). Step 8 replaces the real-app trial.
 
+## Decisions after Step 2 (owner, 2026-11-27)
+
+5. **Legacy names are dropped:** `p-tabView`, `p-sidebar`, `p-inputSwitch`, `p-overlayPanel` do not exist in
+   PrimeNG 21 – remove their element rows from the mapping and their rows / mentions from MIGRATION.md.
+6. **`MenuItem` → `FxMenuItem` everywhere**, plus a TODO in files that also use `p-breadcrumb` (check
+   `FxBreadcrumbItem`). No context rule.
+7. **`ToastModule`, `ConfirmDialogModule`, `DynamicDialogModule` are removed from `imports`** with a TODO
+   (`<p-toast>` / `<p-confirmDialog>` can go, `provideFxUi()` is enough) – as built in Step 2.
+8. **`styleClass` → `class`** on every mapped element (generic input row); **`SelectItem` gets a TODO**.
+9. (main session) The MIGRATION.md row for `p-organizationChart` `selectionKeys` / `collapsedKeys` is corrected to
+   PrimeNG 21 (`selection`); values stay limited to the elements in MIGRATION.md (Step 2 as built).
+
 ## Open questions
+
+- (fill in while implementing)
+
+## Resolved questions of Step 2
 
 - **Step 2, PrimeNG 21 has no `primeng/tabview`, `primeng/sidebar`, `primeng/inputswitch`, `primeng/overlaypanel`**
   (checked in the `primeng@21.1.10` tarball, `types/`). MIGRATION.md still lists them. The mapping keeps element
