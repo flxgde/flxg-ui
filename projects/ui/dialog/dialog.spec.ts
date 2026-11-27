@@ -16,6 +16,12 @@ class EditDialog {
   readonly ref = inject(FxDialogRef<string>);
 }
 
+@Component({
+  imports: [FxDialogLayout],
+  template: `<fx-dialog header="Fields"><input aria-label="Name" /></fx-dialog>`,
+})
+class FieldDialog {}
+
 describe('FxDialog', () => {
   it('passes data, labels the dialog by its header and resolves with the result', async () => {
     const ref = TestBed.inject(FxDialog).open<EditDialog, { name: string }, string>(EditDialog, {
@@ -56,5 +62,11 @@ describe('FxDialog', () => {
     await ref.closed;
     expect(document.querySelector('[role=dialog]')).toBeNull();
     opener.remove();
+  });
+
+  it('focuses the first field of the content, not the close button', () => {
+    TestBed.inject(FxDialog).open(FieldDialog);
+    TestBed.tick();
+    expect(document.activeElement).toBe(document.querySelector('input'));
   });
 });

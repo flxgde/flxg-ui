@@ -45,4 +45,14 @@ describe('FxToast', () => {
     vi.advanceTimersByTime(100);
     expect(toast.messages()).toEqual([]);
   });
+
+  it('dismisses the newest toast on Escape', () => {
+    const toast = TestBed.inject(FxToast);
+    toast.info('First', undefined, { life: 0 });
+    toast.info('Second', undefined, { life: 0 });
+    TestBed.tick();
+
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
+    expect(toast.messages().map((m) => m.summary)).toEqual(['First']);
+  });
 });

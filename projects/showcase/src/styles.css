@@ -59,3 +59,8 @@ gm-gigamenu {
   --gm-radius: var(--fx-radius-lg);
   --gm-overlay: var(--fx-backdrop);
 }
+
+/* Toasts start below the sticky top bar (h-14). */
+:root {
+  --fx-toast-offset: 4.5rem;
+}

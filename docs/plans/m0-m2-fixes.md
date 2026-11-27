@@ -27,4 +27,10 @@ the owner picked these four fixes. "How to work" of `docs/plans/M3.md` applies. 
 
 ## Open questions
 
-- (fill in while implementing)
+- Done (2026-11-27). Decisions: (1) `FxDialog.open` default `autoFocus` is now a selector for the first tabbable element
+  inside `[data-fx-dialog-body]` plus an `afterNextRender` fallback that focuses the dialog container when nothing
+  matched; a caller `autoFocus` wins. Dialogs without `fx-dialog` layout have no body marker and now focus the
+  container instead of the first tabbable. `FxTemplateDialog` / `fx-dialog-inline` still use the CDK default
+  (`first-tabbable`, i.e. the close button) – same fix there? (2) `--fx-toast-offset` applies to the top / bottom edge
+  only (not left / right); showcase sets 4.5rem on `:root`. (3) Toast Escape is skipped when any other
+  `.cdk-overlay-pane` exists (dialog, popover, menu, select, tooltip) or the event is `defaultPrevented`.

@@ -8,6 +8,8 @@ import { FxToastStore } from './toast.store';
 import { FxToastMessage, FxToastOptions } from './toast.types';
 
 const EDGE = '1rem';
+/** Distance of the stack from the top / bottom edge, e.g. to sit below a sticky header. */
+const EDGE_VERTICAL = 'var(--fx-toast-offset, 1rem)';
 
 /**
  * Global notifications. No template element needed – the container is attached on first use.
@@ -18,7 +20,7 @@ const EDGE = '1rem';
  * this.toast.error('Error', 'Please try again', { life: 0 });
  * ```
  *
- * Configure position and default life with `provideFxUi({ toast: { position: 'bottom-right' } })`.
+ * Escape closes the newest toast. Configure position and default life with `provideFxUi({ toast: { position: 'bottom-right' } })`.
  */
 @Injectable({ providedIn: 'root' })
 export class FxToast {
@@ -90,8 +92,8 @@ function applyPosition(
     'top' | 'bottom',
     'left' | 'center' | 'right',
   ];
-  if (vertical === 'top') strategy.top(EDGE);
-  else strategy.bottom(EDGE);
+  if (vertical === 'top') strategy.top(EDGE_VERTICAL);
+  else strategy.bottom(EDGE_VERTICAL);
   if (horizontal === 'left') strategy.left(EDGE);
   else if (horizontal === 'right') strategy.right(EDGE);
   else strategy.centerHorizontally();

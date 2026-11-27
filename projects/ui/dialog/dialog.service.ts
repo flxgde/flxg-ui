@@ -1,5 +1,6 @@
 import { Dialog } from '@angular/cdk/dialog';
-import { Injectable, Type, inject } from '@angular/core';
+import { Injectable, Injector, Type, inject } from '@angular/core';
+import { DIALOG_AUTOFOCUS, fxFocusDialogFallback } from './dialog-focus';
 import { fxAnimateDialogLeave } from './dialog-leave';
 import { FxDialogRef } from './dialog-ref';
 import { DIALOG_BACKDROP, DIALOG_PANEL } from './dialog.styles';
@@ -17,6 +18,7 @@ import { FxDialogConfig } from './dialog.types';
 @Injectable({ providedIn: 'root' })
 export class FxDialog {
   private readonly dialog = inject(Dialog);
+  private readonly injector = inject(Injector);
 
   open<C, D = unknown, R = unknown>(
     component: Type<C>,
@@ -30,7 +32,7 @@ export class FxDialog {
       disableClose: config.disableClose,
       ariaLabel: config.ariaLabel,
       ariaModal: true,
-      autoFocus: config.autoFocus ?? 'first-tabbable',
+      autoFocus: config.autoFocus ?? DIALOG_AUTOFOCUS,
       panelClass: DIALOG_PANEL,
       backdropClass: DIALOG_BACKDROP,
       providers: (cdkRef) => {
@@ -38,6 +40,7 @@ export class FxDialog {
         return [{ provide: FxDialogRef, useValue: ref }];
       },
     });
+    if (!config.autoFocus) fxFocusDialogFallback(cdkRef, this.injector);
     fxAnimateDialogLeave(cdkRef, () => ref.markClosing());
     return ref;
   }
