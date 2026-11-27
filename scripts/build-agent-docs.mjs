@@ -1,6 +1,8 @@
 // Generates the markdown docs for AI agents from the showcase (see docs/plans/agent-docs.md).
-// Output (git-ignored, part of the npm package): dist/ui/resources/{components,guides}/*.md
-// Run after `ng build ui` (npm run build:ui does) or alone with `npm run agent-docs`.
+// Output (git-ignored), rendered once and written to two targets:
+//  - dist/ui/resources/{components,guides}/*.md (npm package; only when dist/ui exists, i.e. after `ng build ui`)
+//  - projects/showcase/public/{llms.txt,llms/**} (served by the showcase, see docs/plans/llms-docs.md)
+// Runs in prestart / prebuild and in build:ui, or alone with `npm run agent-docs`.
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -15,7 +17,8 @@ import {
 import { loadShowcase } from './showcase-sources.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const out = join(root, 'dist/ui/resources');
+const packageOut = join(root, 'dist/ui/resources');
+const showcaseOut = join(root, 'projects/showcase/public');
 const read = (file) => readFileSync(file, 'utf8');
 /** Language order of `ScCode` (mirrors SC_LANGS in the showcase's shared/code.ts). */
 const LANGS = ['html', 'ts', 'css', 'bash'];
@@ -128,9 +131,6 @@ function migrationMarkdown(rows) {
 
 const { nav, apiConsts, pages, symbols } = loadShowcase(root);
 const migration = parseMigration(read(join(root, 'docs/MIGRATION.md')));
-if (!existsSync(join(root, 'dist/ui'))) {
-  throw new Error('agent docs: dist/ui is missing, run `npm run build:ui` first');
-}
 /** Everything is rendered in memory first; the output folders are only touched when all pages worked. */
 const output = new Map();
 const symbolsOf = (path) => symbols[path] ?? [];
@@ -233,9 +233,42 @@ if (orphans.length) {
     `agent docs: MIGRATION.md rows without a page: ${orphans.map((r) => r.fx).join(', ')}`,
   );
 }
-for (const folder of ['components', 'guides']) {
-  rmSync(join(out, folder), { recursive: true, force: true });
-  mkdirSync(join(out, folder), { recursive: true });
+
+/** llms.txt in llmstxt.org format: links are relative to the site root (`llms/...`). */
+const llmsList = (rows) =>
+  rows.map(
+    ({ item, summary }) => `- [${item.label}](llms/${rows.folder}/${item.path}.md): ${summary}`,
+  );
+const llmsIndex = [
+  '# @flxg/ui',
+  '> Lightweight, signal-only Angular component library (Angular CDK + Tailwind CSS 4), a replacement for PrimeNG. One secondary entry point per component.',
+  '[Best practices](llms/best-practices.md): rules for using the library in an application.',
+  [
+    '## Components',
+    ...llmsList(Object.assign(indexRows.components, { folder: 'components' })),
+  ].join('\n'),
+  ['## Guides', ...llmsList(Object.assign(indexRows.guides, { folder: 'guides' }))].join('\n'),
+].join('\n\n');
+
+/** Replaces the generated folders of one target; `other` files (best-practices.md) are kept or rewritten by the caller. */
+function writeTarget(dir, files) {
+  for (const folder of ['components', 'guides']) {
+    rmSync(join(dir, folder), { recursive: true, force: true });
+    mkdirSync(join(dir, folder), { recursive: true });
+  }
+  for (const [file, text] of files) writeFileSync(join(dir, file), text);
 }
-for (const [file, text] of output) writeFileSync(join(out, file), text);
-console.log(`agent docs: ${nav.length} pages -> ${out.slice(root.length + 1)}`);
+
+if (existsSync(join(root, 'dist/ui'))) {
+  mkdirSync(packageOut, { recursive: true });
+  writeTarget(packageOut, output);
+}
+rmSync(join(showcaseOut, 'llms'), { recursive: true, force: true });
+mkdirSync(join(showcaseOut, 'llms'), { recursive: true });
+writeTarget(join(showcaseOut, 'llms'), output);
+writeFileSync(
+  join(showcaseOut, 'llms/best-practices.md'),
+  read(join(root, 'projects/ui/resources/best-practices.md')),
+);
+writeFileSync(join(showcaseOut, 'llms.txt'), llmsIndex + '\n');
+console.log(`agent docs: ${nav.length} pages -> ${showcaseOut.slice(root.length + 1)}/llms`);

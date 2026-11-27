@@ -44,4 +44,4 @@ the page header offers "Copy as Markdown" and "View as Markdown". The content is
 
 ## Open questions
 
-- (fill in while implementing)
+- Step 1: `llms.txt` has no `llms-full.txt` and no per-group headings; summaries are the first intro sentence of each page.

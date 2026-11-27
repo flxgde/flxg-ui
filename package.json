@@ -4,9 +4,9 @@
   "scripts": {
     "ng": "ng",
     "search-index": "node scripts/build-search-index.mjs",
-    "prestart": "npm run search-index",
+    "prestart": "npm run search-index && npm run agent-docs",
     "start": "ng serve showcase",
-    "prebuild": "npm run search-index && node scripts/check-contrast.mjs",
+    "prebuild": "npm run search-index && npm run agent-docs && node scripts/check-contrast.mjs",
     "build": "npm run build:ui && ng build showcase",
     "build:ui": "ng build ui && node scripts/build-agent-docs.mjs",
     "agent-docs": "node scripts/build-agent-docs.mjs",
