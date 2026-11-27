@@ -1,3 +1,5 @@
+import { OPTIONAL_TOKEN_GROUP } from './optional-tokens';
+
 /** What a token holds; decides the editor (color tokens get a color picker). */
 export type ThemeTokenKind = 'color' | 'length' | 'shadow' | 'other';
 
@@ -10,6 +12,12 @@ export interface ThemeToken {
    * (lengths, motion, typography hooks) are mode-independent and edited once for both modes.
    */
   perMode: boolean;
+  /** Optional tokens (preset-only, not declared in theme.css) are empty unless pinned; see `optional-tokens.ts`. */
+  optional?: boolean;
+  /** CSS value the consumer falls back to while an optional token is unset (placeholder, picker, contrast). */
+  derived?: string;
+  /** Token the contrast hint of an optional `-text` token is measured against. */
+  contrastOn?: string;
 }
 
 export interface ThemeTokenGroup {
@@ -130,6 +138,7 @@ export const THEME_TOKENS: ThemeTokenGroup[] = [
       token('text-tracking', 'other'),
     ],
   },
+  OPTIONAL_TOKEN_GROUP,
 ];
 
 const SHARED_TOKEN_NAMES = new Set(
