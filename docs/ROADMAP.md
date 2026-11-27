@@ -196,8 +196,9 @@ model, lenient filter, slim TreeTable, simple OrganizationChart).
 - [x] Tree (2026-11-27; own key handling instead of `TreeKeyManager`, see M8.md)
 - [ ] TreeSelect
 - [x] TreeTable (slim `fx-tree-table`, 2026-11-27)
-- [ ] OrganizationChart
-- [ ] Browser check of tree / tree-table (Chrome was not connected on 2026-11-27)
+- [x] OrganizationChart (2026-11-27; owner: nested list + card buttons with `aria-pressed`, no `role="tree"`;
+      without `collapsible` always fully open)
+- [ ] Browser check of tree / tree-table / organization-chart (Chrome was not connected on 2026-11-27)
 - [ ] Later: share tree key handling (`tree-keys.ts` / `tree-table-keys.ts`), checkbox look (tree: decorative span with
       `CHECKBOX_BOX`, tree-table: `fx-checkbox` with `tabindex=-1`) and table styles (`tree-table.styles.ts` copies
       `table.styles.ts`)
