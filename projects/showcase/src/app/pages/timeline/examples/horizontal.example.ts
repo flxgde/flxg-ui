@@ -6,7 +6,7 @@ import { FX_TIMELINE } from '@flxg/ui/timeline';
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [FX_TIMELINE],
   template: `
-    <div class="flex flex-col gap-8">
+    <div class="flex w-full min-w-0 flex-col gap-8">
       @for (align of aligns; track align) {
         <fx-timeline
           layout="horizontal"

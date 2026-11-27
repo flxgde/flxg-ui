@@ -9,7 +9,7 @@ import { FX_TIMELINE } from '@flxg/ui/timeline';
   template: `
     <fx-timeline aria-label="Recent activity" align="alternate" [value]="events">
       <ng-template fxTimelineMarker let-event>
-        <fx-avatar shape="circle" [label]="event.initials" />
+        <fx-avatar shape="circle" class="border border-fx-border-strong" [label]="event.initials" />
       </ng-template>
       <ng-template fxTimelineOpposite let-event>
         <span class="text-sm text-fx-fg-muted">{{ event.time }}</span>

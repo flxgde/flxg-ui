@@ -32,7 +32,7 @@ import { FxTimelineAlign, FxTimelineLayout } from './timeline.types';
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [NgTemplateOutlet],
   host: {
-    class: 'block',
+    class: 'block max-w-full min-w-0',
     '[class.overflow-x-auto]': "layout() === 'horizontal'",
     // The name lives on the list; the attribute written on the host is dropped.
     '[attr.aria-label]': 'null',

@@ -42,12 +42,19 @@ export class ScTokenRow {
     const rgb = this.token().kind === 'color' ? resolveColor(this.probe(), this.effective()) : null;
     return rgb ? toHex(rgb) : '';
   });
-  /** Placeholder of an optional token: "derived: …" when nothing sets it, "preset: …" when the preset pins it. */
-  protected readonly placeholder = computed(() => {
-    if (!this.token().optional) return this.effective();
-    return this.read(this.token().name)
-      ? `preset: ${this.effective()}`
-      : `derived: ${this.hex() || this.effective()}`;
+  /** Placeholder of an optional token: the derived value, or the one the preset pins (see `placeholderHint`). */
+  protected readonly placeholder = computed(() =>
+    this.token().optional && !this.preset() ? this.hex() || this.effective() : this.effective(),
+  );
+  /** Whether the preset pins an optional token. */
+  private readonly preset = computed(() => this.token().optional && !!this.read(this.token().name));
+  /** Title of the input: where the placeholder value comes from. */
+  protected readonly placeholderHint = computed(() => {
+    const { optional, derived } = this.token();
+    if (!optional) return derived ? `Derived from: ${derived}` : '';
+    return this.preset()
+      ? `Preset: ${this.effective()}`
+      : `Derived${derived ? ' from ' + derived : ''}: ${this.hex() || this.effective()}`;
   });
   /** The token a contrast hint is measured against: the base color of a `-contrast` token, `--fx-bg` for `-text`. */
   protected readonly contrastOn = computed(() => {

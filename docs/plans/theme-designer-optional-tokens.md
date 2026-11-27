@@ -58,3 +58,4 @@ theme.
 - Browser-check follow-up: below `sm` a token row stacks the name on its own line above input, picker, contrast and
   reset; optional tokens pinned by the active preset show `preset: <value>` in the placeholder (unset ones keep
   `derived: <value>`); page-header import lines wrap (`whitespace-normal break-words`) instead of clipping.
+- Browser-check fix: the placeholder of optional tokens is now just the value (no "derived:"/"preset:" prefix); the source is in the input's `title` ("Derived from …: value" / "Preset: value"). Not re-checked in a browser.

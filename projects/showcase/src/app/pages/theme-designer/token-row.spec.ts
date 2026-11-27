@@ -29,7 +29,7 @@ describe('ScTokenRow with an optional token', () => {
     const el: HTMLElement = fixture.nativeElement;
     const input = el.querySelector<HTMLInputElement>('input[fxInput]')!;
     expect(input.value).toBe('');
-    expect(input.placeholder).toMatch(/^derived: /);
+    expect(input.title).toMatch(/^Derived/);
 
     input.value = 'navy';
     input.dispatchEvent(new Event('input'));

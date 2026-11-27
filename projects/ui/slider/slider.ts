@@ -51,6 +51,8 @@ import { FxSliderOrientation, FxSliderValue } from './slider.types';
     '[class]': 'styles().host',
     '[class.touch-none]': '!isDisabled()',
     '[class.opacity-60]': 'isDisabled()',
+    '[attr.aria-label]': 'null', // the name lives on the thumbs
+    '[attr.aria-labelledby]': 'null',
     '(pointerdown)': 'onPointerDown($event)',
     '(pointermove)': 'onPointerMove($event)',
     '(pointerup)': 'onPointerEnd()',
@@ -159,9 +161,7 @@ export class FxSlider extends FxFormControl<FxSliderValue> {
   }
 
   protected onPointerMove(event: PointerEvent): void {
-    if (this.dragging != null) {
-      this.setThumb(this.dragging, this.valueAt(event));
-    }
+    if (this.dragging != null) this.setThumb(this.dragging, this.valueAt(event));
   }
 
   protected onPointerEnd(): void {
