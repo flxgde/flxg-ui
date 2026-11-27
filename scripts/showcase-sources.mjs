@@ -36,7 +36,7 @@ export function loadShowcase(root) {
   const symbols = Object.fromEntries(
     pages.map((p) => [
       p.item.path,
-      (parsePageHeader(p.html).symbols ?? '').split(/,\s*/).filter(Boolean),
+      (parsePageHeader(p.html).symbols ?? '').split(/,\s*|\s+·\s+/).filter(Boolean),
     ]),
   );
   return { app, nav, apiConsts: parseApiRowsOf(apiSources), pages, symbols };

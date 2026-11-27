@@ -240,6 +240,24 @@ export function plainText(html) {
     .trim();
 }
 
+/**
+ * Import lines of a page header: `importPath` and `symbols` both use ` · ` between entry points, symbols are
+ * comma separated within an entry. Returns `[{ path, symbols }]`, one per entry point.
+ */
+export function importGroups(header) {
+  const paths = (header.importPath ?? '').split(' · ').filter(Boolean);
+  const groups = (header.symbols ?? '').split(' · ');
+  if (paths.length !== groups.length) {
+    throw new Error(
+      `importPath has ${paths.length} entries, symbols ${groups.length}: ${header.importPath}`,
+    );
+  }
+  return paths.map((path, i) => ({
+    path,
+    symbols: groups[i].split(/,\s*/).filter(Boolean),
+  }));
+}
+
 /** `<sc-page title importPath symbols>` and the text of its `<span intro>`. */
 export function parsePageHeader(html) {
   const tag = /<sc-page\b((?:"[^"]*"|'[^']*'|[^>"'])*)>/.exec(html);

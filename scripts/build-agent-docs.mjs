@@ -9,6 +9,7 @@ import { fileURLToPath } from 'node:url';
 import ts from 'typescript';
 import {
   groupApiRows,
+  importGroups,
   migrationRowsFor,
   parseBlocks,
   parseMigration,
@@ -133,22 +134,21 @@ const { nav, apiConsts, pages, symbols } = loadShowcase(root);
 const migration = parseMigration(read(join(root, 'docs/MIGRATION.md')));
 /** Everything is rendered in memory first; the output folders are only touched when all pages worked. */
 const output = new Map();
-const symbolsOf = (path) => symbols[path] ?? [];
 
 /** Examples may only import symbols of their own entry points that the page lists in `symbols`. */
 function checkSymbols(page, header) {
-  const paths = header.importPath.split(' · ');
+  const groups = importGroups(header);
   const dir = join(page.dir, 'examples');
   if (!existsSync(dir)) return;
-  const listed = symbolsOf(page.item.path);
   for (const file of readdirSync(dir).filter((f) => f.endsWith('.example.ts'))) {
     const imports = read(join(dir, file)).matchAll(/import\s*\{([^}]*)\}\s*from\s*'([^']+)'/g);
     for (const [, names, from] of imports) {
-      if (!paths.includes(from)) continue;
+      const group = groups.find((g) => g.path === from);
+      if (!group) continue;
       const missing = names
         .split(',')
         .map((n) => n.trim())
-        .filter((n) => n && !listed.includes(n));
+        .filter((n) => n && !group.symbols.includes(n));
       if (missing.length) {
         fail(page.item.path, `${file} imports ${missing.join(', ')} from ${from}, add to symbols`);
       }
@@ -176,8 +176,9 @@ for (const page of pages) {
     ? [`Guide · ${item.group}`]
     : [
         `- Group: ${item.group}`,
-        `- Import from: ${header.importPath.split(' · ').map(code).join(', ')}`,
-        `- Symbols: ${header.symbols.split(', ').map(code).join(', ')}`,
+        ...importGroups(header).map(
+          (g) => `- Import from ${code(g.path)}: ${g.symbols.map(code).join(', ')}`,
+        ),
       ];
   const sections = [
     `# ${item.label}`,
@@ -199,7 +200,9 @@ const list = (rows, prefix, withImport) =>
   rows
     .map(({ item, header, summary }) => {
       const facts = withImport
-        ? ` Import: ${header.importPath.split(' · ').map(code).join(', ')}; symbols: ${header.symbols.split(', ').map(code).join(', ')}.`
+        ? ` Import: ${importGroups(header)
+            .map((g) => `${code(g.path)} (${g.symbols.map(code).join(', ')})`)
+            .join('; ')}.`
         : '';
       return `- [${item.label}](${prefix}${item.path}.md) – ${summary}${facts}`;
     })

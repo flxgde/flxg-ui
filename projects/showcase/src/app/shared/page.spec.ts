@@ -117,4 +117,24 @@ describe('ScPage import line', () => {
       "import { FX_A } from '@flxg/ui/a';",
     );
   });
+
+  it('renders one import line per entry point of a multi-entry page', async () => {
+    @Component({
+      imports: [SC_DOC],
+      template: `<sc-page title="T" importPath="@flxg/ui/a · @flxg/ui/b" symbols="FxA, FxA2 · FxB"
+        >x</sc-page
+      >`,
+    })
+    class Host {}
+    TestBed.configureTestingModule({ providers: [provideRouter([])] });
+    const fixture = TestBed.createComponent(Host);
+    await fixture.whenStable();
+    const lines = [...fixture.nativeElement.querySelectorAll('header code')].map((c) =>
+      (c as HTMLElement).textContent!.trim(),
+    );
+    expect(lines).toEqual([
+      "import { FxA, FxA2 } from '@flxg/ui/a';",
+      "import { FxB } from '@flxg/ui/b';",
+    ]);
+  });
 });

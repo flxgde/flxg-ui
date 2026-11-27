@@ -59,6 +59,7 @@ export function migrationRowsFor(
   symbols: Record<string, string[]>,
 ): MigrationRow[];
 export function plainText(html: string): string;
+export function importGroups(header: PageHeader): { path: string; symbols: string[] }[];
 export function parsePageHeader(html: string): PageHeader;
 export function parseBlocks(html: string): ParsedBlock[];
 
