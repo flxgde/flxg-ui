@@ -24,6 +24,7 @@ import {
   injectFxConfig,
   injectId,
   provideFxValueAccessor,
+  topCheckedNodes,
 } from '@flxg/ui';
 import { FxChip } from '@flxg/ui/chip';
 import {
@@ -51,7 +52,8 @@ const OPEN_KEYS = ['ArrowDown', 'ArrowUp', 'Enter', ' '];
  * (`multiple` / `checkbox`), like `fx-tree`'s `selection`. The popup holds an `fx-tree`; focus moves into it on open,
  * `single` closes on select, Escape / Tab / outside click close. `fxTreeNode` templates are passed to the tree.
  * Give the control an `aria-label`; the tree inside the popup is named by the same `aria-label`, else by `placeholder`.
- * Keyless nodes are matched by identity: a re-fetched tree needs a `key` on its nodes to keep the selection.
+ * In `checkbox` mode the trigger shows only the top-most checked nodes (a checked parent stands for its subtree);
+ * the value still holds every checked node. Keyless nodes are matched by identity: a re-fetched tree needs a `key` on its nodes to keep the selection.
  * The trigger is a `div` (it can contain chip buttons), so `<label for>` does not work: use `aria-labelledby`.
  *
  * ```html
@@ -127,7 +129,11 @@ export class FxTreeSelect extends FxFormControl<FxTreeSelection> {
   /** Emitted when a node was unselected, unchecked or removed with its chip. */
   readonly nodeUnselect = output<FxTreeNodeEvent>();
 
-  protected readonly selectedNodes = computed(() => selectionList(this.value()));
+  /** `checkbox` shows only the top-most checked nodes, a checked parent stands for its subtree. */
+  protected readonly selectedNodes = computed(() => {
+    const list = selectionList(this.value());
+    return this.selectionMode() === 'checkbox' ? topCheckedNodes(this.options() ?? [], list) : list;
+  });
   protected readonly commaText = computed(() =>
     this.selectedNodes()
       .map((n) => n.label ?? '')

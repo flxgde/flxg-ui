@@ -97,3 +97,20 @@ export function toggleChecked(
   const unmatched = selection.filter((s) => !all.some((e) => isStored(e, [s])));
   return [...all.filter((e) => keys.has(e.key)).map((e) => e.node), ...unmatched];
 }
+
+/**
+ * The top-most checked nodes: a checked node whose parent is not checked, so a fully checked parent
+ * stands for its subtree. Selection entries that are not in `nodes` (lazy, not loaded) are kept.
+ */
+export function topCheckedNodes(
+  nodes: readonly FxTreeNode[],
+  selection: readonly FxTreeNode[],
+): FxTreeNode[] {
+  const all: Entry[] = [];
+  collect(nodes, '', null, all);
+  const states = checkStates(nodes, selection);
+  const isChecked = (e: Entry | null) => !!e && states.get(e.key) === 'checked';
+  const top = all.filter((e) => isChecked(e) && !isChecked(e.parent)).map((e) => e.node);
+  const unmatched = selection.filter((s) => !all.some((e) => isStored(e, [s])));
+  return [...top, ...unmatched];
+}

@@ -24,7 +24,8 @@ export const TREE_SELECT_API: ApiRow[] = [
     kind: 'input',
     name: '[display]',
     type: "'comma' | 'chip'",
-    description: 'Selected labels as a comma list (default) or as removable chips.',
+    description:
+      'Selected labels as a comma list (default) or as removable chips. In `checkbox` mode only the top-most checked nodes are shown (a checked parent stands for its subtree); the value still holds all of them.',
   },
   {
     kind: 'input',

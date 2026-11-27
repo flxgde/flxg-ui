@@ -66,7 +66,7 @@ describe('FxTreeSelect', () => {
     expect(document.activeElement).toBe(t.trigger());
   });
 
-  it('keeps the popup open in checkbox mode and shows a comma list', async () => {
+  it('keeps the popup open in checkbox mode', async () => {
     @Component({
       imports: [FxTreeSelect],
       template: `<fx-tree-select
@@ -90,8 +90,35 @@ describe('FxTreeSelect', () => {
     await t.stable();
     expect(t.items().length).toBe(4);
     expect(t.trigger().getAttribute('aria-expanded')).toBe('true');
-    expect(t.trigger().textContent).toContain('Germany');
-    expect(t.trigger().textContent).toContain('France');
+    expect(t.trigger().textContent).toContain('Europe');
+  });
+
+  it('shows only the top-most checked node in checkbox mode, the value holds all checked nodes', async () => {
+    @Component({
+      imports: [FxTreeSelect],
+      template: `<fx-tree-select
+        aria-label="Region"
+        selectionMode="checkbox"
+        [options]="nodes"
+        [(value)]="picked"
+      />`,
+    })
+    class Host {
+      nodes = NODES;
+      readonly picked = signal<FxTreeSelection>(null);
+    }
+    const t = mount(Host);
+    await t.stable();
+    t.trigger().click();
+    await t.stable();
+    t.item('Europe').click();
+    await t.stable();
+    const text = t.trigger().textContent!;
+    expect(text).toContain('Europe');
+    expect(text).not.toContain('Germany');
+    expect(text).not.toContain('France');
+    expect(t.host.picked()).toEqual(expect.arrayContaining([...[NODES[0], ...NODES[0].children!]]));
+    expect((t.host.picked() as FxTreeNode[]).length).toBe(3);
   });
 
   it('works with ngModel and reactive forms (write, change, clear)', async () => {
