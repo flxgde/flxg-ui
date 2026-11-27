@@ -20,8 +20,18 @@ const OPTIONAL_NAMES = [
   'button-radius',
 ];
 
-/** Share of the severity color in the derived text color, as in the `--color-fx-<severity>-text` mapping. */
-const TEXT_MIX: Record<string, number> = { info: 75, warn: 75 };
+/**
+ * Share (percent) of the severity color in the derived text color. `scripts/check-theme-tokens.mjs` compares it with
+ * the `--color-fx-<severity>-text` mapping in theme.css.
+ */
+const TEXT_MIX: Record<string, number> = {
+  primary: 65,
+  secondary: 65,
+  success: 65,
+  info: 75,
+  warn: 75,
+  danger: 65,
+};
 
 function optionalToken(name: string): ThemeToken {
   const full = `--fx-${name}`;
@@ -36,7 +46,7 @@ function optionalToken(name: string): ThemeToken {
   }
   const severity = name.replace(/-(text|shade)$/, '');
   const derived = name.endsWith('-text')
-    ? `color-mix(in oklab, var(--fx-${severity}) ${TEXT_MIX[severity] ?? 65}%, var(--fx-text-mix))`
+    ? `color-mix(in oklab, var(--fx-${severity}) ${TEXT_MIX[severity]}%, var(--fx-text-mix))`
     : 'var(--fx-fg)';
   const contrastOn = name.endsWith('-text') ? '--fx-bg' : undefined;
   return { name: full, kind: 'color', perMode: true, optional: true, derived, contrastOn };

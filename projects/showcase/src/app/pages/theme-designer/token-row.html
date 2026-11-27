@@ -12,6 +12,7 @@
   [attr.aria-label]="token().name + ' (' + scopeLabel() + ')'"
   [value]="override()"
   [placeholder]="placeholder()"
+  [title]="token().derived ? 'Derived from: ' + token().derived : ''"
   (input)="set(text.value)"
 />
 @if (hex(); as hex) {

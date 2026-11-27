@@ -35,16 +35,16 @@ export class ScTokenRow {
     const { name, derived } = this.token();
     return this.read(name) || derived || '';
   });
-  /** Placeholder of the input; an unset optional token says it is derived. */
-  protected readonly placeholder = computed(() =>
-    this.token().optional && !this.read(this.token().name)
-      ? `derived: ${this.effective()}`
-      : this.effective(),
-  );
   protected readonly hex = computed(() => {
     const rgb = this.token().kind === 'color' ? resolveColor(this.probe(), this.effective()) : null;
     return rgb ? toHex(rgb) : '';
   });
+  /** Placeholder of the input; an unset optional token says it is derived (resolved color for color tokens). */
+  protected readonly placeholder = computed(() =>
+    this.token().optional && !this.read(this.token().name)
+      ? `derived: ${this.hex() || this.effective()}`
+      : this.effective(),
+  );
   /** The token a contrast hint is measured against: the base color of a `-contrast` token, `--fx-bg` for `-text`. */
   protected readonly contrastOn = computed(() => {
     const { name, contrastOn } = this.token();

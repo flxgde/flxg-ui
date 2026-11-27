@@ -37,8 +37,10 @@ const token = (name: string, kind: ThemeTokenKind): ThemeToken => ({
 });
 
 /**
- * Every token of `theme.css` (`:root` and `.dark` blocks). Default values are not copied, the designer reads them
- * from the stylesheet. `scripts/check-theme-tokens.mjs` fails the build when this list and theme.css differ.
+ * Every token declared in `theme.css` (`:root` and `.dark` blocks), plus the "Optional overrides" group of tokens
+ * that theme.css only reads with a fallback or presets set (`optional-tokens.ts`). Default values are not copied, the
+ * designer reads them from the stylesheet. `scripts/check-theme-tokens.mjs` fails the build when this list and
+ * theme.css (and the presets / library sources) differ.
  */
 export const THEME_TOKENS: ThemeTokenGroup[] = [
   {

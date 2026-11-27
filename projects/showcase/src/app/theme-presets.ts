@@ -21,8 +21,6 @@ export interface PrimaryPreset {
   dark: AccentTokens;
 }
 
-const DERIVED_TEXT = 'color-mix(in oklab, var(--fx-primary) 65%, var(--fx-text-mix))';
-
 /**
  * Every accent that is not the active preset's own (`presetAccent`) is written as an override. Blue is the default
  * theme's primary (its values here are tuned for Relief's gradient: light L .47 instead of .55), Amber the one of the
@@ -134,7 +132,7 @@ export function accentTokens(accent: PrimaryPreset, mode: ThemeMode): Record<str
     '--fx-primary': t.primary,
     '--fx-primary-contrast': t.contrast,
     '--fx-primary-shade': t.shade,
-    '--fx-primary-text': t.text ?? DERIVED_TEXT,
+    ...(t.text ? { '--fx-primary-text': t.text } : {}),
     ...(t.ring ? { '--fx-ring-color': t.ring } : {}),
   };
 }

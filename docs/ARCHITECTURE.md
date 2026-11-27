@@ -441,6 +441,12 @@ writes `projects/showcase/public/llms.txt` + `llms/**` (git-ignored), so the sho
 `:root:not(.dark, [data-theme='dark'])` so it cannot leak into a dark root, in the export too) and in
 `localStorage`. Defaults are read with `getComputedStyle` from hidden `light` / `dark` probe elements, only the token
 list (`THEME_TOKENS`) is a copy; `scripts/check-theme-tokens.mjs` fails the build when it and `theme.css` differ.
+Tokens that `theme.css` does not declare but reads with a fallback (`var(--fx-x, …)`, also in `projects/ui/**/*.ts`
+for the severity tokens) or that `themes/*.css` set (`--fx-<severity>-text`, `-shade`, `--fx-button-radius`) form the
+"Optional overrides" group (`optional-tokens.ts`, literal `OPTIONAL_NAMES` list). They are empty unless a preset or the
+user pins them: the row shows the derived value as placeholder. The check requires every such token to be declared
+or optional, optional ones to be read or set somewhere and not declared, and the `-text` mix percentages to match
+theme.css. Per-component hooks (`--fx-card-radius`, …) are intentionally not covered.
 Mode-independent tokens (lengths, motion, typography hooks) form a third `shared` set, written as one block
 covering `:root`, `.light`, `.dark` and both `[data-theme]` values; it sets tokens disjoint from the mode blocks, and
 the unlayered rules beat the layered library presets (`!important` only in the live style). Overridden
