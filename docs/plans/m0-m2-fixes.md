@@ -1,0 +1,30 @@
+# M0–M2 browser check fixes: implementation plan
+
+Status: planned (2026-11-27). Browser check of the M0–M2 pages (getting-started … popover) found nothing blocking;
+the owner picked these four fixes. "How to work" of `docs/plans/M3.md` applies. One commit for all four is fine
+(small), lint + test + build green.
+
+## Fixes
+
+1. **Dialog initial focus** – `FxDialog.open` (`projects/ui/dialog/`): opening "Edit user" focuses the close (x)
+   button because it is the first tabbable element. Target: focus the first tabbable element of the dialog
+   **content** (fallback: the dialog container), like PrimeNG. Check how `cdk/dialog` `autoFocus` is set today; a
+   caller-provided `autoFocus` must still win. The destructive confirm keeps its focus on Cancel. Test: an opened
+   dialog with a text field focuses the field, not the close button.
+2. **Toast below the showcase top bar** – a top-right toast covers the sticky top bar's Theme button. Add a
+   position offset token if none exists (e.g. `--fx-toast-offset`, default today's value; check theme.css and
+   `scripts/check-theme-tokens.mjs`) and set it in the showcase so toasts start below the top bar. Document the token
+   (toast API "CSS variables" row, theming docs if tokens are listed there).
+3. **Toast: Escape dismisses** – Escape closes the most recently shown toast (no focus needed: a document keydown
+   listener while at least one toast is visible, ignore when an overlay with its own Escape handling (dialog,
+   popover, menu, select) is open – e.g. skip if `event.defaultPrevented` or the CDK overlay keyboard dispatcher
+   already handled it). Pausing timers stays as is. Test: show two toasts, Escape removes the newest one.
+   MIGRATION note (PrimeNG has no Escape dismissal).
+4. **Showcase texts** – panel custom-header example: the "Refresh" button gets a small visible action (e.g. updates
+   a "Refreshed at hh:mm:ss" line). Theme menu text "Theme designer uses the Default preset" is confusing while
+   Relief is active – reword so it says the designer edits its own copy of the tokens starting from the Default
+   preset (check `projects/showcase/src/app/layout/` for the wording and the actual behavior first).
+
+## Open questions
+
+- (fill in while implementing)

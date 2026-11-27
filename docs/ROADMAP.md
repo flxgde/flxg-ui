@@ -251,8 +251,9 @@ model, lenient filter, slim TreeTable, simple OrganizationChart).
 - [x] Verify the Signal Forms `[formField]` integration (contract test + showcase example)
 - [ ] Precompiled CSS build for apps without Tailwind (optional)
 - [ ] Register npm scope `@flxg`, first publish (`0.x`) – name `@flxg/ui` was still free on npm
-- [ ] Visual check of the remaining showcase pages in a browser (checked so far: tooltip, menu, all M3–M6
-      pages incl. the Forms integration page and virtual scroll; the older pages from M0–M2 are unchecked)
+- [x] Visual check of the remaining showcase pages in a browser – M0–M2 pages checked 2026-11-27 (Relief, light +
+      dark, 390 / 1920 px): nothing blocking; fixes chosen by the owner in `docs/plans/m0-m2-fixes.md`. Not checked:
+      Default / Soft / Sharp presets on those pages, reduced motion.
 - [ ] Float label for textareas and later for DatePicker (currently single-line fields; Select / MultiSelect work)
 - [ ] Menu: submenus, `routerLink` items, context menu trigger
 - [x] Toast: exit animation and pause on hover (motion, 2026-11-26)
