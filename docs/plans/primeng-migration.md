@@ -173,6 +173,7 @@ Implemented in `projects/ui/schematics/primeng-migration/ts/` (`migrate-ts.ts` c
 
 - **Step 3, formatting of rebuilt imports:** a `primeng/*` import line that is only partly migrated is rewritten on one line (`import { A, B } from '…'`), multi-line formatting is lost (run prettier afterwards).
 - **Step 3, dropped modules used outside decorators:** `ToastModule` etc. are only removed when every reference is a direct element of a decorator `imports` / `exports` array; otherwise the import stays untouched (no TODO yet).
+- **Step 3, review fixes:** references are resolved with a TypeScript checker on a single-file program (`noResolve`), so shadowing locals are left alone. `export { X }` of a PrimeNG symbol keeps the import and gets a TODO; `import * as P from 'primeng/…'` and `export … from 'primeng/…'` only get a TODO. Removed array elements take only their comma with them (comments stay); TODOs of single-line decorators go above the decorator line; the file's line ending (CRLF/LF) is kept. Open: `import Foo from 'primeng/…'` (default only) is still ignored silently.
 - **Step 3, import order:** new `@flxg/ui/*` imports are inserted where the first migrated `primeng/*` import was, not sorted.
 
 ## Resolved questions of Step 2

@@ -93,4 +93,128 @@ describe('primeng-migration: TypeScript', () => {
     expect(read('/with.ts')).toContain('TODO(flxg-migration): Inside `<p-breadcrumb [model]>`');
     expect(read('/without.ts')).not.toContain('TODO');
   });
+
+  describe('decorator arrays', () => {
+    it('drops the trailing comma when the only element is removed', async () => {
+      const read = await run({
+        '/a.ts':
+          "import { ToastModule } from 'primeng/toast';\n@Component({ imports: [ToastModule,] })\nclass A {}",
+        '/b.ts':
+          "import { ToastModule } from 'primeng/toast';\n@Component({\n  imports: [\n    ToastModule,\n  ],\n})\nclass B {}",
+      });
+      expect(read('/a.ts')).toContain('imports: []');
+      expect(read('/b.ts')).not.toMatch(/\[\s*,/);
+      expect(read('/b.ts')).toMatch(/imports: \[\s*\]/);
+    });
+
+    it('keeps comments after a removed element', async () => {
+      const read = await run({
+        '/c.ts': [
+          "import { ToastModule } from 'primeng/toast';",
+          "import { TagModule } from 'primeng/tag';",
+          '@Component({',
+          '  imports: [',
+          '    ToastModule, // keep me',
+          '    TagModule,',
+          '  ],',
+          '})',
+          'class C {}',
+        ].join('\n'),
+      });
+      const out = read('/c.ts');
+      expect(out).toContain('// keep me');
+      expect(out).toContain('FxTag,');
+      expect(out).not.toContain('ToastModule,');
+    });
+
+    it('puts the TODO of a single-line decorator above the decorator', async () => {
+      const read = await run({
+        '/d.ts':
+          "import { ToastModule } from 'primeng/toast';\n@Component({ imports: [ToastModule] })\nclass D {}",
+      });
+      expect(read('/d.ts')).toMatch(/\/\/ TODO\(flxg-migration\): `ToastModule`[^\n]*\n@Component/);
+    });
+  });
+
+  describe('references', () => {
+    it('rewrites shorthand properties and keeps re-exported imports', async () => {
+      const read = await run({
+        '/s.ts': [
+          "import { TagModule } from 'primeng/tag';",
+          "import { TableModule } from 'primeng/table';",
+          'export const deps = { TagModule };',
+          'export { TableModule };',
+        ].join('\n'),
+      });
+      const out = read('/s.ts');
+      expect(out).toContain('{ TagModule: FxTag }');
+      expect(out).toContain("import { TableModule } from 'primeng/table';");
+      expect(out).toMatch(/TODO\(flxg-migration\): `TableModule` is re-exported/);
+    });
+
+    it('ignores shadowed names', async () => {
+      const read = await run({
+        '/h.ts': [
+          "import { TagModule } from 'primeng/tag';",
+          "import { MenuItem } from 'primeng/api';",
+          'export function f(TagModule: number) { return TagModule + 1; }',
+          'export function g() { const MenuItem = 1; return MenuItem; }',
+          'export const t: MenuItem[] = [];',
+          '@Component({ imports: [TagModule] })',
+          'class H {}',
+        ].join('\n'),
+      });
+      const out = read('/h.ts');
+      expect(out).toContain('f(TagModule: number) { return TagModule + 1; }');
+      expect(out).toContain('const MenuItem = 1; return MenuItem;');
+      expect(out).toContain('t: FxMenuItem[]');
+      expect(out).toContain('imports: [FxTag]');
+    });
+  });
+
+  describe('import declarations', () => {
+    it('keeps `import type` and a default binding of a partly migrated line', async () => {
+      const read = await run({
+        '/i.ts': [
+          "import type { MenuItem, SelectItem } from 'primeng/api';",
+          "import Foo, { TagModule } from 'primeng/tag';",
+          'export const a: MenuItem[] = [];',
+          'export const b: SelectItem[] = [];',
+          'export const c = Foo;',
+          '@Component({ imports: [TagModule] })',
+          'class I {}',
+        ].join('\n'),
+      });
+      const out = read('/i.ts');
+      expect(out).toContain("import type { SelectItem } from 'primeng/api';");
+      expect(out).toContain("import Foo from 'primeng/tag';");
+      expect(out).toContain("import { FxTag } from '@flxg/ui/tag';");
+    });
+
+    it('uses the file line endings for removed lines and TODOs', async () => {
+      const read = await run({
+        '/e.ts': [
+          "import { ToastModule } from 'primeng/toast';",
+          "import { TagModule } from 'primeng/tag';",
+          '@Component({ imports: [ToastModule, TagModule] })',
+          'class E {}',
+          '',
+        ].join('\r\n'),
+      });
+      const out = read('/e.ts');
+      expect(out).toContain('TODO(flxg-migration)');
+      expect(out.replace(/\r\n/g, '')).not.toMatch(/[\r\n]/);
+    });
+
+    it('adds a TODO for namespace imports and re-exports from primeng', async () => {
+      const read = await run({
+        '/n.ts':
+          "import * as P from 'primeng/api';\nexport { TagModule } from 'primeng/tag';\nexport const x = P;",
+      });
+      const out = read('/n.ts');
+      expect(out).toContain("import * as P from 'primeng/api';");
+      expect(out).toContain("export { TagModule } from 'primeng/tag';");
+      expect(out.match(/TODO\(flxg-migration\)/g)).toHaveLength(2);
+    });
+  });
 });

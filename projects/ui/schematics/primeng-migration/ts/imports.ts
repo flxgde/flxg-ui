@@ -1,5 +1,5 @@
 import * as ts from 'typescript';
-import { todoBlock, todoEdit, type Edit } from './edit';
+import { eolOf, todoBlock, todoEdit, type Edit } from './edit';
 import { lookupTarget, targetEntry, type Target } from './lookup';
 
 export interface PrimengSpec {
@@ -111,10 +111,17 @@ export function declarationEdits(
     }
     const quote = decl.moduleSpecifier.getText()[0];
     const semi = source[decl.getEnd() - 1] === ';' ? ';' : '';
+    const eol = eolOf(source);
     const lines: string[] = [];
-    if (kept.length) {
-      const names = kept.map((s) => s.spec.getText()).join(', ');
-      lines.push(`import { ${names} } from ${decl.moduleSpecifier.getText()}${semi}`);
+    const clause = [
+      decl.importClause?.name?.text,
+      kept.length ? `{ ${kept.map((s) => s.spec.getText()).join(', ')} }` : undefined,
+    ].filter(Boolean);
+    if (clause.length) {
+      const type = decl.importClause?.isTypeOnly ? 'type ' : '';
+      lines.push(
+        `import ${type}${clause.join(', ')} from ${decl.moduleSpecifier.getText()}${semi}`,
+      );
     }
     for (const [entry, slot] of additions) {
       if (slot.anchor === decl && slot.names.size)
@@ -122,16 +129,14 @@ export function declarationEdits(
     }
     const length = decl.getEnd() - start;
     if (lines.length === 0) {
-      edits.push({
-        pos: start,
-        length: length + (source[decl.getEnd()] === '\n' ? 1 : 0),
-        text: '',
-      });
+      const end = decl.getEnd();
+      const eolLength = source.startsWith(eol, end) ? eol.length : 0;
+      edits.push({ pos: start, length: length + eolLength, text: '' });
       continue;
     }
     const { block, count } = todoBlock(source, start, texts);
     todos += count;
-    edits.push({ pos: start, length, text: block + lines.join('\n') });
+    edits.push({ pos: start, length, text: block + lines.join(eol) });
   }
   return { edits, todos };
 }

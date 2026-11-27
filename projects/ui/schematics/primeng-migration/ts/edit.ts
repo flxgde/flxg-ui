@@ -11,6 +11,11 @@ export function todoComment(text: string): string {
   return TODO_PREFIX + text;
 }
 
+/** Line ending of the file (the first one found), used for every inserted or removed line break. */
+export function eolOf(source: string): string {
+  return source.includes('\r\n') ? '\r\n' : '\n';
+}
+
 /** Leading whitespace of the line that contains `pos`. */
 export function indentAt(source: string, pos: number): string {
   const lineStart = source.lastIndexOf('\n', pos - 1) + 1;
@@ -37,15 +42,20 @@ export function todoBlock(
   const fresh = [...new Set(texts)].filter((text) => !hasTodoAbove(source, pos, text));
   const indent = indentAt(source, pos);
   return {
-    block: fresh.map((text) => todoComment(text) + '\n' + indent).join(''),
+    block: fresh.map((text) => todoComment(text) + eolOf(source) + indent).join(''),
     count: fresh.length,
   };
 }
 
-/** Inserts the missing TODOs as comment lines above `pos`; returns how many were added. */
+/**
+ * Inserts the missing TODOs as comment lines above the line that contains `pos` (inserted at the
+ * line's first non-blank character); returns how many were added.
+ */
 export function todoEdit(source: string, pos: number, texts: string[], edits: Edit[]): number {
-  const { block, count } = todoBlock(source, pos, texts);
-  if (count) edits.push({ pos, length: 0, text: block });
+  const lineStart = source.lastIndexOf('\n', pos - 1) + 1;
+  const at = lineStart + /^[ \t]*/.exec(source.slice(lineStart))![0].length;
+  const { block, count } = todoBlock(source, at, texts);
+  if (count) edits.push({ pos: at, length: 0, text: block });
   return count;
 }
 

@@ -12,6 +12,7 @@ import {
 import { keptSymbolTodo, moduleTodo, targetName } from './lookup';
 import { collectRefs } from './references';
 import { componentTemplates } from './template-text';
+import { unsupportedEdits } from './unsupported';
 
 export interface TsMigrationResult {
   edits: Edit[];
@@ -33,9 +34,13 @@ export function migrateTs(source: string, options: TsMigrationOptions): TsMigrat
   const sf = ts.createSourceFile('file.ts', source, ts.ScriptTarget.ES2022, true);
   const specs = collectSpecs(sf);
   const result: TsMigrationResult = { edits: [], rewrites: 0, todos: 0 };
+  if (options.insertTodos) result.todos += unsupportedEdits(sf, result.edits);
   if (specs.length === 0) return result;
 
-  const refs = collectRefs(sf, new Set(specs.map((s) => s.local)));
+  const refs = collectRefs(
+    sf,
+    specs.map((s) => s.spec),
+  );
   const additions: Additions = new Map();
   const migrated = new Set<PrimengSpec>();
   const decisions = new Map<ts.Node, string | null>();
@@ -54,6 +59,13 @@ export function migrateTs(source: string, options: TsMigrationOptions): TsMigrat
       noteDecl(
         spec.decl,
         `\`${spec.imported}\` has no @flxg/ui mapping, migrate it by hand (docs/MIGRATION.md).`,
+      );
+      continue;
+    }
+    if (own.some((ref) => ref.exported)) {
+      noteDecl(
+        spec.decl,
+        `\`${spec.imported}\` is re-exported with \`export { ... }\`, migrate it by hand (docs/MIGRATION.md).`,
       );
       continue;
     }
@@ -76,7 +88,8 @@ export function migrateTs(source: string, options: TsMigrationOptions): TsMigrat
         arrays.add(ref.array);
         decisions.set(ref.node, name);
       } else {
-        result.edits.push({ pos: ref.node.getStart(), length: ref.node.getWidth(), text: name! });
+        const text = ref.shorthand ? `${ref.node.text}: ${name}` : name!;
+        result.edits.push({ pos: ref.node.getStart(), length: ref.node.getWidth(), text });
       }
       const id = moduleTodo(target);
       if (name === null && id) {
