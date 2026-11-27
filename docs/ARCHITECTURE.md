@@ -17,7 +17,8 @@ Upgrade the workspace to 22 once all consumers are on 22.
 - Runtime: only `@angular/cdk` (peer) besides Angular itself. Overlays, a11y (focus trap, key managers, live
   announcer), dialog, table, virtual scrolling and selection come from the CDK.
 - `@angular/router` is a (non-optional) peer dependency because `fx-breadcrumb` uses `RouterLink` and needs `provideRouter`
-  (decided: no `href` fallback). Apps without a router do not use `@flxg/ui/breadcrumb`.
+  (decided: no `href` fallback). Apps without a router do not use `@flxg/ui/breadcrumb`. `fx-menu` also imports
+  `RouterLink` but only needs the router when an item with `routerLink` is rendered.
 - No date, icon or utility libraries. Dates/numbers use native `Date` + `Intl`; icons are inline SVG or projected.
 
 ## Package layout: secondary entry points
@@ -366,7 +367,10 @@ complex cases (M4).
   stay independent (similar code on purpose, no shared base).
 - BlockUI in `fullScreen` mode is a CDK overlay with a mask; keyboard focus behind it is not trapped (known limitation,
   same as PrimeNG). Region mode uses `inert` on the content.
-- Menus reuse `cdk/menu` (keyboard, typeahead, ARIA) instead of reimplementing it.
+- Menus reuse `cdk/menu` (keyboard, typeahead, ARIA) instead of reimplementing it. `fx-menu` items with `items` are
+  groups (`role=group`, one level, like `p-menu`); `routerLink` items render `<a cdkMenuItem [routerLink]>`, which only
+  needs the router when such an item exists. The item templates are declared _inside_ the `cdkMenu` element, otherwise
+  `CdkMenuItem` cannot find the menu stack through the template's declaration injector.
 - Placements (`FxPlacement`) map to CDK positions with the opposite side as fallback (`fxConnectedPositions`).
 - Enter animations use Tailwind's `starting:` variant (`@starting-style`), no animation package.
 - The table filter panel (`filterDisplay="panel"`) is deliberately **not** an overlay: no CDK overlay, no viewport

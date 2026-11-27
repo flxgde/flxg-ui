@@ -2,7 +2,7 @@
   title="Menu"
   importPath="@flxg/ui/menu"
   bundle="FX_MENU"
-  symbols="FX_MENU, FxMenuModule, FxMenu, FxMenuTrigger, FxMenuItem"
+  symbols="FX_MENU, FxMenuModule, FxMenu, FxMenuTrigger, FxMenuItem, FxMenuItemCommandEvent"
 >
   <span intro>
     Action menu built on <code>&#64;angular/cdk/menu</code>: arrow keys, typeahead, Escape and focus
@@ -20,6 +20,14 @@
 
   <sc-demo title="Separator, disabled & danger" example="menu/full">
     <sc-menu-full-example />
+  </sc-demo>
+
+  <sc-demo
+    title="Groups & links"
+    description="An item with items is a group heading; routerLink and url items render as links."
+    example="menu/groups-links"
+  >
+    <sc-menu-groups-links-example />
   </sc-demo>
 
   <sc-api [rows]="api" />
