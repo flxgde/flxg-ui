@@ -1,0 +1,45 @@
+# Theme designer: optional (preset-only) tokens – implementation plan
+
+Status: planned (2026-11-27, owner picked the ROADMAP TODO). Written for `milestone-implementer`, one commit.
+"How to work" of `docs/plans/M3.md` applies. Runs in parallel with `docs/plans/slider-timeline.md` – touch only the
+files listed here.
+
+## Problem
+
+Presets set tokens that `theme.css` does not declare, so `THEME_TOKENS` and the designer do not know them:
+`--fx-button-radius` (Soft), `--fx-<severity>-text` (all six; theme.css only uses them as optional overrides inside
+`--color-fx-<sev>-text: var(--fx-<sev>-text, color-mix(…))`) and `--fx-<severity>-shade` (only `warn-shade` is
+declared). A user cannot edit what Relief / Soft / Sharp pin, and cannot pin a severity text color on the default
+theme.
+
+## Decisions (defaults, owner may veto)
+
+- **New group "Optional overrides"** at the end of `THEME_TOKENS`
+  (`projects/showcase/src/app/pages/theme-designer/theme-tokens.ts`), marked `optional: true` on the token type.
+  Content: every `--fx-*` custom property that is read with a fallback (`var(--fx-x, …)`) in `theme.css` or set in
+  `projects/ui/styles/themes/*.css` but not declared in theme.css – collect the real list with grep, do not guess
+  (expected: the six `-text`, the `-shade` ones besides warn, `button-radius`, maybe typography hooks such as
+  `--fx-text-transform` – those "hook" comments are already listed, check).
+- **Editor behavior for optional tokens:** the row shows "derived" (placeholder = the computed value of the
+  consuming property, e.g. `--color-fx-primary-text`, or the preset's value when a preset sets it) and an empty
+  input; typing a value pins it (written to the overrides like any token); a "reset" clears the pin. Color tokens
+  keep the color picker. Per-mode like the other colors; `button-radius` mode-independent.
+- **Export** includes pinned optional tokens like any changed token.
+- **Build check** (`scripts/check-theme-tokens.mjs`): also collect tokens used with a fallback in theme.css and
+  tokens set in `themes/*.css`; each must be either declared in theme.css (normal group) or listed as optional.
+  Optional tokens must not be declared in theme.css. Fail with a clear message.
+- **Contrast hint:** `-text` tokens get the same WCAG hint against their background (`--fx-bg` / tinted bg) if the
+  existing hint mechanism supports pairs; otherwise skip and note it.
+- **Docs:** theming page / theme.css header comment already explain the optional tokens – add one sentence to the
+  designer page intro ("Optional overrides are empty unless a preset or you pin them"). ROADMAP is the main
+  session's.
+
+## Tests
+
+- theme-overrides or token-row spec: pinning an optional token writes it to the override CSS / export; clearing
+  removes it.
+- The build check is the guard for the list (no unit test needed for it).
+
+## Open questions
+
+- (fill in while implementing)
