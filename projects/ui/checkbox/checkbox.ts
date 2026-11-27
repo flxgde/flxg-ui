@@ -27,6 +27,8 @@ export class FxCheckbox extends FxFormControl<boolean> {
   readonly indeterminate = model(false);
   readonly name = input<string>();
   readonly inputId = input(injectId('checkbox'));
+  /** Tab index of the native input; `-1` takes the checkbox out of the tab order (rows that are focusable themselves). */
+  readonly tabIndex = input<number>(undefined, { alias: 'tabindex' });
   readonly ariaLabel = input<string>(undefined, { alias: 'aria-label' });
 
   protected handleChange(checked: boolean): void {

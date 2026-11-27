@@ -220,6 +220,11 @@
               },
               {
                 "glob": "*.example.ts",
+                "input": "projects/showcase/src/app/pages/tree-table/examples",
+                "output": "examples/tree-table"
+              },
+              {
+                "glob": "*.example.ts",
                 "input": "projects/showcase/src/app/pages/dialog/examples",
                 "output": "examples/dialog"
               },
