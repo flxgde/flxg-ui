@@ -1,3 +1,5 @@
+declare const ngDevMode: boolean | undefined;
+
 /** Node of a tree. Field names match PrimeNG's `TreeNode`, so app data needs no mapping. */
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export interface FxTreeNode<T = any> {
@@ -30,9 +32,9 @@ export interface FxFlatNode<T = any> {
   expanded: boolean;
 }
 
-/** `node.key`, or the index path ("0-2-1") when the node has no key. */
+/** `node.key`, or the index path with a `#` prefix ("#0-2-1") so it cannot collide with app keys. */
 export function nodeKey(node: FxTreeNode, path: string): string {
-  return node.key ?? path;
+  return node.key ?? `#${path}`;
 }
 
 /** Path of the `index`-th child of the node at `parentPath` ('' for the root list). */
@@ -53,19 +55,34 @@ function reaches(node: FxTreeNode, needle: string, locale?: string): boolean {
   return matches(node, needle, locale) || !!node.children?.some((c) => reaches(c, needle, locale));
 }
 
+export interface FxFlattenOptions {
+  /** Lenient filter text (label contains, case-insensitive). */
+  filter?: string;
+  locale?: string;
+}
+
+function warnDuplicateKey(key: string, seen: Set<string>): void {
+  if (typeof ngDevMode !== 'undefined' && ngDevMode) {
+    if (seen.has(key)) console.warn(`[fx-tree] Duplicate node key "${key}"; keys must be unique.`);
+    seen.add(key);
+  }
+}
+
 /**
- * Visible nodes in display order. `expandedKeys` wins over `node.expanded`. With `filterText`
- * (lenient mode) matches are shown with their ancestors (expanded) and below a match as far as
- * the expansion state allows.
+ * Visible nodes in display order. An own entry in `expandedKeys` (true or false) wins over
+ * `node.expanded`. With `options.filter` (lenient mode) matches are shown with their ancestors and
+ * below a match. Ancestors of matches and matches with children are expanded automatically unless
+ * `expandedKeys[key]` is explicitly `false` (the component decides how long that override lives).
  */
 export function flattenTree<T>(
   nodes: readonly FxTreeNode<T>[] | null | undefined,
   expandedKeys: Readonly<Record<string, boolean>>,
-  filterText?: string,
-  locale?: string,
+  options: FxFlattenOptions = {},
 ): FxFlatNode<T>[] {
-  const needle = filterText?.trim().toLocaleLowerCase(locale) ?? '';
+  const { locale } = options;
+  const needle = options.filter?.trim().toLocaleLowerCase(locale) ?? '';
   const out: FxFlatNode<T>[] = [];
+  const seen = new Set<string>();
 
   const visit = (
     list: readonly FxTreeNode<T>[],
@@ -79,21 +96,17 @@ export function flattenTree<T>(
       .filter(({ node }) => !needle || underMatch || reaches(node, needle, locale));
     entries.forEach(({ node, path }, i) => {
       const key = nodeKey(node, path);
+      warnDuplicateKey(key, seen);
       const expandable = isExpandable(node);
       const hit = !!needle && matches(node, needle, locale);
-      const descendantHit = !!needle && !!node.children?.some((c) => reaches(c, needle, locale));
-      const expanded =
-        expandable && (descendantHit || (expandedKeys[key] ?? node.expanded ?? false));
-      out.push({
-        node,
-        key,
-        level,
-        parentKey,
-        posInSet: i + 1,
-        setSize: entries.length,
-        expandable,
-        expanded,
-      });
+      const auto =
+        !!needle &&
+        (hit || !!node.children?.some((c) => reaches(c, needle, locale))) &&
+        !!node.children?.length;
+      const own = Object.hasOwn(expandedKeys, key) ? expandedKeys[key] : undefined;
+      const expanded = expandable && (own ?? (auto || (node.expanded ?? false)));
+      const flat = { node, key, level, parentKey, posInSet: i + 1, setSize: entries.length };
+      out.push({ ...flat, expandable, expanded });
       if (expanded && node.children?.length) {
         visit(node.children, path, key, level + 1, underMatch || hit);
       }

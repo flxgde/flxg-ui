@@ -2,32 +2,9 @@ import { childPath, FxTreeNode, nodeKey } from './tree';
 
 export type FxCheckState = 'checked' | 'partial' | 'unchecked';
 
-/**
- * Derived check state; never stored. A node with children is checked when all children are, partial
- * when some are. `path` is the node's index path ("0-2"), used for keys of nodes without `key`.
- */
-export function checkState(
-  node: FxTreeNode,
-  selectionKeys: ReadonlySet<string>,
-  path = '',
-): FxCheckState {
-  const children = node.children;
-  if (!children?.length) return selectionKeys.has(nodeKey(node, path)) ? 'checked' : 'unchecked';
-  let checked = 0;
-  let partial = false;
-  children.forEach((child, i) => {
-    const state = checkState(child, selectionKeys, childPath(path, i));
-    if (state === 'checked') checked++;
-    else if (state === 'partial') partial = true;
-  });
-  if (checked === children.length) return 'checked';
-  return checked > 0 || partial ? 'partial' : 'unchecked';
-}
-
 interface Entry {
   node: FxTreeNode;
   key: string;
-  path: string;
   parent: Entry | null;
   children: Entry[];
 }
@@ -38,14 +15,50 @@ function collect(
   parent: Entry | null,
   out: Entry[],
 ): Entry[] {
-  const level = nodes.map((node, i) => {
+  return nodes.map((node, i) => {
     const path = childPath(parentPath, i);
-    const entry: Entry = { node, key: nodeKey(node, path), path, parent, children: [] };
+    const entry: Entry = { node, key: nodeKey(node, path), parent, children: [] };
     out.push(entry);
     entry.children = collect(node.children ?? [], path, entry, out);
     return entry;
   });
-  return level;
+}
+
+function isStored(entry: Entry, selection: readonly FxTreeNode[]): boolean {
+  return selection.some(
+    (s) => s === entry.node || (s.key !== undefined && s.key === entry.node.key),
+  );
+}
+
+/** Marks `entry` and its descendants as checked. */
+function checkAll(entry: Entry, states: Map<string, FxCheckState>): void {
+  states.set(entry.key, 'checked');
+  entry.children.forEach((c) => checkAll(c, states));
+}
+
+function derive(entry: Entry, selection: readonly FxTreeNode[], states: Map<string, FxCheckState>) {
+  if (isStored(entry, selection)) return checkAll(entry, states);
+  entry.children.forEach((c) => derive(c, selection, states));
+  const kids = entry.children.map((c) => states.get(c.key));
+  const all = kids.length > 0 && kids.every((k) => k === 'checked');
+  const some = kids.some((k) => k !== 'unchecked');
+  states.set(entry.key, all ? 'checked' : some ? 'partial' : 'unchecked');
+}
+
+/**
+ * Check state of every node, keyed by `nodeKey`. Derived, never stored: a node in `selection`
+ * (matched by identity or key) is checked together with all its descendants, also lazy children
+ * loaded later; otherwise a parent is checked when all children are, `partial` when some are.
+ * `selectable: false` is not considered here, such a node derives its state like any other.
+ */
+export function checkStates(
+  nodes: readonly FxTreeNode[],
+  selection: readonly FxTreeNode[],
+): Map<string, FxCheckState> {
+  const all: Entry[] = [];
+  const states = new Map<string, FxCheckState>();
+  collect(nodes, '', null, all).forEach((root) => derive(root, selection, states));
+  return states;
 }
 
 function within(entry: Entry, root: Entry): boolean {
@@ -54,9 +67,10 @@ function within(entry: Entry, root: Entry): boolean {
 }
 
 /**
- * New selection after toggling `node` (found in `nodes` by identity, else by key). Checking a node
- * checks all descendants, unchecking clears them; ancestors are selected when all their children
- * are checked. Selected nodes match by key (or identity), so a re-fetched tree keeps its selection.
+ * New, normalized selection after toggling `node` (found by identity, else by key): checking a
+ * node checks all descendants, unchecking clears them (also an inherited check of an ancestor);
+ * ancestors are selected when all their children are. Entries that are not in `nodes` (lazy nodes
+ * that are not loaded yet) are kept. The component must not call this for `selectable: false`.
  */
 export function toggleChecked(
   nodes: readonly FxTreeNode[],
@@ -69,14 +83,9 @@ export function toggleChecked(
     all.find((e) => e.node === node) ?? all.find((e) => node.key && e.key === node.key);
   if (!target) return [...selection];
 
-  const keys = new Set(
-    all
-      .filter((e) =>
-        selection.some((s) => s === e.node || (s.key !== undefined && s.key === e.key)),
-      )
-      .map((e) => e.key),
-  );
-  const check = checkState(target.node, keys, target.path) !== 'checked';
+  const states = checkStates(nodes, selection);
+  const keys = new Set(all.filter((e) => states.get(e.key) === 'checked').map((e) => e.key));
+  const check = states.get(target.key) !== 'checked';
   for (const e of all.filter((e) => within(e, target))) {
     if (check) keys.add(e.key);
     else keys.delete(e.key);
@@ -85,5 +94,6 @@ export function toggleChecked(
     if (p.children.every((c) => keys.has(c.key))) keys.add(p.key);
     else keys.delete(p.key);
   }
-  return all.filter((e) => keys.has(e.key)).map((e) => e.node);
+  const unmatched = selection.filter((s) => !all.some((e) => isStored(e, [s])));
+  return [...all.filter((e) => keys.has(e.key)).map((e) => e.node), ...unmatched];
 }
