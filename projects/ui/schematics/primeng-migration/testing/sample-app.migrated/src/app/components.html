@@ -53,6 +53,8 @@
 <fx-menu #menu [items]="items" [popup]="true" />
 <!-- TODO(flxg-migration): Add the `tiered` input to `<fx-menu>` (submenus); `[popup]` + `menu.toggle($event)` becomes `[fxMenuTrigger]="menu"` on the trigger. -->
 <fx-menu #tiered [items]="items" [popup]="true" />
+<!-- TODO(flxg-migration): Put `[fxContextMenuTrigger]="menu"` on the element of `[target]` (for `[global]` on an element wrapping the app content) and remove `target` / `global`; `triggerEvent` / `pressDelay` are not built. -->
+<fx-menu [target]="area" [items]="items" />
 <fx-skeleton width="10rem" height="1rem" shape="circle" animation="pulse" />
 <fx-divider layout="vertical" type="dashed" align="center">or</fx-divider>
 <!-- TODO(flxg-migration): `iconPosition` moves to the icon: `<fx-input-icon position="start|end">`. -->

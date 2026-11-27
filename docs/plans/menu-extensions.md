@@ -1,6 +1,6 @@
 # Menu extensions: implementation plan
 
-Status: planned 2026-11-27. Written for an implementing agent (`milestone-implementer`), runs in its own git worktree
+Status: done 2026-11-27 (all three steps merged; p-tieredMenu / p-contextMenu schematic mapping added by the main session; browser check of the menu page open). Written for an implementing agent (`milestone-implementer`), runs in its own git worktree
 in parallel to other work. Read `CLAUDE.md`, `docs/CONVENTIONS.md`, `docs/TESTING.md`, `docs/ARCHITECTURE.md` and
 `docs/plans/M3.md` ("How to work" applies: steps in order, one commit per step, only the listed tests, each test must
 fail without its feature, stop and report instead of guessing).
@@ -46,7 +46,7 @@ seems necessary, stop and write it into "Open questions".
   `command` of a nested item fires and closes the whole menu.
 - Showcase: tiered demo; MIGRATION row for `p-tieredMenu`.
 
-## Step 3 – Context menu (done 2026-11-27, browser check open)
+## Step 3 – Context menu (done 2026-11-27, browser check open – Chrome not connected) (done 2026-11-27, browser check open)
 
 - Directive `[fxContextMenuTrigger]="menu"` on any element (CDK `CdkContextMenuTrigger` as host directive, like
   `FxMenuTrigger`), opens `fx-menu` at the pointer on right click / Shift+F10 / the context menu key; submenus as in

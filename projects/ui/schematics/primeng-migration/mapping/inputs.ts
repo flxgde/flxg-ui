@@ -60,7 +60,17 @@ export const inputs: PropertyMapping[] = [
   {
     replace: 'model',
     replaceWith: 'items',
-    limitedTo: { elements: ['p-menu', 'p-tieredMenu', 'p-tieredmenu', 'p-tiered-menu'] },
+    limitedTo: {
+      elements: [
+        'p-menu',
+        'p-tieredMenu',
+        'p-tieredmenu',
+        'p-tiered-menu',
+        'p-contextMenu',
+        'p-contextmenu',
+        'p-context-menu',
+      ],
+    },
   },
   // Generic: PrimeNG class names do not carry over, but the attribute does.
   {

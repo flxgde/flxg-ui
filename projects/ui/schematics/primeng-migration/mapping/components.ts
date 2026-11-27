@@ -42,6 +42,7 @@ export const components: SymbolMapping[] = [
   cls('Popover', 'popover', 'popover', 'FxPopover'),
   cls('Menu', 'menu', 'menu', 'FxMenu'),
   cls('TieredMenu', 'tieredmenu', 'menu', 'FxMenu'),
+  cls('ContextMenu', 'contextmenu', 'menu', 'FxMenu'),
   cls('Message', 'message', 'message', 'FxMessage'),
   cls('Skeleton', 'skeleton', 'skeleton', 'FxSkeleton'),
   cls('Divider', 'divider', 'divider', 'FxDivider'),

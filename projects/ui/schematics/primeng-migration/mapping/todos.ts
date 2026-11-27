@@ -107,6 +107,11 @@ export const todos: TodoPattern[] = [
     text: 'Rename `[model]` to `[items]` and `[popup]` + `menu.toggle($event)` to `[fxMenuTrigger]="menu"`.',
   },
   {
+    id: 'context-menu',
+    element: 'p-contextMenu',
+    text: 'Put `[fxContextMenuTrigger]="menu"` on the element of `[target]` (for `[global]` on an element wrapping the app content) and remove `target` / `global`; `triggerEvent` / `pressDelay` are not built.',
+  },
+  {
     id: 'tiered-menu',
     element: 'p-tieredMenu',
     text: 'Add the `tiered` input to `<fx-menu>` (submenus); `[popup]` + `menu.toggle($event)` becomes `[fxMenuTrigger]="menu"` on the trigger.',
