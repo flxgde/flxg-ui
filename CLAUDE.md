@@ -42,10 +42,9 @@ npm run build      # library (dist/ui) + showcase
 - Infrastructure around the library (agent docs, MCP, package metadata) mirrors Angular's own structure and naming –
   check `node_modules/@angular/*` before inventing a format.
 - If the owner's dev server on :4200 cannot be restarted (new `angular.json` assets), run a second one on another
-  port (e.g. `npx ng serve showcase --port 4045`) for browser checks; never restart the owner's server. Known issue
-  (2026-11-27): Chrome could not load a second server on :4045 – neither inside nor outside the Bash sandbox, neither
-  on `::1` nor on `127.0.0.1` (`curl` got 200) – while the owner's `ng serve --host 0.0.0.0` on :4200 works. Until
-  that is solved, ask the owner to restart :4200 instead.
+  port (e.g. `npx ng serve showcase --port 4300`, works from the Bash sandbox) for browser checks; never restart the
+  owner's server. Never use a port on Chrome's blocked-ports list (e.g. **4045**, `lockd`): Chrome refuses it while
+  `curl` still gets 200.
 - Parallel work (owner decision 2026-11-26): up to **2 implementers at a time**, each in its own git worktree and
   branch (Agent tool `isolation: "worktree"`), only for tasks with disjoint files (no shared infrastructure such as
   theme.css, `FxDropdown`, `sc-demo`). Each worktree gets its own dev server port. The main session reviews per
