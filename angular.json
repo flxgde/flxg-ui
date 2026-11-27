@@ -200,6 +200,11 @@
               },
               {
                 "glob": "*.example.ts",
+                "input": "projects/showcase/src/app/pages/tree/examples",
+                "output": "examples/tree"
+              },
+              {
+                "glob": "*.example.ts",
                 "input": "projects/showcase/src/app/pages/block-ui/examples",
                 "output": "examples/block-ui"
               },
