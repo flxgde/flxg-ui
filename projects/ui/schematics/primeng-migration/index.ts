@@ -5,6 +5,7 @@ import type { PrimengMigrationOptions } from './schema';
 import { migrateTemplate } from './template/migrate-template';
 import { loadCompiler } from './template/load-compiler';
 import { applyEdits } from './ts/edit';
+import { migrateTheme } from './theme/migrate-theme';
 import { migrateInlineTemplates } from './ts/migrate-inline';
 import { componentQueries } from './ts/queried-refs';
 import { templateUrlTodos } from './ts/template-urls';
@@ -52,10 +53,12 @@ export function primengMigration(options: PrimengMigrationOptions): Rule {
       rewrites += result.rewrites;
       todos += result.todos;
     };
+    let usedPrimeng = false;
     const queriedRefs = new Map<string, Set<string>>();
     // `.ts` first: the breadcrumb TODO looks at the still unmigrated external template.
     for (const file of files.filter((f) => f.endsWith('.ts'))) {
       const source = tree.readText(file);
+      usedPrimeng ||= source.includes('primeng');
       const ts = migrateTs(source, {
         insertTodos: options.insertTodos,
         readTemplate: (url) => tree.read(join(dirname(normalize(file)), url))?.toString('utf8'),
@@ -82,6 +85,17 @@ export function primengMigration(options: PrimengMigrationOptions): Rule {
         todos: ts.todos + inline.todos + urls.todos,
       });
     }
+    const theme = await migrateTheme(
+      tree,
+      files.filter((f) => f.endsWith('.ts')),
+      options.path,
+      options.insertTodos,
+      usedPrimeng,
+    );
+    changed += theme.changed;
+    rewrites += theme.rewrites;
+    todos += theme.todos;
+    theme.warnings.forEach((warning) => context.logger.warn(warning));
     for (const file of files.filter((f) => f.endsWith('.html'))) {
       const result = migrateTemplate(
         compiler,

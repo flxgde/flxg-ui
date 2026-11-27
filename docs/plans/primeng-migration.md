@@ -119,7 +119,12 @@ Implemented in `projects/ui/schematics/primeng-migration/template/` (`migrate-te
   `<p-radiobutton>` groups (need `fx-radio-group`), `<p-tabView>` old API, `[style]="{ width }"` on dialogs.
 - Tests: card footer, table header/body, one TODO pattern each for wrapping and old API.
 
-### Step 6 – Theme and providers
+### Step 6 – Theme and providers (done)
+
+Implemented in `projects/ui/schematics/primeng-migration/theme/` (`migrate-theme.ts` orchestrates after the `.ts` loop, `provider-edits.ts` rewrites `providePrimeNG`, `remaining.ts` decides whether any `primeng/*` import is left under `path`, `stylesheet.ts` reads `angular.json` via `workspaces.readWorkspace` and edits the global stylesheets of the `build` targets of projects overlapping `path`).
+
+- Remaining `primeng/*` imports (anything except a `primeng/config` import of only `providePrimeNG`): `provideFxUi()` is added next to `providePrimeNG(...)` (array element) with a TODO to remove it later. None left: `providePrimeNG(...)` becomes `provideFxUi()` (TODO listing the dropped options), the `primeng/config` import goes, `@primeuix|@primeng/themes` imports get a TODO pointing to the presets. `provideFxUi` is imported from `@flxg/ui` (merged into an existing import).
+- Stylesheet: `@import '@flxg/ui/theme.css';` plus an optional-preset TODO comment; with `@import 'tailwindcss'` present, also the two `@source` lines (path relative to the stylesheet), without it a TODO comment. Skips `node_modules` entries, `inject: false`, non css/scss; idempotent via the theme import. Only runs when the run saw `primeng` in a `.ts` file. No `angular.json` or no `styles`: warning in the log (the Step 8 report should list it).
 
 - `providePrimeNG({ theme })` in `app.config.ts` → `provideFxUi()` (keep `providePrimeNG` while PrimeNG imports
   remain, add a TODO to remove it at the end); add `@import '@flxg/ui/theme.css'` (+ chosen preset) to the global
