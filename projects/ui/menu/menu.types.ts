@@ -1,12 +1,37 @@
+/** Argument of `FxMenuItem.command` (PrimeNG `MenuItemCommandEvent` shape). */
+export interface FxMenuItemCommandEvent {
+  /** The DOM event that triggered the item (click; Enter and Space dispatch a click too). */
+  originalEvent: Event;
+  item: FxMenuItem;
+}
+
 /** Entry of an `fx-menu` (compatible with the common PrimeNG `MenuItem` fields). */
 export interface FxMenuItem {
+  id?: string;
   label?: string;
   /** CSS class of an icon font, e.g. `pi pi-pencil`. */
   icon?: string;
-  command?: () => void;
+  /** Accessible name for items without a visible `label`. */
+  ariaLabel?: string;
+  command?: (event: FxMenuItemCommandEvent) => void;
   disabled?: boolean;
+  /** `false` hides the item. */
+  visible?: boolean;
   /** Renders a divider instead of an item. */
   separator?: boolean;
   /** Destructive action styling. */
   danger?: boolean;
+  /**
+   * Nested items. In `fx-menu` the item becomes a non-interactive **group**: its `label` is the group heading,
+   * followed by the children (one level deep, like `p-menu`).
+   */
+  items?: FxMenuItem[];
+  /** Router link (`RouterLink`); only needs `provideRouter` when such an item is rendered. */
+  routerLink?: string | unknown[];
+  queryParams?: Record<string, unknown>;
+  fragment?: string;
+  /** Plain link. */
+  url?: string;
+  /** Link target; `_blank` adds `rel="noopener"`. */
+  target?: string;
 }

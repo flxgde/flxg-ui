@@ -5,7 +5,15 @@ export const MENU_API: ApiRow[] = [
     kind: 'input',
     name: 'items',
     type: 'FxMenuItem[]',
-    description: 'label, icon, command, disabled, separator, danger.',
+    description:
+      '`FxMenuItem`: label, icon, command, disabled, visible, separator, danger, id, ariaLabel, `items` (group), routerLink, queryParams, fragment, url, target.',
+  },
+  {
+    kind: 'property',
+    name: 'command',
+    type: '(event: FxMenuItemCommandEvent) => void',
+    description:
+      'Item callback; receives `{ originalEvent, item }` (zero-argument functions still work).',
   },
   {
     kind: 'input',

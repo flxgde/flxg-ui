@@ -1,11 +1,15 @@
+import { NgTemplateOutlet } from '@angular/common';
 import { CdkMenu, CdkMenuItem } from '@angular/cdk/menu';
 import { ChangeDetectionStrategy, Component, TemplateRef, input, viewChild } from '@angular/core';
-import { FX_OVERLAY_PANEL } from '@flxg/ui';
+import { RouterLink } from '@angular/router';
+import { FX_OVERLAY_PANEL, injectId } from '@flxg/ui';
+import { MENU_ITEM } from './menu.styles';
 import { FxMenuItem } from './menu.types';
 
 /**
  * Action menu built on `@angular/cdk/menu` (arrow keys, typeahead, Escape, focus handling).
- * Open it with `[fxMenuTrigger]`.
+ * Open it with `[fxMenuTrigger]`. Items with `items` render as groups; items with `routerLink` or `url` are links
+ * (`routerLink` needs `provideRouter` only when such an item is rendered).
  *
  * ```html
  * <button fxButton [fxMenuTrigger]="actions">Actions</button>
@@ -17,13 +21,21 @@ import { FxMenuItem } from './menu.types';
   selector: 'fx-menu',
   changeDetection: ChangeDetectionStrategy.OnPush,
   exportAs: 'fxMenu',
-  imports: [CdkMenu, CdkMenuItem],
+  imports: [CdkMenu, CdkMenuItem, RouterLink, NgTemplateOutlet],
   templateUrl: './menu.html',
 })
 export class FxMenu {
   protected readonly panelClass = FX_OVERLAY_PANEL;
+  protected readonly itemClass = MENU_ITEM;
+  protected readonly id = injectId('fx-menu');
   readonly items = input.required<FxMenuItem[]>();
 
   /** @internal Used by `FxMenuTrigger`. */
   readonly template = viewChild.required<TemplateRef<unknown>>('menu');
+
+  protected run(event: Event, item: FxMenuItem): void {
+    if (!item.disabled) {
+      item.command?.({ originalEvent: event, item });
+    }
+  }
 }

@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
+import { Router, provideRouter } from '@angular/router';
 import { FxMenu } from './menu';
 import { FxMenuTrigger } from './menu-trigger';
 import { FxMenuItem } from './menu.types';
@@ -60,5 +61,64 @@ describe('FxMenu', () => {
     expect(trigger.getAttribute('aria-expanded')).toBe('true');
     expect(menus()).toHaveLength(1);
     expect(trigger.getAttribute('aria-expanded')).toBe('true');
+  });
+  describe('items', () => {
+    @Component({
+      imports: [FxMenu, FxMenuTrigger],
+      template: `<button [fxMenuTrigger]="menu">Actions</button><fx-menu #menu [items]="items" />`,
+    })
+    class Host {
+      items: FxMenuItem[] = [];
+    }
+    @Component({ template: '' })
+    class Page {}
+
+    async function open(items: FxMenuItem[]) {
+      TestBed.configureTestingModule({
+        providers: [provideRouter([{ path: 'orders', component: Page }])],
+      });
+      const fixture = TestBed.createComponent(Host);
+      fixture.componentInstance.items = items;
+      await fixture.whenStable();
+      fixture.nativeElement.querySelector('button').click();
+      await fixture.whenStable();
+      return fixture;
+    }
+    const entries = () => [...document.querySelectorAll<HTMLElement>('[role=menuitem]')];
+
+    it('renders groups with their children and hides items with visible: false', async () => {
+      await open([
+        { label: 'Files', items: [{ label: 'Open' }, { label: 'Secret', visible: false }] },
+        { label: 'Hidden group', visible: false, items: [{ label: 'Nope' }] },
+        { label: 'Quit' },
+      ]);
+      const group = document.querySelector<HTMLElement>('[role=group]')!;
+      expect(document.querySelectorAll('[role=group]')).toHaveLength(1);
+      expect(
+        document.getElementById(group.getAttribute('aria-labelledby')!)?.textContent?.trim(),
+      ).toBe('Files');
+      expect(entries().map((e) => e.textContent?.trim())).toEqual(['Open', 'Quit']);
+    });
+
+    it('passes the event and the item to command', async () => {
+      const command = vi.fn();
+      const item: FxMenuItem = { label: 'Edit', command };
+      await open([item]);
+      entries()[0].click();
+      expect(command).toHaveBeenCalledWith({ originalEvent: expect.any(MouseEvent), item });
+    });
+
+    it('navigates router link items and renders url items as links', async () => {
+      const fixture = await open([
+        { label: 'Orders', routerLink: ['/orders'] },
+        { label: 'Docs', url: 'https://example.com/docs', target: '_blank' },
+      ]);
+      const [orders, docs] = entries();
+      expect(docs.getAttribute('href')).toBe('https://example.com/docs');
+      expect(docs.getAttribute('rel')).toBe('noopener');
+      orders.click();
+      await fixture.whenStable();
+      expect(TestBed.inject(Router).url).toBe('/orders');
+    });
   });
 });

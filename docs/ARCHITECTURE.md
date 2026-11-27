@@ -366,7 +366,10 @@ complex cases (M4).
   stay independent (similar code on purpose, no shared base).
 - BlockUI in `fullScreen` mode is a CDK overlay with a mask; keyboard focus behind it is not trapped (known limitation,
   same as PrimeNG). Region mode uses `inert` on the content.
-- Menus reuse `cdk/menu` (keyboard, typeahead, ARIA) instead of reimplementing it.
+- Menus reuse `cdk/menu` (keyboard, typeahead, ARIA) instead of reimplementing it. `fx-menu` items with `items` are
+  groups (`role=group`, one level, like `p-menu`); `routerLink` items render `<a cdkMenuItem [routerLink]>`, which only
+  needs the router when such an item exists. The item templates are declared _inside_ the `cdkMenu` element, otherwise
+  `CdkMenuItem` cannot find the menu stack through the template's declaration injector.
 - Placements (`FxPlacement`) map to CDK positions with the opposite side as fallback (`fxConnectedPositions`).
 - Enter animations use Tailwind's `starting:` variant (`@starting-style`), no animation package.
 - The table filter panel (`filterDisplay="panel"`) is deliberately **not** an overlay: no CDK overlay, no viewport
