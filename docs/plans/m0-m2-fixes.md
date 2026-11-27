@@ -1,6 +1,6 @@
 # M0–M2 browser check fixes: implementation plan
 
-Status: planned (2026-11-27). Browser check of the M0–M2 pages (getting-started … popover) found nothing blocking;
+Status: done (2026-11-27), reviewed and browser-checked. Browser check of the M0–M2 pages (getting-started … popover) found nothing blocking;
 the owner picked these four fixes. "How to work" of `docs/plans/M3.md` applies. One commit for all four is fine
 (small), lint + test + build green.
 

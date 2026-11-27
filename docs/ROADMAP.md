@@ -141,7 +141,8 @@ Plan: `docs/plans/M7.md`.
 - [x] Tabs (step 2)
 - [x] Stepper (step 3)
 - [x] ProgressBar + Breadcrumb (step 4)
-- Later (owner decision 2026-11-26, 1 use each): Slider, Inplace, Timeline
+- [x] Inplace (2026-11-27, `docs/plans/inplace.md`)
+- Later (owner decision 2026-11-26, 1 use each): Slider, Timeline
 
 ## Showcase docs layout (owner request 2026-11-26) ✅
 
@@ -316,7 +317,7 @@ self-contained `pages/<page>/examples/<name>.example.ts`; the code tab loads and
       (`imports: [FX_TABLE]`) and `NgModule` (`FxTableModule`). Plan: `docs/plans/component-bundles.md`. Applies to every entry point
       with more than one directive/component (table, tabs, stepper, dialog, menu, …); update examples and MIGRATION.
 - [ ] Row-level jump for API hits (currently the API section)
-- [ ] Page header import line (owner 2026-11-27): show only the bundle import, e.g.
+- [x] Page header import line (owner 2026-11-27, done 2026-11-27, `docs/plans/inplace.md`): show only the bundle import, e.g.
       `import { FX_TABLE } from '@flxg/ui/table'` (plain symbol for entry points without a bundle), instead of every
       symbol; a click reveals the full list of single imports. Build it with the planned **Inplace** component
       (`fx-inplace`, M7 "later") – Inplace first, then use it in `ScPage`.

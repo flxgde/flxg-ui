@@ -1,6 +1,6 @@
 # Required-field demos: implementation plan
 
-Status: planned (2026-11-27, owner request). Small, one commit. "How to work" of `docs/plans/M3.md` applies.
+Status: done (2026-11-27), browser-checked (red border + aria-invalid on all four pages). Small, one commit. "How to work" of `docs/plans/M3.md` applies.
 
 ## Goal
 

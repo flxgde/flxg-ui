@@ -1,6 +1,6 @@
 # Inplace + page header import line: implementation plan
 
-Status: planned (2026-11-27, owner request). Written for `milestone-implementer`; "How to work" of
+Status: done (2026-11-27), reviewed; browser check in progress. Written for `milestone-implementer`; "How to work" of
 `docs/plans/M3.md` and the new-component checklist of `docs/CONVENTIONS.md` apply. Runs in a worktree in parallel
 with `docs/plans/m0-m2-fixes.md` (dialog, toast, theme.css, showcase layout) – do not touch those files.
 
