@@ -117,3 +117,10 @@ Decisions taken while implementing (all in `projects/showcase/src/app/pages/them
   disappears. **Owner decision 2026-11-26:** default `life` raised from 4000 to 8000 ms (hover/focus still pauses).
 - **Phone drawer focus** – after a link click in the drawer the CDK returns focus to the menu button (verified); no
   extra "focus main" logic.
+
+## M8 follow-ups (docs/plans/m8-followups.md)
+
+- **Removing a parent chip in TreeSelect (checkbox mode)** – the trigger now shows only top-most checked nodes, so a
+  parent chip stands for its subtree. Taken: removing it unchecks the whole subtree (as before), `nodeUnselect`
+  carries only the parent; documented in JSDoc, API row and MIGRATION. Alternative: emit `nodeUnselect` per removed
+  node, or show every checked node again.
