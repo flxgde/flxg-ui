@@ -1,6 +1,6 @@
 # Migration: TODO for unknown inputs and outputs: implementation plan
 
-Status: implemented 2026-11-27. One step (plus a review fix commit). Read `CLAUDE.md`, `docs/CONVENTIONS.md`,
+Status: done 2026-11-27 (reviewed, fix commit 1f2d15a). One step (plus a review fix commit). Read `CLAUDE.md`, `docs/CONVENTIONS.md`,
 `docs/TESTING.md`, `docs/ARCHITECTURE.md` (→ Migration schematic) and `docs/plans/primeng-migration.md` (all
 decisions there still apply, especially idempotency, the i18n skip rule, TODO dedup and the report).
 

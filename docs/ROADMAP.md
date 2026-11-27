@@ -300,7 +300,7 @@ model, lenient filter, slim TreeTable, simple OrganizationChart).
       installed, version-matched docs in `node_modules/@flxg/ui/resources` (best-practices, components, guides)
       instead of copying them.
 - [ ] Migration: rewrite `MessageService.add` calls to `FxToast` (v1 only adds TODOs, owner 2026-11-27)
-- [ ] Migration: generic TODO for inputs / outputs of migrated elements that @flxg/ui does not have (input table
+- [x] (2026-11-27, `docs/plans/migration-unknown-inputs.md`) Migration: generic TODO for inputs / outputs of migrated elements that @flxg/ui does not have (input table
       generated from the library at build time; today the build reports them as NG8002) – owner 2026-11-27
 - [ ] Agent docs MCP server as a separate package (`@flxg/ui-mcp`, stdio, `@modelcontextprotocol/sdk` like `ng mcp`)
       with tools named after Angular's: `get_best_practices`, `list_components`, `get_component_docs`,
