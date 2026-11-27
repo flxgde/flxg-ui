@@ -1,6 +1,6 @@
 # Float label for textareas: implementation plan
 
-Status: planned 2026-11-27. One step, runs in its own git worktree in parallel to the menu work. Read `CLAUDE.md`,
+Status: done 2026-11-27 (merged; browser check open – Chrome not connected). One step, runs in its own git worktree in parallel to the menu work. Read `CLAUDE.md`,
 `docs/CONVENTIONS.md`, `docs/TESTING.md`, `docs/ARCHITECTURE.md` and `docs/plans/M3.md` ("How to work" applies).
 
 ROADMAP item: "Float label for textareas and later for DatePicker (currently single-line fields; Select /
@@ -39,4 +39,10 @@ section only), this plan. Not: `theme.css`, `projects/ui/styles/**`, `projects/u
 
 ## Open questions
 
-- (fill in while implementing)
+- Resolved after review: the resting label's line box is aligned with the textarea's first text line. The textarea
+  size classes carry `fx-ta-sm|md|lg` markers (`INPUT_TEXTAREA_SIZES`), the float label selects them via
+  `:has(>textarea.fx-ta-*)`. Resting `top` (1px border + top padding), label line height = text line height:
+  over / on: sm 5px (leading 20), md 9px (20), lg 11px (24); in: 25px for all sizes (`pt-6`; leading 20 / 20 / 24).
+  The active `in` label over a textarea is an opaque strip (control background) so scrolled text does not run
+  under it. Line height and block padding are in the label's transition list.
+- Not browser-checked (Chrome extension not connected): all of the above is computed, not measured.

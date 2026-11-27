@@ -34,7 +34,7 @@ Status of @flxg/ui. Tick items off when done (lint + tests + build + showcase pa
 13. **PrimeNG migration command done (2026-11-27)** – `ng g @flxg/ui:primeng-migration --path …`
     (`docs/plans/primeng-migration.md`, 8 steps, each reviewed + fixed; 95 schematic specs, golden sample app, real CLI
     run on the packed library). Remaining limits are listed in the plan (ICU, unknown inputs → ROADMAP). Not yet
-    tried on the real consumer app. Menu extensions and toast template done the same day; float label for textareas in review.
+    tried on the real consumer app. Menu extensions and toast template done the same day; float label for textareas done too.
 
 ## M0 – Workspace ✅
 
@@ -259,7 +259,9 @@ model, lenient filter, slim TreeTable, simple OrganizationChart).
 - [x] Visual check of the remaining showcase pages in a browser – M0–M2 pages checked 2026-11-27 (Relief, light +
       dark, 390 / 1920 px): nothing blocking; fixes chosen by the owner in `docs/plans/m0-m2-fixes.md`. Not checked:
       Default / Soft / Sharp presets on those pages, reduced motion.
-- [ ] Float label for textareas and later for DatePicker (currently single-line fields; Select / MultiSelect work)
+- [x] Float label for textareas (2026-11-27, `docs/plans/float-label-textarea.md`; offsets per textarea size via
+      `fx-ta-*` markers, computed – browser check open)
+- [ ] Float label for the DatePicker (later)
 - [x] Menu: submenus, `routerLink` items, context menu trigger (2026-11-27, `docs/plans/menu-extensions.md`: groups,
       links, `tiered`, `[fxContextMenuTrigger]`; migration maps p-tieredMenu / p-contextMenu; browser check open)
 - [x] Toast: exit animation and pause on hover (motion, 2026-11-26)

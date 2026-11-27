@@ -36,20 +36,47 @@ const SELECT_IN =
 const FLOAT_LABEL =
   '[&>label]:pointer-events-none [&>label]:absolute [&>label]:start-3 [&>label]:top-1/2 ' +
   '[&>label]:-translate-y-1/2 [&>label]:text-sm [&>label]:leading-none [&>label]:whitespace-nowrap ' +
-  '[&>label]:text-fx-fg-subtle [&>label]:transition-[top,translate,font-size,color,inset-inline-start,padding-inline,background-color] [&>label]:duration-fx [&>label]:ease-fx ' +
+  '[&>label]:text-fx-fg-subtle [&>label]:transition-[top,translate,font-size,color,inset-inline-start,padding-inline,padding-block,line-height,background-color] [&>label]:duration-fx [&>label]:ease-fx ' +
   '[&:focus-within>label]:text-fx-primary-text ' +
   '[&:has([aria-invalid=true])>label]:text-fx-danger-text ' +
   '[&>input]:placeholder:text-transparent [&[data-active]>input]:placeholder:text-fx-fg-subtle ' +
+  '[&>textarea]:placeholder:text-transparent [&[data-active]>textarea]:placeholder:text-fx-fg-subtle ' +
   '[&:not([data-active])_[data-placeholder]]:text-transparent';
 
+/**
+ * Resting label of a textarea: its line box sits on the first text line (textarea border 1px + top
+ * padding, same line height as the text) instead of being centered. The textarea size classes carry
+ * the `fx-ta-*` markers (`INPUT_TEXTAREA_SIZES`); sm / md use `text-sm` (20px), lg `text-base` (24px).
+ * Resting top over / on: 1px + padding (sm 5px, md 9px, lg 11px); `in` has `pt-6` for every size (25px).
+ */
+const FLOAT_TEXTAREA = '[&:not([data-active]):has(>textarea)>label]:translate-y-0 ';
+
+const FLOAT_TEXTAREA_TOP =
+  '[&:not([data-active]):has(>textarea.fx-ta-sm)>label]:top-[calc(1px+0.25rem)] [&:not([data-active]):has(>textarea.fx-ta-sm)>label]:leading-5 ' +
+  '[&:not([data-active]):has(>textarea.fx-ta-md)>label]:top-[calc(1px+0.5rem)] [&:not([data-active]):has(>textarea.fx-ta-md)>label]:leading-5 ' +
+  '[&:not([data-active]):has(>textarea.fx-ta-lg)>label]:top-[calc(1px+0.625rem)] [&:not([data-active]):has(>textarea.fx-ta-lg)>label]:leading-6 ';
+
+const FLOAT_TEXTAREA_TOP_IN =
+  '[&:not([data-active]):has(>textarea.fx-ta-sm)>label]:top-[calc(1px+1.5rem)] [&:not([data-active]):has(>textarea.fx-ta-sm)>label]:leading-5 ' +
+  '[&:not([data-active]):has(>textarea.fx-ta-md)>label]:top-[calc(1px+1.5rem)] [&:not([data-active]):has(>textarea.fx-ta-md)>label]:leading-5 ' +
+  '[&:not([data-active]):has(>textarea.fx-ta-lg)>label]:top-[calc(1px+1.5rem)] [&:not([data-active]):has(>textarea.fx-ta-lg)>label]:leading-6 ';
+
+/** Active `in` label over a textarea: opaque strip on top so scrolled text does not run under it. */
+const FLOAT_TEXTAREA_IN_ACTIVE =
+  '[&[data-active]:has(>textarea)>label]:start-px [&[data-active]:has(>textarea)>label]:end-3 ' +
+  '[&[data-active]:has(>textarea)>label]:top-px [&[data-active]:has(>textarea)>label]:ps-[11px] ' +
+  '[&[data-active]:has(>textarea)>label]:pt-[7px] [&[data-active]:has(>textarea)>label]:pb-0.5 ' +
+  '[&[data-active]:has(>textarea)>label]:bg-(--fx-control-bg) ';
+
 export const FLOAT_LABEL_VARIANTS: Record<FxFloatLabelVariant, string> = {
-  over: `${FLOAT_LABEL} [&[data-active]>label]:top-0 [&[data-active]>label]:-translate-y-[1.5rem] [&[data-active]>label]:text-xs`,
+  over: `${FLOAT_LABEL} ${FLOAT_TEXTAREA}${FLOAT_TEXTAREA_TOP}[&[data-active]>label]:top-0 [&[data-active]>label]:-translate-y-[1.5rem] [&[data-active]>label]:text-xs`,
   in:
-    `${FLOAT_LABEL} [&>input]:h-auto [&>input]:pt-5 [&>input]:pb-1.5 [&>select]:h-auto [&>select]:pt-5 [&>select]:pb-1.5 ` +
+    `${FLOAT_LABEL} ${FLOAT_TEXTAREA}${FLOAT_TEXTAREA_TOP_IN}${FLOAT_TEXTAREA_IN_ACTIVE}` +
+    '[&>textarea]:pt-6 [&>textarea]:pb-2 [&>input]:h-auto [&>input]:pt-5 [&>input]:pb-1.5 [&>select]:h-auto [&>select]:pt-5 [&>select]:pb-1.5 ' +
     `${SELECT_IN} ` +
     '[&[data-active]>label]:top-2 [&[data-active]>label]:translate-y-0 [&[data-active]>label]:text-xs',
   on:
-    `${FLOAT_LABEL} [&[data-active]>label]:top-0 [&[data-active]>label]:start-2 [&[data-active]>label]:px-1 ` +
+    `${FLOAT_LABEL} ${FLOAT_TEXTAREA}${FLOAT_TEXTAREA_TOP}[&[data-active]>label]:top-0 [&[data-active]>label]:start-2 [&[data-active]>label]:px-1 ` +
     '[&[data-active]>label]:text-xs [&[data-active]>label]:bg-(--fx-control-bg)',
 };
 

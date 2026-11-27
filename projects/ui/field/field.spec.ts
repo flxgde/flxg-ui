@@ -50,4 +50,28 @@ describe('FxFloatLabel', () => {
       true,
     );
   });
+
+  it('starts active for a textarea filled via ngModel and keeps the label connected', async () => {
+    @Component({
+      imports: [FxFloatLabel, FxInput, FormsModule],
+      template: `<fx-float-label variant="in">
+        <textarea fxInput id="t" [(ngModel)]="text"></textarea
+        ><label for="t">T</label></fx-float-label
+      >`,
+    })
+    class Host {
+      text = 'line 1\nline 2';
+    }
+    const fixture = TestBed.createComponent(Host);
+    await fixture.whenStable();
+    const label: HTMLElement = fixture.nativeElement.querySelector('fx-float-label');
+    const area: HTMLTextAreaElement = fixture.nativeElement.querySelector('textarea');
+    expect(label.hasAttribute('data-active')).toBe(true);
+    expect(label.querySelector('label')?.getAttribute('for')).toBe(area.id);
+
+    area.value = '';
+    area.dispatchEvent(new Event('input'));
+    await fixture.whenStable();
+    expect(label.hasAttribute('data-active')).toBe(false);
+  });
 });
