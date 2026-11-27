@@ -178,6 +178,15 @@ Implemented in `projects/ui/schematics/primeng-migration/theme/` (`migrate-theme
 9. (main session) The MIGRATION.md row for `p-organizationChart` `selectionKeys` / `collapsedKeys` is corrected to
    PrimeNG 21 (`selection`); values stay limited to the elements in MIGRATION.md (Step 2 as built).
 
+## Decisions after Step 6 (owner, 2026-11-27)
+
+10. **Unused theme preset imports are removed:** when `providePrimeNG(...)` is replaced, an import from
+    `@primeuix/themes/*` / `@primeng/themes/*` that is no longer used goes away; the TODO at `provideFxUi()` names the
+    former preset so a @flxg/ui preset (relief / soft / sharp) can be picked.
+11. (main session) The Angular CLI runs prettier on every file a schematic writes when prettier is installed in the
+    workspace (`@angular/cli/src/command-builder/schematics-command-module.js`, no flag to turn it off). Document it
+    in Step 8 (MIGRATION.md): migrated files come out prettier-formatted; `.prettierignore` opts out.
+
 ## Open questions
 
 - **Step 5, done:** element rows with `todo` get their TODO above the element (also when renamed, e.g. `p-checkbox`); the generic `styleClass` → `class` row now covers every element row, including `replaceWith: null` ones (`p-button`). `<ng-template pTemplate="x">` / `#x` directly inside a host of `templates.ts` get the directive (`directive` kind: attribute swapped, stays `ng-template`; `container` kind: becomes `<div fxX>`; with `let-` variables or without a closing tag only a TODO). A `pTemplate` name of a known host without a row (`p-table` `summary`) gets a TODO. Only static `pTemplate="x"` and plain `#x` are matched. i18n children stay untouched. The input/attribute TODO patterns of `todos.ts` (blockui `[target]`, dialog `[style]`, `pTab`, ...) were already emitted by the Step 4 rows; no extra pattern engine was needed.
