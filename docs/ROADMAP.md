@@ -31,6 +31,8 @@ Status of @flxg/ui. Tick items off when done (lint + tests + build + showcase pa
 12. **M8 done (2026-11-27)** – Tree, TreeSelect, TreeTable, OrganizationChart (steps 2+4 and 3+5 in parallel
     worktrees). Also done: theme designer shared tokens, API tab groups. **Next:** browser check of all new pages
     (Chrome was not connected), owner decisions on the M8 open questions, then the PrimeNG migration command plan.
+13. **PrimeNG migration command planned (2026-11-27)** – `docs/plans/primeng-migration.md`, 8 steps; waiting for the
+    owner decisions on its open questions (location, template parser, TS scope, trial app).
 
 ## M0 – Workspace ✅
 
@@ -281,8 +283,8 @@ model, lenient filter, slim TreeTable, simple OrganizationChart).
       `node_modules/@angular/core/schematics/collection.json`, e.g. `signal-input-migration`) with `--path`.
       Rewrites imports / module imports, selectors and inputs / outputs from the `docs/MIGRATION.md` mapping
       (ideally generated from one machine-readable mapping), `pTemplate` → our template directives, the theme setup;
-      everything it cannot convert gets a `// TODO(flxg-migration): …` comment plus a summary report. Plan first
-      (`docs/plans/primeng-migration.md`, after M8); open questions: separate package (`@flxg/ui-migrate`) vs. inside
+      everything it cannot convert gets a `// TODO(flxg-migration): …` comment plus a summary report. Planned
+      2026-11-27 (`docs/plans/primeng-migration.md`); open questions: separate package (`@flxg/ui-migrate`) vs. inside
       `@flxg/ui` (would need `@angular-devkit/schematics` – no runtime dependency, but check), how far to go with
       TS code (e.g. `MessageService` → `FxToast`, `node.expanded` → `expandedKeys`), test against a real app copy
 - [ ] **Late TODO** – Claude skill `fx-ui` (owner 2026-11-27): installable with one command, knows the docs. Owner
