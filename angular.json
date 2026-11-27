@@ -180,6 +180,11 @@
               },
               {
                 "glob": "*.example.ts",
+                "input": "projects/showcase/src/app/pages/inplace/examples",
+                "output": "examples/inplace"
+              },
+              {
+                "glob": "*.example.ts",
                 "input": "projects/showcase/src/app/pages/tabs/examples",
                 "output": "examples/tabs"
               },

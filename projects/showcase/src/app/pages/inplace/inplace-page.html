@@ -1,0 +1,25 @@
+<sc-page
+  title="Inplace"
+  importPath="@flxg/ui/inplace"
+  bundle="FX_INPLACE"
+  symbols="FX_INPLACE, FxInplaceModule, FxInplace, FxInplaceDisplay, FxInplaceContent"
+>
+  <span intro
+    >Display element that switches to editable or detailed content on click and back. The display
+    part is a native button.</span
+  >
+
+  <sc-demo title="Basic (closable)" example="inplace/basic">
+    <sc-inplace-basic-example />
+  </sc-demo>
+
+  <sc-demo title="With an input" example="inplace/input">
+    <sc-inplace-input-example />
+  </sc-demo>
+
+  <sc-demo title="Disabled" example="inplace/disabled">
+    <sc-inplace-disabled-example />
+  </sc-demo>
+
+  <sc-api [rows]="api" />
+</sc-page>

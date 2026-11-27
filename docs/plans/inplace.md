@@ -15,7 +15,7 @@ with `docs/plans/m0-m2-fixes.md` (dialog, toast, theme.css, showcase layout) –
 
 - **API** (check against https://primeng.dev/llms/components/inplace.md and map 1:1 where it fits, signals only):
   `fx-inplace` with `[(active)]` (model), `disabled`, `closable` (shows a close button in content mode),
-  outputs `activate` / `deactivate`, methods `activate()` / `deactivate()`; templates via directives
+  outputs `activated` / `deactivated`, methods `activate()` / `deactivate()`; templates via directives
   `ng-template fxInplaceDisplay` and `ng-template fxInplaceContent` (bundle `FX_INPLACE` + `FxInplaceModule` like the
   other entry points with more than one directive).
 - **A11y:** the display part is a plain native `<button type="button">` (keyboard for free; no `aria-expanded`,
@@ -41,4 +41,4 @@ with `docs/plans/m0-m2-fixes.md` (dialog, toast, theme.css, showcase layout) –
 
 ## Open questions
 
-- (fill in while implementing)
+- Step 1: outputs are `(activated)` / `(deactivated)` (past tense like the other entry points; no collision with the methods). Focus moves only on `activate()` / click / `deactivate()`, not when `[(active)]` is set from outside. No default-slot fallback for the display part (templates only).

@@ -2,9 +2,25 @@
   <header class="flex flex-col gap-2">
     <h1 class="m-0 text-3xl font-bold tracking-tight">{{ title() }}</h1>
     @if (importPath()) {
-      <code class="w-fit rounded-fx bg-fx-bg-muted px-2 py-0.5 text-sm text-fx-fg-muted"
-        >import {{ '{' }} {{ symbols() }} {{ '}' }} from '{{ importPath() }}';</code
-      >
+      @if (bundle(); as bundle) {
+        <fx-inplace closable class="w-fit">
+          <ng-template fxInplaceDisplay>
+            <code class="text-sm text-fx-fg-muted"
+              >import {{ '{' }} {{ bundle }} {{ '}' }} from '{{ importPath() }}';</code
+            >
+            <span class="ml-2 text-xs text-fx-fg-muted" aria-label="Show all imports">…</span>
+          </ng-template>
+          <ng-template fxInplaceContent>
+            <code class="text-sm text-fx-fg-muted"
+              >import {{ '{' }} {{ symbols() }} {{ '}' }} from '{{ importPath() }}';</code
+            >
+          </ng-template>
+        </fx-inplace>
+      } @else {
+        <code class="w-fit rounded-fx bg-fx-bg-muted px-2 py-0.5 text-sm text-fx-fg-muted"
+          >import {{ '{' }} {{ symbols() }} {{ '}' }} from '{{ importPath() }}';</code
+        >
+      }
     }
     <p class="m-0 max-w-3xl text-fx-fg-muted"><ng-content select="[intro]" /></p>
     @if (markdownUrl(); as url) {
