@@ -26,10 +26,17 @@ async function readWorkspace(tree: Tree): Promise<workspaces.WorkspaceDefinition
   return (await workspaces.readWorkspace(file, host)).workspace;
 }
 
-/** Global stylesheets (`.css` / `.scss`) of the `build` targets of the projects that overlap `path`. */
-function globalStyles(workspace: workspaces.WorkspaceDefinition, path: string): string[] {
+/**
+ * Global stylesheets of the `build` targets of the projects that overlap `path`: `.css` / `.scss` ones
+ * (`found`) and `.sass` / `.less` ones (`unsupported`, not edited).
+ */
+function globalStyles(
+  workspace: workspaces.WorkspaceDefinition,
+  path: string,
+): { found: string[]; unsupported: string[] } {
   const scope = clean(path);
   const found: string[] = [];
+  const unsupported: string[] = [];
   for (const project of workspace.projects.values()) {
     const roots = [project.root, project.sourceRoot ?? project.root].map(clean);
     if (!roots.some((root) => under(root, scope) || under(scope, root))) continue;
@@ -39,11 +46,12 @@ function globalStyles(workspace: workspaces.WorkspaceDefinition, path: string): 
       const input = typeof entry === 'string' ? entry : (entry as { input?: string })?.input;
       const inject =
         typeof entry === 'string' ? true : (entry as { inject?: boolean }).inject !== false;
-      if (input && inject && /\.s?css$/.test(input) && !input.includes('node_modules/'))
-        found.push(clean(input));
+      if (!input || !inject || input.includes('node_modules/')) continue;
+      if (/\.s?css$/.test(input)) found.push(clean(input));
+      else if (/\.(sass|less)$/.test(input)) unsupported.push(clean(input));
     }
   }
-  return [...new Set(found)];
+  return { found: [...new Set(found)], unsupported: [...new Set(unsupported)] };
 }
 
 /** Text to insert, and where, for a stylesheet that has no `@flxg/ui/theme.css` import yet. */
@@ -57,6 +65,7 @@ export function themeInsertion(
     source,
   );
   const lines = [`@import '${THEME}';`];
+  const semicolon = tailwind && !/;[ \t]*(\r?\n)?$/.test(tailwind[0]);
   if (insertTodos)
     lines.push(
       "/* TODO(flxg-migration): optional preset: @import '@flxg/ui/themes/relief.css'; (or soft.css, sharp.css) */",
@@ -76,6 +85,12 @@ export function themeInsertion(
     );
   }
   const block = lines.join(eol) + eol;
+  if (tailwind && semicolon) {
+    // `@import 'tailwindcss'` without `;`: close the statement before our import follows.
+    const content = tailwind[0].replace(/[ \t]*\r?\n?$/, '');
+    const text = `;${eol}${lines.join(eol)}${tailwind[1] ? '' : eol}`;
+    return { pos: tailwind.index + content.length, text };
+  }
   if (tailwind) {
     const end = tailwind.index + tailwind[0].length;
     return { pos: end, text: (tailwind[1] ? '' : eol) + block };
@@ -93,9 +108,18 @@ export async function addThemeImport(
   const result: StylesheetResult = { files: [], notes: [] };
   const workspace = await readWorkspace(tree);
   if (!workspace) return { ...result, notes: ['no angular.json found'] };
-  const files = globalStyles(workspace, path);
+  const { found: files, unsupported } = globalStyles(workspace, path);
   if (files.length === 0)
-    return { ...result, notes: ['no global stylesheet (build target `styles`) found'] };
+    return {
+      ...result,
+      notes: [
+        unsupported.length
+          ? `only .sass/.less global stylesheets found (${unsupported.join(', ')})`
+          : 'no global stylesheet (build target `styles`) found',
+      ],
+    };
+  if (unsupported.length)
+    result.notes.push(`.sass/.less global stylesheets skipped (${unsupported.join(', ')})`);
   for (const file of files) {
     const full = '/' + file;
     if (!tree.exists(full)) {

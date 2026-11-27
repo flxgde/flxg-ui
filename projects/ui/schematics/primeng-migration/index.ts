@@ -85,13 +85,7 @@ export function primengMigration(options: PrimengMigrationOptions): Rule {
         todos: ts.todos + inline.todos + urls.todos,
       });
     }
-    const theme = await migrateTheme(
-      tree,
-      files.filter((f) => f.endsWith('.ts')),
-      options.path,
-      options.insertTodos,
-      usedPrimeng,
-    );
+    const theme = await migrateTheme(tree, files, options.path, options.insertTodos, usedPrimeng);
     changed += theme.changed;
     rewrites += theme.rewrites;
     todos += theme.todos;
