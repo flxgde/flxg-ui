@@ -195,6 +195,19 @@ Implemented in `projects/ui/schematics/primeng-migration/theme/` (`migrate-theme
     workspace (`@angular/cli/src/command-builder/schematics-command-module.js`, no flag to turn it off). Document it
     in Step 8 (MIGRATION.md): migrated files come out prettier-formatted; `.prettierignore` opts out.
 
+## Decisions after Step 8 (owner, 2026-11-27)
+
+12. **`(onChange)` / `(onSelect)` are renamed + TODO:** `(onChange)` on select, multiselect, selectbutton, checkbox,
+    toggleswitch, listbox becomes our value output (`(valueChange)` or whatever the component really emits – check
+    each in projects/ui), `(onSelect)` on the datepicker likewise; when the handler expression uses `$event.` (e.g.
+    `$event.value`, `$event.checked`) a TODO explains the new `$event` shape.
+13. **TreeTable context is rewritten:** in `p-treetable` templates `let-rowNode` / `let-rowData="rowData"` become our
+    context variables (`let-row` … – check `fx-tree-table`'s template context), and their uses inside that template
+    are renamed (expression identifiers resolved per template scope, not text replace). What cannot be mapped gets a
+    TODO.
+14. **Generic check of unknown inputs is later** (ROADMAP): inputs without a mapping row and without an equivalent
+    (e.g. `[showMenu]` on p-columnFilter) stay as they are; the build reports them (NG8002).
+
 ## Open questions
 
 - **Step 8 – findings** (sample app: every MIGRATION.md component row has a usage, golden output reviewed by hand; the packed library was run in a scratch workspace, see below):
