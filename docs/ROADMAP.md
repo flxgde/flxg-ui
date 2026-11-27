@@ -209,8 +209,8 @@ model, lenient filter, slim TreeTable, simple OrganizationChart).
       controls, org chart connectors. Browser check 2026-11-27 OK (tree-select display + chip removal, tree/tree-table
       checkboxes, `*`, lazy demo, invalid state on input/forms/datepicker, org chart, llms links + header layout).
       Unchecked: sticky filter while scrolling (demo too short), Soft preset for tree boxes, invalid transitions on
-      select/multiselect/listbox/field (no required demo); "Copy as Markdown" failed in the automated tab (clipboard
-      permission/focus? – owner to try by hand)
+      select/multiselect/listbox/field (no required demo). "Copy as Markdown" failed (blob type
+      `text/markdown` vs. key `text/plain`) – fixed, confirmed by the owner 2026-11-27
 - [ ] Keyboard removal of chips (TreeSelect, MultiSelect) – not now (owner 2026-11-27)
 
 ## Not planned
