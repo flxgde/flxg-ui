@@ -55,3 +55,6 @@ theme.
   sources (no specs, comments stripped) for `var(--fx-<severity>-…, fallback)`; other `--fx-*` fallbacks there are
   per-component hooks and stay out until the owner decides. Optional tokens nobody reads or sets fail the check, and
   the `TEXT_MIX` percentages are compared with theme.css.
+- Browser-check follow-up: below `sm` a token row stacks the name on its own line above input, picker, contrast and
+  reset; optional tokens pinned by the active preset show `preset: <value>` in the placeholder (unset ones keep
+  `derived: <value>`); page-header import lines wrap (`whitespace-normal break-words`) instead of clipping.

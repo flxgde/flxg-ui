@@ -12,7 +12,10 @@ import { ThemeToken } from './theme-tokens';
   selector: 'sc-token-row',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [FxInput, FxButton],
-  host: { class: 'grid grid-cols-[12rem_1fr_2rem_4.5rem_3.5rem] items-center gap-2 py-1 text-xs' },
+  host: {
+    class:
+      'grid grid-cols-[1fr_2rem_4.5rem_3.5rem] sm:grid-cols-[12rem_1fr_2rem_4.5rem_3.5rem] items-center gap-2 py-1 text-xs',
+  },
   templateUrl: './token-row.html',
 })
 export class ScTokenRow {
@@ -39,12 +42,13 @@ export class ScTokenRow {
     const rgb = this.token().kind === 'color' ? resolveColor(this.probe(), this.effective()) : null;
     return rgb ? toHex(rgb) : '';
   });
-  /** Placeholder of the input; an unset optional token says it is derived (resolved color for color tokens). */
-  protected readonly placeholder = computed(() =>
-    this.token().optional && !this.read(this.token().name)
-      ? `derived: ${this.hex() || this.effective()}`
-      : this.effective(),
-  );
+  /** Placeholder of an optional token: "derived: …" when nothing sets it, "preset: …" when the preset pins it. */
+  protected readonly placeholder = computed(() => {
+    if (!this.token().optional) return this.effective();
+    return this.read(this.token().name)
+      ? `preset: ${this.effective()}`
+      : `derived: ${this.hex() || this.effective()}`;
+  });
   /** The token a contrast hint is measured against: the base color of a `-contrast` token, `--fx-bg` for `-text`. */
   protected readonly contrastOn = computed(() => {
     const { name, contrastOn } = this.token();

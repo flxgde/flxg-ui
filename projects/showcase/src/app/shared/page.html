@@ -5,7 +5,8 @@
       @if (bundle(); as bundle) {
         <fx-inplace closable class="-my-0.5 w-fit">
           <ng-template fxInplaceDisplay>
-            <code class="rounded-fx bg-fx-bg-muted px-2 py-0.5 text-sm text-fx-fg-muted"
+            <code
+              class="rounded-fx bg-fx-bg-muted px-2 py-0.5 text-sm break-words whitespace-normal text-fx-fg-muted"
               >import {{ '{' }} {{ bundle }} {{ '}' }} from '{{ bundleImportPath() }}';</code
             >
             <span class="ml-2 text-xs text-fx-fg-muted" aria-hidden="true">…</span>
@@ -14,7 +15,8 @@
           <ng-template fxInplaceContent>
             <div class="flex flex-col items-start gap-1">
               @for (line of imports(); track line.path) {
-                <code class="rounded-fx bg-fx-bg-muted px-2 py-0.5 text-sm text-fx-fg-muted"
+                <code
+                  class="rounded-fx bg-fx-bg-muted px-2 py-0.5 text-sm break-words whitespace-normal text-fx-fg-muted"
                   >import {{ '{' }} {{ line.symbols }} {{ '}' }} from '{{ line.path }}';</code
                 >
               }
@@ -24,7 +26,8 @@
       } @else {
         <div class="flex flex-col items-start gap-1">
           @for (line of imports(); track line.path) {
-            <code class="rounded-fx bg-fx-bg-muted px-2 py-0.5 text-sm text-fx-fg-muted"
+            <code
+              class="rounded-fx bg-fx-bg-muted px-2 py-0.5 text-sm break-words whitespace-normal text-fx-fg-muted"
               >import {{ '{' }} {{ line.symbols }} {{ '}' }} from '{{ line.path }}';</code
             >
           }
