@@ -21,20 +21,16 @@ import {
   injectFxConfig,
 } from '@flxg/ui';
 import { FxSpinner } from '@flxg/ui/spinner';
+import { TABLE_ROW_SELECTABLE, TABLE_ROW_SELECTED } from '@flxg/ui/table';
+import { treeKeyAction } from '@flxg/ui/tree';
 import { FxTreeTableColumn } from './tree-table-column';
 import { FxTreeTableHeader } from './tree-table-header';
-import { treeTableKeyAction } from './tree-table-keys';
 import { FxTreeTableNodeEvent, FxTreeTableRow } from './tree-table-row';
 import { FxTreeTableSelection, buildRow, nextSelection } from './tree-table-rows';
 import { FxTreeTableRowTemplate } from './tree-table-row-template';
 import { ignoresRowClick, ignoresRowKey, readField, selectionList } from './tree-table-selection';
 import { FxTreeTableToggler } from './tree-table-toggler';
-import {
-  TREE_TABLE_ROW,
-  TREE_TABLE_ROW_CLICKABLE,
-  TREE_TABLE_ROW_SELECTED,
-  TREE_TABLE_STYLES,
-} from './tree-table.styles';
+import { TREE_TABLE_ROW, TREE_TABLE_STYLES } from './tree-table.styles';
 
 const NO_STATES = new Map<string, FxCheckState>();
 
@@ -131,8 +127,8 @@ export class FxTreeTable {
   }
 
   protected rowClass(row: FxTreeTableRow): string {
-    if (row.selected) return TREE_TABLE_ROW_SELECTED;
-    return this.selectionMode() === 'single' ? TREE_TABLE_ROW_CLICKABLE : TREE_TABLE_ROW;
+    if (row.selected) return TABLE_ROW_SELECTED;
+    return this.selectionMode() === 'single' ? TABLE_ROW_SELECTABLE : TREE_TABLE_ROW;
   }
 
   protected onRowClick(event: MouseEvent, row: FxTreeTableRow): void {
@@ -148,14 +144,12 @@ export class FxTreeTable {
       return;
     }
     const rtl = getComputedStyle(event.currentTarget as Element).direction === 'rtl';
-    const action = treeTableKeyAction(this.flat(), row.key, event.key, rtl);
+    const action = treeKeyAction(event.key, this.flat(), row.key, rtl);
     if (!action) return;
     event.preventDefault();
-    if ('focus' in action) this.focusRow(action.focus);
-    else {
-      const key = 'expand' in action ? action.expand : action.collapse;
-      this.toggle(this.flat().find((f) => f.key === key)!);
-    }
+    if (action.focus) this.focusRow(action.focus);
+    for (const key of action.expand ?? []) this.toggle(this.flat().find((f) => f.key === key)!);
+    if (action.collapse) this.toggle(this.flat().find((f) => f.key === action.collapse)!);
   }
 
   protected setActive(key: string): void {

@@ -72,3 +72,6 @@ true })` – beware of the value-accessor cycle, check how `provideFxValueAccess
 
 - (Step 1) PrimeNG docs do not state which nodes the checkbox trigger lists, so the MIGRATION note says so. Sticky filter
   is done in `tree.html` (sticky + background) with no change to `FxDropdown`; only the browser check is open.
+- (Step 2) The tree table now uses `treeKeyAction` from `@flxg/ui/tree`, so `*` (expand all siblings) also works there
+  (APG treegrid allows it); arrow keys that do nothing call `preventDefault` there too (same as the tree). Only the visual check of
+  the checkbox look (tree vs tree-table, light/dark) is open.
