@@ -22,6 +22,9 @@ class EditDialog {
 })
 class FieldDialog {}
 
+@Component({ template: `<input aria-label="Raw" />` })
+class RawDialog {}
+
 describe('FxDialog', () => {
   it('passes data, labels the dialog by its header and resolves with the result', async () => {
     const ref = TestBed.inject(FxDialog).open<EditDialog, { name: string }, string>(EditDialog, {
@@ -68,5 +71,11 @@ describe('FxDialog', () => {
     TestBed.inject(FxDialog).open(FieldDialog);
     TestBed.tick();
     expect(document.activeElement).toBe(document.querySelector('input'));
+  });
+
+  it('focuses the first field of a dialog without fx-dialog layout', () => {
+    TestBed.inject(FxDialog).open(RawDialog);
+    TestBed.tick();
+    expect(document.activeElement).toBe(document.querySelector('input[aria-label=Raw]'));
   });
 });

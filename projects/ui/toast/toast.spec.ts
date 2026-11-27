@@ -55,4 +55,22 @@ describe('FxToast', () => {
     document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
     expect(toast.messages().map((m) => m.summary)).toEqual(['First']);
   });
+
+  it('ignores Escape that was handled already or while another overlay is open', () => {
+    const toast = TestBed.inject(FxToast);
+    toast.info('Stays', undefined, { life: 0 });
+    TestBed.tick();
+
+    const handled = new KeyboardEvent('keydown', { key: 'Escape', cancelable: true });
+    handled.preventDefault();
+    document.dispatchEvent(handled);
+    expect(toast.messages().length).toBe(1);
+
+    const other = document.createElement('div');
+    other.className = 'cdk-overlay-pane';
+    document.body.append(other);
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
+    expect(toast.messages().length).toBe(1);
+    other.remove();
+  });
 });

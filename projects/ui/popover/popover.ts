@@ -105,7 +105,11 @@ export class FxPopover {
         .withViewportMargin(8),
       scrollStrategy: createRepositionScrollStrategy(this.injector),
     });
-    ref.keydownEvents().subscribe((e) => e.key === 'Escape' && this.close());
+    ref.keydownEvents().subscribe((e) => {
+      if (e.key !== 'Escape') return;
+      e.preventDefault(); // handled: other Escape listeners (toast) must ignore it
+      this.close();
+    });
     ref.outsidePointerEvents().subscribe((e) => {
       if (!origin.contains(e.target as Node)) this.close();
     });

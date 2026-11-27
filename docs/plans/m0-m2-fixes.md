@@ -34,3 +34,9 @@ the owner picked these four fixes. "How to work" of `docs/plans/M3.md` applies. 
   (`first-tabbable`, i.e. the close button) – same fix there? (2) `--fx-toast-offset` applies to the top / bottom edge
   only (not left / right); showcase sets 4.5rem on `:root`. (3) Toast Escape is skipped when any other
   `.cdk-overlay-pane` exists (dialog, popover, menu, select, tooltip) or the event is `defaultPrevented`.
+- Review round (2026-11-27): the fallback now tries the first tabbable in the whole pane before the container
+  (raw dialogs keep focusing their first field). `FxTemplateDialog` (inline dialog, drawer) uses the same default; the
+  drawer body got `data-fx-dialog-body`. Popover and dropdown call `preventDefault()` on Escape (toast would
+  otherwise also close under reduced motion). Panel header: single `<ng-content>` inside `<ng-template #title>`
+  rendered via `ngTemplateOutlet` in both branches. Theme-menu hint rewritten after checking `ThemeHandover`
+  (it copies preset/accent/radius into designer overrides and resets accent/radius in the menu).

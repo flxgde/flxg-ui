@@ -1,3 +1,4 @@
+import { NgTemplateOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, Component, booleanAttribute, input, model } from '@angular/core';
 import { injectFxConfig, injectId } from '@flxg/ui';
 
@@ -17,6 +18,7 @@ import { injectFxConfig, injectId } from '@flxg/ui';
     class:
       'block overflow-hidden rounded-[var(--fx-panel-radius,var(--fx-radius-lg))] border border-fx-surface-border bg-fx-bg text-fx-fg',
   },
+  imports: [NgTemplateOutlet],
   templateUrl: './panel.html',
 })
 export class FxPanel {

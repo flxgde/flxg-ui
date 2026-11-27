@@ -1,3 +1,6 @@
+<ng-template #title
+  ><ng-content select="[fxPanelHeader]">{{ header() }}</ng-content></ng-template
+>
 <div
   class="flex min-h-12 items-center gap-2 bg-[var(--fx-panel-header-bg,var(--fx-sunken-bg,var(--fx-bg-muted)))] px-[var(--fx-panel-padding,1rem)] py-2"
 >
@@ -25,12 +28,12 @@
         />
       </svg>
       <span class="min-w-0 truncate" [id]="headerId">
-        <ng-content select="[fxPanelHeader]">{{ header() }}</ng-content>
+        <ng-container [ngTemplateOutlet]="title" />
       </span>
     </button>
   } @else {
     <span class="min-w-0 flex-1 truncate fx-heading" [id]="headerId">
-      <ng-content select="[fxPanelHeader]">{{ header() }}</ng-content>
+      <ng-container [ngTemplateOutlet]="title" />
     </span>
   }
   <ng-content select="[fxPanelActions]" />

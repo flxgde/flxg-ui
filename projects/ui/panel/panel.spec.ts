@@ -26,4 +26,20 @@ describe('FxPanel', () => {
     expect(button.getAttribute('aria-expanded')).toBe('false');
     expect(region.hasAttribute('inert')).toBe(true);
   });
+
+  it('renders the projected header on a panel without toggle, and header text as fallback', async () => {
+    @Component({
+      imports: [FxPanel],
+      template: `
+        <fx-panel><span fxPanelHeader>Projected</span>Body</fx-panel>
+        <fx-panel header="Plain">Body</fx-panel>
+      `,
+    })
+    class Host {}
+    const fixture = TestBed.createComponent(Host);
+    await fixture.whenStable();
+    const panels: HTMLElement[] = [...fixture.nativeElement.querySelectorAll('fx-panel')];
+    expect(panels[0].textContent).toContain('Projected');
+    expect(panels[1].textContent).toContain('Plain');
+  });
 });

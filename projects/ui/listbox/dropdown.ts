@@ -47,8 +47,10 @@ export class FxDropdown {
       minWidth: options.matchWidth === false ? undefined : origin.getBoundingClientRect().width,
     });
     ref.keydownEvents().subscribe((e) => {
-      if (e.key === 'Escape') this.close('escape');
-      else if (e.key === 'Tab') this.close('tab');
+      if (e.key === 'Escape') {
+        e.preventDefault(); // handled: other Escape listeners (toast) must ignore it
+        this.close('escape');
+      } else if (e.key === 'Tab') this.close('tab');
     });
     ref.outsidePointerEvents().subscribe((e) => {
       if (!origin.contains(e.target as Node)) this.close('outside');

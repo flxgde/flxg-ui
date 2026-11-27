@@ -23,11 +23,11 @@ import { FX_PANEL } from '@flxg/ui/panel';
         </button>
       </div>
       <p class="m-0 text-sm">Static panel without toggle.</p>
-      @if (refreshedAt(); as at) {
-        <p class="m-0 mt-2 text-xs text-fx-fg-muted" aria-live="polite">
+      <p class="m-0 mt-2 min-h-4 text-xs text-fx-fg-muted" aria-live="polite">
+        @if (refreshedAt(); as at) {
           Refreshed at {{ at | date: 'HH:mm:ss' }}
-        </p>
-      }
+        }
+      </p>
     </fx-panel>
   `,
 })

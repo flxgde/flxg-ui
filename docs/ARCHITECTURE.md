@@ -348,6 +348,15 @@ complex cases (M4).
   backdrop dismissal itself, because the CDK ties both to one flag. `FxDialogRef` is provided through the dialog
   injector, so `fx-dialog` works inside the template; projected `<ng-content>` inside the template renders normally.
   The drawer is a `cdk/dialog` with a global position strategy (edge-pinned, `starting:` slide-in) – no custom overlay.
+- Dialog initial focus (`FxDialog`, `FxTemplateDialog`, hence inline dialog and drawer): the default `autoFocus` is a
+  selector for the first tabbable element inside `[data-fx-dialog-body]` (set by `fx-dialog` and the drawer), so the
+  header's close button is skipped. `fxFocusDialogFallback` runs afterwards: if focus is not inside the dialog it
+  takes the first tabbable element anywhere in the pane (dialogs without `fx-dialog`), else the dialog container. A
+  caller-provided `autoFocus` skips all of this.
+- Toast Escape: `FxToastContainer` listens on `document` and closes the newest toast, unless the event is
+  `defaultPrevented` or another `.cdk-overlay-pane` exists. Overlays that handle Escape themselves (dialog via CDK,
+  popover, dropdown) call `preventDefault()`, because under reduced motion their pane is disposed synchronously and
+  the "other pane exists" check alone would miss it.
 - Tabs and Stepper (value-based, PrimeNG 21 structure): the root provides a context token (`FX_TABS` / `FX_STEPPER`)
   with the `value` model; tabs, steps and panels `inject()` it instead of wiring `contentChildren` between siblings.
   Lazy content (`fxTabContent` / `fxStepContent`) belongs to its panel through an owner token and the panel filters

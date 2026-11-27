@@ -33,7 +33,7 @@ export const DIALOG_API: ApiRow[] = [
     type: 'string',
     default: 'first content element',
     description:
-      'CSS selector or CDK value. Default: first tabbable element of the dialog content, else the dialog.',
+      'CSS selector or CDK value. Default: first tabbable element of the dialog content (not the close button), else any tabbable element, else the dialog.',
   },
 ];
 

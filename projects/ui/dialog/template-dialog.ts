@@ -8,6 +8,7 @@ import {
   effect,
   untracked,
 } from '@angular/core';
+import { DIALOG_AUTOFOCUS, fxFocusDialogFallback } from './dialog-focus';
 import { fxAnimateDialogLeave } from './dialog-leave';
 import { FxDialogRef } from './dialog-ref';
 
@@ -75,6 +76,7 @@ export class FxTemplateDialog {
     const ref = this.dialog.open(template, {
       ariaModal: true,
       ...cdkConfig,
+      autoFocus: cdkConfig.autoFocus ?? DIALOG_AUTOFOCUS,
       // Escape and backdrop are handled below: the CDK ties both to one flag.
       disableClose: true,
       injector: this.injector,
@@ -83,6 +85,7 @@ export class FxTemplateDialog {
         return [{ provide: FxDialogRef, useValue: fxRef }];
       },
     });
+    if (!cdkConfig.autoFocus) fxFocusDialogFallback(ref, this.injector);
     // The dialog counts as closed when the leave starts: `visible`, `hidden` and `this.ref` are updated then, so
     // a reopen during the animation opens a fresh dialog. The CDK's `closed` follows after the animation.
     this.closeNow = fxAnimateDialogLeave(ref, () => {

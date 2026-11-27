@@ -11,7 +11,7 @@ export interface FxDialogConfig<D = unknown> {
   /** Accessible name when the dialog has no `fx-dialog` header. */
   ariaLabel?: string;
   /** Element focused on open: CSS selector or `'first-tabbable'` / `'dialog'`. Default: the first tabbable element of the
-   * dialog content (not the close button), else the dialog itself. */
+   * dialog content (not the close button), else the first one anywhere in the dialog, else the dialog itself. */
   autoFocus?: string;
 }
 
