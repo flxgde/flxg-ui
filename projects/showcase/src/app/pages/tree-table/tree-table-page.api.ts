@@ -65,7 +65,8 @@ export const TREE_TABLE_API: ApiRow[] = [
     kind: 'output',
     name: '(nodeSelect)',
     type: 'FxTreeTableNodeEvent',
-    description: 'The user selected (`single`) or checked (`checkbox`) a node.',
+    description:
+      'The user selected (`single`) or checked (`checkbox`) a node: the clicked row only, also in `checkbox` mode (descendants are not reported).',
   },
   {
     kind: 'output',

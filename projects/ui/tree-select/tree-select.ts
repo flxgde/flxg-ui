@@ -40,7 +40,7 @@ import {
   FxTreeNodeTemplate,
   FxTreeSelection,
   FxTreeSelectionMode,
-  selectionList,
+  displayedNodes,
   toggleSelection,
 } from '@flxg/ui/tree';
 
@@ -51,7 +51,8 @@ const OPEN_KEYS = ['ArrowDown', 'ArrowUp', 'Enter', ' '];
  * (`multiple` / `checkbox`), like `fx-tree`'s `selection`. The popup holds an `fx-tree`; focus moves into it on open,
  * `single` closes on select, Escape / Tab / outside click close. `fxTreeNode` templates are passed to the tree.
  * Give the control an `aria-label`; the tree inside the popup is named by the same `aria-label`, else by `placeholder`.
- * Keyless nodes are matched by identity: a re-fetched tree needs a `key` on its nodes to keep the selection.
+ * In `checkbox` mode the trigger shows only the top-most checked nodes (a checked parent stands for its subtree);
+ * the value still holds every checked node. Keyless nodes are matched by identity: a re-fetched tree needs a `key` on its nodes to keep the selection.
  * The trigger is a `div` (it can contain chip buttons), so `<label for>` does not work: use `aria-labelledby`.
  *
  * ```html
@@ -124,13 +125,16 @@ export class FxTreeSelect extends FxFormControl<FxTreeSelection> {
   readonly nodeCollapse = output<FxTreeNodeEvent>();
   /** Emitted when a node became selected or checked. */
   readonly nodeSelect = output<FxTreeNodeEvent>();
-  /** Emitted when a node was unselected, unchecked or removed with its chip. */
+  /** Emitted when a node was unselected, unchecked or removed with its chip; in `checkbox` mode unchecking a parent also unchecks its subtree, only the parent is in the event. */
   readonly nodeUnselect = output<FxTreeNodeEvent>();
 
-  protected readonly selectedNodes = computed(() => selectionList(this.value()));
+  /** `checkbox` shows only the top-most checked nodes, a checked parent stands for its subtree. */
+  protected readonly selectedNodes = computed(() =>
+    displayedNodes(this.selectionMode(), this.options() ?? [], this.value()),
+  );
   protected readonly commaText = computed(() =>
     this.selectedNodes()
-      .map((n) => n.label ?? '')
+      .map((n) => n.label)
       .join(', '),
   );
   protected readonly clearVisible = computed(
@@ -138,8 +142,7 @@ export class FxTreeSelect extends FxFormControl<FxTreeSelection> {
   );
   protected readonly hostClasses = computed(
     () =>
-      'relative min-w-0 align-middle text-sm ' +
-      (this.fluid() ? 'block w-full' : 'inline-block min-w-48'),
+      `relative min-w-0 align-middle text-sm ${this.fluid() ? 'block w-full' : 'inline-block min-w-48'}`,
   );
   protected readonly triggerClasses = computed(
     () => `${SELECT_TRIGGER} ${SELECT_TRIGGER_SIZES[this.size() ?? this.config.size]} py-1`,
@@ -153,9 +156,8 @@ export class FxTreeSelect extends FxFormControl<FxTreeSelection> {
   protected open(): void {
     if (this.isDisabled() || this.isOpen()) return;
     this.dropdown.open(this.trigger().nativeElement, this.panel(), this.vcr);
-    afterNextRender(() => (this.filter() ? this.tree()?.focusFilter() : this.tree()?.focus()), {
-      injector: this.injector,
-    });
+    const focus = () => (this.filter() ? this.tree()?.focusFilter() : this.tree()?.focus());
+    afterNextRender(focus, { injector: this.injector });
   }
 
   protected handleKeydown(event: KeyboardEvent): void {
@@ -176,8 +178,8 @@ export class FxTreeSelect extends FxFormControl<FxTreeSelection> {
 
   protected removeNode(node: FxTreeNode): void {
     if (this.isDisabled()) return;
-    const options = this.options() ?? [];
-    this.updateValue(toggleSelection(this.selectionMode(), options, node, this.value(), true));
+    const mode = this.selectionMode();
+    this.updateValue(toggleSelection(mode, this.options() ?? [], node, this.value(), true));
     this.nodeUnselect.emit({ node });
   }
 

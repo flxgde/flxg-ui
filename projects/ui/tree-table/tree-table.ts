@@ -86,7 +86,7 @@ export class FxTreeTable {
   readonly ariaLabelledby = input<string>(undefined, { alias: 'aria-labelledby' });
   readonly nodeExpand = output<FxTreeTableNodeEvent>();
   readonly nodeCollapse = output<FxTreeTableNodeEvent>();
-  /** A node was selected (`single`) or checked (`checkbox`) by the user. */
+  /** A node was selected (`single`) or checked (`checkbox`): the clicked row only, also in `checkbox` mode. */
   readonly nodeSelect = output<FxTreeTableNodeEvent>();
   /** A node was unselected or unchecked by the user. */
   readonly nodeUnselect = output<FxTreeTableNodeEvent>();

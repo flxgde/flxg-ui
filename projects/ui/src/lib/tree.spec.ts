@@ -65,6 +65,13 @@ describe('checkbox selection', () => {
     expect(toggleChecked(nodes, docs, full)).toEqual([]);
   });
 
+  it('toggling a node that is not in the tree drops its stored entry', () => {
+    const nodes = tree();
+    const lazy: FxTreeNode = { key: 'not-loaded', label: 'Lazy' };
+    const kept = nodes[0].children![0];
+    expect(toggleChecked(nodes, { ...lazy }, [kept, lazy])).toEqual([kept]);
+  });
+
   it('a stored parent counts as checked for descendants; toggling normalizes', () => {
     const nodes = tree();
     const [docs] = nodes;
