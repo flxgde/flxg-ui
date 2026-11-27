@@ -96,7 +96,9 @@ Implemented in `projects/ui/schematics/primeng-migration/ts/` (`migrate-ts.ts` c
 - Type-only symbols (`MenuItem`, `TreeNode`, …) → our types; unknown PrimeNG symbols stay and get a TODO.
 - Tests: standalone component, NgModule, mixed import line, unknown symbol → TODO, idempotency.
 
-### Step 4 – Templates: elements, attributes, inputs, outputs, values
+### Step 4 – Templates: elements, attributes, inputs, outputs, values (done)
+
+Implemented in `projects/ui/schematics/primeng-migration/template/` (`migrate-template.ts` parses and walks, `element-edits.ts` renames per element, `match.ts` applies `limitedTo`, `todo-comment.ts` writes/dedupes `<!-- TODO(flxg-migration): … -->`, `load-compiler.ts` is the ESM `import()` helper) and `ts/inline-templates.ts` / `ts/migrate-inline.ts` (inline `template:` strings, offsets shifted by the literal start). `index.ts` is now async; `.ts` files run before `.html` files because the breadcrumb TODO (kept in `migrate-ts.ts`, regex on the template text) needs the unmigrated template.
 
 - External `templateUrl` files and inline `template:` strings (offsets inside the TS string).
 - Rename elements (incl. closing tags), attribute directives, inputs / outputs in all binding forms (`x`, `[x]`,
@@ -170,6 +172,10 @@ Implemented in `projects/ui/schematics/primeng-migration/ts/` (`migrate-ts.ts` c
    PrimeNG 21 (`selection`); values stay limited to the elements in MIGRATION.md (Step 2 as built).
 
 ## Open questions
+
+- **Step 4, TODOs of input/output/value/attribute rows are emitted already** (e.g. `[style]` on `p-dialog`, `severity="help"`), as HTML comments above the element (inline templates: directly before it when the element does not start its line or the literal is quoted). TODOs of _element_ rows (`p-button` → `button-label`, `p-toast`, …) and `pTemplate` are left to Step 5.
+- **Step 4, inline templates with escape sequences** (`\n`, `\'`) are not parsed; a TODO is put above `template:` when they contain `<p-`. Templates with `${}` substitutions are ignored (as in Step 3).
+- **Step 4, rename conflicts:** if the target name already exists on the element (`styleClass` + `class`, `ariaLabel` + `aria-label`) nothing is renamed and a TODO is added. Templates with syntax errors are skipped silently.
 
 - **Step 3, formatting of rebuilt imports:** a `primeng/*` import line that is only partly migrated is rewritten on one line (`import { A, B } from '…'`), multi-line formatting is lost (run prettier afterwards).
 - **Step 3, dropped modules used outside decorators:** `ToastModule` etc. are only removed when every reference is a direct element of a decorator `imports` / `exports` array; otherwise the import stays untouched (no TODO yet).

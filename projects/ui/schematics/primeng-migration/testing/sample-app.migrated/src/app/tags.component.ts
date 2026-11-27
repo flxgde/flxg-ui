@@ -8,7 +8,7 @@ import { FxBreadcrumb } from '@flxg/ui/breadcrumb';
 @Component({
   selector: 'app-tags',
   imports: [FxBreadcrumb, FxTag],
-  template: `<p-breadcrumb [model]="crumbs" /><p-tag value="x" />`,
+  template: `<fx-breadcrumb [model]="crumbs" /><fx-tag value="x" />`,
 })
 export class Tags {
   crumbs: FxMenuItem[] = [];

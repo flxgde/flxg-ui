@@ -1,1 +1,14 @@
 <p-button label="Save" severity="success" />
+<p-card styleClass="mt-4">
+  <input pInputText pTooltip="Name" [showDelay]="500" [(ngModel)]="name" />
+  <textarea pTextarea [pSize]="size"></textarea>
+  <p-message severity="error" size="small" text="Failed" (onClose)="dismissed()" />
+  <p-tag severity="help" value="x" [styleClass]="extra" class="own" />
+  <p-slider [(ngModel)]="volume" ariaLabel="Volume" (onSlideEnd)="saved()" />
+</p-card>
+@if (visible) {
+  <p-dialog header="Edit" [style]="{ width: '30rem' }" (onHide)="closed()">
+    <p-progressSpinner />
+  </p-dialog>
+}
+<p-breadcrumb [model]="crumbs" />

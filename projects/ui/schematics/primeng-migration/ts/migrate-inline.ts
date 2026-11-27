@@ -1,0 +1,37 @@
+import * as ts from 'typescript';
+import { migrateTemplate } from '../template/migrate-template';
+import type { AngularCompiler } from '../template/load-compiler';
+import { todoEdit } from './edit';
+import { inlineTemplates } from './inline-templates';
+import type { TsMigrationResult } from './migrate-ts';
+
+const ESCAPES_TODO =
+  'This inline template contains escape sequences and was not migrated; migrate it by hand (docs/MIGRATION.md).';
+
+/** Edits for the inline `template:` strings of one `.ts` file (positions in the TS file). */
+export function migrateInlineTemplates(
+  source: string,
+  compiler: AngularCompiler,
+  insertTodos: boolean,
+): TsMigrationResult {
+  const sf = ts.createSourceFile('file.ts', source, ts.ScriptTarget.ES2022, true);
+  const result: TsMigrationResult = { edits: [], rewrites: 0, todos: 0 };
+  for (const template of inlineTemplates(sf)) {
+    if (!template.migratable) {
+      if (insertTodos && /<p-/.test(template.text)) {
+        result.todos += todoEdit(
+          source,
+          template.property.getStart(),
+          [ESCAPES_TODO],
+          result.edits,
+        );
+      }
+      continue;
+    }
+    const inner = migrateTemplate(compiler, template.text, template.site, insertTodos);
+    for (const edit of inner.edits) result.edits.push({ ...edit, pos: edit.pos + template.offset });
+    result.rewrites += inner.rewrites;
+    result.todos += inner.todos;
+  }
+  return result;
+}

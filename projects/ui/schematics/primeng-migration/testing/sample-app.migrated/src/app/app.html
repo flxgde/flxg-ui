@@ -1,1 +1,17 @@
 <p-button label="Save" severity="success" />
+<fx-card class="mt-4">
+  <input fxInput fxTooltip="Name" [tooltipShowDelay]="500" [(ngModel)]="name" />
+  <textarea fxInput [fxSize]="size"></textarea>
+  <fx-message severity="danger" size="sm" text="Failed" (closed)="dismissed()" />
+  <!-- TODO(flxg-migration): `help` and `contrast` have no equivalent: use `secondary` or override a token. -->
+  <!-- TODO(flxg-migration): `styleClass` was not renamed to `class` because the element already has `class`; merge them by hand. -->
+  <fx-tag severity="help" value="x" [styleClass]="extra" class="own" />
+  <fx-slider [(ngModel)]="volume" aria-label="Volume" (slideEnded)="saved()" />
+</fx-card>
+@if (visible) {
+  <!-- TODO(flxg-migration): Replace `[style]="{ width }"` by `width` (or move the content into a component opened with `FxDialog`). -->
+  <fx-inline-dialog header="Edit" [style]="{ width: '30rem' }" (hidden)="closed()">
+    <fx-spinner />
+  </fx-inline-dialog>
+}
+<fx-breadcrumb [model]="crumbs" />
