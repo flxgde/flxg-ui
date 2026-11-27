@@ -7,6 +7,7 @@ import {
   inject,
   input,
 } from '@angular/core';
+import { FX_INPLACE } from '@flxg/ui/inplace';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { ScPageMarkdown } from './page-markdown';
 import { ScPageTab } from './page-tab';
@@ -20,7 +21,7 @@ import { ScToc } from './toc';
 @Component({
   selector: 'sc-page',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [ScToc, RouterLink, ScPageMarkdown],
+  imports: [ScToc, RouterLink, ScPageMarkdown, FX_INPLACE],
   providers: [ScPageTab],
   host: { class: 'flex gap-10' },
   templateUrl: './page.html',
@@ -28,6 +29,8 @@ import { ScToc } from './toc';
 export class ScPage {
   readonly title = input.required<string>();
   readonly importPath = input<string>();
+  /** Bundle constant (e.g. `FX_TABLE`): the header then shows only it and reveals the full `symbols` list on click. */
+  readonly bundle = input<string>();
   readonly symbols = input<string>();
   /** Set `[toc]="false"` to drop the table of contents (pages that need the width). */
   readonly toc = input(true, { transform: booleanAttribute });

@@ -76,3 +76,25 @@ describe('ScPage table of contents', () => {
     });
   });
 });
+
+describe('ScPage import line', () => {
+  it('shows the bundle import and reveals all symbols on click', async () => {
+    @Component({
+      imports: [SC_DOC],
+      template: `<sc-page title="T" importPath="@flxg/ui/x" bundle="FX_X" symbols="FX_X, FxX, FxY"
+        >x</sc-page
+      >`,
+    })
+    class Host {}
+    TestBed.configureTestingModule({ providers: [provideRouter([])] });
+    const fixture = TestBed.createComponent(Host);
+    await fixture.whenStable();
+    const el: HTMLElement = fixture.nativeElement;
+    expect(el.querySelector('header')!.textContent).toContain("import { FX_X } from '@flxg/ui/x'");
+    expect(el.querySelector('header')!.textContent).not.toContain('FxY');
+
+    el.querySelector<HTMLButtonElement>('header fx-inplace button')!.click();
+    await fixture.whenStable();
+    expect(el.querySelector('header')!.textContent).toContain('FX_X, FxX, FxY');
+  });
+});
