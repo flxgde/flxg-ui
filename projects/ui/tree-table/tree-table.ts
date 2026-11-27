@@ -19,15 +19,15 @@ import {
   checkStates,
   flattenTree,
   injectFxConfig,
-  toggleChecked,
 } from '@flxg/ui';
 import { FxSpinner } from '@flxg/ui/spinner';
 import { FxTreeTableColumn } from './tree-table-column';
 import { FxTreeTableHeader } from './tree-table-header';
 import { treeTableKeyAction } from './tree-table-keys';
 import { FxTreeTableNodeEvent, FxTreeTableRow } from './tree-table-row';
+import { FxTreeTableSelection, buildRow, nextSelection } from './tree-table-rows';
 import { FxTreeTableRowTemplate } from './tree-table-row-template';
-import { ignoresRowClick, readField, sameNode, selectionList } from './tree-table-selection';
+import { ignoresRowClick, ignoresRowKey, readField, selectionList } from './tree-table-selection';
 import { FxTreeTableToggler } from './tree-table-toggler';
 import {
   TREE_TABLE_ROW,
@@ -43,9 +43,10 @@ const NO_STATES = new Map<string, FxCheckState>();
  * nodes. Columns come from `columns` (the first holds the toggler) or from `fxTreeTableRow` /
  * `fxTreeTableHeader` templates. Expansion is the `[(expandedKeys)]` model, nodes are never mutated.
  *
- * Keyboard (row focus, one tab stop): Up / Down / Home / End move between rows, Right expands (then moves to the
- * first child), Left collapses (then moves to the parent), Enter / Space selects. No sorting, paging, filtering,
- * lazy loading or scrolling.
+ * Keyboard (row focus, one tab stop; the checkboxes and the chevron are not in the tab order): Up / Down / Home /
+ * End move between rows, Right expands (then moves to the first child), Left collapses (then moves to the parent),
+ * Enter / Space selects or checks. Lazy loading: a node with `leaf: false` is expandable, load its children on
+ * `nodeExpand`. No sorting, paging, filtering or scrolling.
  *
  * ```html
  * <fx-tree-table [value]="files" [columns]="columns" [(expandedKeys)]="expanded" aria-label="Files" />
@@ -76,7 +77,7 @@ export class FxTreeTable {
   /** `single` selects on click, `checkbox` shows a checkbox with checked / partial parents. */
   readonly selectionMode = input<'single' | 'checkbox'>();
   /** `single`: the node (or `null`); `checkbox`: an array of nodes. */
-  readonly selection = model<FxTreeNode | FxTreeNode[] | null>(null);
+  readonly selection = model<FxTreeTableSelection>(null);
   /** Dims the rows (`aria-busy`); without rows a spinner is shown. */
   readonly loading = input(false, { transform: booleanAttribute });
   /** Text without rows; defaults to `labels.noRecords`. */
@@ -85,6 +86,10 @@ export class FxTreeTable {
   readonly ariaLabelledby = input<string>(undefined, { alias: 'aria-labelledby' });
   readonly nodeExpand = output<FxTreeTableNodeEvent>();
   readonly nodeCollapse = output<FxTreeTableNodeEvent>();
+  /** A node was selected (`single`) or checked (`checkbox`) by the user. */
+  readonly nodeSelect = output<FxTreeTableNodeEvent>();
+  /** A node was unselected or unchecked by the user. */
+  readonly nodeUnselect = output<FxTreeTableNodeEvent>();
 
   protected readonly headerTemplate = contentChild(FxTreeTableHeader);
   protected readonly rowTemplate = contentChild(FxTreeTableRowTemplate);
@@ -102,29 +107,14 @@ export class FxTreeTable {
   });
 
   private toRow(flat: FxFlatNode): FxTreeTableRow {
-    const { node, key } = flat;
-    const mode = this.selectionMode();
-    const checkState = this.states().get(key) ?? 'unchecked';
-    const selected =
-      mode === 'checkbox'
-        ? checkState === 'checked'
-        : mode === 'single' && selectionList(this.selection()).some((s) => sameNode(s, node));
-    const row: FxTreeTableRow = {
-      node,
-      key,
-      level: flat.level,
-      posInSet: flat.posInSet,
-      setSize: flat.setSize,
-      expandable: flat.expandable,
-      expanded: flat.expanded,
-      selected,
-      checkbox: mode === 'checkbox',
-      checkState,
-      selectable: node.selectable !== false,
-      toggle: () => this.toggle(flat),
-      select: () => this.select(row),
-    };
-    return row;
+    return buildRow(flat, {
+      mode: this.selectionMode(),
+      states: this.states(),
+      selection: this.selection(),
+      nameField: this.columns()[0]?.field,
+      toggle: (f) => this.toggle(f),
+      select: (row) => this.select(row),
+    });
   }
 
   private toggle(flat: FxFlatNode): void {
@@ -134,14 +124,10 @@ export class FxTreeTable {
   }
 
   private select(row: FxTreeTableRow): void {
-    if (!row.selectable) return;
     const mode = this.selectionMode();
-    if (mode === 'single') this.selection.set(row.selected ? null : row.node);
-    else if (mode === 'checkbox') {
-      this.selection.set(
-        toggleChecked(this.value() ?? [], row.node, selectionList(this.selection())),
-      );
-    }
+    if (!row.selectable || !mode) return;
+    this.selection.set(nextSelection(mode, this.value() ?? [], row, this.selection()));
+    (row.selected ? this.nodeUnselect : this.nodeSelect).emit({ node: row.node });
   }
 
   protected rowClass(row: FxTreeTableRow): string {
@@ -155,10 +141,10 @@ export class FxTreeTable {
   }
 
   protected onRowKey(event: KeyboardEvent, row: FxTreeTableRow): void {
-    if (event.target !== event.currentTarget) return;
+    if (ignoresRowKey(event)) return;
     if (event.key === 'Enter' || event.key === ' ') {
       if (this.selectionMode()) event.preventDefault();
-      if (this.selectionMode()) row.select();
+      row.select();
       return;
     }
     const rtl = getComputedStyle(event.currentTarget as Element).direction === 'rtl';

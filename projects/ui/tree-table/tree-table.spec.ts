@@ -112,6 +112,19 @@ describe('FxTreeTable', () => {
     expect(box(0).indeterminate).toBe(true);
   });
 
+  it('keeps one tab stop in checkbox mode: arrows work from the checkbox, which is not tabbable', async () => {
+    const t = await mount();
+    const box = t.rows()[0].querySelector<HTMLInputElement>('input')!;
+    expect(box.tabIndex).toBe(-1);
+    expect(box.getAttribute('aria-label')).toBe('Select row: Docs');
+
+    box.click();
+    box.focus();
+    press(box, 'ArrowDown');
+    await t.stable();
+    expect(document.activeElement).toBe(t.rows()[1]);
+  });
+
   it('selects a row on click in single mode', async () => {
     const t = await mount();
     t.host.mode.set('single');

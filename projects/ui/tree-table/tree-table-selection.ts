@@ -25,6 +25,19 @@ export function readField(data: unknown, field: string): unknown {
 
 const CONTROLS = 'a[href], button, input, select, textarea, label, [role="checkbox"]';
 
+/**
+ * Keys typed into an editor inside the row are not row keys; Enter / Space on a control (checkbox, button)
+ * belong to that control, so they must not be handled twice. Arrow keys work from anywhere in the row.
+ */
+export function ignoresRowKey(event: KeyboardEvent): boolean {
+  const target = event.target as Element;
+  if (target === event.currentTarget) return false;
+  if (target.closest('textarea, select, input:not([type="checkbox"]), [contenteditable="true"]')) {
+    return true;
+  }
+  return (event.key === 'Enter' || event.key === ' ') && !!target.closest(CONTROLS);
+}
+
 /** A click on a control inside the row or the end of a text selection must not select the row. */
 export function ignoresRowClick(event: Event): boolean {
   return !!(event.target as Element).closest(CONTROLS) || !!window.getSelection()?.toString();

@@ -5,6 +5,8 @@ import { FxCheckState, FxTreeNode } from '@flxg/ui';
 export interface FxTreeTableRow<T = any> {
   node: FxTreeNode<T>;
   key: string;
+  /** Name for screen readers (`node.label`, else the first column's value); may be empty. */
+  name: string;
   /** 1-based nesting level. */
   level: number;
   posInSet: number;

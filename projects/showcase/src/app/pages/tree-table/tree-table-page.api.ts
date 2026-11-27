@@ -49,6 +49,16 @@ export const TREE_TABLE_API: ApiRow[] = [
   },
   { name: '(nodeCollapse)', type: 'FxTreeTableNodeEvent', description: 'A row was collapsed.' },
   {
+    name: '(nodeSelect)',
+    type: 'FxTreeTableNodeEvent',
+    description: 'The user selected (`single`) or checked (`checkbox`) a node.',
+  },
+  {
+    name: '(nodeUnselect)',
+    type: 'FxTreeTableNodeEvent',
+    description: 'The user unselected or unchecked a node.',
+  },
+  {
     name: 'fxTreeTableHeader',
     type: 'Slot',
     description: 'Custom header rendered inside `thead`: write the `<tr>`.',
