@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { SC_DOC } from '../../shared';
+import { SelectRequiredExample } from './examples/required.example';
 import { SelectBasicExample } from './examples/basic.example';
 import { SelectFilterExample } from './examples/filter.example';
 import { SelectFloatLabelExample } from './examples/float-label.example';
@@ -14,6 +15,7 @@ import { SELECT_API } from './select-page.api';
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
     SC_DOC,
+    SelectRequiredExample,
     SelectBasicExample,
     SelectObjectsExample,
     SelectFilterExample,

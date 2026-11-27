@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { SC_DOC } from '../../shared';
+import { ListboxRequiredExample } from './examples/required.example';
 import { ListboxBasicExample } from './examples/basic.example';
 import { ListboxGroupsExample } from './examples/groups.example';
 import { ListboxMultipleExample } from './examples/multiple.example';
@@ -12,6 +13,7 @@ import { LISTBOX_API } from './listbox-page.api';
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
     SC_DOC,
+    ListboxRequiredExample,
     ListboxBasicExample,
     ListboxObjectsExample,
     ListboxMultipleExample,
