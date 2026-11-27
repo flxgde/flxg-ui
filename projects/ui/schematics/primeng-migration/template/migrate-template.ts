@@ -1,9 +1,8 @@
 import type * as Compiler from '@angular/compiler';
 import { eolOf, type Edit } from '../ts/edit';
-import { tableBodyContext, treeTableBodyContext } from '../mapping';
+import { treeTableBodyContext } from '../mapping';
 import { ColumnLoops } from './column-loops';
 import { contextEdits } from './context-edits';
-import { keyEdits } from './key-edits';
 import { elementEdits, type TemplateContext } from './element-edits';
 import { elementTemplateTodo, templateEdits } from './template-edits';
 import { registerExisting, type Frame } from './frames';
@@ -94,8 +93,6 @@ export function migrateTemplate(
         const tree = treeTableBodyContext;
         if (tree.hosts.includes(parent.name) && directive(tree.directive))
           contextEdits(compiler, template, tree, this.target);
-        if (tableBodyContext.hosts.includes(parent.name) && directive(tableBodyContext.directive))
-          keyEdits(template, tableBodyContext, this.target);
       }
       if (parent?.name === 'p-table' && isTemplateOf(template, 'fxTableHeader', applied))
         columns.enterHeader(template.variables);

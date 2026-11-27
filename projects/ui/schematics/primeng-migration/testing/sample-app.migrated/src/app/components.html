@@ -110,8 +110,7 @@
 <!-- TODO(flxg-migration): Row editing is not built (only cell editing: `fxEditableCell`): edit in your own way. -->
 <!-- TODO(flxg-migration): `(editInit)` / `(editComplete)` / `(editCancel)` emit `{ row, field, index, originalEvent }`: the PrimeNG `data` is `row`, `index` is the index within the page (`-1` when the row left the page) and `originalEvent` is also set on `editInit`. -->
 <fx-table [value]="rows" editMode="cell" [editingRowKeys]="editing" (editInit)="started($event)" (editComplete)="saved($event.data)" (editCancel)="cancelled()">
-  <!-- TODO(flxg-migration): `index` counts within the current page; PrimeNG `rowIndex` included the page offset (`first`) when the table had a paginator: add the offset yourself if you need the position in `value`. -->
-  <ng-template fxTableRow let-row let-index="index">
+  <ng-template fxTableRow let-row let-index="rowIndex">
     <!-- TODO(flxg-migration): Row editing is not built (only cell editing: `fxEditableCell`): edit in your own way. -->
     <tr [pEditableRow]="row">
       <!-- TODO(flxg-migration): Not built: the first input, textarea, select, button, combobox or focusable element of the editor gets the focus. -->
@@ -132,12 +131,11 @@
   <ng-template fxTableHeader let-columns>
     <tr>
       <th *ngFor="let col of columns" [fxReorderableColumn]="col.field" [fxReorderableColumnDisabled]="col.locked">{{ col.header }}</th>
-      <!-- TODO(flxg-migration): Set the column `field`: `<th [fxReorderableColumn]="column.field">` (PrimeNG `pReorderableColumn` has no value) inside a header that loops over the `columns` of the `fxTableHeader` context. -->
+      <!-- TODO(flxg-migration): Set the column `field`: `<th [fxReorderableColumn]="col.field">` (PrimeNG `pReorderableColumn` has no value) inside a header that loops over the `columns` of the `fxTableHeader` context. -->
       <th fxReorderableColumn>Fixed</th>
     </tr>
   </ng-template>
-  <!-- TODO(flxg-migration): `index` counts within the current page; PrimeNG `rowIndex` included the page offset (`first`) when the table had a paginator: add the offset yourself if you need the position in `value`. -->
-  <ng-template fxTableRow let-row let-columns="columns" let-rowIndex="index">
+  <ng-template fxTableRow let-row let-columns="columns" let-rowIndex="rowIndex">
     <tr><td *ngFor="let col of columns">{{ rowIndex }} {{ row[col.field] }}</td></tr>
   </ng-template>
 </fx-table>

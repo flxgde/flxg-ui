@@ -7,7 +7,7 @@ export const TABLE_TEMPLATE_API: ApiRow[] = [
     name: 'ng-template[fxTableRow]',
     type: 'FxTableRowTemplate',
     description:
-      'Template mode (PrimeNG `pTemplate="body"`): your own `<tr>` per row of the current page (after filter, sort and page). Context: `$implicit` = row, `index` (within the page), `selected`, `expanded`, `columns`. `[columns]` is optional then.',
+      'Template mode (PrimeNG `pTemplate="body"`): your own `<tr>` per row of the current page (after filter, sort and page). Context: `$implicit` = row, `index` (within the page), `rowIndex` (across all pages, PrimeNG `rowIndex`), `selected`, `expanded`, `columns`. `[columns]` is optional then.',
   },
   {
     kind: 'template',

@@ -101,5 +101,5 @@ server port with Chrome (connected; :4300 runs from main and watches files – n
 - Step 4: the field of `pReorderableColumn` is derived only from a loop (`@for` / `*ngFor`) over the `columns` variable
   of the header template; a loop over the component's own column array gets the rename plus a TODO (it cannot be known
   that its items have a `field`). Even a derived `col.field` assumes the columns are `{ field, … }` objects.
-- Step 4: PrimeNG `rowIndex` includes the page offset (`first + i` with a paginator), our `index` is within the page;
-  the schematic only notes it (a TODO on every rewritten template).
+- Step 4 (owner decision): the row template context has `rowIndex` (`first + index`, like PrimeNG); the schematic
+  leaves `let-x="rowIndex"` unchanged.

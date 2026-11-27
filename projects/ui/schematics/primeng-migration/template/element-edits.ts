@@ -3,7 +3,7 @@ import { elements } from '../mapping';
 import type { Edit } from '../ts/edit';
 import { writtenAttributes, type Attr } from './written-attributes';
 import { findAttribute, findInput, findOutput, todoText, type ElementInfo } from './match';
-import { bindColumnField } from './key-edits';
+import { bindColumnField } from './column-field-edit';
 import { valueFor } from './value-edits';
 import { todoInsert, type TemplateSite } from './todo-comment';
 import { unknownBindingsNote, type Binding } from './unknown-bindings';

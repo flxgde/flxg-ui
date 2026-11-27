@@ -75,20 +75,11 @@ describe('primeng-migration: table column reorder', () => {
 });
 
 describe('primeng-migration: table body context', () => {
-  it('maps rowIndex to index, keeps the variable and notes the page offset', async () => {
+  it('keeps let-x="rowIndex" unchanged (fx-table has the key) and adds no TODO', async () => {
     const out = await html(
       '<p-table [value]="r"><ng-template pTemplate="body" let-row let-i="rowIndex"><tr><td>{{ i }}</td></tr></ng-template></p-table>',
     );
-    expect(out).toContain('let-row let-i="index">');
-    expect(out).toContain('{{ i }}');
-    expect(out).toContain('within the current page');
-  });
-
-  it('leaves other keys and non-table templates alone', async () => {
-    const out = await html(
-      '<p-table [value]="r"><ng-template #body let-row let-columns="columns" let-open="expanded"><tr></tr></ng-template></p-table>',
-    );
-    expect(out).toContain('let-columns="columns" let-open="expanded"');
-    expect(out).not.toContain('within the current page');
+    expect(out).toContain('fxTableRow let-row let-i="rowIndex">');
+    expect(out).not.toContain('TODO(flxg-migration)');
   });
 });

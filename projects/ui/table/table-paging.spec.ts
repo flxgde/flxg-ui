@@ -1,6 +1,7 @@
 import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { FxTable } from './table';
+import { FxTableRowTemplate } from './table-row-template';
 import { FxTableColumn } from './column';
 import { FxTableState } from './table-state';
 
@@ -99,5 +100,33 @@ describe('FxTable paging', () => {
     expect(t.host.size()).toBe(5);
     expect(t.host.state()).toEqual({ first: 0, rows: 5 });
     expect(t.names().length).toBe(5);
+  });
+});
+
+@Component({
+  imports: [FxTable, FxTableRowTemplate],
+  template: `
+    <fx-table [value]="rows" [(state)]="state" [rows]="3">
+      <ng-template fxTableRow let-row let-index="index" let-rowIndex="rowIndex">
+        <tr>
+          <td>{{ row }}:{{ index }}:{{ rowIndex }}</td>
+        </tr>
+      </ng-template>
+    </fx-table>
+  `,
+})
+class TemplateHost {
+  readonly rows = ['a', 'b', 'c', 'd', 'e', 'f', 'g'];
+  readonly state = signal<FxTableState | undefined>({ first: 3, rows: 3 });
+}
+
+describe('FxTable row template rowIndex', () => {
+  it('counts across pages while index counts within the page', async () => {
+    const fixture = TestBed.createComponent(TemplateHost);
+    await fixture.whenStable();
+    const cells = Array.from(
+      (fixture.nativeElement as HTMLElement).querySelectorAll('tbody td'),
+    ).map((td) => td.textContent!.trim());
+    expect(cells).toEqual(['d:0:3', 'e:1:4', 'f:2:5']);
   });
 });

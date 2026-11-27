@@ -102,9 +102,11 @@ export abstract class FxTableTemplate<T> extends FxTableEditing<T> {
   };
 
   protected rowContext(row: unknown): FxTableRowContext {
+    const index = this.rowIndexes().get(row) ?? 0;
     return {
       $implicit: row,
-      index: this.rowIndexes().get(row) ?? 0,
+      index,
+      rowIndex: this.first() + index,
       selected: this.isRowSelected(row),
       expanded: this.isExpanded(row),
       columns: this.orderedColumns() as FxTableRowContext['columns'],

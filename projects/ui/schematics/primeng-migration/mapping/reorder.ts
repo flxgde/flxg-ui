@@ -13,7 +13,7 @@ export const reorderTodos: TodoPattern[] = [
   {
     id: 'column-field',
     attribute: 'pReorderableColumn',
-    text: 'Set the column `field`: `<th [fxReorderableColumn]="column.field">` (PrimeNG `pReorderableColumn` has no value) inside a header that loops over the `columns` of the `fxTableHeader` context.',
+    text: 'Set the column `field`: `<th [fxReorderableColumn]="col.field">` (PrimeNG `pReorderableColumn` has no value) inside a header that loops over the `columns` of the `fxTableHeader` context.',
   },
   {
     id: 'column-reorder-event',

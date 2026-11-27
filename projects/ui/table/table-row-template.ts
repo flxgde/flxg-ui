@@ -8,6 +8,8 @@ export interface FxTableRowContext {
   $implicit: any;
   /** Index of the row within the current page. */
   index: number;
+  /** Index across all pages (PrimeNG `rowIndex`): `first + index`, equal to `index` without paging; lazy: `state.first + index`. */
+  rowIndex: number;
   selected: boolean;
   expanded: boolean;
   /** The `columns` input in display order (`reorderableColumns` applied); empty in pure template mode. */
@@ -16,7 +18,7 @@ export interface FxTableRowContext {
 
 /**
  * The body row of template mode (PrimeNG: `pTemplate="body"`): one `<tr>` per row of the current page, after
- * filtering, sorting and paging. Context: `$implicit` = row, `index`, `selected`, `expanded`, `columns`. Having
+ * filtering, sorting and paging. Context: `$implicit` = row, `index`, `rowIndex`, `selected`, `expanded`, `columns`. Having
  * this template switches the table to template mode.
  *
  * ```html
