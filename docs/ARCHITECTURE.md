@@ -414,7 +414,10 @@ Decisions behind the responsive docs (details in `docs/CONVENTIONS.md` → Showc
 The npm package ships markdown for AI agents, announced in `projects/ui/package.json` under the `flxg` key
 (`bestPractices`, `docs`; modelled on Angular's `angular` key). `projects/ui/resources/best-practices.md` is hand-written
 and copied by the ng-package `assets`. Component and guide pages are generated at build time from the showcase into
-`dist/ui/resources/` and not committed, see `docs/plans/agent-docs.md`.
+`dist/ui/resources/` and not committed, see `docs/plans/agent-docs.md`. The same generator run renders once and also
+writes `projects/showcase/public/llms.txt` + `llms/**` (git-ignored), so the showcase serves `/llms.txt` and
+`/llms/{best-practices,components/*,guides/*}.md`. It runs in `prestart` / `prebuild`, needs no `dist/`, and writes
+`dist/ui/resources` only when `dist/ui` exists (`build:ui`). See `docs/plans/llms-docs.md`.
 
 ## Theme designer (showcase only)
 
