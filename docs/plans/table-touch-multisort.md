@@ -1,6 +1,6 @@
 # Table: multi sort without ctrl / meta (touch): implementation plan
 
-Status: planned 2026-11-27. One step. Read `CLAUDE.md`, `docs/CONVENTIONS.md`, `docs/TESTING.md`,
+Status: done 2026-11-27 (reviewed, browser-checked with mouse clicks; touch not emulated). One step. Read `CLAUDE.md`, `docs/CONVENTIONS.md`, `docs/TESTING.md`,
 `docs/ARCHITECTURE.md` (table section) and `docs/plans/M5.md` ("How to work" of `docs/plans/M3.md` applies).
 
 ROADMAP item: "Table: touch-friendly multi sort (ctrl / meta click is awkward on touch) – a toggle, or always
@@ -34,4 +34,4 @@ PrimeNG equivalent – an @flxg/ui addition), `docs/ARCHITECTURE.md` (table sect
 
 ## Open questions
 
-- Clearing all sort columns: no dedicated API; apps set `state` (e.g. `{ ...state, multiSort: [] }`) – nothing added. Header shows no order badges for multi sort (unchanged).
+- Clearing all sort columns: no dedicated API; apps set `state` (e.g. `{ ...state, multiSort: [] }`) – nothing added. Config-mode headers show a priority badge for multi sort (`aria-hidden`), template-mode headers (`th[fxSortable]`) show none; the priority is not exposed to screen readers in either mode (pre-existing, ROADMAP item).

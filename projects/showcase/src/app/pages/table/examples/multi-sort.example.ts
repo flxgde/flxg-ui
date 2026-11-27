@@ -63,7 +63,7 @@ export class TableMultiSortExample {
     { field: 'age', header: 'Age', sortable: true, align: 'end' },
     { field: 'address.city', header: 'City' },
   ];
-  // sortMode="multiple" stores the sort in `multiSort`, highest priority first.
   protected readonly additive = signal(false);
+  // sortMode="multiple" stores the sort in `multiSort`, highest priority first.
   protected readonly state = signal<FxTableState | undefined>(undefined);
 }

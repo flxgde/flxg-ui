@@ -250,7 +250,9 @@ model, lenient filter, slim TreeTable, simple OrganizationChart).
 - [x] Table filter panel step 3b: built-in `filter: 'options'` (checkbox list from `filterOptions`, match mode `in`, search from 8 options)
 - [ ] Table: removable chips of the active filters above the table (later, owner decision)
 - [ ] Table: inline editing (`pEditableColumn`, 7× in the app) and column reorder (`pReorderableColumn`, 4×) – not needed for now, build only if a migration needs them
-- [ ] Table: touch-friendly multi sort (ctrl / meta click is awkward on touch) – a toggle, or always additive in `multiple` mode
+- [x] Table: touch-friendly multi sort (2026-11-27, `docs/plans/table-touch-multisort.md`: `additiveSort` input)
+- [ ] Table: expose the multi sort priority to screen readers (config-mode badge is `aria-hidden`, template mode
+      shows none) and optionally a priority badge in `fx-table-sort-icon`
 - [ ] Table: optional per-column comparator (`FxTableColumn.compare`) if the table-level `customSort` turns out to be too coarse
 - [x] Scan the consumer app for actually used PrimeNG components/features and adjust the milestones
 - [x] Verify the Signal Forms `[formField]` integration (contract test + showcase example)
