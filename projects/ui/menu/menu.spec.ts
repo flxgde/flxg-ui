@@ -65,20 +65,23 @@ describe('FxMenu', () => {
   describe('items', () => {
     @Component({
       imports: [FxMenu, FxMenuTrigger],
-      template: `<button [fxMenuTrigger]="menu">Actions</button><fx-menu #menu [items]="items" />`,
+      template: `<button [fxMenuTrigger]="menu">Actions</button
+        ><fx-menu #menu [items]="items" [tiered]="tiered" />`,
     })
     class Host {
       items: FxMenuItem[] = [];
+      tiered = false;
     }
     @Component({ template: '' })
     class Page {}
 
-    async function open(items: FxMenuItem[], router = true) {
+    async function open(items: FxMenuItem[], router = true, tiered = false) {
       TestBed.configureTestingModule({
         providers: router ? [provideRouter([{ path: 'orders', component: Page }])] : [],
       });
       const fixture = TestBed.createComponent(Host);
       fixture.componentInstance.items = items;
+      fixture.componentInstance.tiered = tiered;
       await fixture.whenStable();
       fixture.nativeElement.querySelector('button').click();
       await fixture.whenStable();
@@ -139,6 +142,99 @@ describe('FxMenu', () => {
       await fixture.whenStable();
       entries()[1].dispatchEvent(space());
       expect(command).toHaveBeenCalledTimes(2);
+    });
+
+    it('opens submenus with the keyboard and closes the whole menu from a nested command', async () => {
+      const save = vi.fn();
+      const fixture = await open(
+        [{ label: 'File', items: [{ label: 'Save', command: save }, { label: 'Export' }] }],
+        false,
+        true,
+      );
+      const key = (el: Element, k: string, code: number) =>
+        el.dispatchEvent(
+          new KeyboardEvent('keydown', { key: k, keyCode: code, bubbles: true, cancelable: true }),
+        );
+      const file = entries()[0];
+      expect(file.getAttribute('aria-haspopup')).toBe('menu');
+      key(file, 'ArrowRight', 39);
+      await fixture.whenStable();
+      expect(document.querySelectorAll('[role=menu]')).toHaveLength(2);
+      expect(document.activeElement?.textContent?.trim()).toBe('Save');
+
+      key(document.activeElement!, 'ArrowLeft', 37);
+      await fixture.whenStable();
+      expect(document.activeElement).toBe(file);
+
+      key(file, 'ArrowRight', 39);
+      await fixture.whenStable();
+      (document.activeElement as HTMLElement).click();
+      await fixture.whenStable();
+      expect(save).toHaveBeenCalledOnce();
+      expect(fixture.nativeElement.querySelector('button').getAttribute('aria-expanded')).toBe(
+        'false',
+      );
+      expect(document.querySelectorAll('[role=menu]')).toHaveLength(0);
+    });
+
+    it('does not open a disabled submenu', async () => {
+      const command = vi.fn();
+      const fixture = await open(
+        [{ label: 'File', disabled: true, items: [{ label: 'Save', command }] }],
+        false,
+        true,
+      );
+      const file = entries()[0];
+      file.click();
+      file.dispatchEvent(
+        new KeyboardEvent('keydown', { key: 'ArrowRight', keyCode: 39, bubbles: true }),
+      );
+      await fixture.whenStable();
+      expect(document.querySelectorAll('[role=menu]')).toHaveLength(1);
+    });
+
+    it('shows reassigned children when a submenu is opened again', async () => {
+      const fixture = await open([{ label: 'File', items: [{ label: 'Old' }] }], false, true);
+      const openSub = async () => {
+        entries()[0].dispatchEvent(
+          new KeyboardEvent('keydown', { key: 'ArrowRight', keyCode: 39, bubbles: true }),
+        );
+        await fixture.whenStable();
+      };
+      await openSub();
+      expect(document.activeElement?.textContent?.trim()).toBe('Old');
+      document.activeElement!.dispatchEvent(
+        new KeyboardEvent('keydown', { key: 'ArrowLeft', keyCode: 37, bubbles: true }),
+      );
+      await fixture.whenStable();
+      fixture.componentInstance.items = [{ label: 'File', items: [{ label: 'New' }] }];
+      fixture.detectChanges();
+      await fixture.whenStable();
+      await openSub();
+      expect(document.activeElement?.textContent?.trim()).toBe('New');
+    });
+
+    it('renders groups only at the root; deeper items are named submenus', async () => {
+      const fixture = await open([
+        {
+          label: 'G',
+          items: [{ label: 'More', items: [{ label: 'Deep', items: [{ label: 'X' }] }] }],
+        },
+        {
+          label: 'Hollow',
+          items: [{ label: 'Inner', items: [{ label: 'Gone', visible: false }] }],
+        },
+      ]);
+      const more = entries()[0];
+      expect(entries().map((e) => e.getAttribute('aria-haspopup'))).toEqual(['menu']);
+      more.dispatchEvent(
+        new KeyboardEvent('keydown', { key: 'ArrowRight', keyCode: 39, bubbles: true }),
+      );
+      await fixture.whenStable();
+      const menus = document.querySelectorAll('[role=menu]');
+      expect(menus).toHaveLength(2);
+      expect(document.querySelectorAll('[role=group]')).toHaveLength(1);
+      expect(document.getElementById(menus[1].getAttribute('aria-labelledby')!)).toBe(more);
     });
 
     it('does nothing for disabled link items', async () => {

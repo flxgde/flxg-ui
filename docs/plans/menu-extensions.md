@@ -38,7 +38,7 @@ seems necessary, stop and write it into "Open questions".
   `routerLink` navigates (RouterTestingHarness or `provideRouter`), `url` item renders a link.
 - Showcase: groups + links demo (`*.example.ts`), API table update, MIGRATION row for `p-menu` updated.
 
-## Step 2 – Tiered menu (submenus)
+## Step 2 – Tiered menu (submenus) (done 2026-11-27, browser check open)
 
 - Input `tiered` (boolean): items with `items` become submenu triggers (`cdkMenuTriggerFor` to a nested
   `ng-template` with `cdkMenu`, recursive), chevron icon (RTL-aware), ArrowRight / ArrowLeft / Escape from the CDK.
@@ -65,6 +65,8 @@ page on your own dev server port (Chrome) if connected, otherwise say what was n
 - PrimeNG `MenuItem` fields not mapped (tooltip, badge, style/styleClass, title, queryParamsHandling,
   routerLinkActiveOptions, state, expanded, escape, ...): not built; `id` exists in PrimeNG 21's `MenuItem` (checked in
   the `primeng@21.1.10` typings by the main session), `ariaLabel` does not (documented as an @flxg/ui addition).
-- Step 2 must handle `items` nested inside a group's children (step 1 renders them as plain items, no code yet).
+- Only the root list of a non-tiered menu renders groups; every `items` below the root (inside a group or a submenu) is a submenu.
+- `p-tieredMenu` has no own MIGRATION row / schematic mapping yet (the mapping lives in `projects/ui/schematics`, off-limits here; documented in the `p-menu` row). The main session adds the mapping after the merge.
+- Step 2 tests cover ArrowRight/ArrowLeft and nested command closing; Escape comes from the CDK and is not unit-tested.
 - Enter on link items relies on the browser's native click (CDK `eventDispatchesNativeClick`); synthetic untrusted
   Enter events do not click, so only Space is covered by a unit test.

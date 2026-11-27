@@ -374,7 +374,12 @@ complex cases (M4).
 - Menus reuse `cdk/menu` (keyboard, typeahead, ARIA) instead of reimplementing it. `fx-menu` items with `items` are
   groups (`role=group`, one level, like `p-menu`); `routerLink` items render `<a cdkMenuItem [routerLink]>`, which only
   needs the router when such an item exists. The item templates are declared _inside_ the `cdkMenu` element, otherwise
-  `CdkMenuItem` cannot find the menu stack through the template's declaration injector.
+  `CdkMenuItem` cannot find the menu stack through the template's declaration injector. Only the root list of a non-tiered menu renders groups;
+  every other `items` is a submenu (`tiered`: also at the root). Submenus reuse the same `#menu` template recursively via `cdkMenuTriggerFor` + `cdkMenuTriggerData`;
+  it must stay one template that holds `cdkMenu` itself (not wrapped in an `ngTemplateOutlet`), because the CDK passes
+  the menu stack through the portal injector, which nested outlet views do not see (the menu then never closes). The CDK caches the first `cdkMenuTriggerData`, so it carries only the index path;
+  the children are read lazily from `items()`. Disabled submenu triggers get no `cdkMenuTriggerFor` (the CDK has no
+  disabled guard).
 - Placements (`FxPlacement`) map to CDK positions with the opposite side as fallback (`fxConnectedPositions`).
 - Enter animations use Tailwind's `starting:` variant (`@starting-style`), no animation package.
 - The table filter panel (`filterDisplay="panel"`) is deliberately **not** an overlay: no CDK overlay, no viewport

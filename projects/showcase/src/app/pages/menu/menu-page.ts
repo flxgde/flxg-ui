@@ -3,11 +3,12 @@ import { SC_DOC } from '../../shared';
 import { MENU_API } from './menu-page.api';
 import { MenuBasicExample } from './examples/basic.example';
 import { MenuGroupsLinksExample } from './examples/groups-links.example';
+import { MenuTieredExample } from './examples/tiered.example';
 import { MenuFullExample } from './examples/full.example';
 
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [SC_DOC, MenuBasicExample, MenuFullExample, MenuGroupsLinksExample],
+  imports: [SC_DOC, MenuBasicExample, MenuFullExample, MenuGroupsLinksExample, MenuTieredExample],
   templateUrl: './menu-page.html',
 })
 export default class MenuPage {

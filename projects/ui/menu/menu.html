@@ -1,13 +1,15 @@
-<ng-template #menu>
+<ng-template #menu let-menuPath>
+  @let path = menuPath ?? [];
   <div
     cdkMenu
+    [attr.aria-labelledby]="labelId(path)"
     animate.leave="opacity-0 -translate-y-1"
     class="flex min-w-[var(--fx-menu-min-width,11rem)] flex-col py-1 text-sm outline-none transition-[opacity,translate] duration-fx-slow ease-fx-out starting:-translate-y-1 starting:opacity-0 data-leaving:-translate-y-1 data-leaving:opacity-0"
     [class]="panelClass"
   >
-    @for (item of items(); track $index; let i = $index) {
+    @for (item of listAt(path); track $index; let i = $index) {
       @if (item.visible !== false) {
-        @if (item.items) {
+        @if (item.items && !tiered() && path.length === 0) {
           @if (hasVisibleChild(item)) {
             <div role="group" [attr.aria-labelledby]="id + '-g' + i">
               <div
@@ -17,20 +19,49 @@
               >
                 {{ item.label }}
               </div>
-              @for (child of item.items; track $index) {
-                <ng-container *ngTemplateOutlet="entry; context: { $implicit: child }" />
+              @for (child of item.items; track $index; let c = $index) {
+                <ng-container
+                  *ngTemplateOutlet="entry; context: { $implicit: child, at: at(path, i, c) }"
+                />
               }
             </div>
           }
         } @else {
-          <ng-container *ngTemplateOutlet="entry; context: { $implicit: item }" />
+          <ng-container *ngTemplateOutlet="entry; context: { $implicit: item, at: at(path, i) }" />
         }
       }
     }
-    <ng-template #entry let-item>
+    <ng-template #entry let-item let-at="at">
       @if (item.visible !== false) {
         @if (item.separator) {
           <div role="separator" class="my-1 border-t border-fx-border"></div>
+        } @else if (item.items) {
+          @if (hasVisibleChild(item)) {
+            <button
+              type="button"
+              cdkMenuItem
+              [class]="itemClass"
+              [class.text-fx-danger-text]="item.danger"
+              [class.text-inherit]="!item.danger"
+              [attr.id]="item.id ?? triggerId(at)"
+              [attr.aria-label]="item.label ? null : item.ariaLabel"
+              [cdkMenuItemDisabled]="!!item.disabled"
+              [cdkMenuTriggerFor]="item.disabled ? null : menu"
+              [cdkMenuTriggerData]="submenuData(at)"
+            >
+              <ng-container *ngTemplateOutlet="content; context: { $implicit: item }" />
+              <svg
+                class="ms-auto size-3.5 shrink-0 rtl:rotate-180"
+                viewBox="0 0 16 16"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                aria-hidden="true"
+              >
+                <path d="M6 3l5 5-5 5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+          }
         } @else if (item.routerLink !== undefined && item.routerLink !== null) {
           <a
             fxMenuLink
