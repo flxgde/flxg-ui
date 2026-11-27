@@ -1,0 +1,114 @@
+<div
+  #trigger
+  role="combobox"
+  aria-haspopup="tree"
+  [id]="inputId()"
+  [class]="triggerClasses()"
+  [attr.tabindex]="isDisabled() ? -1 : 0"
+  [attr.aria-disabled]="isDisabled() || null"
+  [attr.aria-expanded]="isOpen()"
+  [attr.aria-controls]="isOpen() ? treeId : null"
+  [attr.aria-invalid]="errorState() || null"
+  [attr.aria-required]="required() || null"
+  [attr.aria-label]="ariaLabel() || null"
+  [attr.aria-labelledby]="ariaLabelledby() || null"
+  [attr.aria-busy]="loading() || null"
+  (click)="toggle()"
+  (keydown)="handleKeydown($event)"
+  (blur)="handleBlur()"
+>
+  <span class="flex min-w-0 flex-1 flex-wrap items-center gap-1" [class.pe-6]="clearVisible()">
+    @if (!selectedNodes().length) {
+      <span class="truncate text-fx-fg-subtle" data-placeholder>{{ placeholder() }}</span>
+    } @else if (display() === 'chip' && selectionMode() !== 'single') {
+      @for (node of selectedNodes(); track $index) {
+        <fx-chip
+          class="text-xs"
+          [label]="node.label ?? ''"
+          removable
+          (removed)="removeNode(node)"
+          (click)="$event.stopPropagation()"
+        />
+      }
+    } @else {
+      <span class="truncate">{{ commaText() }}</span>
+    }
+  </span>
+  @if (loading()) {
+    <fx-spinner size="1rem" class="text-fx-fg-muted" />
+  } @else {
+    <svg [class]="chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      <path
+        d="M4 6l4 4 4-4"
+        stroke="currentColor"
+        stroke-width="1.6"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+    </svg>
+  }
+</div>
+@if (clearVisible()) {
+  <button
+    type="button"
+    class="absolute end-9 top-1/2 inline-flex -translate-y-1/2 cursor-pointer rounded-full border-0 bg-transparent p-0.5 text-fx-fg-muted hover:bg-fx-bg-muted hover:text-fx-fg"
+    [attr.aria-label]="config.labels.clear"
+    (click)="clear()"
+  >
+    <svg class="size-3.5" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      <path
+        d="M4 4l8 8M12 4l-8 8"
+        stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linecap="round"
+      />
+    </svg>
+  </button>
+}
+
+<ng-template #panel>
+  <div
+    class="overflow-hidden transition-[opacity,translate] duration-fx-slow ease-fx-out starting:-translate-y-1 starting:opacity-0 data-leaving:-translate-y-1 data-leaving:opacity-0"
+    [class]="panelClass"
+  >
+    <div class="max-h-(--fx-option-list-max-height,18rem) overflow-auto">
+      <fx-tree
+        plain
+        [treeId]="treeId"
+        [value]="options()"
+        [selectionMode]="selectionMode()"
+        [selection]="value()"
+        [filter]="filter()"
+        [filterPlaceholder]="filterPlaceholder()"
+        [loading]="loading()"
+        [emptyMessage]="emptyMessage()"
+        [aria-label]="ariaLabel() || placeholder()"
+        [aria-labelledby]="ariaLabelledby()"
+        [(expandedKeys)]="expandedKeys"
+        (selectionChange)="setSelection($event)"
+        (nodeExpand)="nodeExpand.emit($event)"
+        (nodeCollapse)="nodeCollapse.emit($event)"
+        (nodeSelect)="nodeSelect.emit($event)"
+        (nodeUnselect)="nodeUnselect.emit($event)"
+      >
+        @for (t of templates(); track t) {
+          <ng-template
+            fxTreeNode
+            [type]="t.type()"
+            let-node
+            let-level="level"
+            let-expanded="expanded"
+            let-selected="selected"
+          >
+            <ng-container
+              *ngTemplateOutlet="
+                t.template;
+                context: { $implicit: node, level: level, expanded: expanded, selected: selected }
+              "
+            />
+          </ng-template>
+        }
+      </fx-tree>
+    </div>
+  </div>
+</ng-template>

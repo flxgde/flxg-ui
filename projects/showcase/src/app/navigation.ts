@@ -17,6 +17,7 @@ export const NAV: NavItem[] = [
   { path: 'radio', label: 'Radio', group: 'Form' },
   { path: 'select', label: 'Select', group: 'Form' },
   { path: 'multiselect', label: 'MultiSelect', group: 'Form' },
+  { path: 'tree-select', label: 'TreeSelect', group: 'Form' },
   { path: 'select-button', label: 'SelectButton', group: 'Form' },
   { path: 'listbox', label: 'Listbox', group: 'Form' },
   { path: 'toggle', label: 'Toggle', group: 'Form' },
