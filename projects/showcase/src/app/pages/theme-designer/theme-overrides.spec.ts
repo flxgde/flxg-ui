@@ -39,11 +39,25 @@ describe('ScThemeOverrides', () => {
   it('applies stored overrides when the service is created', () => {
     localStorage.setItem(
       'fx-theme-designer',
-      JSON.stringify({ light: { '--fx-radius': '0' }, dark: {} }),
+      JSON.stringify({ light: { '--fx-bg': 'white' }, dark: {}, shared: { '--fx-radius': '0' } }),
     );
     const overrides = TestBed.inject(ScThemeOverrides);
-    expect(overrides.light()).toEqual({ '--fx-radius': '0' });
+    expect(overrides.shared()).toEqual({ '--fx-radius': '0' });
     expect(styleText()).toContain('--fx-radius: 0');
+  });
+
+  it('moves shared tokens of data stored per mode into the shared set (light wins over dark)', () => {
+    localStorage.setItem(
+      'fx-theme-designer',
+      JSON.stringify({
+        light: { '--fx-radius': '0', '--fx-bg': 'white' },
+        dark: { '--fx-radius': '9px', '--fx-duration': '1s', '--fx-bg': 'black' },
+      }),
+    );
+    const overrides = TestBed.inject(ScThemeOverrides);
+    expect(overrides.shared()).toEqual({ '--fx-radius': '0', '--fx-duration': '1s' });
+    expect(overrides.light()).toEqual({ '--fx-bg': 'white' });
+    expect(overrides.dark()).toEqual({ '--fx-bg': 'black' });
   });
 
   it('loads data stored before presets existed with the Default base preset and round-trips a preset', () => {

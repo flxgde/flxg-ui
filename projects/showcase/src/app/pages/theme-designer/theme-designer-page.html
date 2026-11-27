@@ -1,9 +1,10 @@
 <sc-page title="Theme designer" [toc]="false">
   <span intro>
-    Edit every <code>--fx-*</code> token of <code>theme.css</code>, light and dark, and see the
-    result live: the overrides apply to the whole showcase (every page) and survive a reload. The
-    base preset scopes the previews and the placeholders (the rest of the showcase follows the
-    preset of the Theme menu); export copies only the changed tokens as CSS for your own stylesheet.
+    Edit every <code>--fx-*</code> token of <code>theme.css</code>, colors per mode (light and
+    dark), everything else once for both modes, and see the result live: the overrides apply to the
+    whole showcase (every page) and survive a reload. The base preset scopes the previews and the
+    placeholders (the rest of the showcase follows the preset of the Theme menu); export copies only
+    the changed tokens as CSS for your own stylesheet.
   </span>
 
   <div class="grid grid-cols-1 gap-8 xl:grid-cols-[minmax(0,1fr)_22rem]">
@@ -54,14 +55,20 @@
             <code>&lt;html&gt;</code> cannot be switched off inside the page.
           </p>
         }
+        <h2 class="m-0 mt-2 text-base font-semibold">Both modes</h2>
+        <p class="m-0 text-xs text-fx-fg-muted">
+          Radius, sizes, motion and typography hooks are the same in light and dark: edit them once.
+        </p>
+        <sc-token-editor scope="shared" />
+        <h2 class="m-0 mt-4 text-base font-semibold">Colors and shadows per mode</h2>
         <fx-tabs [value]="overrides.mode()" (valueChange)="overrides.mode.set($any($event))">
           <fx-tablist>
             <fx-tab value="light">Light</fx-tab>
             <fx-tab value="dark">Dark</fx-tab>
           </fx-tablist>
           <fx-tabpanels>
-            <fx-tabpanel value="light"><sc-token-editor mode="light" /></fx-tabpanel>
-            <fx-tabpanel value="dark"><sc-token-editor mode="dark" /></fx-tabpanel>
+            <fx-tabpanel value="light"><sc-token-editor scope="light" /></fx-tabpanel>
+            <fx-tabpanel value="dark"><sc-token-editor scope="dark" /></fx-tabpanel>
           </fx-tabpanels>
         </fx-tabs>
       </div>

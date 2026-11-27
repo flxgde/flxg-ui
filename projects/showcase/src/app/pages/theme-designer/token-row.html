@@ -9,7 +9,7 @@
   [invalid]="!!error()"
   touched
   class="font-mono"
-  [attr.aria-label]="token().name + ' (' + mode() + ')'"
+  [attr.aria-label]="token().name + ' (' + scopeLabel() + ')'"
   [value]="override()"
   [placeholder]="effective()"
   (input)="set(text.value)"
@@ -19,7 +19,7 @@
     #picker
     type="color"
     class="h-8 w-8 cursor-pointer rounded-fx-sm border border-fx-border bg-transparent p-0.5"
-    [attr.aria-label]="token().name + ' color picker (' + mode() + ')'"
+    [attr.aria-label]="token().name + ' color picker (' + scopeLabel() + ')'"
     [value]="hex"
     (input)="set(picker.value)"
   />
@@ -42,7 +42,7 @@
     fxButton
     size="sm"
     variant="text"
-    [attr.aria-label]="'Reset ' + token().name + ' (' + mode() + ')'"
+    [attr.aria-label]="'Reset ' + token().name + ' (' + scopeLabel() + ')'"
     (click)="set('')"
   >
     Reset

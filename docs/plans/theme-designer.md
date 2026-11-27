@@ -22,7 +22,8 @@ showcase components, export the result as a CSS block of `--fx-*` overrides.
 - **Editing:** one row per token: name, a text input with the raw CSS value (any CSS: `oklch(...)`, `#hex`,
   `var(--fx-…)`), for `color` tokens additionally a native `<input type="color">` that writes `#rrggbb` (converting
   the current value to hex via a canvas for the swatch), a reset button per changed token. Light and dark are two
-  separate override sets (tabs).
+  separate override sets (tabs) for colors and shadows; mode-independent tokens are one shared set (see
+  [theme-designer-shared.md](theme-designer-shared.md)).
 - **Live preview everywhere:** the overrides are applied by one `<style id="fx-theme-designer">` element in
   `document.head` with `:root, .light, [data-theme='light'] { … }` and `.dark, [data-theme='dark'] { … }` blocks –
   so the whole showcase (every page) shows the theme while the overrides exist. A small banner in the page header

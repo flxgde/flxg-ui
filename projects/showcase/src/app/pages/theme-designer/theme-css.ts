@@ -1,6 +1,16 @@
 /** Overrides of one mode: token name -> raw CSS value. */
 export type ThemeOverrides = Record<string, string>;
 export type ThemeMode = 'light' | 'dark';
+/** Where an override lives: one mode, or `shared` for mode-independent tokens (radius, motion, …). */
+export type ThemeScope = ThemeMode | 'shared';
+
+/**
+ * Selector of the mode-independent tokens: every theme scope, so the values win in light and dark alike. They never
+ * clash with the mode blocks (disjoint tokens); against the library presets the unlayered rule wins, the live style
+ * additionally uses `!important`.
+ */
+export const SHARED_SELECTOR =
+  ":root,\n.light,\n.dark,\n[data-theme='light'],\n[data-theme='dark']";
 
 /**
  * The selectors of the two token blocks. Unlike `theme.css` (where the layered `.dark` block simply comes later),
@@ -22,8 +32,14 @@ const block = (selector: string, overrides: ThemeOverrides, important: boolean):
  * CSS for the given overrides. `important` is for the live style element only (it has to win against the
  * accent preset style of the showcase sidebar); the export never contains it.
  */
-export function themeCss(light: ThemeOverrides, dark: ThemeOverrides, important = false): string {
+export function themeCss(
+  light: ThemeOverrides,
+  dark: ThemeOverrides,
+  shared: ThemeOverrides = {},
+  important = false,
+): string {
   return [
+    block(SHARED_SELECTOR, shared, important),
     block(THEME_SELECTORS.light, light, important),
     block(THEME_SELECTORS.dark, dark, important),
   ]

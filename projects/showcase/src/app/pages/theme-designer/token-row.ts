@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, inject, input, signal } f
 import { FxButton } from '@flxg/ui/button';
 import { FxInput } from '@flxg/ui/input';
 import { contrastRatio, resolveColor, toHex } from './color-utils';
-import { ThemeMode } from './theme-css';
+import { ThemeScope } from './theme-css';
 import { ScThemeOverrides } from './theme-overrides';
 import { isValidValue } from './theme-validate';
 import { ThemeToken } from './theme-tokens';
@@ -19,12 +19,16 @@ export class ScTokenRow {
   private readonly overrides = inject(ScThemeOverrides);
 
   readonly token = input.required<ThemeToken>();
-  readonly mode = input.required<ThemeMode>();
+  readonly scope = input.required<ThemeScope>();
   /** Hidden element with class `light` / `dark` whose computed style holds the effective token values. */
   readonly probe = input.required<HTMLElement>();
 
+  /** Suffix for accessible names: the mode, or "both modes" for a shared token. */
+  protected readonly scopeLabel = computed(() =>
+    this.scope() === 'shared' ? 'both modes' : this.scope(),
+  );
   protected readonly override = computed(
-    () => this.overrides[this.mode()]()[this.token().name] ?? '',
+    () => this.overrides[this.scope()]()[this.token().name] ?? '',
   );
   /** Current value of the token in this mode (default or override). */
   protected readonly effective = computed(() => this.read(this.token().name));
@@ -52,12 +56,14 @@ export class ScTokenRow {
       return;
     }
     this.error.set('');
-    this.overrides.set(this.mode(), name, value);
+    this.overrides.set(this.scope(), name, value);
   }
 
   /** Reads a token from the probe; the dependency on the overrides makes it re-run after every change. */
   private read(name: string): string {
-    this.overrides[this.mode()]();
+    this.overrides.light();
+    this.overrides.dark();
+    this.overrides.shared();
     this.overrides.preset(); // the probe's preset scope changes the effective values
     return getComputedStyle(this.probe()).getPropertyValue(name).trim();
   }

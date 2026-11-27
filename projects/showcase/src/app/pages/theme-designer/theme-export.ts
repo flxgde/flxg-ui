@@ -37,7 +37,7 @@ export class ScThemeExport {
   private timer: ReturnType<typeof setTimeout> | undefined;
   protected readonly label = signal('Copy');
   protected readonly css = computed(() => {
-    const css = themeCss(this.overrides.light(), this.overrides.dark());
+    const css = themeCss(this.overrides.light(), this.overrides.dark(), this.overrides.shared());
     return [presetExportHeader(this.overrides.preset()), css].filter(Boolean).join('\n\n');
   });
 

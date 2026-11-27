@@ -1,6 +1,7 @@
 import { DOCUMENT, Injectable, computed, inject, signal } from '@angular/core';
 import { THEME_PRESETS, ThemePreset } from '../../theme-presets';
-import { ThemeMode, ThemeOverrides, themeCss } from './theme-css';
+import { ThemeMode, ThemeOverrides, ThemeScope, themeCss } from './theme-css';
+import { isSharedToken } from './theme-tokens';
 import { isSafeValue } from './theme-validate';
 
 const STORAGE_KEY = 'fx-theme-designer';
@@ -32,9 +33,9 @@ export class ScThemeOverrides {
 
   readonly light = signal<ThemeOverrides>({});
   readonly dark = signal<ThemeOverrides>({});
-  readonly changed = computed(
-    () => Object.keys(this.light()).length + Object.keys(this.dark()).length > 0,
-  );
+  /** Mode-independent tokens (radius, sizes, motion, typography hooks): one set for both modes. */
+  readonly shared = signal<ThemeOverrides>({});
+  readonly changed = computed(() => this.count() > 0);
   /** Base preset of the designer: scopes the previews and token placeholders and heads the export. */
   readonly preset = signal<ThemePreset>(THEME_PRESETS[0]);
   /** Mode tab (Light / Dark) shown by the designer page. */
@@ -46,10 +47,16 @@ export class ScThemeOverrides {
   }
 
   /** Replaces all overrides and the base preset at once (hand-over from the Theme menu). */
-  replaceAll(preset: ThemePreset, light: ThemeOverrides, dark: ThemeOverrides): void {
+  replaceAll(
+    preset: ThemePreset,
+    light: ThemeOverrides,
+    dark: ThemeOverrides,
+    shared: ThemeOverrides = {},
+  ): void {
     this.preset.set(preset);
     this.light.set(light);
     this.dark.set(dark);
+    this.shared.set(shared);
     this.apply();
   }
 
@@ -60,29 +67,33 @@ export class ScThemeOverrides {
   }
 
   /** Sets an override; an empty value removes it. */
-  set(mode: ThemeMode, token: string, value: string): void {
-    const next = { ...this[mode]() };
+  set(scope: ThemeScope, token: string, value: string): void {
+    const next = { ...this[scope]() };
     if (value.trim()) next[token] = value.trim();
     else delete next[token];
-    this[mode].set(next);
+    this[scope].set(next);
     this.apply();
   }
 
-  reset(mode: ThemeMode, token: string): void {
-    this.set(mode, token, '');
+  reset(scope: ThemeScope, token: string): void {
+    this.set(scope, token, '');
   }
 
-  /** Number of overridden tokens over both modes. */
+  /** Number of overridden tokens over both modes and the shared set. */
   readonly count = computed(
-    () => Object.keys(this.light()).length + Object.keys(this.dark()).length,
+    () =>
+      Object.keys(this.light()).length +
+      Object.keys(this.dark()).length +
+      Object.keys(this.shared()).length,
   );
 
-  /** Removes the given tokens from both modes (the Theme menu takes over what the designer overrode). */
+  /** Removes the given tokens from all sets (the Theme menu takes over what the designer overrode). */
   remove(tokens: readonly string[]): void {
     const strip = (o: ThemeOverrides) =>
       Object.fromEntries(Object.entries(o).filter(([name]) => !tokens.includes(name)));
     this.light.set(strip(this.light()));
     this.dark.set(strip(this.dark()));
+    this.shared.set(strip(this.shared()));
     this.apply();
   }
 
@@ -91,12 +102,13 @@ export class ScThemeOverrides {
     if (preset) this.preset.set(preset);
     this.light.set({});
     this.dark.set({});
+    this.shared.set({});
     this.apply();
   }
 
   private apply(): void {
-    const [light, dark] = [this.light(), this.dark()];
-    const css = themeCss(light, dark, true);
+    const [light, dark, shared] = [this.light(), this.dark(), this.shared()];
+    const css = themeCss(light, dark, shared, true);
     if (!css) {
       this.style?.remove();
       this.style = null;
@@ -111,7 +123,7 @@ export class ScThemeOverrides {
     try {
       const preset = this.preset();
       if (css || preset !== THEME_PRESETS[0])
-        localStorage.setItem(STORAGE_KEY, JSON.stringify({ light, dark, preset }));
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({ light, dark, shared, preset }));
       else localStorage.removeItem(STORAGE_KEY);
     } catch {
       // storage unavailable: the overrides only live until the reload
@@ -122,8 +134,19 @@ export class ScThemeOverrides {
     try {
       const stored: unknown = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? 'null');
       if (!isRecord(stored)) return;
-      this.light.set(sanitize(stored['light']));
-      this.dark.set(sanitize(stored['dark']));
+      // Data from before the shared set kept every token per mode: shared tokens move over, light wins over dark.
+      const [light, dark] = [sanitize(stored['light']), sanitize(stored['dark'])];
+      const shared: ThemeOverrides = {};
+      for (const mode of [dark, light]) {
+        for (const name of Object.keys(mode)) {
+          if (!isSharedToken(name)) continue;
+          shared[name] = mode[name];
+          delete mode[name];
+        }
+      }
+      this.light.set(light);
+      this.dark.set(dark);
+      this.shared.set({ ...shared, ...sanitize(stored['shared']) });
       this.preset.set(THEME_PRESETS.find((p) => p === stored['preset']) ?? THEME_PRESETS[0]);
     } catch {
       // corrupt or unavailable: start without overrides
