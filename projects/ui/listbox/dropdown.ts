@@ -18,6 +18,7 @@ export type FxDropdownCloseReason = 'escape' | 'tab' | 'outside' | 'programmatic
 export class FxDropdown {
   private ref?: OverlayRef;
   private leavingRef?: OverlayRef;
+  private subscriptions?: { unsubscribe(): void }[];
   private readonly openState = signal(false);
   readonly isOpen = this.openState.asReadonly();
 
@@ -46,15 +47,19 @@ export class FxDropdown {
       scrollStrategy: createRepositionScrollStrategy(this.injector),
       minWidth: options.matchWidth === false ? undefined : origin.getBoundingClientRect().width,
     });
-    ref.keydownEvents().subscribe((e) => {
-      if (e.key === 'Escape') {
-        e.preventDefault(); // handled: other Escape listeners (toast) must ignore it
-        this.close('escape');
-      } else if (e.key === 'Tab') this.close('tab');
-    });
-    ref.outsidePointerEvents().subscribe((e) => {
-      if (!origin.contains(e.target as Node)) this.close('outside');
-    });
+    // Unsubscribed on close: the overlay stays attached while it leaves, and the CDK sends keys only to the
+    // topmost overlay with subscribers, so a closing popup would swallow the next Escape (of a dialog or cell editor).
+    this.subscriptions = [
+      ref.keydownEvents().subscribe((e) => {
+        if (e.key === 'Escape') {
+          e.preventDefault(); // handled: other Escape listeners (toast) must ignore it
+          this.close('escape');
+        } else if (e.key === 'Tab') this.close('tab');
+      }),
+      ref.outsidePointerEvents().subscribe((e) => {
+        if (!origin.contains(e.target as Node)) this.close('outside');
+      }),
+    ];
     ref.attach(new TemplatePortal(template, viewContainer));
     this.ref = ref;
     this.openState.set(true);
@@ -64,6 +69,8 @@ export class FxDropdown {
     if (!this.openState()) return;
     const ref = this.ref;
     this.ref = undefined;
+    this.subscriptions?.forEach((subscription) => subscription.unsubscribe());
+    this.subscriptions = undefined;
     this.openState.set(false);
     this.onClose(reason);
     if (!ref) return;

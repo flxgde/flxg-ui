@@ -41,7 +41,7 @@ const EDITOR_FOCUS = 'input, textarea, select, button, [role="combobox"], [tabin
   exportAs: 'fxEditableCell',
   host: {
     '[class]': 'styles()',
-    '[attr.tabindex]': 'enabled() ? 0 : null',
+    '[attr.tabindex]': 'enabled() ? (editing() ? -1 : 0) : null',
     '[attr.data-fx-editable]': 'enabled() ? "" : null',
     '[attr.aria-description]': 'enabled() && !editing() ? labels.editCell : null',
     '(click)': 'open($event)',

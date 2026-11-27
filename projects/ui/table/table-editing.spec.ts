@@ -130,6 +130,10 @@ describe('FxTable cell editing', () => {
     expect(document.activeElement).toBe(t.input());
     await t.key(t.input()!, 'Tab', { shiftKey: true });
     expect(t.input()!.value).toBe('Alan');
+    // the cell leaves the tab order while editing, so Shift+Tab from the input does not land on it
+    expect(t.cells()[0].getAttribute('tabindex')).toBe('-1');
+    await t.key(t.input()!, 'Enter');
+    expect(t.cells()[0].getAttribute('tabindex')).toBe('0');
   });
 
   it('does not open a disabled cell, and a click outside commits', async () => {
@@ -212,6 +216,26 @@ class SelectHost {
 }
 
 describe('FxTable cell editing with other controls', () => {
+  it('a second Escape right after the popup closed cancels the edit', async () => {
+    const fixture = TestBed.createComponent(SelectHost);
+    const root: HTMLElement = fixture.nativeElement;
+    await fixture.whenStable();
+    root.querySelector<HTMLElement>('tbody td')!.click();
+    await fixture.whenStable();
+    const trigger = root.querySelector<HTMLElement>('[role=combobox]')!;
+    trigger.click();
+    await fixture.whenStable();
+    const escape = () =>
+      trigger.dispatchEvent(
+        new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }),
+      );
+    escape();
+    // no waiting: the closing popup is still attached while it leaves
+    escape();
+    await fixture.whenStable();
+    expect(root.querySelector('[role=combobox]')).toBeNull();
+  });
+
   it('Escape closes the select popup first and cancels on the second press; Enter on a button does not commit', async () => {
     const fixture = TestBed.createComponent(SelectHost);
     const root: HTMLElement = fixture.nativeElement;

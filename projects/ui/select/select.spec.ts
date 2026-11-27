@@ -31,6 +31,31 @@ function mount<T>(host: new () => T) {
 const CITIES = ['Berlin', 'Vienna', 'Zurich'];
 
 describe('FxSelect', () => {
+  it('a popup that is closing does not swallow the next Escape', async () => {
+    @Component({
+      imports: [FxSelect, FormsModule],
+      template: `<fx-select [options]="cities" [(ngModel)]="city" />`,
+    })
+    class Host {
+      cities = CITIES;
+      city: string | null = null;
+    }
+    const t = mount(Host);
+    await t.stable();
+    press(t.trigger(), 'ArrowDown');
+    await t.stable();
+    press(t.trigger(), 'Escape');
+    // right away: the overlay is still attached while it leaves
+    const next = new KeyboardEvent('keydown', {
+      key: 'Escape',
+      keyCode: 27,
+      bubbles: true,
+      cancelable: true,
+    });
+    t.trigger().dispatchEvent(next);
+    expect(next.defaultPrevented).toBe(false);
+  });
+
   it('opens with the keyboard, selects with Enter and returns focus to the trigger', async () => {
     @Component({
       imports: [FxSelect, FormsModule],
