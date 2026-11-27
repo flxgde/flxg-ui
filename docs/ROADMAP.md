@@ -283,6 +283,12 @@ model, lenient filter, slim TreeTable, simple OrganizationChart).
       (`docs/plans/primeng-migration.md`, after M8); open questions: separate package (`@flxg/ui-migrate`) vs. inside
       `@flxg/ui` (would need `@angular-devkit/schematics` – no runtime dependency, but check), how far to go with
       TS code (e.g. `MessageService` → `FxToast`, `node.expanded` → `expandedKeys`), test against a real app copy
+- [ ] **Late TODO** – Claude skill `fx-ui` (owner 2026-11-27): installable with one command, knows the docs. Owner
+      leans towards the Claude Code plugin marketplace (this GitHub repo as marketplace, `/plugin install fx-ui`);
+      alternative: an `ng g @flxg/ui:ai-config` schematic like Angular's `ai-config`
+      (`node_modules/@schematics/angular/ai-config`). Decided: SKILL.md stays short (rules + workflow) and reads the
+      installed, version-matched docs in `node_modules/@flxg/ui/resources` (best-practices, components, guides)
+      instead of copying them.
 - [ ] Agent docs MCP server as a separate package (`@flxg/ui-mcp`, stdio, `@modelcontextprotocol/sdk` like `ng mcp`)
       with tools named after Angular's: `get_best_practices`, `list_components`, `get_component_docs`,
       `search_documentation`, `find_examples`; reads the installed, version-matched markdown files and stays inside
