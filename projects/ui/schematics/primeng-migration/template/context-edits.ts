@@ -5,6 +5,8 @@ import { todoInsert } from './todo-comment';
 import type { TemplateContext } from './element-edits';
 import type { AngularCompiler } from './load-compiler';
 import { variableUses } from './variable-uses';
+import { usesAttribute } from './uses-attribute';
+import { declaredNames } from './declared-names';
 
 const keyOf = (v: Compiler.TmplAstVariable): string => v.value || '$implicit';
 
@@ -25,9 +27,12 @@ export function contextEdits(
   const declared = new Set(vars.map((v) => v.name));
   const nodeVar = vars.find((v) => keyOf(v) === derived.key);
   const existingNode = vars.find((v) => keyOf(v) === derived.to);
-  const rename = vars.find((v) => keyOf(v) === '$implicit' && v.name === implicit.from);
+  // PrimeNG's `$implicit` is the row node whatever the variable is called (`let-r`).
+  const rename = vars.find((v) => keyOf(v) === '$implicit');
+  const nested = declaredNames(compiler, template.children);
   const reads = (name: string) => variableUses(compiler, template.children, new Set([name]));
-  const collides = (to: string): boolean => declared.has(to) || reads(to).length > 0;
+  const collides = (to: string): boolean =>
+    declared.has(to) || nested.has(to) || reads(to).length > 0;
   const replace = (at: number, length: number, text: string): void => {
     ctx.edits.push({ pos: at, length, text });
   };
@@ -41,29 +46,34 @@ export function contextEdits(
       );
   }
 
-  if (rename && !declared.has(implicit.to) && !reads(implicit.to).length) {
-    replace(rename.keySpan!.start.offset, rename.name.length, implicit.to);
-    for (const use of reads(implicit.from)) {
-      replace(
-        use.start,
-        use.end - use.start,
-        use.shorthand ? `${use.name}: ${implicit.to}` : implicit.to,
+  if (rename) {
+    const from = rename.name;
+    const clash = from !== implicit.to && (collides(implicit.to) || !rename.keySpan);
+    if (!clash) {
+      if (from !== implicit.to) replace(rename.keySpan!.start.offset, from.length, implicit.to);
+      for (const use of reads(from)) {
+        if (from !== implicit.to)
+          replace(
+            use.start,
+            use.end - use.start,
+            use.shorthand ? `${use.name}: ${implicit.to}` : implicit.to,
+          );
+        const member = use.member && implicit.members[use.member];
+        if (member) notes.push(member);
+      }
+      if (from !== implicit.to) bump(ctx.rewrites, 'contexts');
+    } else {
+      notes.push(
+        `\`${from}\` was not renamed to \`${implicit.to}\` because \`${implicit.to}\` is already used in this template; rename it by hand.`,
       );
-      const member = use.member && implicit.members[use.member];
-      if (member) notes.push(member);
     }
-    bump(ctx.rewrites, 'contexts');
-  } else if (rename) {
-    notes.push(
-      `\`${implicit.from}\` was not renamed to \`${implicit.to}\` because \`${implicit.to}\` is already used in this template; rename it by hand.`,
-    );
   }
 
   if (nodeVar) {
     const target = existingNode?.name ?? derived.to;
-    if (!existingNode && collides(derived.to)) {
+    if (existingNode ? nested.has(target) : collides(derived.to)) {
       notes.push(
-        `\`${nodeVar.name}\` (\`rowData\`) was not replaced by \`${derived.to}.data\` because \`${derived.to}\` is already used in this template; use \`row.node.data\` by hand.`,
+        `\`${nodeVar.name}\` (\`${derived.key}\`) was not replaced by \`${target}${derived.suffix}\` because \`${target}\` is already used in this template; use \`${implicit.to}.${derived.to}${derived.suffix}\` by hand.`,
       );
     } else {
       const text = ctx.text;
@@ -82,6 +92,9 @@ export function contextEdits(
       bump(ctx.rewrites, 'contexts');
     }
   }
+
+  if (usesAttribute(compiler, template.children, mapping.rowDirectives.names))
+    notes.push(mapping.rowDirectives.todo);
 
   if (!ctx.insertTodos || notes.length === 0) return;
   const insert = todoInsert(

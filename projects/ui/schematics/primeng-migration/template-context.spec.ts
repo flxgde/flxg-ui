@@ -42,8 +42,18 @@ describe('primeng-migration: (onChange) of the select family', () => {
     );
     expect(out).toContain('(valueChange)="on($event.checked)"');
     expect(out).toContain('(valueChange)="day($event)"');
-    expect(out).toContain('replace `$event.checked` by `$event`');
+    expect(out).toContain('not `{ originalEvent, checked }`');
+    expect(out).not.toContain('replace `$event.checked`');
     expect(out).toContain('emits the whole value');
+    expect(out).toContain('also fires on programmatic writes');
+  });
+});
+
+describe('primeng-migration: slider (onChange)', () => {
+  it('renames to valueChange and explains the payload', async () => {
+    const out = await html('<p-slider (onChange)="set($event.value)" />');
+    expect(out).toContain('(valueChange)="set($event.value)"');
+    expect(out).toContain('`{ event, value }`');
   });
 });
 
@@ -93,5 +103,56 @@ describe('primeng-migration: tree table row context', () => {
     const out = await html(body('let-rowNode', '<tr>{{ row }}{{ rowNode.node }}</tr>'));
     expect(out).toContain('let-rowNode');
     expect(out).toContain('`rowNode` was not renamed to `row`');
+  });
+
+  it('renames a two-way bound variable once', async () => {
+    const out = await html(
+      body(
+        'let-rowNode let-rowData="rowData"',
+        '<tr><td><input [(ngModel)]="rowData.name" /></td></tr>',
+      ),
+    );
+    expect(out).toContain('[(ngModel)]="node.data.name"');
+  });
+
+  it('keeps the names when the target is declared in a nested scope', async () => {
+    const a = await html(
+      body(
+        'let-rowNode let-rowData="rowData"',
+        '<tr>@for (node of rowData.items; track node) {{{ node.x }} {{ rowData.name }}}</tr>',
+      ),
+    );
+    expect(a).toContain('{{ rowData.name }}');
+    expect(a).toContain('was not replaced by `node.data`');
+    const b = await html(
+      body(
+        'let-rowNode let-rowData="rowData"',
+        '<tr><td *ngFor="let node of rowData.items">{{ node.x }} {{ rowData.name }}</td></tr>',
+      ),
+    );
+    expect(b).toContain('{{ rowData.name }}');
+    expect(b).toContain('was not replaced by `node.data`');
+    const c = await html(
+      body('let-rowNode', '<tr>@for (row of rows; track row) {{{ rowNode.node.label }}}</tr>'),
+    );
+    expect(c).toContain('{{ rowNode.node.label }}');
+    expect(c).toContain('`rowNode` was not renamed to `row`');
+  });
+
+  it('finds members behind ?. and [] and treats the implicit variable like rowNode', async () => {
+    const out = await html(
+      body('let-r', "<tr>{{ r?.level }}{{ r['parent'] }}{{ r.node.label }}</tr>"),
+    );
+    expect(out).toContain('fxTreeTableRow let-row>');
+    expect(out).toContain('{{ row.node.label }}');
+    expect(out).toContain('`row.level` is 1-based');
+    expect(out).toContain('no `parent`');
+  });
+
+  it('adds a TODO for a <tr> with ttRow / ttSelectableRow', async () => {
+    const out = await html(
+      body('let-rowNode', '<tr [ttRow]="rowNode" [ttSelectableRow]="rowNode"><td>x</td></tr>'),
+    );
+    expect(out).toContain('Remove the `<tr>`');
   });
 });

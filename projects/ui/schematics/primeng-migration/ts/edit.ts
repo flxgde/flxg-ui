@@ -59,11 +59,15 @@ export function todoEdit(source: string, pos: number, texts: string[], edits: Ed
   const lineStart = source.lastIndexOf('\n', pos - 1) + 1;
   const at = lineStart + /^[ \t]*/.exec(source.slice(lineStart))![0].length;
   // An edit of this run at the same spot may already carry the text (anchored at a shared decorator).
-  const queued = edits.filter((edit) => edit.pos === at).map((edit) => edit.text);
+  const queued = new Set(
+    edits
+      .filter((edit) => edit.pos === at)
+      .flatMap((edit) => edit.text.split(/\r?\n/).map((line) => line.trim())),
+  );
   const { block, count } = todoBlock(
     source,
     at,
-    texts.filter((text) => !queued.some((q) => q.includes(todoComment(text)))),
+    texts.filter((text) => !queued.has(todoComment(text))),
   );
   if (count) edits.push({ pos: at, length: 0, text: block });
   return count;

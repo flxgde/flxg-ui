@@ -65,11 +65,11 @@
   }
 </fx-card>
 <!-- TODO(flxg-migration): fx-checkbox is boolean only (drop `[binary]`); the label is projected content. -->
-<!-- TODO(flxg-migration): `(valueChange)` emits the new boolean value itself, not `{ originalEvent, checked }`: replace `$event.checked` by `$event`. -->
+<!-- TODO(flxg-migration): `(valueChange)` emits the new boolean value itself, not `{ originalEvent, checked }`: where the handler read `$event.checked`, use `$event`. `(valueChange)` also fires on programmatic writes (`writeValue`, the `ngModel` init, `reset()`, `setValue()`), the PrimeNG `onChange` only on user interaction. -->
 <fx-checkbox [binary]="true" [(ngModel)]="agreed" (valueChange)="agree($event.checked)" />
 <!-- TODO(flxg-migration): Range values are `FxDateRange { start, end }` instead of `[from, to]`. -->
 <fx-datepicker [(ngModel)]="range" selectionMode="range" />
-<!-- TODO(flxg-migration): `(valueChange)` emits the whole value (`Date`, an `FxDateRange` with `selectionMode="range"` or `null`) and also fires when the value is cleared or typed: check the use of `$event`. -->
+<!-- TODO(flxg-migration): `(valueChange)` emits the whole value (`Date`, an `FxDateRange` with `selectionMode="range"` or `null`) and also fires when the value is cleared or typed: check the use of `$event`. `(valueChange)` also fires on programmatic writes (`writeValue`, the `ngModel` init, `reset()`, `setValue()`), the PrimeNG `onChange` only on user interaction. -->
 <fx-datepicker [(ngModel)]="day" (valueChange)="pickDay($event)" />
 <fx-table [value]="rows">
   <ng-template fxTableHeader>

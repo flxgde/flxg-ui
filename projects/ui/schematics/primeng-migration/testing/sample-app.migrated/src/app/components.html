@@ -1,5 +1,5 @@
 <button fxButton type="button">Plain</button>
-<!-- TODO(flxg-migration): `(valueChange)` emits the new boolean value itself, not `{ originalEvent, checked }`: replace `$event.checked` by `$event`. -->
+<!-- TODO(flxg-migration): `(valueChange)` emits the new boolean value itself, not `{ originalEvent, checked }`: where the handler read `$event.checked`, use `$event`. `(valueChange)` also fires on programmatic writes (`writeValue`, the `ngModel` init, `reset()`, `setValue()`), the PrimeNG `onChange` only on user interaction. -->
 <fx-toggle [(ngModel)]="on" (valueChange)="flip($event.checked)" />
 <fx-badge value="3" severity="danger" />
 <fx-card header="Panel host" subheader="sub">
@@ -77,9 +77,9 @@
 <fx-overlay-badge value="2" severity="danger">
   <fx-avatar label="B" />
 </fx-overlay-badge>
-<!-- TODO(flxg-migration): `(valueChange)` emits the new value itself, not `{ originalEvent, value }` (`itemValue` of p-multiselect is gone): replace `$event.value` by `$event`. -->
+<!-- TODO(flxg-migration): `(valueChange)` emits the new value itself, not `{ originalEvent, value }` (`itemValue` of p-multiselect is gone): replace `$event.value` by `$event`. `(valueChange)` also fires on programmatic writes (`writeValue`, the `ngModel` init, `reset()`, `setValue()`), the PrimeNG `onChange` only on user interaction. -->
 <fx-listbox [options]="options" optionLabel="name" optionValue="code" [multiple]="true" [checkbox]="true" [filter]="true" [(ngModel)]="chosen" (valueChange)="pick($event.value)" />
-<!-- TODO(flxg-migration): `(valueChange)` emits the new value itself, not `{ originalEvent, value }` (`itemValue` of p-multiselect is gone): replace `$event.value` by `$event`. -->
+<!-- TODO(flxg-migration): `(valueChange)` emits the new value itself, not `{ originalEvent, value }` (`itemValue` of p-multiselect is gone): replace `$event.value` by `$event`. `(valueChange)` also fires on programmatic writes (`writeValue`, the `ngModel` init, `reset()`, `setValue()`), the PrimeNG `onChange` only on user interaction. -->
 <fx-select [options]="options" optionLabel="name" optionValue="code" [filter]="true" [showClear]="true" placeholder="Pick" [(ngModel)]="selected" (valueChange)="pick($event.value)" />
 <fx-multiselect [options]="options" optionLabel="name" optionValue="code" display="chip" [maxSelectedLabels]="3" [selectionLimit]="5" [filter]="true" [(ngModel)]="chosen" />
 <fx-select-button [options]="options" optionLabel="name" optionValue="code" [multiple]="true" [allowEmpty]="false" [(ngModel)]="chosen" (valueChange)="refresh()" />
@@ -110,7 +110,7 @@
         <!-- TODO(flxg-migration): A filter template with a multiselect becomes `filter: 'options'` (column config) or `<fx-table-filter type="options" [options]>`. -->
         <fx-table-filter field="team" matchMode="in" [showMenu]="false">
           <ng-template pTemplate="filter" let-value let-filter="filterCallback">
-            <!-- TODO(flxg-migration): `(valueChange)` emits the new value itself, not `{ originalEvent, value }` (`itemValue` of p-multiselect is gone): replace `$event.value` by `$event`. -->
+            <!-- TODO(flxg-migration): `(valueChange)` emits the new value itself, not `{ originalEvent, value }` (`itemValue` of p-multiselect is gone): replace `$event.value` by `$event`. `(valueChange)` also fires on programmatic writes (`writeValue`, the `ngModel` init, `reset()`, `setValue()`), the PrimeNG `onChange` only on user interaction. -->
             <fx-multiselect [options]="teams" optionLabel="name" optionValue="code" [ngModel]="value" (valueChange)="filter($event.value)" />
           </ng-template>
         </fx-table-filter>

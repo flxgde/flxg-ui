@@ -46,9 +46,9 @@ Find them in the code with `grep -rn "TODO(flxg-migration)" src`.
 | `src/app/app.html` | 55 | `#footer` is referenced elsewhere (expression or view/content query), so it was not converted; use `fxCardFooter` and update the references by hand. |
 | `src/app/app.html` | 63 | `p-card` already has a `footer` template; only the first was converted, merge this one by hand. |
 | `src/app/app.html` | 67 | fx-checkbox is boolean only (drop `[binary]`); the label is projected content. |
-| `src/app/app.html` | 68 | `(valueChange)` emits the new boolean value itself, not `{ originalEvent, checked }`: replace `$event.checked` by `$event`. |
+| `src/app/app.html` | 68 | `(valueChange)` emits the new boolean value itself, not `{ originalEvent, checked }`: where the handler read `$event.checked`, use `$event`. `(valueChange)` also fires on programmatic writes (`writeValue`, the `ngModel` init, `reset()`, `setValue()`), the PrimeNG `onChange` only on user interaction. |
 | `src/app/app.html` | 70 | Range values are `FxDateRange { start, end }` instead of `[from, to]`. |
-| `src/app/app.html` | 72 | `(valueChange)` emits the whole value (`Date`, an `FxDateRange` with `selectionMode="range"` or `null`) and also fires when the value is cleared or typed: check the use of `$event`. |
+| `src/app/app.html` | 72 | `(valueChange)` emits the whole value (`Date`, an `FxDateRange` with `selectionMode="range"` or `null`) and also fires when the value is cleared or typed: check the use of `$event`. `(valueChange)` also fires on programmatic writes (`writeValue`, the `ngModel` init, `reset()`, `setValue()`), the PrimeNG `onChange` only on user interaction. |
 | `src/app/app.html` | 79 | A filter template with a multiselect becomes `filter: 'options'` (column config) or `<fx-table-filter type="options" [options]>`. |
 | `src/app/app.html` | 88 | `caption` of `p-table` is not a direct child of it; move it into the host and migrate it by hand (docs/MIGRATION.md). |
 | `src/app/app.ts` | 6 | Inside `<p-breadcrumb [model]>` use `FxBreadcrumbItem` (`@flxg/ui/breadcrumb`) instead of `FxMenuItem` (same fields plus `ariaLabel`). |
@@ -56,18 +56,18 @@ Find them in the code with `grep -rn "TODO(flxg-migration)" src`.
 | `src/app/app.ts` | 10 | `Ripple` has no @flxg/ui mapping, migrate it by hand (docs/MIGRATION.md). |
 | `src/app/app.ts` | 13 | `ToastModule` removed from imports – no element needed, `provideFxUi()` is enough; remove `<p-toast>` from the template. |
 | `src/app/app.ts` | 23 | Replace `MessageService` by `inject(FxToast)` in a field or constructor: `private readonly toast = inject(FxToast)`; show toasts with `this.toast.success(summary, detail)`. |
-| `src/app/components.html` | 2 | `(valueChange)` emits the new boolean value itself, not `{ originalEvent, checked }`: replace `$event.checked` by `$event`. |
+| `src/app/components.html` | 2 | `(valueChange)` emits the new boolean value itself, not `{ originalEvent, checked }`: where the handler read `$event.checked`, use `$event`. `(valueChange)` also fires on programmatic writes (`writeValue`, the `ngModel` init, `reset()`, `setValue()`), the PrimeNG `onChange` only on user interaction. |
 | `src/app/components.html` | 12 | Replace `[style]` by `size`; `[fullScreen]="true"` becomes `position="full"`. |
 | `src/app/components.html` | 28 | fx-tab is not a link: use a `<nav>` with `<a routerLink routerLinkActive>` or bind `[value]` to the URL. |
 | `src/app/components.html` | 49 | Replace `(click)="op.toggle($event)"` by `[fxPopoverTrigger]="op"`; `op.hide()` becomes `op.close()`. |
 | `src/app/components.html` | 52 | Rename `[model]` to `[items]` and `[popup]` + `menu.toggle($event)` to `[fxMenuTrigger]="menu"`. |
 | `src/app/components.html` | 56 | `iconPosition` moves to the icon: `<fx-input-icon position="start\|end">`. |
 | `src/app/components.html` | 58 | The icon is projected content: `<fx-input-icon><i class="pi pi-search"></i></fx-input-icon>`. |
-| `src/app/components.html` | 80 | `(valueChange)` emits the new value itself, not `{ originalEvent, value }` (`itemValue` of p-multiselect is gone): replace `$event.value` by `$event`. |
-| `src/app/components.html` | 82 | `(valueChange)` emits the new value itself, not `{ originalEvent, value }` (`itemValue` of p-multiselect is gone): replace `$event.value` by `$event`. |
+| `src/app/components.html` | 80 | `(valueChange)` emits the new value itself, not `{ originalEvent, value }` (`itemValue` of p-multiselect is gone): replace `$event.value` by `$event`. `(valueChange)` also fires on programmatic writes (`writeValue`, the `ngModel` init, `reset()`, `setValue()`), the PrimeNG `onChange` only on user interaction. |
+| `src/app/components.html` | 82 | `(valueChange)` emits the new value itself, not `{ originalEvent, value }` (`itemValue` of p-multiselect is gone): replace `$event.value` by `$event`. `(valueChange)` also fires on programmatic writes (`writeValue`, the `ngModel` init, `reset()`, `setValue()`), the PrimeNG `onChange` only on user interaction. |
 | `src/app/components.html` | 101 | There is no `scrollable` input: remove it, `scrollHeight` alone makes the body scroll (`virtualScroll` needs `scrollHeight`). |
 | `src/app/components.html` | 110 | A filter template with a multiselect becomes `filter: 'options'` (column config) or `<fx-table-filter type="options" [options]>`. |
-| `src/app/components.html` | 113 | `(valueChange)` emits the new value itself, not `{ originalEvent, value }` (`itemValue` of p-multiselect is gone): replace `$event.value` by `$event`. |
+| `src/app/components.html` | 113 | `(valueChange)` emits the new value itself, not `{ originalEvent, value }` (`itemValue` of p-multiselect is gone): replace `$event.value` by `$event`. `(valueChange)` also fires on programmatic writes (`writeValue`, the `ngModel` init, `reset()`, `setValue()`), the PrimeNG `onChange` only on user interaction. |
 | `src/app/components.html` | 126 | `row.level` is 1-based (PrimeNG `rowNode.level` is 0-based): check the arithmetic that uses it. |
 | `src/app/components.html` | 136 | Range values are `FxDateRange { start, end }` instead of `[from, to]`. |
 | `src/app/components.html` | 137 | Inline calendar: use `<fx-calendar>` (import `FxCalendar` from `@flxg/ui/datepicker`). |

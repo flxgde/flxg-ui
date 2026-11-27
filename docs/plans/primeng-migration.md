@@ -176,8 +176,21 @@ Implemented in `projects/ui/schematics/primeng-migration/theme/` (`migrate-theme
   (nested `let-`, `@for`, `@if as`, `@let` shadow; `{ rowData }` shorthand handled). TODOs: `rowNode.level` (1-based
   now), `.parent` / `.visible`, `columns`, other context keys, and a name clash (`row` / `node` already used).
   Report kind `contexts`.
-- Open: `$event` TODO text of `p-select` mentions `itemValue` of p-multiselect (shared text); `rowNode` is only
-  renamed when it carries the PrimeNG name (`let-r` keeps `r`, the shape of `$implicit` is the same).
+- Open: `$event` TODO text of `p-select` mentions `itemValue` of p-multiselect (shared text).
+
+### Second fix commit after Step 8 – review of 72a5abe (done)
+
+- **Context variables** (`template/variable-uses.ts`, `declared-names.ts`, `context-edits.ts`): uses are deduplicated by start
+  offset (a two-way `[(ngModel)]="rowData.name"` was renamed twice); `declaredNames` collects every name declared at any
+  depth (nested `let-`, `*ngFor let x`, `@for` item / context variables, `@if as`, `@let`), a rename whose target is declared
+  there gets the "already used" TODO instead; members are also recorded for `?.` and `['x']` reads (`rowNode?.level`);
+  the `$implicit` variable is treated as the row node whatever its name (`let-r` becomes `let-row`, TODOs for `.level` /
+  `.parent`). `<tr [ttRow]>` / `[ttSelectableRow]` in the body gets a TODO (`rowDirectives` of the context mapping).
+- **Outputs / TODO texts** (`mapping/todos.ts`, `outputs.ts`): all `valueChange` TODOs and the MIGRATION.md rows of
+  checkbox, toggleswitch, select, multiselect, selectbutton, listbox, datepicker, slider say that `(valueChange)` also
+  fires on programmatic writes (the PrimeNG `onChange` only on user interaction); slider `(onChange)` gets
+  `change-event-slider` (`{ event, value }` vs the value); the checkbox text is neutral about `$event.checked`.
+- **`ts/edit.ts`:** `todoEdit` compares queued TODO lines exactly instead of `includes` (prefix collision).
 
 ## Decisions (owner, 2026-11-27 – do not change without asking)
 

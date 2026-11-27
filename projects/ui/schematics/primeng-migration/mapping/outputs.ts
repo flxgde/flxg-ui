@@ -17,7 +17,12 @@ export const outputs: PropertyMapping[] = [
   { replace: 'onClose', replaceWith: 'closed', limitedTo: { elements: ['p-message'] } },
   { replace: 'onRemove', replaceWith: 'removed', limitedTo: { elements: ['p-chip'] } },
   { replace: 'onSlideEnd', replaceWith: 'slideEnded', limitedTo: { elements: ['p-slider'] } },
-  { replace: 'onChange', replaceWith: 'valueChange', limitedTo: { elements: ['p-slider'] } },
+  {
+    replace: 'onChange',
+    replaceWith: 'valueChange',
+    limitedTo: { elements: ['p-slider'] },
+    todoWithEvent: 'change-event-slider',
+  },
   valueChange(['p-select'], 'change-event-value'),
   valueChange(['p-multiselect', 'p-multiSelect', 'p-multi-select'], 'change-event-value'),
   valueChange(['p-selectbutton', 'p-selectButton', 'p-select-button'], 'change-event-value'),

@@ -15,6 +15,8 @@ export interface ContextMapping {
   same: string[];
   /** Keys without an equivalent: TODO text per key. */
   todos: Record<string, string>;
+  /** PrimeNG row directives (`[ttRow]`) that have no counterpart: the body template holds the cells only. */
+  rowDirectives: { names: string[]; todo: string };
 }
 
 export const treeTableBodyContext: ContextMapping = {
@@ -35,5 +37,9 @@ export const treeTableBodyContext: ContextMapping = {
   todos: {
     columns:
       '`columns` is not part of the `fxTreeTableRow` context; write the `<td>`s out or keep the column list in the component.',
+  },
+  rowDirectives: {
+    names: ['ttRow', 'ttSelectableRow'],
+    todo: 'Remove the `<tr>` (and `[ttRow]` / `[ttSelectableRow]`): fx-tree-table renders the row itself and the `fxTreeTableRow` template holds only the cells; selection is `selectionMode` plus `[(selection)]` on `<fx-tree-table>`.',
   },
 };

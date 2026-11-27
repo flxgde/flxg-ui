@@ -37,6 +37,17 @@ export function variableUses(
       : undefined;
 
   class Reads extends compiler.RecursiveAstVisitor {
+    override visitSafePropertyRead(ast: Compiler.SafePropertyRead, context: unknown): void {
+      const receiver = tracked(ast.receiver);
+      if (receiver) members.set(receiver.nameSpan.start, ast.name);
+      super.visitSafePropertyRead(ast, context);
+    }
+    override visitKeyedRead(ast: Compiler.KeyedRead, context: unknown): void {
+      const receiver = tracked(ast.receiver);
+      if (receiver && ast.key instanceof compiler.LiteralPrimitive)
+        members.set(receiver.nameSpan.start, String(ast.key.value));
+      super.visitKeyedRead(ast, context);
+    }
     override visitPropertyRead(ast: Compiler.PropertyRead, context: unknown): void {
       const receiver = tracked(ast.receiver);
       if (tracked(ast)) {
@@ -117,15 +128,9 @@ export function variableUses(
     override visitForLoopBlockEmpty(b: Compiler.TmplAstForLoopBlockEmpty): void {
       scoped([], () => visitAll(this, b.children));
     }
-    override visitDeferredBlockPlaceholder(b: Compiler.TmplAstDeferredBlockPlaceholder): void {
-      scoped([], () => visitAll(this, b.children));
-    }
-    override visitDeferredBlockLoading(b: Compiler.TmplAstDeferredBlockLoading): void {
-      scoped([], () => visitAll(this, b.children));
-    }
-    override visitDeferredBlockError(b: Compiler.TmplAstDeferredBlockError): void {
-      scoped([], () => visitAll(this, b.children));
-    }
+    override visitDeferredBlockPlaceholder = this.visitForLoopBlockEmpty as never;
+    override visitDeferredBlockLoading = this.visitForLoopBlockEmpty as never;
+    override visitDeferredBlockError = this.visitForLoopBlockEmpty as never;
     override visitLetDeclaration(d: Compiler.TmplAstLetDeclaration): void {
       read(d.value);
       if (names.has(d.name)) shadowed.add(d.name);
@@ -135,5 +140,8 @@ export function variableUses(
     }
   }
   visitAll(new Walker(), nodes);
-  return uses.map((use) => ({ ...use, member: members.get(use.start) }));
+  // A two-way binding (`[(ngModel)]="x.y"`) reads the same expression as input and as output: count it once.
+  const seen = new Set<number>();
+  const unique = uses.filter((use) => !seen.has(use.start) && seen.add(use.start));
+  return unique.map((use) => ({ ...use, member: members.get(use.start) }));
 }
