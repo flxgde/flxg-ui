@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { SC_DOC } from '../../shared';
+import { FieldRequiredExample } from './examples/required.example';
 import { FieldFloatLabelExample } from './examples/float-label.example';
 import { FieldGroupExample } from './examples/group.example';
 import { FieldIconExample } from './examples/icon.example';
@@ -11,6 +12,7 @@ import { FIELD_API } from './field-page.api';
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
     SC_DOC,
+    FieldRequiredExample,
     FieldIconExample,
     FieldGroupExample,
     FieldFloatLabelExample,
