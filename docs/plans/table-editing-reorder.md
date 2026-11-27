@@ -49,7 +49,7 @@ PrimeNG 21 API (checked by the main session in the `primeng@21.1.10` typings):
   restored, `editCancel`); Tab moves to the next editable cell; disabled cell does not open; click outside commits.
 - Showcase: "Cell editing" demo (`*.example.ts`), API rows, MIGRATION row for `pEditableColumn` / `p-cellEditor`.
 
-## Step 2 – Cell editing in config mode
+## Step 2 – Cell editing in config mode (done 2026-11-27, reviewed)
 
 - Columns gain `editable?: boolean`; the editor comes from a template per field (e.g. `<ng-template fxColumnEditor
 ="name" let-row>`, check how config mode already takes per-column cell templates and follow that). Same keyboard,
