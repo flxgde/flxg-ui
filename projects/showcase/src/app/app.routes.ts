@@ -42,6 +42,7 @@ export const routes: Routes = [
     path: 'organization-chart',
     loadComponent: () => import('./pages/organization-chart/organization-chart-page'),
   },
+  { path: 'timeline', loadComponent: () => import('./pages/timeline/timeline-page') },
   { path: 'tree', loadComponent: () => import('./pages/tree/tree-page') },
   { path: 'card', loadComponent: () => import('./pages/card/card-page') },
   { path: 'panel', loadComponent: () => import('./pages/panel/panel-page') },

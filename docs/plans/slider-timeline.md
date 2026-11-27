@@ -40,4 +40,12 @@ https://primeng.dev/llms/components/timeline.md. Map 1:1 where it fits, signals 
 
 ## Open questions
 
-- (fill in while implementing)
+- Timeline (step 2, decided by the implementer, not visually checked in a browser):
+  - `align` keeps PrimeNG's names but both sets work in both layouts (`left` = `top`: line first, content after it;
+    `right` = `bottom`; `alternate` switches per event, first event content after the line). Is that overlap OK or
+    should each layout accept only its own names?
+  - Without an opposite template (and not `alternate`) no opposite column is rendered, so the line sits at the edge
+    (like PrimeNG); with one, the line is centered.
+  - Alternate side is exposed as `data-content-side="start|end"` on each `<li>` (used by the test; neutral for styling).
+  - Event context type is loosely typed (`$implicit: any`, one eslint-disable) so `let-event` works in strict templates.
+  - Default marker is a primary-colored ring, not PrimeNG's filled dot.

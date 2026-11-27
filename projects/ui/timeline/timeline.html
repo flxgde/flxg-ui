@@ -1,0 +1,30 @@
+<ol [class]="cls().list">
+  @for (event of value(); track $index) {
+    @let side = sideOf($index);
+    @let ctx = { $implicit: event, index: $index };
+    <li [class]="cls().item(side)" [attr.data-content-side]="side">
+      @if (cls().symmetric) {
+        <div [class]="cls().opposite(side)">
+          @if (opposite(); as o) {
+            <ng-container [ngTemplateOutlet]="o.template" [ngTemplateOutletContext]="ctx" />
+          }
+        </div>
+      }
+      <div [class]="cls().separator" aria-hidden="true">
+        @if (marker(); as m) {
+          <ng-container [ngTemplateOutlet]="m.template" [ngTemplateOutletContext]="ctx" />
+        } @else {
+          <span [class]="cls().dot"></span>
+        }
+        @if (!$last) {
+          <span [class]="cls().connector"></span>
+        }
+      </div>
+      <div [class]="cls().content(side)">
+        @if (content(); as c) {
+          <ng-container [ngTemplateOutlet]="c.template" [ngTemplateOutletContext]="ctx" />
+        }
+      </div>
+    </li>
+  }
+</ol>

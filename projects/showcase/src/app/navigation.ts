@@ -34,6 +34,7 @@ export const NAV: NavItem[] = [
   { path: 'tree', label: 'Tree', group: 'Display' },
   { path: 'tree-table', label: 'Tree Table', group: 'Display' },
   { path: 'organization-chart', label: 'Organization Chart', group: 'Display' },
+  { path: 'timeline', label: 'Timeline', group: 'Display' },
   { path: 'card', label: 'Card', group: 'Layout' },
   { path: 'panel', label: 'Panel', group: 'Layout' },
   { path: 'inplace', label: 'Inplace', group: 'Layout' },
