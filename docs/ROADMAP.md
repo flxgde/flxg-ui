@@ -31,8 +31,10 @@ Status of @flxg/ui. Tick items off when done (lint + tests + build + showcase pa
 12. **M8 done (2026-11-27)** – Tree, TreeSelect, TreeTable, OrganizationChart (steps 2+4 and 3+5 in parallel
     worktrees). Also done: theme designer shared tokens, API tab groups. **Next:** browser check of all new pages
     (Chrome was not connected), owner decisions on the M8 open questions, then the PrimeNG migration command plan.
-13. **PrimeNG migration command planned (2026-11-27)** – `docs/plans/primeng-migration.md`, 8 steps; owner decisions
-    taken (inside `@flxg/ui`, `@angular/compiler`, TS v1 = imports + TODOs, sample app fixture). Step 1 next.
+13. **PrimeNG migration command done (2026-11-27)** – `ng g @flxg/ui:primeng-migration --path …`
+    (`docs/plans/primeng-migration.md`, 8 steps, each reviewed + fixed; 95 schematic specs, golden sample app, real CLI
+    run on the packed library). Remaining limits are listed in the plan (ICU, unknown inputs → ROADMAP). Not yet
+    tried on the real consumer app. **Next:** menu extensions (`docs/plans/menu-extensions.md`, running in parallel).
 
 ## M0 – Workspace ✅
 
@@ -278,7 +280,7 @@ model, lenient filter, slim TreeTable, simple OrganizationChart).
 - [x] Showcase API tab grouped (owner request 2026-11-27, `docs/plans/api-groups.md`): Inputs · Outputs · Methods ·
       Properties · Templates · CSS variables, explicit `kind` per row, groups in the TOC. "Properties" is a sixth group
       added by the main session for read-only state (`isOpen`, `ref.result`, …) – owner may veto. Browser check open.
-- [ ] PrimeNG → @flxg/ui migration command (owner request 2026-11-27): converts a PrimeNG project "as well as
+- [x] PrimeNG → @flxg/ui migration command (owner request 2026-11-27, done 2026-11-27): converts a PrimeNG project "as well as
       possible", shaped like Angular's own migrations – an `ng generate @flxg/ui:primeng-migration` schematic (see
       `node_modules/@angular/core/schematics/collection.json`, e.g. `signal-input-migration`) with `--path`.
       Rewrites imports / module imports, selectors and inputs / outputs from the `docs/MIGRATION.md` mapping
