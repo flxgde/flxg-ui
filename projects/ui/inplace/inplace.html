@@ -1,0 +1,39 @@
+@if (active()) {
+  <div
+    #contentEl
+    tabindex="-1"
+    class="flex items-start gap-2 outline-none"
+    (keydown.escape)="onEscape($event)"
+  >
+    <div class="min-w-0 flex-1">
+      <ng-container [ngTemplateOutlet]="contentTpl()?.template ?? null" />
+    </div>
+    @if (closable()) {
+      <button
+        type="button"
+        class="-m-1 shrink-0 cursor-pointer rounded-fx border-0 bg-transparent p-1 text-inherit fx-focus-ring hover:bg-fx-bg-emphasis"
+        [attr.aria-label]="config.labels.close"
+        (click)="deactivate()"
+      >
+        <svg class="block size-4" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path
+            d="M4 4l8 8M12 4l-8 8"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"
+          />
+        </svg>
+      </button>
+    }
+  </div>
+} @else {
+  <button
+    #displayEl
+    type="button"
+    class="-mx-1 m-0 inline-flex cursor-pointer items-center rounded-[var(--fx-inplace-radius,var(--fx-radius-sm))] border-0 bg-transparent px-1 py-0.5 text-left font-[inherit] text-inherit transition-colors duration-fx-fast fx-focus-ring hover:bg-fx-bg-emphasis disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:bg-transparent"
+    [disabled]="disabled()"
+    (click)="activate()"
+  >
+    <ng-container [ngTemplateOutlet]="displayTpl()?.template ?? null" />
+  </button>
+}

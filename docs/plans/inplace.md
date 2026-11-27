@@ -41,4 +41,4 @@ with `docs/plans/m0-m2-fixes.md` (dialog, toast, theme.css, showcase layout) –
 
 ## Open questions
 
-- (fill in while implementing)
+- Step 1: outputs `activate` / `deactivate` collide with the methods of the same name, so the class fields are `activated` / `deactivated` with `alias` (eslint `no-output-rename` disabled locally). Focus moves only on `activate()` / click / `deactivate()`, not when `[(active)]` is set from outside. No default-slot fallback for the display part (templates only).

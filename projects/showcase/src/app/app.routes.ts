@@ -45,6 +45,7 @@ export const routes: Routes = [
   { path: 'tree', loadComponent: () => import('./pages/tree/tree-page') },
   { path: 'card', loadComponent: () => import('./pages/card/card-page') },
   { path: 'panel', loadComponent: () => import('./pages/panel/panel-page') },
+  { path: 'inplace', loadComponent: () => import('./pages/inplace/inplace-page') },
   { path: 'tabs', loadComponent: () => import('./pages/tabs/tabs-page') },
   { path: 'stepper', loadComponent: () => import('./pages/stepper/stepper-page') },
   { path: 'breadcrumb', loadComponent: () => import('./pages/breadcrumb/breadcrumb-page') },
