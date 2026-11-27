@@ -23,6 +23,7 @@ export const routes: Routes = [
     path: 'select-button',
     loadComponent: () => import('./pages/select-button/select-button-page'),
   },
+  { path: 'tree-select', loadComponent: () => import('./pages/tree-select/tree-select-page') },
   { path: 'listbox', loadComponent: () => import('./pages/listbox/listbox-page') },
   { path: 'toggle', loadComponent: () => import('./pages/toggle/toggle-page') },
   { path: 'datepicker', loadComponent: () => import('./pages/datepicker/datepicker-page') },
@@ -37,6 +38,10 @@ export const routes: Routes = [
   { path: 'table', loadComponent: () => import('./pages/table/table-page') },
   { path: 'tree-table', loadComponent: () => import('./pages/tree-table/tree-table-page') },
   { path: 'divider', loadComponent: () => import('./pages/divider/divider-page') },
+  {
+    path: 'organization-chart',
+    loadComponent: () => import('./pages/organization-chart/organization-chart-page'),
+  },
   { path: 'tree', loadComponent: () => import('./pages/tree/tree-page') },
   { path: 'card', loadComponent: () => import('./pages/card/card-page') },
   { path: 'panel', loadComponent: () => import('./pages/panel/panel-page') },

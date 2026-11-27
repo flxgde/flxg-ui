@@ -10,6 +10,7 @@
       [attr.placeholder]="filterPlaceholder() || null"
       [value]="query()"
       (input)="setQuery(filterInput.value)"
+      (keydown.arrowdown)="$event.preventDefault(); focus()"
     />
   </div>
 }

@@ -12,7 +12,7 @@ export const SELECT_TRIGGER =
   'focus-visible:shadow-[0_0_0_var(--fx-ring-width)_var(--fx-ring-color)] aria-expanded:shadow-[0_0_0_var(--fx-ring-width)_var(--fx-ring-color)] ' +
   'disabled:cursor-not-allowed disabled:bg-(--fx-control-disabled-bg) disabled:text-fx-fg-muted disabled:hover:border-(--fx-control-border) ' +
   'aria-disabled:cursor-not-allowed aria-disabled:bg-(--fx-control-disabled-bg) aria-disabled:text-fx-fg-muted aria-disabled:hover:border-(--fx-control-border) ' +
-  'aria-invalid:border-fx-danger [fx-select.ng-invalid.ng-touched_&]:border-fx-danger [fx-multiselect.ng-invalid.ng-touched_&]:border-fx-danger';
+  'aria-invalid:border-fx-danger [fx-select.ng-invalid.ng-touched_&]:border-fx-danger [fx-multiselect.ng-invalid.ng-touched_&]:border-fx-danger [fx-tree-select.ng-invalid.ng-touched_&]:border-fx-danger';
 
 export const SELECT_TRIGGER_SIZES: Record<FxSize, string> = {
   sm: 'min-h-(--fx-control-height-sm) text-sm',

@@ -28,8 +28,8 @@
         <fx-chip
           class="text-xs"
           [label]="item.label"
-          removable
-          (removed)="select(item)"
+          [removable]="!isDisabled()"
+          (removed)="!isDisabled() && select(item)"
           (click)="$event.stopPropagation()"
         />
       }

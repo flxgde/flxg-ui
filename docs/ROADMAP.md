@@ -194,13 +194,19 @@ model, lenient filter, slim TreeTable, simple OrganizationChart).
 
 - [x] Core tree model (flatten, expandedKeys, checkbox propagation, filter)
 - [x] Tree (2026-11-27; own key handling instead of `TreeKeyManager`, see M8.md)
-- [ ] TreeSelect
+- [x] TreeSelect (2026-11-27; trigger stays a `div role="combobox"` like fx-multiselect – chip buttons inside;
+      name via `aria-label` / `aria-labelledby`)
 - [x] TreeTable (slim `fx-tree-table`, 2026-11-27)
-- [ ] OrganizationChart
-- [ ] Browser check of tree / tree-table (Chrome was not connected on 2026-11-27)
+- [x] OrganizationChart (2026-11-27; owner: nested list + card buttons with `aria-pressed`, no `role="tree"`;
+      without `collapsible` always fully open)
+- [ ] Browser check of tree / tree-select / tree-table / organization-chart (incl. TreeSelect in a dialog) (Chrome was not connected on 2026-11-27)
 - [ ] Later: share tree key handling (`tree-keys.ts` / `tree-table-keys.ts`), checkbox look (tree: decorative span with
       `CHECKBOX_BOX`, tree-table: `fx-checkbox` with `tabindex=-1`) and table styles (`tree-table.styles.ts` copies
       `table.styles.ts`)
+- [ ] TreeSelect follow-ups: checkbox mode shows only the top-most fully checked nodes in the trigger; sticky
+      filter in the popup; keyboard removal of chips (also fx-multiselect)
+- [ ] Form controls: generic invalid border (one host attribute in `FxFormControl` instead of a per-component
+      `ng-invalid.ng-touched` selector list in `dropdown.styles.ts`), `aria-invalid` for ngModel / reactive forms
 - [ ] Open (TreeTable): should `nodeSelect` in checkbox mode also report changed descendants like PrimeNG?
 
 ## Not planned
