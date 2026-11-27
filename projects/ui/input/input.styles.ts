@@ -22,7 +22,8 @@ export const INPUT_SIZES: Record<FxSize, string> = {
 };
 
 export const INPUT_TEXTAREA_SIZES: Record<FxSize, string> = {
-  sm: 'py-1 text-sm',
-  md: 'py-2 text-sm',
-  lg: 'py-2.5 text-base',
+  // `fx-ta-*` markers: the float label positions its resting label per size (field.styles.ts).
+  sm: 'fx-ta-sm py-1 text-sm',
+  md: 'fx-ta-md py-2 text-sm',
+  lg: 'fx-ta-lg py-2.5 text-base',
 };
