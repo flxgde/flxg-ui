@@ -1,13 +1,14 @@
+import { NgTemplateOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, input, output, signal } from '@angular/core';
 import { FX_SEVERITY_VARS, FxStatusIcon, injectFxConfig } from '@flxg/ui';
 import { TOAST_ITEM } from './toast.styles';
-import { FxToastMessage } from './toast.types';
+import { FxToastMessage, FxToastTemplateContext } from './toast.types';
 
 /** A single toast. Rendered by the toast container – not meant to be used directly. */
 @Component({
   selector: 'fx-toast-item',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [FxStatusIcon],
+  imports: [FxStatusIcon, NgTemplateOutlet],
   host: {
     '[class]': 'classes()',
     '(mouseenter)': 'setHover(true)',
@@ -32,6 +33,11 @@ export class FxToastItem {
   protected readonly classes = computed(
     () => `${TOAST_ITEM} ${FX_SEVERITY_VARS[this.message().severity]}`,
   );
+
+  protected readonly context = computed<FxToastTemplateContext>(() => ({
+    $implicit: this.message(),
+    dismiss: () => this.dismiss.emit(),
+  }));
 
   protected setHover(value: boolean): void {
     this.hovered.set(value);

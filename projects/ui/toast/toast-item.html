@@ -1,8 +1,12 @@
 <fx-status-icon class="mt-0.5" [severity]="message().severity" />
 <div class="min-w-0 flex-1">
-  <div class="font-semibold">{{ message().summary }}</div>
-  @if (message().detail) {
-    <div class="mt-0.5 text-fx-fg-muted">{{ message().detail }}</div>
+  @if (message().template; as template) {
+    <ng-container [ngTemplateOutlet]="template" [ngTemplateOutletContext]="context()" />
+  } @else {
+    <div class="font-semibold">{{ message().summary }}</div>
+    @if (message().detail) {
+      <div class="mt-0.5 text-fx-fg-muted">{{ message().detail }}</div>
+    }
   }
 </div>
 @if (message().closable) {

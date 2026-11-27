@@ -19,7 +19,27 @@ export const TOAST_API: ApiRow[] = [
     kind: 'method',
     name: 'show',
     type: '(FxToastOptions) => id',
-    description: 'Full control: summary, detail, severity, life, closable.',
+    description: 'Full control: summary, detail, severity, life, closable, template, data.',
+  },
+  {
+    kind: 'input',
+    name: 'options.template',
+    type: 'TemplateRef<FxToastTemplateContext>',
+    description:
+      'Custom content instead of summary and detail, inside the usual frame. summary is still announced.',
+  },
+  {
+    kind: 'input',
+    name: 'options.data',
+    type: 'unknown',
+    description: 'Data for the template, read as message.data.',
+  },
+  {
+    kind: 'property',
+    name: 'FxToastTemplateContext',
+    type: '{ $implicit: FxToastMessage; dismiss: () => void }',
+    description:
+      'Template context: let-message is the message, let-dismiss="dismiss" closes the toast.',
   },
   {
     kind: 'method',

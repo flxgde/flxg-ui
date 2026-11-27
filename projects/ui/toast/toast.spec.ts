@@ -1,5 +1,18 @@
+import { LiveAnnouncer } from '@angular/cdk/a11y';
+import { Component, TemplateRef, viewChild } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { FxToast } from './toast.service';
+import { FxToastTemplateContext } from './toast.types';
+
+@Component({
+  template: `<ng-template #tpl let-message let-dismiss="dismiss">
+    <span>{{ message.data.name }}</span>
+    <button (click)="dismiss()">Undo</button>
+  </ng-template>`,
+})
+class TemplateHost {
+  readonly tpl = viewChild.required<TemplateRef<FxToastTemplateContext>>('tpl');
+}
 
 describe('FxToast', () => {
   afterEach(() => vi.useRealTimers());
@@ -72,5 +85,41 @@ describe('FxToast', () => {
     document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
     expect(toast.messages().length).toBe(1);
     other.remove();
+  });
+
+  it('renders a custom template with the message, lets it dismiss and still announces the summary', () => {
+    const fixture = TestBed.createComponent(TemplateHost);
+    fixture.detectChanges();
+    const toast = TestBed.inject(FxToast);
+    const announce = vi.spyOn(TestBed.inject(LiveAnnouncer), 'announce');
+
+    toast.info('Item moved', undefined, {
+      life: 0,
+      template: fixture.componentInstance.tpl(),
+      data: { name: 'Invoice 42' },
+    });
+    TestBed.tick();
+    const overlay = document.querySelector('.cdk-overlay-container') as HTMLElement;
+    expect(overlay.textContent).toContain('Invoice 42');
+    expect(overlay.textContent).not.toContain('Item moved');
+    expect(announce).toHaveBeenCalledWith('Item moved', 'polite');
+
+    [...overlay.querySelectorAll('button')].find((b) => b.textContent === 'Undo')!.click();
+    TestBed.tick();
+    expect(toast.messages()).toEqual([]);
+  });
+
+  it('Escape closes the toast that has focus and focus moves to the next toast', () => {
+    const toast = TestBed.inject(FxToast);
+    toast.info('First', undefined, { life: 0 });
+    toast.info('Second', undefined, { life: 0 });
+    TestBed.tick();
+    const buttons = document.querySelectorAll<HTMLButtonElement>('fx-toast-item button');
+    buttons[0].focus();
+
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
+    TestBed.tick();
+    expect(toast.messages().map((m) => m.summary)).toEqual(['Second']);
+    expect(document.activeElement).toBe(buttons[1]);
   });
 });
