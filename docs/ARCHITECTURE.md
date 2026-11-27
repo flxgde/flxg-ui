@@ -402,6 +402,10 @@ and copied by the ng-package `assets`. Component and guide pages are generated a
 `:root:not(.dark, [data-theme='dark'])` so it cannot leak into a dark root, in the export too) and in
 `localStorage`. Defaults are read with `getComputedStyle` from hidden `light` / `dark` probe elements, only the token
 list (`THEME_TOKENS`) is a copy; `scripts/check-theme-tokens.mjs` fails the build when it and `theme.css` differ.
+Mode-independent tokens (lengths, motion, typography hooks) form a third `shared` set, written as one block
+covering `:root`, `.light`, `.dark` and both `[data-theme]` values; it sets tokens disjoint from the mode blocks, and
+the unlayered rules beat the layered library presets (`!important` only in the live style). Overridden
+`--fx-duration*` tokens also get a `prefers-reduced-motion` block setting them to `0ms`.
 The page is skipped by the agent docs generator.
 
 ## Global config

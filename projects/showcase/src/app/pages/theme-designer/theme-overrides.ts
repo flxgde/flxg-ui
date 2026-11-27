@@ -146,7 +146,10 @@ export class ScThemeOverrides {
       }
       this.light.set(light);
       this.dark.set(dark);
-      this.shared.set({ ...shared, ...sanitize(stored['shared']) });
+      const stored_shared = Object.fromEntries(
+        Object.entries(sanitize(stored['shared'])).filter(([name]) => isSharedToken(name)),
+      );
+      this.shared.set({ ...shared, ...stored_shared });
       this.preset.set(THEME_PRESETS.find((p) => p === stored['preset']) ?? THEME_PRESETS[0]);
     } catch {
       // corrupt or unavailable: start without overrides

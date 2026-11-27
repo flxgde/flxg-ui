@@ -38,8 +38,14 @@ export function themeCss(
   shared: ThemeOverrides = {},
   important = false,
 ): string {
+  // theme.css zeroes the durations for reduced motion inside a layer; the unlayered override would beat that.
+  const durations = Object.keys(shared).filter((name) => name.startsWith('--fx-duration'));
+  const reduced = durations.length
+    ? `@media (prefers-reduced-motion: reduce) {\n${block(SHARED_SELECTOR, Object.fromEntries(durations.map((n) => [n, '0ms'])), important).replace(/^/gm, '  ')}\n}`
+    : '';
   return [
     block(SHARED_SELECTOR, shared, important),
+    reduced,
     block(THEME_SELECTORS.light, light, important),
     block(THEME_SELECTORS.dark, dark, important),
   ]

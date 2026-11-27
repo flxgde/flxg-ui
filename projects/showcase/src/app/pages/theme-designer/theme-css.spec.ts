@@ -21,6 +21,9 @@ describe('themeCss shared overrides', () => {
     expect(shared).toContain('--fx-radius: 0;');
     expect(shared).toMatch(/:root,[\s\S]*\.light,[\s\S]*\.dark,[\s\S]*\{/);
     expect(shared).not.toContain(':not(');
+    const motion = themeCss({}, {}, { '--fx-duration': '1s' });
+    expect(motion).toMatch(/prefers-reduced-motion: reduce\)[\s\S]*--fx-duration: 0ms;/);
+    expect(css).not.toContain('prefers-reduced-motion');
     expect(css.indexOf('--fx-bg')).toBeGreaterThan(css.indexOf('--fx-radius'));
   });
 });
