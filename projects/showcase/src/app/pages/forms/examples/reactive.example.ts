@@ -9,6 +9,7 @@ import { FxInput } from '@flxg/ui/input';
 import { FxMultiSelect } from '@flxg/ui/multiselect';
 import { FxRadio, FxRadioGroup } from '@flxg/ui/radio';
 import { FxSelect } from '@flxg/ui/select';
+import { FxSlider } from '@flxg/ui/slider';
 import { FxToggle } from '@flxg/ui/toggle';
 
 /** Reactive forms with validators, reset and disable. */
@@ -24,6 +25,7 @@ import { FxToggle } from '@flxg/ui/toggle';
     FxInput,
     FxRadio,
     FxRadioGroup,
+    FxSlider,
     FxToggle,
     FxSelect,
     FxMultiSelect,
@@ -63,6 +65,7 @@ import { FxToggle } from '@flxg/ui/toggle';
           aria-label="Birthday"
           formControlName="birthday"
         />
+        <fx-slider formControlName="volume" aria-label="Volume" />
         <fx-toggle formControlName="newsletter">Newsletter</fx-toggle>
         <fx-checkbox
           formControlName="terms"
@@ -113,6 +116,7 @@ export class FormsReactiveExample {
     interests: [[] as string[]],
     birthday: [null as Date | null],
     newsletter: [false],
+    volume: [50],
     terms: [false, Validators.requiredTrue],
   });
   protected readonly value = toSignal(this.form.valueChanges, { initialValue: this.form.value });

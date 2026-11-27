@@ -2,8 +2,8 @@ import { THEME_SELECTORS, ThemeMode } from './pages/theme-designer/theme-css';
 
 /**
  * Tokens of one accent in one mode. An accent must work over every theme preset, so it sets everything a preset may
- * pin: the contrast text, the hover/active shade and the text color (`text` omitted = the derived mix of the
- * primary with `--fx-text-mix`, which also replaces a preset's pinned `--fx-primary-text`).
+ * pin: the contrast text, the hover/active shade and the text color (`text` omitted = derived mix of the
+ * primary with `--fx-text-mix`, pinned only over a preset that pins its own `--fx-primary-text`).
  */
 export interface AccentTokens {
   primary: string;
@@ -20,8 +20,6 @@ export interface PrimaryPreset {
   light: AccentTokens;
   dark: AccentTokens;
 }
-
-const DERIVED_TEXT = 'color-mix(in oklab, var(--fx-primary) 65%, var(--fx-text-mix))';
 
 /**
  * Every accent that is not the active preset's own (`presetAccent`) is written as an override. Blue is the default
@@ -127,14 +125,22 @@ export function presetAccent(preset: ThemePreset): string {
   return preset === 'Relief' ? 'Amber' : PRIMARY_PRESETS[0].label;
 }
 
-/** Token overrides of an accent in one mode, as written to the stylesheet and handed over to the theme designer. */
-export function accentTokens(accent: PrimaryPreset, mode: ThemeMode): Record<string, string> {
-  const t = accent[mode];
+/** Presets whose CSS pins `--fx-primary-text` for their own primary; another accent must replace it. */
+const PINNING_PRIMARY_TEXT: readonly ThemePreset[] = ['Relief'];
+const DERIVED_TEXT = 'color-mix(in oklab, var(--fx-primary) 65%, var(--fx-text-mix))';
+
+/**
+ * Token overrides of an accent in one mode (stylesheet, theme designer handover). Without its own `text` the
+ * derived text color is pinned only when `preset` pins its own `--fx-primary-text`, else nothing.
+ */
+export function accentTokens(a: PrimaryPreset, mode: ThemeMode, preset?: ThemePreset) {
+  const t = a[mode];
+  const text = t.text ?? (preset && PINNING_PRIMARY_TEXT.includes(preset) ? DERIVED_TEXT : '');
   return {
     '--fx-primary': t.primary,
     '--fx-primary-contrast': t.contrast,
     '--fx-primary-shade': t.shade,
-    '--fx-primary-text': t.text ?? DERIVED_TEXT,
+    ...(text ? { '--fx-primary-text': text } : {}),
     ...(t.ring ? { '--fx-ring-color': t.ring } : {}),
   };
 }
@@ -147,7 +153,7 @@ export function primaryPresetCss(label: string, theme: ThemePreset): string {
   const preset = PRIMARY_PRESETS.find((p) => p.label === label);
   if (!preset || label === presetAccent(theme)) return '';
   const block = (mode: ThemeMode) =>
-    `${THEME_SELECTORS[mode]}{${Object.entries(accentTokens(preset, mode))
+    `${THEME_SELECTORS[mode]}{${Object.entries(accentTokens(preset, mode, theme))
       .map(([name, value]) => `${name}:${value}`)
       .join(';')}}`;
   return block('light') + block('dark');

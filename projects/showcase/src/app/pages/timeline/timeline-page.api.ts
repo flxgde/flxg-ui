@@ -4,7 +4,7 @@ export const TIMELINE_API: ApiRow[] = [
   {
     kind: 'input',
     name: '[value]',
-    type: 'unknown[]',
+    type: 'unknown[] | null',
     description: 'The events, any objects; each is the `$implicit` of the templates.',
   },
   {
@@ -12,7 +12,19 @@ export const TIMELINE_API: ApiRow[] = [
     name: '[align]',
     type: "'left' | 'right' | 'alternate' | 'top' | 'bottom'",
     description:
-      '`left` / `top` (default) put the content after the line, `right` / `bottom` before it, `alternate` switches per event.',
+      '`left` / `top` (default) put the content after the line, `right` / `bottom` before it, `alternate` switches per event. The names work in both layouts (a superset of PrimeNG).',
+  },
+  {
+    kind: 'input',
+    name: '[aria-label]',
+    type: 'string',
+    description: 'Accessible name of the event list.',
+  },
+  {
+    kind: 'input',
+    name: '[aria-labelledby]',
+    type: 'string',
+    description: 'Id of the element that names the event list.',
   },
   {
     kind: 'input',

@@ -36,12 +36,12 @@ export function timelineClasses(
           : side === 'end'
             ? 'grid-rows-[auto_1fr]'
             : 'grid-rows-[1fr_auto]'),
-      separator: 'order-2 flex items-center ',
+      separator: 'flex items-center ',
       dot: DOT,
       connector: `h-0.5 flex-1 ${LINE}`,
       symmetric,
-      opposite: (side) => (side === 'end' ? 'order-1 self-end pb-3 ' : 'order-3 pt-3 '),
-      content: (side) => (side === 'end' ? 'order-3 pe-3 pt-3 ' : 'order-1 self-end pe-3 pb-3 '),
+      opposite: (side) => (side === 'end' ? 'self-end pb-3 ' : 'pt-3 '),
+      content: (side) => (side === 'end' ? 'pe-3 pt-3 ' : 'self-end pe-3 pb-3 '),
     };
   }
   return {
@@ -53,11 +53,11 @@ export function timelineClasses(
         : side === 'end'
           ? 'grid-cols-[auto_1fr]'
           : 'grid-cols-[1fr_auto]'),
-    separator: 'order-2 flex flex-col items-center ',
+    separator: 'flex flex-col items-center ',
     dot: DOT,
     connector: `min-h-4 w-0.5 flex-1 ${LINE}`,
     symmetric,
-    opposite: (side) => (side === 'end' ? 'order-1 pe-3 pb-6 text-end ' : 'order-3 ps-3 pb-6 '),
-    content: (side) => (side === 'end' ? 'order-3 ps-3 pb-6 ' : 'order-1 pe-3 pb-6 text-end '),
+    opposite: (side) => (side === 'end' ? 'pe-3 pb-6 text-end ' : 'ps-3 pb-6 '),
+    content: (side) => (side === 'end' ? 'ps-3 pb-6 ' : 'pe-3 pb-6 text-end '),
   };
 }

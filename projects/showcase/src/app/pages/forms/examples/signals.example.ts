@@ -7,6 +7,7 @@ import { FxInput } from '@flxg/ui/input';
 import { FxMultiSelect } from '@flxg/ui/multiselect';
 import { FxRadio, FxRadioGroup } from '@flxg/ui/radio';
 import { FxSelect } from '@flxg/ui/select';
+import { FxSlider, FxSliderValue } from '@flxg/ui/slider';
 import { FxToggle } from '@flxg/ui/toggle';
 
 /** Plain signals with two-way binding – no forms module at all. */
@@ -21,6 +22,7 @@ import { FxToggle } from '@flxg/ui/toggle';
     FxInput,
     FxRadio,
     FxRadioGroup,
+    FxSlider,
     FxToggle,
     FxSelect,
     FxMultiSelect,
@@ -51,6 +53,7 @@ import { FxToggle } from '@flxg/ui/toggle';
           [(value)]="interests"
         />
         <fx-datepicker fluid placeholder="Birthday" aria-label="Birthday" [(value)]="birthday" />
+        <fx-slider [(value)]="volume" aria-label="Volume" />
         <fx-toggle [(value)]="newsletter">Newsletter</fx-toggle>
         <fx-checkbox [(value)]="terms">Accept terms *</fx-checkbox>
         <div><button fxButton [disabled]="!valid()">Submit</button></div>
@@ -74,6 +77,7 @@ export class FormsSignalsExample {
   protected readonly tier = signal<string | null>(null);
   protected readonly interests = signal<string[]>([]);
   protected readonly newsletter = signal(false);
+  protected readonly volume = signal<FxSliderValue>(50);
   protected readonly birthday = signal<Date | FxDateRange | null>(null);
   protected readonly terms = signal(false);
 
@@ -87,6 +91,7 @@ export class FormsSignalsExample {
     interests: this.interests(),
     birthday: this.birthday(),
     newsletter: this.newsletter(),
+    volume: this.volume(),
     terms: this.terms(),
   }));
 }

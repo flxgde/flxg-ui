@@ -19,7 +19,8 @@ import { FxTimelineAlign, FxTimelineLayout } from './timeline.types';
  * ```
  *
  * `align`: `left` / `top` (default) put the content after the line, `right` / `bottom` before it,
- * `alternate` switches per event. The names work in both layouts. A `fxTimelineOpposite` template or
+ * `alternate` switches per event. The names work in both layouts (a superset of PrimeNG, where `left` / `right`
+ * are vertical only and `top` / `bottom` horizontal only). A `fxTimelineOpposite` template or
  * `alternate` keeps the line centered; otherwise the line sits at the edge. Wide horizontal timelines
  * scroll inside the host.
  *
@@ -30,7 +31,13 @@ import { FxTimelineAlign, FxTimelineLayout } from './timeline.types';
   selector: 'fx-timeline',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [NgTemplateOutlet],
-  host: { class: 'block', '[class.overflow-x-auto]': "layout() === 'horizontal'" },
+  host: {
+    class: 'block',
+    '[class.overflow-x-auto]': "layout() === 'horizontal'",
+    // The name lives on the list; the attribute written on the host is dropped.
+    '[attr.aria-label]': 'null',
+    '[attr.aria-labelledby]': 'null',
+  },
   templateUrl: './timeline.html',
 })
 export class FxTimeline {
@@ -40,6 +47,10 @@ export class FxTimeline {
   readonly align = input<FxTimelineAlign>('left');
   /** Direction of the timeline. */
   readonly layout = input<FxTimelineLayout>('vertical');
+  /** Accessible name of the list. */
+  readonly ariaLabel = input<string>(undefined, { alias: 'aria-label' });
+  /** Id of the element that names the list. */
+  readonly ariaLabelledby = input<string>(undefined, { alias: 'aria-labelledby' });
 
   protected readonly content = contentChild(FxTimelineContent);
   protected readonly opposite = contentChild(FxTimelineOpposite);

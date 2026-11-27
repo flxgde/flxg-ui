@@ -26,6 +26,7 @@ export const routes: Routes = [
   { path: 'tree-select', loadComponent: () => import('./pages/tree-select/tree-select-page') },
   { path: 'listbox', loadComponent: () => import('./pages/listbox/listbox-page') },
   { path: 'toggle', loadComponent: () => import('./pages/toggle/toggle-page') },
+  { path: 'slider', loadComponent: () => import('./pages/slider/slider-page') },
   { path: 'datepicker', loadComponent: () => import('./pages/datepicker/datepicker-page') },
   { path: 'tag', loadComponent: () => import('./pages/tag/tag-page') },
   { path: 'spinner', loadComponent: () => import('./pages/spinner/spinner-page') },

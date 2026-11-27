@@ -39,6 +39,8 @@ describe('FxTimeline', () => {
   it('renders one list item per event with content, opposite and hidden marker', () => {
     const { el, items } = setup();
     expect(el.querySelectorAll('ol').length).toBe(1);
+    expect(el.querySelector('ol')!.getAttribute('aria-label')).toBe('Order');
+    expect(el.querySelector('fx-timeline')!.hasAttribute('aria-label')).toBe(false);
     expect(items().length).toBe(3);
     expect(items()[1].textContent).toContain('1:Shipped');
     expect(items()[1].textContent).toContain('date Tue');
@@ -47,17 +49,19 @@ describe('FxTimeline', () => {
     );
   });
 
-  it('moves the content side with align, alternating per event', async () => {
+  it('renders content and opposite in visual order per side (reading order)', async () => {
     const { fixture, items, host } = setup();
-    const sides = () => items().map((li) => li.getAttribute('data-content-side'));
-    expect(sides()).toEqual(['end', 'end', 'end']);
+    // The first child of an item is what is visually first.
+    const first = () =>
+      items().map((li) => (li.children[0].textContent!.includes('date') ? 'opposite' : 'content'));
+    expect(first()).toEqual(['opposite', 'opposite', 'opposite']);
 
     host.align.set('right');
     await fixture.whenStable();
-    expect(sides()).toEqual(['start', 'start', 'start']);
+    expect(first()).toEqual(['content', 'content', 'content']);
 
     host.align.set('alternate');
     await fixture.whenStable();
-    expect(sides()).toEqual(['end', 'start', 'end']);
+    expect(first()).toEqual(['opposite', 'content', 'opposite']);
   });
 });

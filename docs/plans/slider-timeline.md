@@ -40,12 +40,11 @@ https://primeng.dev/llms/components/timeline.md. Map 1:1 where it fits, signals 
 
 ## Open questions
 
-- Timeline (step 2, decided by the implementer, not visually checked in a browser):
-  - `align` keeps PrimeNG's names but both sets work in both layouts (`left` = `top`: line first, content after it;
-    `right` = `bottom`; `alternate` switches per event, first event content after the line). Is that overlap OK or
-    should each layout accept only its own names?
-  - Without an opposite template (and not `alternate`) no opposite column is rendered, so the line sits at the edge
-    (like PrimeNG); with one, the line is centered.
-  - Alternate side is exposed as `data-content-side="start|end"` on each `<li>` (used by the test; neutral for styling).
+- Timeline (step 2, not visually checked in a browser):
+  - Decided by the owner: `align` names stay valid in both layouts (`left` = `top`, `right` = `bottom`), a superset of PrimeNG.
+  - Without an opposite template (and not `alternate`) no opposite column is rendered, so the line sits at the edge;
+    with one, the line is centered.
+  - Content and opposite are rendered in visual order per side (DOM order = reading order), no `order-*` classes.
   - Event context type is loosely typed (`$implicit: any`, one eslint-disable) so `let-event` works in strict templates.
-  - Default marker is a primary-colored ring, not PrimeNG's filled dot.
+  - Default marker is a ring in the primary color.
+- (Step 1) Decision: PrimeNG `onSlideEnd` is `(slideEnded)` and emits the value; it fires after a pointer interaction and after each key press (commit moments). `fx-slider` has no `[(value)]` type narrowing: `FxSliderValue = number | [number, number]`; range thumbs get aria-label "Minimum"/"Maximum" (prefixed with `aria-label` if set, `aria-labelledby` gets the thumb id appended). Not added to the Forms integration page (shared file) – owner may want it there.

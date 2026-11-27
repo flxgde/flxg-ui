@@ -10,7 +10,7 @@ import { FX_TIMELINE } from '@flxg/ui/timeline';
       @for (align of aligns; track align) {
         <div class="w-full md:w-72">
           <p class="mb-3 text-sm font-medium">align="{{ align }}"</p>
-          <fx-timeline [value]="events" [align]="align">
+          <fx-timeline [aria-label]="'Order status, ' + align" [value]="events" [align]="align">
             <ng-template fxTimelineContent let-event>{{ event }}</ng-template>
           </fx-timeline>
         </div>
