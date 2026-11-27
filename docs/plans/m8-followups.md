@@ -70,4 +70,5 @@ true })` – beware of the value-accessor cycle, check how `provideFxValueAccess
 
 ## Open questions
 
-- (fill in while implementing)
+- (Step 1) PrimeNG docs do not state which nodes the checkbox trigger lists, so the MIGRATION note says so. Sticky filter
+  is done in `tree.html` (sticky + background) with no change to `FxDropdown`; only the browser check is open.
