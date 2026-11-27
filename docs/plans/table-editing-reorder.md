@@ -56,7 +56,7 @@ PrimeNG 21 API (checked by the main session in the `primeng@21.1.10` typings):
   events and restore as step 1 (share the logic, no copy).
 - Tests: one config-mode test (open, commit, cancel). Showcase: extend the demo or a second example.
 
-## Step 3 – Column reorder (done 2026-11-27, browser-checked, not yet reviewed)
+## Step 3 – Column reorder (done 2026-11-27, reviewed, browser-checked; Alt+ArrowLeft vs. Chrome Back open) (done 2026-11-27, browser-checked, not yet reviewed)
 
 - Table input `reorderableColumns`, `th[fxReorderableColumn]` (+ `fxReorderableColumnDisabled`) for template mode,
   automatic for config-mode headers; state `columnOrder` (field list) in `FxTableState` incl. `stateStorage` restore
