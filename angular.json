@@ -120,6 +120,11 @@
               },
               {
                 "glob": "*.example.ts",
+                "input": "projects/showcase/src/app/pages/slider/examples",
+                "output": "examples/slider"
+              },
+              {
+                "glob": "*.example.ts",
                 "input": "projects/showcase/src/app/pages/datepicker/examples",
                 "output": "examples/datepicker"
               },

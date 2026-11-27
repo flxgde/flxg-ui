@@ -8,6 +8,7 @@ import { FxInput } from '@flxg/ui/input';
 import { FxMultiSelect } from '@flxg/ui/multiselect';
 import { FxRadio, FxRadioGroup } from '@flxg/ui/radio';
 import { FxSelect } from '@flxg/ui/select';
+import { FxSlider } from '@flxg/ui/slider';
 import { FxToggle } from '@flxg/ui/toggle';
 
 /** Template-driven forms with ngModel. */
@@ -23,6 +24,7 @@ import { FxToggle } from '@flxg/ui/toggle';
     FxInput,
     FxRadio,
     FxRadioGroup,
+    FxSlider,
     FxToggle,
     FxSelect,
     FxMultiSelect,
@@ -66,6 +68,7 @@ import { FxToggle } from '@flxg/ui/toggle';
           name="birthday"
           [(ngModel)]="model.birthday"
         />
+        <fx-slider name="volume" [(ngModel)]="model.volume" aria-label="Volume" />
         <fx-toggle name="newsletter" [(ngModel)]="model.newsletter">Newsletter</fx-toggle>
         <fx-checkbox name="terms" [(ngModel)]="model.terms">Accept terms</fx-checkbox>
         <div class="flex gap-2">
@@ -100,6 +103,7 @@ export class FormsTemplateDrivenExample {
     tier: null as string | null,
     interests: [] as string[],
     newsletter: false,
+    volume: 50,
     birthday: null as Date | null,
     terms: false,
   };

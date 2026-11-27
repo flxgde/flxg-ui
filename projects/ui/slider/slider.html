@@ -1,0 +1,35 @@
+<div #track [class]="styles().track">
+  <div
+    [class]="styles().fill"
+    [attr.data-animate]="animate() || null"
+    [style.inset-inline-start.%]="horizontal() ? fill().from : null"
+    [style.width.%]="horizontal() ? fill().size : null"
+    [style.bottom.%]="horizontal() ? null : fill().from"
+    [style.height.%]="horizontal() ? null : fill().size"
+  ></div>
+  @for (thumb of thumbs(); track $index) {
+    <div
+      role="slider"
+      [class]="styles().thumb"
+      [id]="thumb.id"
+      [attr.data-thumb]="$index"
+      [attr.data-animate]="animate() || null"
+      [attr.tabindex]="isDisabled() ? null : 0"
+      [attr.aria-valuenow]="thumb.value"
+      [attr.aria-valuemin]="thumb.min"
+      [attr.aria-valuemax]="thumb.max"
+      [attr.aria-orientation]="orientation()"
+      [attr.aria-label]="thumb.label"
+      [attr.aria-labelledby]="thumb.labelledby"
+      [attr.aria-disabled]="isDisabled() || null"
+      [attr.aria-invalid]="errorState() || null"
+      [style.inset-inline-start.%]="horizontal() ? thumb.percent : null"
+      [style.bottom.%]="horizontal() ? null : thumb.percent"
+      (keydown)="onKeydown($event, $index)"
+      (blur)="markTouched()"
+    ></div>
+    @if (thumb.name) {
+      <span class="sr-only" [id]="thumb.nameId">{{ thumb.name }}</span>
+    }
+  }
+</div>

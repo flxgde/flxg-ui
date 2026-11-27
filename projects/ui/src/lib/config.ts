@@ -83,6 +83,9 @@ export interface FxLabels {
   minute: string;
   /** Datepicker: error text for typed text that is not a date. */
   invalidDate: string;
+  /** Range slider: `aria-label` of the lower / upper thumb. */
+  sliderMin: string;
+  sliderMax: string;
 }
 
 export interface FxToastConfig {
@@ -154,6 +157,8 @@ export const FX_DEFAULT_CONFIG: FxConfig = {
     hour: 'Hour',
     minute: 'Minute',
     invalidDate: 'Invalid date',
+    sliderMin: 'Minimum',
+    sliderMax: 'Maximum',
   },
   toast: { position: 'top-right', life: 8000 },
 };

@@ -40,4 +40,5 @@ https://primeng.dev/llms/components/timeline.md. Map 1:1 where it fits, signals 
 
 ## Open questions
 
-- (fill in while implementing)
+- (Step 1) Decision: PrimeNG `onSlideEnd` is `(slideEnded)` and emits the value; it fires after a pointer interaction and after each key press (commit moments). `fx-slider` has no `[(value)]` type narrowing: `FxSliderValue = number | [number, number]`; range thumbs get aria-label "Minimum"/"Maximum" (prefixed with `aria-label` if set, `aria-labelledby` gets the thumb id appended). Not added to the Forms integration page (shared file) – owner may want it there.
+- (fill in for Step 2)
