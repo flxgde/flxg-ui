@@ -1,10 +1,28 @@
-import { FxCheckState, FxTreeNode, checkStates, childPath, nodeKey, toggleChecked } from '@flxg/ui';
+import {
+  FxCheckState,
+  FxTreeNode,
+  checkStates,
+  childPath,
+  nodeKey,
+  toggleChecked,
+  topCheckedNodes,
+} from '@flxg/ui';
 import { FxTreeSelection, FxTreeSelectionMode } from './tree.types';
 
 /** The selection as an array (`single` holds one node, none holds an empty array). Building block for flxg tree components. */
 export function selectionList(selection: FxTreeSelection): FxTreeNode[] {
   if (!selection) return [];
   return Array.isArray(selection) ? selection : [selection];
+}
+
+/** The nodes a trigger shows: in `checkbox` mode only the top-most checked ones (a checked parent stands for its subtree), else all. Building block for flxg tree components. */
+export function displayedNodes(
+  mode: FxTreeSelectionMode,
+  nodes: readonly FxTreeNode[],
+  selection: FxTreeSelection,
+): FxTreeNode[] {
+  const list = selectionList(selection);
+  return mode === 'checkbox' ? topCheckedNodes(nodes, list) : list;
 }
 
 /** Same node by identity or by `key`, so a re-fetched tree keeps its selection. Building block for flxg tree components. */

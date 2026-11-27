@@ -70,7 +70,7 @@ function within(entry: Entry, root: Entry): boolean {
  * New, normalized selection after toggling `node` (found by identity, else by key): checking a
  * node checks all descendants, unchecking clears them (also an inherited check of an ancestor);
  * ancestors are selected when all their children are. Entries that are not in `nodes` (lazy nodes
- * that are not loaded yet) are kept. The component must not call this for `selectable: false`.
+ * that are not loaded yet) are kept; toggling such a node drops its entry. The component must not call this for `selectable: false`.
  */
 export function toggleChecked(
   nodes: readonly FxTreeNode[],
@@ -81,7 +81,8 @@ export function toggleChecked(
   collect(nodes, '', null, all);
   const target =
     all.find((e) => e.node === node) ?? all.find((e) => node.key && e.key === node.key);
-  if (!target) return [...selection];
+  if (!target)
+    return selection.filter((s) => !(s === node || (node.key !== undefined && s.key === node.key)));
 
   const states = checkStates(nodes, selection);
   const keys = new Set(all.filter((e) => states.get(e.key) === 'checked').map((e) => e.key));
