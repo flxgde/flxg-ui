@@ -295,6 +295,13 @@ out of the core bundle.
   - **Config mode** reuses `FxEditableCell` itself: the `td` of every data cell carries `[fxEditableCell]="row"`
     (disabled unless the column is `editable` and has an `fxColumnEditor` template, so it is inert elsewhere) and
     the cell template swaps in the editor via the `#edit="fxEditableCell"` reference. No second implementation.
+    The cost is honest: a directive plus two host listeners (click, keydown) on every config data cell, even without
+    editable columns; the document listeners exist only while a cell is open (added in `open()`, removed in
+    `finish()`, no per-cell effect). Use `virtualScroll` for very large tables. Dev mode warns about `editable`
+    columns without an `fxColumnEditor` or with a `type`.
+  - **Rows replaced while editing:** replacing `value` with new row objects while a cell is open destroys the
+    editor and reports `editComplete` with `index` -1 (the typed value stays in the old object); a sort click
+    commits first (it is a click outside).
   - **Escape** is a `document` keydown listener while editing (registered in an `effect`): popups of the editor
     (`fx-select`) handle Escape on `body` via the CDK overlay dispatcher and call `preventDefault()`, so the first
     Escape closes only the popup. A "some overlay is open" check would be wrong (toasts are overlays too).

@@ -7,7 +7,6 @@ import {
   afterNextRender,
   booleanAttribute,
   computed,
-  effect,
   inject,
   input,
 } from '@angular/core';
@@ -75,30 +74,33 @@ export class FxEditableCell implements FxEditCell {
     this.editing() ? TABLE_EDITING_CELL : this.enabled() ? TABLE_EDITABLE_CELL : '',
   );
 
+  private stopListening: (() => void) | null = null;
+
   constructor() {
-    effect((onCleanup) => {
-      if (!this.editing()) return;
-      const outside = (event: Event) => {
-        const target = event.target as Element | null;
-        if (!this.cell.contains(target) && !target?.closest?.('.cdk-overlay-container')) {
-          this.finish(true, event, false);
-        }
-      };
-      // Escape runs on the document: popups of the editor (select) handle and `preventDefault()` it first.
-      const escape = (event: KeyboardEvent) => {
-        if (event.key !== 'Escape' || event.defaultPrevented) return;
-        if (!this.cell.contains(event.target as Node)) return;
-        event.preventDefault();
-        this.finish(false, event);
-      };
-      this.document.addEventListener('click', outside);
-      this.document.addEventListener('keydown', escape);
-      onCleanup(() => {
-        this.document.removeEventListener('click', outside);
-        this.document.removeEventListener('keydown', escape);
-      });
-    });
     inject(DestroyRef).onDestroy(() => this.finish(true, undefined, false));
+  }
+
+  /** Document listeners while this cell is open (not an effect, so closed cells carry nothing). */
+  private listen(): void {
+    const outside = (event: Event) => {
+      const target = event.target as Element | null;
+      if (!this.cell.contains(target) && !target?.closest?.('.cdk-overlay-container')) {
+        this.finish(true, event, false);
+      }
+    };
+    // Escape runs on the document: popups of the editor (select) handle and `preventDefault()` it first.
+    const escape = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape' || event.defaultPrevented) return;
+      if (!this.cell.contains(event.target as Node)) return;
+      event.preventDefault();
+      this.finish(false, event);
+    };
+    this.document.addEventListener('click', outside);
+    this.document.addEventListener('keydown', escape);
+    this.stopListening = () => {
+      this.document.removeEventListener('click', outside);
+      this.document.removeEventListener('keydown', escape);
+    };
   }
 
   /** Switches to the editor (click, Enter, F2); a no-op while disabled or already editing. */
@@ -107,6 +109,7 @@ export class FxEditableCell implements FxEditCell {
     const field = this.field();
     this.original = field ? resolveField(this.row(), field) : undefined;
     this.table.beginEdit(this, this.eventOf(event));
+    this.listen();
     // Render the editor now, so the input has focus before the next key press.
     this.app.tick();
     this.focusEditor();
@@ -114,6 +117,8 @@ export class FxEditableCell implements FxEditCell {
 
   finish(completed: boolean, event?: Event, restoreFocus = true): void {
     if (!this.editing()) return;
+    this.stopListening?.();
+    this.stopListening = null;
     const hadFocus = restoreFocus && this.cell.contains(this.document.activeElement);
     const field = this.field();
     if (!completed && field) assignField(this.row(), field, this.original);

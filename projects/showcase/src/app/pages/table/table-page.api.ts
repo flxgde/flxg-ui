@@ -14,7 +14,7 @@ export const TABLE_API: ApiRow[] = [
     type: 'FxTableColumn<T>[]',
     default: '[]',
     description:
-      'Column definitions: `field` (dotted path, unique key), `header`, `width`, `align`, `sortable`.',
+      'Column definitions: `field` (dotted path, unique key), `header`, `width`, `align`, `sortable`, `editable` (cell editing with `fxColumnEditor`).',
   },
   {
     kind: 'input',

@@ -32,3 +32,25 @@ export class FxColumnEditor {
     return !!ctx;
   }
 }
+
+const warned = new Set<string>();
+
+/** Dev mode only: warns about `editable` columns that cannot be edited (once per field). */
+export function warnEditableColumns(
+  columns: readonly FxTableColumn[],
+  editors: readonly FxColumnEditor[],
+): void {
+  if (typeof ngDevMode === 'undefined' || !ngDevMode) return;
+  for (const column of columns) {
+    if (!column.editable) continue;
+    const problem = column.type
+      ? `"${column.field}" is a ${column.type} column; those are never editable`
+      : editors.some((editor) => editor.field() === column.field)
+        ? ''
+        : `"${column.field}" has no ng-template[fxColumnEditor="${column.field}"] and stays read-only`;
+    if (problem && !warned.has(problem)) {
+      warned.add(problem);
+      console.warn(`[fx-table] editable column ${problem}.`);
+    }
+  }
+}

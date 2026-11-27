@@ -6,6 +6,7 @@ import {
   booleanAttribute,
   computed,
   contentChildren,
+  effect,
   inject,
   input,
   numberAttribute,
@@ -31,7 +32,7 @@ import { FxSkeleton } from '@flxg/ui/skeleton';
 import { fxDetailLeave } from './table-detail-leave';
 import { FxTableColumn } from './column';
 import { FxTableCell, FxTableCellContext } from './table-cell';
-import { FxColumnEditor, FxColumnEditorContext } from './table-column-editor';
+import { FxColumnEditor, FxColumnEditorContext, warnEditableColumns } from './table-column-editor';
 import { FxEditableCell } from './table-editable-cell';
 import { FxTableColumnFilter } from './table-column-filter';
 import { FxTableFilterPanel } from './table-filter-panel';
@@ -131,6 +132,7 @@ export class FxTable<T = unknown> extends FxTableScroll<T> {
   constructor() {
     super();
     afterNextRender(() => this.ready.set(true));
+    effect(() => warnEditableColumns(this.columns(), this.editors()));
   }
 
   protected templateOf(column: FxTableColumn<T>): TemplateRef<FxTableCellContext> | undefined {

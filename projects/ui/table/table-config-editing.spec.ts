@@ -38,6 +38,18 @@ class Host {
 }
 
 describe('FxTable cell editing in config mode', () => {
+  it('warns in dev mode about editable columns without an editor or with a type', async () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+    const fixture = TestBed.createComponent(Host);
+    fixture.componentInstance.columns.push({ field: 'sel', type: 'selection', editable: true });
+    await fixture.whenStable();
+    const messages = warn.mock.calls.map((call) => String(call[0]));
+    warn.mockRestore();
+    expect(messages.some((m) => m.includes('"city"') && m.includes('fxColumnEditor'))).toBe(true);
+    expect(messages.some((m) => m.includes('"sel"') && m.includes('never editable'))).toBe(true);
+    expect(messages.some((m) => m.includes('"name"'))).toBe(false);
+  });
+
   it('opens an editable column with an editor, commits and cancels; other cells stay read-only', async () => {
     const fixture = TestBed.createComponent(Host);
     const root: HTMLElement = fixture.nativeElement;
@@ -76,5 +88,25 @@ describe('FxTable cell editing in config mode', () => {
     await key(input()!, 'Escape');
     expect(fixture.componentInstance.rows()[0].name).toBe('Alan');
     expect(fixture.componentInstance.events).toEqual(['complete:name', 'cancel:name']);
+  });
+});
+
+@Component({
+  imports: [FxTable],
+  template: `<fx-table [value]="rows" [columns]="columns" selectionMode="single" />`,
+})
+class SelectableHost {
+  readonly rows: Row[] = [{ name: 'Ada', city: 'London' }];
+  readonly columns: FxTableColumn<Row>[] = [{ field: 'name' }, { field: 'city' }];
+}
+
+describe('FxTable config mode without editors', () => {
+  it('a click on a non-editable cell still selects the row', async () => {
+    const fixture = TestBed.createComponent(SelectableHost);
+    await fixture.whenStable();
+    const row = fixture.nativeElement.querySelector('tbody tr') as HTMLElement;
+    row.querySelector('td')!.click();
+    await fixture.whenStable();
+    expect(row.getAttribute('aria-selected')).toBe('true');
   });
 });
