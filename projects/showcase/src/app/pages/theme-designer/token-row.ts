@@ -31,18 +31,32 @@ export class ScTokenRow {
     () => this.overrides[this.scope()]()[this.token().name] ?? '',
   );
   /** Current value of the token in this mode (default or override). */
-  protected readonly effective = computed(() => this.read(this.token().name));
+  protected readonly effective = computed(() => {
+    const { name, derived } = this.token();
+    return this.read(name) || derived || '';
+  });
   protected readonly hex = computed(() => {
     const rgb = this.token().kind === 'color' ? resolveColor(this.probe(), this.effective()) : null;
     return rgb ? toHex(rgb) : '';
   });
-  /** WCAG contrast of a `-contrast` token on its base color. */
+  /** Placeholder of the input; an unset optional token says it is derived (resolved color for color tokens). */
+  protected readonly placeholder = computed(() =>
+    this.token().optional && !this.read(this.token().name)
+      ? `derived: ${this.hex() || this.effective()}`
+      : this.effective(),
+  );
+  /** The token a contrast hint is measured against: the base color of a `-contrast` token, `--fx-bg` for `-text`. */
+  protected readonly contrastOn = computed(() => {
+    const { name, contrastOn } = this.token();
+    return contrastOn ?? (name.endsWith('-contrast') ? name.replace(/-contrast$/, '') : '');
+  });
+  /** WCAG contrast of a `-contrast` or optional `-text` token on its background. */
   protected readonly contrast = computed(() => {
-    const name = this.token().name;
-    if (!name.endsWith('-contrast')) return null;
+    const on = this.contrastOn();
+    if (!on) return null;
     const probe = this.probe();
     const text = resolveColor(probe, this.effective());
-    const background = resolveColor(probe, this.read(name.replace(/-contrast$/, '')));
+    const background = resolveColor(probe, this.read(on));
     return text && background ? contrastRatio(text, background) : null;
   });
 
