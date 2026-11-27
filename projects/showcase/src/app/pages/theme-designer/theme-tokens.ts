@@ -5,6 +5,11 @@ export type ThemeTokenKind = 'color' | 'length' | 'shadow' | 'other';
 export interface ThemeToken {
   name: string;
   kind: ThemeTokenKind;
+  /**
+   * True for tokens the light and dark mode define separately (colors, shadows, `text-mix`, gradients). The others
+   * (lengths, motion, typography hooks) are mode-independent and edited once for both modes.
+   */
+  perMode: boolean;
 }
 
 export interface ThemeTokenGroup {
@@ -13,9 +18,15 @@ export interface ThemeTokenGroup {
   tokens: ThemeToken[];
 }
 
+const isPerMode = (name: string, kind: ThemeTokenKind): boolean =>
+  kind === 'color' || kind === 'shadow' || name === 'text-mix' || name.endsWith('-bg-image');
 const colors = (...names: string[]): ThemeToken[] =>
-  names.map((name) => ({ name: `--fx-${name}`, kind: 'color' }));
-const token = (name: string, kind: ThemeTokenKind): ThemeToken => ({ name: `--fx-${name}`, kind });
+  names.map((name) => ({ name: `--fx-${name}`, kind: 'color', perMode: true }));
+const token = (name: string, kind: ThemeTokenKind): ThemeToken => ({
+  name: `--fx-${name}`,
+  kind,
+  perMode: isPerMode(name, kind),
+});
 
 /**
  * Every token of `theme.css` (`:root` and `.dark` blocks). Default values are not copied, the designer reads them
@@ -120,3 +131,10 @@ export const THEME_TOKENS: ThemeTokenGroup[] = [
     ],
   },
 ];
+
+const SHARED_TOKEN_NAMES = new Set(
+  THEME_TOKENS.flatMap((group) => group.tokens.filter((t) => !t.perMode).map((t) => t.name)),
+);
+
+/** True for a mode-independent token (radius, sizes, motion, typography hooks). */
+export const isSharedToken = (name: string): boolean => SHARED_TOKEN_NAMES.has(name);

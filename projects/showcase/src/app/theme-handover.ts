@@ -8,7 +8,7 @@ import { ThemeService } from './theme.service';
 
 /**
  * "Customize in Theme designer": takes the Theme menu selection over into the designer. The preset becomes the
- * designer's base preset, accent and radius become designer overrides (both modes), dark mode picks the opened tab.
+ * designer's base preset, accent becomes designer overrides per mode, the radius a shared override, dark mode picks the opened tab.
  * Afterwards accent and radius of the menu are reset, so the designer overrides are the single source.
  */
 @Injectable({ providedIn: 'root' })
@@ -33,6 +33,7 @@ export class ThemeHandover {
     }
     const light: ThemeOverrides = {};
     const dark: ThemeOverrides = {};
+    const shared: ThemeOverrides = {};
     const accent = PRIMARY_PRESETS.find((p) => p.label === this.theme.primary());
     if (accent && accent.label !== presetAccent(this.theme.preset())) {
       Object.assign(light, accentTokens(accent, 'light'));
@@ -40,10 +41,9 @@ export class ThemeHandover {
     }
     const radius = this.theme.radius();
     if (radius !== null) {
-      Object.assign(light, radiusTokens(radius));
-      Object.assign(dark, radiusTokens(radius));
+      Object.assign(shared, radiusTokens(radius));
     }
-    this.overrides.replaceAll(this.theme.preset(), light, dark);
+    this.overrides.replaceAll(this.theme.preset(), light, dark, shared);
     this.overrides.mode.set(this.theme.dark() ? 'dark' : 'light');
     this.theme.primary.set(presetAccent(this.theme.preset()));
     this.theme.radius.set(null);

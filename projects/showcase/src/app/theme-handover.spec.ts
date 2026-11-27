@@ -55,7 +55,8 @@ describe('ThemeHandover', () => {
 
     expect(overrides.preset()).toBe('Relief');
     expect(overrides.mode()).toBe('dark');
-    expect(overrides.light()).toMatchObject({ '--fx-radius': '10px', '--fx-radius-lg': '20px' });
+    expect(overrides.shared()).toMatchObject({ '--fx-radius': '10px', '--fx-radius-lg': '20px' });
+    expect(overrides.light()['--fx-radius']).toBeUndefined();
     expect(overrides.light()['--fx-primary']).toContain('0.44');
     expect(overrides.dark()['--fx-primary']).toContain('0.8');
     expect(theme.primary()).toBe('Amber');
@@ -106,13 +107,14 @@ describe('ThemeService menu choices', () => {
     overrides.set('light', '--fx-primary', 'green');
     overrides.set('dark', '--fx-primary-text', 'green');
     overrides.set('light', '--fx-bg', 'white');
-    overrides.set('light', '--fx-radius', '3px');
+    overrides.set('shared', '--fx-radius', '3px');
     const theme = TestBed.inject(ThemeService);
 
     theme.chooseAccent('Red');
 
     expect(theme.primary()).toBe('Red');
-    expect(overrides.light()).toEqual({ '--fx-bg': 'white', '--fx-radius': '3px' });
+    expect(overrides.light()).toEqual({ '--fx-bg': 'white' });
+    expect(overrides.shared()).toEqual({ '--fx-radius': '3px' });
     expect(overrides.dark()).toEqual({});
   });
 
@@ -147,14 +149,14 @@ describe('ThemeService menu choices', () => {
 
   it('changing the radius removes the designer radius overrides only', () => {
     const overrides = TestBed.inject(ScThemeOverrides);
-    overrides.set('light', '--fx-radius-lg', '9px');
+    overrides.set('shared', '--fx-radius-lg', '9px');
     overrides.set('dark', '--fx-primary', 'green');
     const theme = TestBed.inject(ThemeService);
 
     theme.chooseRadius(8);
 
     expect(theme.radius()).toBe(8);
-    expect(overrides.light()).toEqual({});
+    expect(overrides.shared()).toEqual({});
     expect(overrides.dark()).toEqual({ '--fx-primary': 'green' });
   });
 
