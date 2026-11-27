@@ -27,12 +27,12 @@ export const ORGANIZATION_CHART_API: ApiRow[] = [
     name: '[(expandedKeys)]',
     type: 'Record<string, boolean>',
     description:
-      'Expansion by node key; open unless `node.expanded === false`. Only applies with `collapsible`.',
+      'Expansion by node key; open unless `node.expanded === false` or the node has no children yet. Only applies with `collapsible`.',
   },
   {
     name: '[aria-label]',
     type: 'string',
-    description: 'Accessible name of the `role="tree"` element.',
+    description: 'Accessible name of the chart (the list).',
   },
   {
     name: '[aria-labelledby]',

@@ -25,7 +25,7 @@ import { FxOrgChartContext } from './organization-chart.context';
  * Organization chart: a top-down tree of cards with connector lines (PrimeNG `p-organization-chart`).
  * `value` is an array like PrimeNG's, usually with one root. The card is the label of the node or the
  * `fxTreeNode` template (by `node.type`). Expansion is the model `expandedKeys`
- * (`{ [nodeKey]: boolean }`, default open unless `node.expanded === false`) and only applies with
+ * (`{ [nodeKey]: boolean }`, default open unless `node.expanded === false` or the node has no children yet) and only applies with
  * `collapsible`. Wide charts scroll horizontally inside the host.
  *
  * ```html
@@ -40,26 +40,13 @@ import { FxOrgChartContext } from './organization-chart.context';
   selector: 'fx-organization-chart',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [FxOrgChartNode],
-  host: { class: 'block overflow-x-auto' },
-  template: `
-    <ul
-      role="tree"
-      class="mx-auto flex w-max justify-center pb-3"
-      [attr.aria-label]="ariaLabel()"
-      [attr.aria-labelledby]="ariaLabelledby()"
-    >
-      @for (root of value(); track $index) {
-        <li
-          fxOrgChartNode
-          [node]="root"
-          [ctx]="context"
-          [path]="'' + $index"
-          [posInSet]="$index + 1"
-          [setSize]="value()?.length ?? 1"
-        ></li>
-      }
-    </ul>
-  `,
+  host: {
+    class: 'block overflow-x-auto',
+    // The name lives on the list; the attribute written on the host is dropped.
+    '[attr.aria-label]': 'null',
+    '[attr.aria-labelledby]': 'null',
+  },
+  templateUrl: './organization-chart.html',
 })
 export class FxOrganizationChart {
   private readonly config = injectFxConfig();
@@ -89,7 +76,8 @@ export class FxOrganizationChart {
     selectable: (node) => !!this.selectionMode() && node.selectable !== false,
     collapsible: () => this.collapsible(),
     animate: () => this.ready(),
-    isExpanded: (node, key) => this.expandedKeys()[key] ?? node.expanded !== false,
+    isExpanded: (node, key) =>
+      this.expandedKeys()[key] ?? (node.expanded !== false && !!node.children?.length),
     isSelected: (node) => selectionList(this.selection() ?? null).some((s) => sameNode(s, node)),
     toggle: (node, key) => this.toggle(node, key),
     choose: (node) => this.choose(node),

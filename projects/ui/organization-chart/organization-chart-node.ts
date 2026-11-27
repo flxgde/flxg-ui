@@ -1,5 +1,12 @@
 import { NgTemplateOutlet } from '@angular/common';
-import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  ElementRef,
+  computed,
+  input,
+  viewChild,
+} from '@angular/core';
 import { FxTreeNode, childPath, injectId, isExpandable, nodeKey } from '@flxg/ui';
 import { FxTreeNodeContext } from '@flxg/ui/tree';
 import { FxOrgChartContext } from './organization-chart.context';
@@ -23,18 +30,7 @@ import {
   selector: 'li[fxOrgChartNode]',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [NgTemplateOutlet],
-  host: {
-    role: 'treeitem',
-    '[class]': 'level() === 1 ? root : child',
-    '[attr.aria-labelledby]': 'cardId',
-    '[attr.aria-level]': 'level()',
-    '[attr.aria-posinset]': 'posInSet()',
-    '[attr.aria-setsize]': 'setSize()',
-    '[attr.aria-expanded]': 'expandable() ? open() : null',
-    '[attr.aria-selected]': 'selectable() ? selected() : null',
-    '[attr.tabindex]': 'selectable() ? 0 : null',
-    '(keydown)': 'keydown($event)',
-  },
+  host: { '[class]': 'level() === 1 ? rootClasses : childClasses' },
   templateUrl: './organization-chart-node.html',
 })
 export class FxOrgChartNode {
@@ -42,25 +38,27 @@ export class FxOrgChartNode {
   readonly ctx = input.required<FxOrgChartContext>();
   /** Index path of the node (`0-1`), the key when `node.key` is missing. */
   readonly path = input.required<string>();
+  /** 1 for roots, which have no connector above them. */
   readonly level = input(1);
-  readonly posInSet = input(1);
-  readonly setSize = input(1);
 
   protected readonly cardId = injectId('org-chart-card');
-  protected readonly root = ORG_CHART_ROOT;
-  protected readonly child = ORG_CHART_CHILD;
+  protected readonly toggleId = injectId('org-chart-toggle');
+  protected readonly rootClasses = ORG_CHART_ROOT;
+  protected readonly childClasses = ORG_CHART_CHILD;
   protected readonly toggleClasses = ORG_CHART_TOGGLE;
+  private readonly toggleButton = viewChild<ElementRef<HTMLElement>>('toggleButton');
+  private readonly childList = viewChild<ElementRef<HTMLElement>>('childList');
 
   private readonly key = computed(() => nodeKey(this.node(), this.path()));
   protected readonly expandable = computed(() => isExpandable(this.node()));
   protected readonly selectable = computed(() => this.ctx().selectable(this.node()));
   protected readonly selected = computed(() => this.ctx().isSelected(this.node()));
   protected readonly toggleable = computed(() => this.expandable() && this.ctx().collapsible());
+  /** State of the collapse button (the model, even while lazy children are not there yet). */
+  protected readonly expanded = computed(() => this.ctx().isExpanded(this.node(), this.key()));
   /** Without `collapsible` the whole chart is open. */
   protected readonly open = computed(
-    () =>
-      !!this.node().children?.length &&
-      (!this.ctx().collapsible() || this.ctx().isExpanded(this.node(), this.key())),
+    () => !!this.node().children?.length && (!this.ctx().collapsible() || this.expanded()),
   );
   protected readonly template = computed(() => this.ctx().templateFor(this.node()));
   protected readonly context = computed<FxTreeNodeContext>(() => ({
@@ -92,13 +90,10 @@ export class FxOrgChartNode {
   }
 
   protected toggle(): void {
+    // The focused node may vanish with its subtree: keep the focus on the button.
+    if (this.childList()?.nativeElement.contains(document.activeElement)) {
+      this.toggleButton()?.nativeElement.focus();
+    }
     this.ctx().toggle(this.node(), this.key());
-  }
-
-  protected keydown(event: KeyboardEvent): void {
-    if (event.target !== event.currentTarget || (event.key !== 'Enter' && event.key !== ' '))
-      return;
-    event.preventDefault();
-    this.choose();
   }
 }

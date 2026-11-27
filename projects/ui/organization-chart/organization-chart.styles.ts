@@ -2,7 +2,8 @@
 export const ORG_CHART_CARD =
   'rounded-[var(--fx-org-chart-radius,var(--fx-radius))] border border-fx-border-strong bg-fx-bg px-3 py-2 text-sm text-fx-fg transition-colors duration-fx-fast ease-fx ';
 
-export const ORG_CHART_CARD_SELECTABLE = 'cursor-pointer hover:bg-fx-bg-muted ';
+export const ORG_CHART_CARD_SELECTABLE =
+  'cursor-pointer text-start fx-focus-ring hover:bg-fx-bg-muted ';
 
 export const ORG_CHART_CARD_SELECTED =
   'border-fx-primary! bg-fx-primary-subtle! hover:bg-fx-primary-subtle ';
@@ -15,9 +16,7 @@ export const ORG_CHART_TOGGLE =
 export const ORG_CHART_CHILDREN =
   'relative flex justify-center pt-3 before:absolute before:top-0 before:start-1/2 before:h-3 before:border-s before:border-[var(--fx-org-chart-line,var(--fx-border))] before:content-[""]';
 
-/** Focus ring on the card while its list item has the keyboard focus. */
-const ITEM =
-  'relative flex flex-col items-center px-2 outline-none [&:focus-visible>div>[data-card]]:outline-solid [&:focus-visible>div>[data-card]]:outline-[length:var(--fx-ring-width)] [&:focus-visible>div>[data-card]]:outline-(--fx-ring-color) [&:focus-visible>div>[data-card]]:outline-offset-1 ';
+const ITEM = 'relative flex flex-col items-center px-2 ';
 
 /** Roots have no connector above them. */
 export const ORG_CHART_ROOT = ITEM;

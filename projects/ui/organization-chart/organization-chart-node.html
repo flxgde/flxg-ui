@@ -1,23 +1,40 @@
+<ng-template #content>
+  @if (template(); as tpl) {
+    <ng-container *ngTemplateOutlet="tpl; context: context()" />
+  } @else {
+    {{ node().label }}
+  }
+</ng-template>
 <div class="relative flex flex-col items-center">
-  <!-- eslint-disable-next-line @angular-eslint/template/click-events-have-key-events, @angular-eslint/template/interactive-supports-focus -->
-  <div data-card [id]="cardId" [class]="cardClasses()" (click)="choose()">
-    @if (template(); as tpl) {
-      <ng-container *ngTemplateOutlet="tpl; context: context()" />
-    } @else {
-      {{ node().label }}
-    }
-  </div>
-  @if (toggleable()) {
+  @if (selectable()) {
     <button
       type="button"
+      [id]="cardId"
+      [class]="cardClasses()"
+      [attr.aria-pressed]="selected()"
+      (click)="choose()"
+    >
+      <ng-container *ngTemplateOutlet="content" />
+    </button>
+  } @else {
+    <div [id]="cardId" [class]="cardClasses()">
+      <ng-container *ngTemplateOutlet="content" />
+    </div>
+  }
+  @if (toggleable()) {
+    <button
+      #toggleButton
+      type="button"
+      [id]="toggleId"
       [class]="toggleClasses"
       [attr.aria-label]="ctx().toggleLabel()"
-      [attr.aria-expanded]="open()"
+      [attr.aria-labelledby]="toggleId + ' ' + cardId"
+      [attr.aria-expanded]="expanded()"
       (click)="toggle()"
     >
       <svg class="size-3.5" viewBox="0 0 16 16" fill="none" aria-hidden="true">
         <path d="M3.5 8h9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
-        @if (!open()) {
+        @if (!expanded()) {
           <path d="M8 3.5v9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
         }
       </svg>
@@ -25,7 +42,7 @@
   }
 </div>
 @if (open()) {
-  <ul role="group" [class]="childrenClasses()">
+  <ul #childList [class]="childrenClasses()">
     @for (child of node().children; track $index) {
       <li
         fxOrgChartNode
@@ -33,8 +50,6 @@
         [ctx]="ctx()"
         [path]="childPath($index)"
         [level]="level() + 1"
-        [posInSet]="$index + 1"
-        [setSize]="node().children!.length"
       ></li>
     }
   </ul>

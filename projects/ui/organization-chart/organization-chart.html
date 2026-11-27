@@ -1,0 +1,9 @@
+<ul
+  class="mx-auto flex w-max justify-center pb-3"
+  [attr.aria-label]="ariaLabel()"
+  [attr.aria-labelledby]="ariaLabelledby()"
+>
+  @for (root of value(); track $index) {
+    <li fxOrgChartNode [node]="root" [ctx]="context" [path]="'' + $index"></li>
+  }
+</ul>
