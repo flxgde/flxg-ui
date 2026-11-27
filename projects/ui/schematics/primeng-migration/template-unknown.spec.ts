@@ -44,6 +44,32 @@ describe('primeng-migration: unknown inputs and outputs', () => {
     expect(todos(out)).toBe(0);
   });
 
+  it('reports leftover PrimeNG directives, unknown directive-like names and library inputs on the wrong element', async () => {
+    const out = await html(
+      '<p-checkbox pRipple [fxSize]="s" [ngFoo]="1" /><p-tag value="x" [showDelay]="1" />',
+    );
+    expect(out).toContain(
+      '`pRipple`, `[fxSize]` and `[ngFoo]` have no @flxg/ui equivalent on `<fx-checkbox>`',
+    );
+    expect(out).toContain('`[showDelay]` has no @flxg/ui equivalent on `<fx-tag>`');
+  });
+
+  it('knows the inputs of an fx attribute directive that is on the element', async () => {
+    const out = await html(
+      '<p-tag value="x" pTooltip="t" [showDelay]="1" tooltipPosition="top" />',
+    );
+    expect(todos(out)).toBe(0);
+  });
+
+  it('treats DOM event names as listeners and skips names its element TODO mentions', async () => {
+    const out = await html(
+      '<p-tag (change)="a()" (focus)="b()" />\n<p-menu [model]="m" [popup]="true" [foo]="1" />',
+    );
+    expect(out).not.toContain('`(change)`');
+    expect(out).not.toContain('`[popup]` has no');
+    expect(out).toContain('`[foo]` has no @flxg/ui equivalent on `<fx-menu>`');
+  });
+
   it('does not check plain elements, unmapped PrimeNG elements or TODO rows', async () => {
     const out = await html(
       '<div [foo]="1"></div>\n<p-unknown [foo]="1" />\n<p-table [scrollable]="true" />',

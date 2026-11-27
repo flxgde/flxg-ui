@@ -96,6 +96,7 @@ export function elementEdits(el: Compiler.TmplAstElement, ctx: TemplateContext):
   }
 
   const bindings: Binding[] = [];
+  const present = new Set<string>();
   for (const w of written) {
     const attribute = w.kind === 'output' ? undefined : findAttribute(w.name);
     const match =
@@ -117,10 +118,11 @@ export function elementEdits(el: Compiler.TmplAstElement, ctx: TemplateContext):
         );
       }
     }
+    const renamed = !!match?.replaceWith && !info.attrs.has(match.replaceWith);
+    present.add(renamed ? match!.replaceWith! : w.name);
     if (!attribute && !match?.todo) {
-      const renamed = match?.replaceWith && !info.attrs.has(match.replaceWith);
       const open = ctx.text.slice(w.node.sourceSpan.start.offset, w.at);
-      bindings.push({ kind: w.kind, name: renamed ? match.replaceWith! : w.name, open });
+      bindings.push({ kind: w.kind, name: renamed ? match!.replaceWith! : w.name, open });
     }
     if (w.kind !== 'output') {
       const attr = w.node as Compiler.TmplAstTextAttribute | Compiler.TmplAstBoundAttribute;
@@ -131,7 +133,7 @@ export function elementEdits(el: Compiler.TmplAstElement, ctx: TemplateContext):
   }
 
   const tag = target?.replaceWith ?? el.name;
-  const unknown = unknownBindingsNote(tag, bindings, info);
+  const unknown = unknownBindingsNote(tag, bindings, present, info);
   if (unknown) notes.push(unknown);
 
   if (!ctx.insertTodos) return;

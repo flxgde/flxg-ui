@@ -1,7 +1,7 @@
 export { attributes } from './attributes';
 export { components } from './components';
 export { elements } from './elements';
-export { fxApi } from './fx-api.generated';
+export { fxApi, fxDirectives } from './fx-api.generated';
 export { inputs } from './inputs';
 export { modules } from './modules';
 export { outputs } from './outputs';

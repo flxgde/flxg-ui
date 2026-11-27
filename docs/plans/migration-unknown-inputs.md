@@ -54,7 +54,8 @@ unchanged (no deletion).
 
 - Attribute directives on native elements (`<input fxInput [x]>`) are not checked (native properties would give
   false positives); only `fx-*` elements. Is that enough, or should a native-property list be added?
-- Elements whose element row has a TODO (`fx-menu`, `fx-radio`, `fx-input-icon`, ...) are skipped completely, so the
-  generic TODO does not repeat the specific one (and re-runs stay stable). The check could be narrowed per input.
+- Review fix: elements with an element-row TODO are checked too; names that TODO text mentions in backticks are left out
+  (union over all rows of the target, so re-runs stay stable). Directive names are an explicit list plus the generated
+  `fxDirectives` map (attribute selectors with their inputs); the generator throws on forms it cannot read.
 - Generated table is committed (`fx-api.generated.ts`, max-lines off for `*.generated.ts`); stale = lint failure.
 - The `[(x)]` two-way form is checked as input `x` only (the `xChange` output of a model is not needed for that).
