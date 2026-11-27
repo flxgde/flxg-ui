@@ -97,4 +97,24 @@ describe('ScPage import line', () => {
     await fixture.whenStable();
     expect(el.querySelector('header')!.textContent).toContain('FX_X, FxX, FxY');
   });
+
+  it('uses the first entry of a multi-entry importPath for the bundle line', async () => {
+    @Component({
+      imports: [SC_DOC],
+      template: `<sc-page
+        title="T"
+        importPath="@flxg/ui/a · @flxg/ui/b"
+        bundle="FX_A"
+        symbols="FX_A, FxB"
+        >x</sc-page
+      >`,
+    })
+    class Host {}
+    TestBed.configureTestingModule({ providers: [provideRouter([])] });
+    const fixture = TestBed.createComponent(Host);
+    await fixture.whenStable();
+    expect(fixture.nativeElement.querySelector('header').textContent).toContain(
+      "import { FX_A } from '@flxg/ui/a';",
+    );
+  });
 });

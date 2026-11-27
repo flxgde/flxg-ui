@@ -5,13 +5,14 @@
       @if (bundle(); as bundle) {
         <fx-inplace closable class="w-fit">
           <ng-template fxInplaceDisplay>
-            <code class="text-sm text-fx-fg-muted"
-              >import {{ '{' }} {{ bundle }} {{ '}' }} from '{{ importPath() }}';</code
+            <code class="rounded-fx bg-fx-bg-muted px-2 py-0.5 text-sm text-fx-fg-muted"
+              >import {{ '{' }} {{ bundle }} {{ '}' }} from '{{ bundleImportPath() }}';</code
             >
-            <span class="ml-2 text-xs text-fx-fg-muted" aria-label="Show all imports">…</span>
+            <span class="ml-2 text-xs text-fx-fg-muted" aria-hidden="true">…</span>
+            <span class="sr-only">Show all imports</span>
           </ng-template>
           <ng-template fxInplaceContent>
-            <code class="text-sm text-fx-fg-muted"
+            <code class="rounded-fx bg-fx-bg-muted px-2 py-0.5 text-sm text-fx-fg-muted"
               >import {{ '{' }} {{ symbols() }} {{ '}' }} from '{{ importPath() }}';</code
             >
           </ng-template>
