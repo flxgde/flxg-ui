@@ -54,4 +54,12 @@ export const TOAST_API: ApiRow[] = [
     default: '22rem / var(--fx-radius-lg)',
     description: 'Width and radius.',
   },
+  {
+    kind: 'css',
+    name: '--fx-toast-offset',
+    type: 'CSS',
+    default: '1rem',
+    description:
+      'Distance from the top / bottom edge, e.g. below a sticky header. Set it on :root (the overlay lives in body).',
+  },
 ];

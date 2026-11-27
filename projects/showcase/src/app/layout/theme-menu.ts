@@ -47,7 +47,7 @@ export class ThemeMenu {
     const tokens = `${count} ${count === 1 ? 'override' : 'overrides'}`;
     if (count > 0)
       return differs ? `Theme designer: ${preset} preset, ${tokens}` : `Theme designer: ${tokens}`;
-    return `Theme designer uses the ${preset} preset`;
+    return `The designer edits its own copy of the tokens, starting from the ${preset} preset`;
   }
 
   protected swatch(label: string): string {

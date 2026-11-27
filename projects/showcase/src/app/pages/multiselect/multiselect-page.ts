@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { SC_DOC } from '../../shared';
+import { MultiselectRequiredExample } from './examples/required.example';
 import { MultiselectBasicExample } from './examples/basic.example';
 import { MultiselectChipsExample } from './examples/chips.example';
 import { MultiselectFilterExample } from './examples/filter.example';
@@ -14,6 +15,7 @@ import { MULTISELECT_API } from './multiselect-page.api';
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
     SC_DOC,
+    MultiselectRequiredExample,
     MultiselectBasicExample,
     MultiselectChipsExample,
     MultiselectGroupsExample,

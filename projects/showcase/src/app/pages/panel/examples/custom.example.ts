@@ -1,19 +1,40 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { DatePipe } from '@angular/common';
+import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { FxButton } from '@flxg/ui/button';
 import { FX_PANEL } from '@flxg/ui/panel';
 
 @Component({
   selector: 'sc-panel-custom-example',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [FX_PANEL, FxButton],
+  imports: [FX_PANEL, FxButton, DatePipe],
   template: `
     <fx-panel class="w-full">
       <span fxPanelHeader>Users <span class="font-normal text-fx-fg-muted">(12)</span></span>
       <div fxPanelActions>
-        <button fxButton size="sm" variant="text" iconOnly aria-label="Refresh">↻</button>
+        <button
+          fxButton
+          size="sm"
+          variant="text"
+          iconOnly
+          aria-label="Refresh"
+          (click)="refreshedAt.set(now())"
+        >
+          ↻
+        </button>
       </div>
       <p class="m-0 text-sm">Static panel without toggle.</p>
+      @if (refreshedAt(); as at) {
+        <p class="m-0 mt-2 text-xs text-fx-fg-muted" aria-live="polite">
+          Refreshed at {{ at | date: 'HH:mm:ss' }}
+        </p>
+      }
     </fx-panel>
   `,
 })
-export class PanelCustomExample {}
+export class PanelCustomExample {
+  protected readonly refreshedAt = signal<Date | null>(null);
+
+  protected now(): Date {
+    return new Date();
+  }
+}

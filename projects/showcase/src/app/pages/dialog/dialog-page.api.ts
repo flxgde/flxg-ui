@@ -31,8 +31,9 @@ export const DIALOG_API: ApiRow[] = [
     kind: 'input',
     name: 'autoFocus',
     type: 'string',
-    default: "'first-tabbable'",
-    description: 'CSS selector or CDK value.',
+    default: 'first content element',
+    description:
+      'CSS selector or CDK value. Default: first tabbable element of the dialog content, else the dialog.',
   },
 ];
 
