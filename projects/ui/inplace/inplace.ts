@@ -17,7 +17,8 @@ import { injectFxConfig } from '@flxg/ui';
 import { FxInplaceContent } from './inplace-content';
 import { FxInplaceDisplay } from './inplace-display';
 
-const FOCUSABLE = 'input, select, textarea, button, a[href], [tabindex]:not([tabindex="-1"])';
+const FOCUSABLE =
+  'input:not([disabled]), select:not([disabled]), textarea:not([disabled]), button:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])';
 
 /**
  * Display element that turns into editable or detailed content on click and back.
@@ -29,7 +30,8 @@ const FOCUSABLE = 'input, select, textarea, button, a[href], [tabindex]:not([tab
  * </fx-inplace>
  * ```
  *
- * The display part is a native button. Activating moves focus into the content; deactivating (close button or
+ * The display part is a native button. Activating moves focus to the first enabled focusable element of the
+ * content (the close button does not count; without one the content container gets focus); deactivating (close button or
  * Escape, both only with `closable`) returns it to the display button.
  *
  * CSS variables: `--fx-inplace-radius`.
@@ -47,6 +49,7 @@ export class FxInplace {
   protected readonly displayTpl = contentChild(FxInplaceDisplay);
   protected readonly contentTpl = contentChild(FxInplaceContent);
   private readonly contentEl = viewChild<ElementRef<HTMLElement>>('contentEl');
+  private readonly bodyEl = viewChild<ElementRef<HTMLElement>>('bodyEl');
   private readonly displayEl = viewChild<ElementRef<HTMLElement>>('displayEl');
 
   /** Whether the content is shown instead of the display part. */
@@ -55,13 +58,10 @@ export class FxInplace {
   readonly disabled = input(false, { transform: booleanAttribute });
   /** Shows a close button and lets Escape deactivate. */
   readonly closable = input(false, { transform: booleanAttribute });
-  // The alias mirrors PrimeNG's event names; the methods activate()/deactivate() own the plain names.
-  /* eslint-disable @angular-eslint/no-output-rename */
   /** Emits when the content was shown by `activate()` or a click. */
-  readonly activated = output<void>({ alias: 'activate' });
+  readonly activated = output<void>();
   /** Emits when the display part was restored by `deactivate()`, the close button or Escape. */
-  readonly deactivated = output<void>({ alias: 'deactivate' });
-  /* eslint-enable @angular-eslint/no-output-rename */
+  readonly deactivated = output<void>();
 
   /** Shows the content and moves focus into it (no-op while disabled or already active). */
   activate(): void {
@@ -71,7 +71,8 @@ export class FxInplace {
     afterNextRender(
       () => {
         const host = this.contentEl()?.nativeElement;
-        (host?.querySelector<HTMLElement>(FOCUSABLE) ?? host)?.focus();
+        const body = this.bodyEl()?.nativeElement;
+        (body?.querySelector<HTMLElement>(FOCUSABLE) ?? host)?.focus();
       },
       { injector: this.injector },
     );

@@ -24,13 +24,13 @@ export const INPLACE_API: ApiRow[] = [
   },
   {
     kind: 'output',
-    name: '(activate)',
+    name: '(activated)',
     type: 'void',
     description: 'Emits when the content was shown.',
   },
   {
     kind: 'output',
-    name: '(deactivate)',
+    name: '(deactivated)',
     type: 'void',
     description: 'Emits when the display part was restored.',
   },

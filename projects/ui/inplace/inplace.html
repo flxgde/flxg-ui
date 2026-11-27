@@ -5,7 +5,7 @@
     class="flex items-start gap-2 outline-none"
     (keydown.escape)="onEscape($event)"
   >
-    <div class="min-w-0 flex-1">
+    <div #bodyEl class="min-w-0 flex-1">
       <ng-container [ngTemplateOutlet]="contentTpl()?.template ?? null" />
     </div>
     @if (closable()) {

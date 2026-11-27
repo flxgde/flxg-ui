@@ -1,11 +1,19 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, viewChild } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
+import { FxInplace } from './inplace';
 import { FX_INPLACE } from './inplace.module';
 
 @Component({
   imports: [FX_INPLACE],
   template: `
-    <fx-inplace [(active)]="active" [closable]="closable()" [disabled]="disabled()">
+    <fx-inplace
+      #inplace
+      [(active)]="active"
+      [closable]="closable()"
+      [disabled]="disabled()"
+      (activated)="events.push('activated')"
+      (deactivated)="events.push('deactivated')"
+    >
       <ng-template fxInplaceDisplay>Show</ng-template>
       <ng-template fxInplaceContent><input id="field" /></ng-template>
     </fx-inplace>
@@ -15,6 +23,8 @@ class Host {
   readonly active = signal(false);
   readonly closable = signal(true);
   readonly disabled = signal(false);
+  readonly events: string[] = [];
+  readonly inplace = viewChild.required<FxInplace>('inplace');
 }
 
 async function setup() {
@@ -30,25 +40,50 @@ describe('FxInplace', () => {
   it('activates by click, moves focus into the content and returns it on close and Escape', async () => {
     const { fixture, display, field } = await setup();
     document.body.append(fixture.nativeElement);
-    expect(field()).toBeNull();
+    try {
+      expect(field()).toBeNull();
 
-    display()!.click();
+      display()!.click();
+      await fixture.whenStable();
+      expect(fixture.componentInstance.active()).toBe(true);
+      expect(document.activeElement).toBe(field());
+
+      fixture.nativeElement.querySelector('button[aria-label]').click();
+      await fixture.whenStable();
+      expect(fixture.componentInstance.active()).toBe(false);
+      expect(document.activeElement).toBe(display());
+
+      display()!.click();
+      await fixture.whenStable();
+      field()!.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+      await fixture.whenStable();
+      expect(fixture.componentInstance.active()).toBe(false);
+      expect(document.activeElement).toBe(display());
+      expect(fixture.componentInstance.events).toEqual([
+        'activated',
+        'deactivated',
+        'activated',
+        'deactivated',
+      ]);
+    } finally {
+      fixture.nativeElement.remove();
+    }
+  });
+
+  it('activate() and deactivate() work programmatically and respect disabled', async () => {
+    const { fixture } = await setup();
+    const { inplace, events } = fixture.componentInstance;
+    inplace().activate();
     await fixture.whenStable();
     expect(fixture.componentInstance.active()).toBe(true);
-    expect(document.activeElement).toBe(field());
-
-    fixture.nativeElement.querySelector('button[aria-label]').click();
+    inplace().deactivate();
+    await fixture.whenStable();
+    fixture.componentInstance.disabled.set(true);
+    await fixture.whenStable();
+    inplace().activate();
     await fixture.whenStable();
     expect(fixture.componentInstance.active()).toBe(false);
-    expect(document.activeElement).toBe(display());
-
-    display()!.click();
-    await fixture.whenStable();
-    field()!.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
-    await fixture.whenStable();
-    expect(fixture.componentInstance.active()).toBe(false);
-    expect(document.activeElement).toBe(display());
-    fixture.nativeElement.remove();
+    expect(events).toEqual(['activated', 'deactivated']);
   });
 
   it('Escape does nothing without closable, and disabled blocks activation', async () => {

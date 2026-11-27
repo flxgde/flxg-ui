@@ -7,7 +7,7 @@ import { FX_INPLACE } from '@flxg/ui/inplace';
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [FX_INPLACE, FxInput],
   template: `
-    <fx-inplace [(active)]="editing" closable>
+    <fx-inplace #inplace [(active)]="editing" closable>
       <ng-template fxInplaceDisplay>
         <span class="font-medium">{{ name() }}</span>
       </ng-template>
@@ -17,7 +17,7 @@ import { FX_INPLACE } from '@flxg/ui/inplace';
           aria-label="Name"
           [value]="name()"
           (input)="name.set($any($event.target).value)"
-          (keydown.enter)="editing.set(false)"
+          (keydown.enter)="inplace.deactivate()"
         />
       </ng-template>
     </fx-inplace>
