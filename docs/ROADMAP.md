@@ -249,7 +249,8 @@ model, lenient filter, slim TreeTable, simple OrganizationChart).
 - [x] Table filter panel (all filters in one panel over the left edge of the table, not off canvas): plan `docs/plans/table-filter-panel.md` (steps 1-3 and 3b done, browser check 2026-11-26)
 - [x] Table filter panel step 3b: built-in `filter: 'options'` (checkbox list from `filterOptions`, match mode `in`, search from 8 options)
 - [ ] Table: removable chips of the active filters above the table (later, owner decision)
-- [ ] Table: inline editing (`pEditableColumn`, 7× in the app) and column reorder (`pReorderableColumn`, 4×) – not needed for now, build only if a migration needs them
+- [ ] Table: inline cell editing (`pEditableColumn`, 7× in the app) and column reorder (`pReorderableColumn`, 4×) –
+      owner 2026-11-27: build before the first 0.x release, plan `docs/plans/table-editing-reorder.md` (4 steps)
 - [x] Table: touch-friendly multi sort (2026-11-27, `docs/plans/table-touch-multisort.md`: `additiveSort` input)
 - [ ] Table: expose the multi sort priority to screen readers (config-mode badge is `aria-hidden`, template mode
       shows none) and optionally a priority badge in `fx-table-sort-icon`
