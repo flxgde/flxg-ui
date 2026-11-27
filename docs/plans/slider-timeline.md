@@ -1,6 +1,6 @@
 # Slider + Timeline: implementation plan
 
-Status: planned (2026-11-27, owner request). Last two deferred M7 controls, 1 use each in the app (no detailed app
+Status: done (2026-11-27), both steps reviewed and browser-checked. Last two deferred M7 controls, 1 use each in the app (no detailed app
 scan – build the PrimeNG core). Written for `milestone-implementer`, one step per run; "How to work" of
 `docs/plans/M3.md` and the new-component checklist of `docs/CONVENTIONS.md` apply. Runs in a worktree in parallel
 with `docs/plans/theme-designer-optional-tokens.md` (theme designer page + scripts) – don't touch those files.

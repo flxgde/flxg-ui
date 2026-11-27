@@ -142,7 +142,7 @@ Plan: `docs/plans/M7.md`.
 - [x] Stepper (step 3)
 - [x] ProgressBar + Breadcrumb (step 4)
 - [x] Inplace (2026-11-27, `docs/plans/inplace.md`)
-- Later (owner decision 2026-11-26, 1 use each): Slider, Timeline
+- [x] Slider + Timeline (2026-11-27, `docs/plans/slider-timeline.md`, reviewed and browser-checked)
 
 ## Showcase docs layout (owner request 2026-11-26) ✅
 
