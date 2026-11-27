@@ -88,7 +88,7 @@ describe('primeng-migration: TypeScript', () => {
         "import { MenuItem } from 'primeng/api';\n@Component({ templateUrl: './with.html' })\nclass W { m: MenuItem[] = []; }",
       '/with.html': '<p-breadcrumb [model]="m" />',
       '/without.ts':
-        "import { MenuItem } from 'primeng/api';\n@Component({ template: '<p-menu />' })\nclass X { m: MenuItem[] = []; }",
+        "import { MenuItem } from 'primeng/api';\n@Component({ template: '<p-tag />' })\nclass X { m: MenuItem[] = []; }",
     });
     expect(read('/with.ts')).toContain('TODO(flxg-migration): Inside `<p-breadcrumb [model]>`');
     expect(read('/without.ts')).not.toContain('TODO');

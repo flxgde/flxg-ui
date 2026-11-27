@@ -1,6 +1,7 @@
 import type * as Compiler from '@angular/compiler';
 import { eolOf, type Edit } from '../ts/edit';
 import { elementEdits, type TemplateContext } from './element-edits';
+import { templateEdits } from './template-edits';
 import type { AngularCompiler } from './load-compiler';
 import { todoInsert, type TemplateSite } from './todo-comment';
 
@@ -65,15 +66,25 @@ export function migrateTemplate(
     constructor(
       private readonly target: TemplateContext,
       private readonly guardI18n: boolean,
+      private readonly parents: string[] = [],
     ) {
       super();
     }
+    override visitTemplate(template: Compiler.TmplAstTemplate): void {
+      templateEdits(template, this.parents.at(-1), this.target);
+      super.visitTemplate(template);
+    }
     override visitElement(element: Compiler.TmplAstElement): void {
       elementEdits(element, this.target);
-      if (!this.guardI18n || !hasI18n(element)) return super.visitElement(element);
+      if (!this.guardI18n || !hasI18n(element)) {
+        this.parents.push(element.name);
+        super.visitElement(element);
+        this.parents.pop();
+        return;
+      }
       // Children of an i18n host stay as they are; only report that something would change.
       const dry = context(false);
-      compiler.tmplAstVisitAll(new Visitor(dry, false), element.children);
+      compiler.tmplAstVisitAll(new Visitor(dry, false, [element.name]), element.children);
       if (dry.edits.length === 0 || !insertTodos) return;
       const insert = todoInsert(text, element.startSourceSpan.start.offset, [I18N_TODO], site, eol);
       if (insert) {

@@ -1,3 +1,4 @@
+<!-- TODO(flxg-migration): Replace by `<button fxButton (click)="…">Label</button>`: `label` becomes content, `(onClick)` becomes `(click)`, `icon` is projected content. -->
 <p-button label="Save" severity="success" />
 <fx-card class="mt-4">
   <input fxInput fxTooltip="Name" [tooltipShowDelay]="500" [(ngModel)]="name" />
@@ -18,3 +19,35 @@
 <!-- TODO(flxg-migration): Elements inside this i18n message were not renamed (renaming changes the i18n message id); migrate them by hand and update the translations. -->
 <p i18n="@@greeting">Hello <p-tag value="x" severity="error" /></p>
 <fx-message [severity]="'warn'" [size]="'sm'" text="Bound" />
+<!-- TODO(flxg-migration): Remove the element; show toasts with `inject(FxToast).success(summary, detail)`. -->
+<p-toast />
+<!-- TODO(flxg-migration): Remove the element; use `if (await inject(FxConfirm).confirm({ message, header }))`. -->
+<p-confirmDialog />
+<fx-card header="Totals" class="mt-2">
+  Body
+  <div fxCardFooter>
+    <!-- TODO(flxg-migration): Replace by `<button fxButton (click)="…">Label</button>`: `label` becomes content, `(onClick)` becomes `(click)`, `icon` is projected content. -->
+    <p-button label="Close" class="w-full" (onClick)="close()" />
+  </div>
+</fx-card>
+<fx-table [value]="rows">
+  <ng-template fxTableHeader>
+    <tr>
+      <th fxSortable="name">Name</th>
+    </tr>
+  </ng-template>
+  <ng-template fxTableRow let-row>
+    <tr>
+      <td>{{ row.name }}</td>
+    </tr>
+  </ng-template>
+  <!-- TODO(flxg-migration): The template `summary` of `p-table` has no equivalent; see docs/MIGRATION.md and migrate it by hand. -->
+  <ng-template pTemplate="summary">Total</ng-template>
+</fx-table>
+<fx-timeline [value]="events">
+  <ng-template fxTimelineContent let-event>{{ event.title }}</ng-template>
+</fx-timeline>
+<!-- TODO(flxg-migration): Wrap the radios in `<fx-radio-group [(ngModel)]>` and give each `<fx-radio value="…">` its label as content. -->
+<fx-radio name="size" value="s" [(ngModel)]="pick" />
+<!-- TODO(flxg-migration): Wrap the former `[target]` in `<fx-block-ui [blocked]="…">`; without a target use `fullScreen`. -->
+<p-blockui [target]="panel" [blocked]="busy" />

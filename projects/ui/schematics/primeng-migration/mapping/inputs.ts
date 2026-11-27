@@ -50,7 +50,7 @@ export const inputs: PropertyMapping[] = [
   {
     replace: 'styleClass',
     replaceWith: 'class',
-    limitedTo: { elements: elements.filter((e) => e.replaceWith).map((e) => e.replace) },
+    limitedTo: { elements: elements.map((e) => e.replace) },
   },
   {
     replace: 'style',

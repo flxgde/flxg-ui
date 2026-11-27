@@ -14,3 +14,29 @@
 <p-breadcrumb [model]="crumbs" />
 <p i18n="@@greeting">Hello <p-tag value="x" severity="error" /></p>
 <p-message [severity]="'warning'" [size]="'small'" text="Bound" />
+<p-toast />
+<p-confirmDialog />
+<p-card header="Totals" styleClass="mt-2">
+  Body
+  <ng-template pTemplate="footer">
+    <p-button label="Close" styleClass="w-full" (onClick)="close()" />
+  </ng-template>
+</p-card>
+<p-table [value]="rows">
+  <ng-template pTemplate="header">
+    <tr>
+      <th pSortableColumn="name">Name</th>
+    </tr>
+  </ng-template>
+  <ng-template pTemplate="body" let-row>
+    <tr>
+      <td>{{ row.name }}</td>
+    </tr>
+  </ng-template>
+  <ng-template pTemplate="summary">Total</ng-template>
+</p-table>
+<p-timeline [value]="events">
+  <ng-template #content let-event>{{ event.title }}</ng-template>
+</p-timeline>
+<p-radiobutton name="size" value="s" [(ngModel)]="pick" />
+<p-blockui [target]="panel" [blocked]="busy" />

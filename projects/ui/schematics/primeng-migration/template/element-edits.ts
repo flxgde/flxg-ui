@@ -56,7 +56,9 @@ export function elementEdits(el: Compiler.TmplAstElement, ctx: TemplateContext):
     ctx.rewrites++;
   };
 
-  const target = elements.find((row) => row.replace === el.name && row.replaceWith);
+  const row = elements.find((r) => r.replace === el.name);
+  if (row?.todo) notes.push(todoText(row.todo));
+  const target = row?.replaceWith ? row : undefined;
   if (target) {
     const open = el.startSourceSpan.start.offset + 1;
     rename(open, el.name, target.replaceWith!);
@@ -69,18 +71,18 @@ export function elementEdits(el: Compiler.TmplAstElement, ctx: TemplateContext):
   }
 
   for (const w of written) {
-    const row =
+    const match =
       w.kind === 'output'
         ? findOutput(w.name, info)
         : (findAttribute(w.name) ?? findInput(w.name, info));
-    if (row?.todo) notes.push(todoText(row.todo));
-    if (row?.replaceWith) {
-      if (info.attrs.has(row.replaceWith)) {
+    if (match?.todo) notes.push(todoText(match.todo));
+    if (match?.replaceWith) {
+      if (info.attrs.has(match.replaceWith)) {
         notes.push(
-          `\`${w.name}\` was not renamed to \`${row.replaceWith}\` because the element already has \`${row.replaceWith}\`; merge them by hand.`,
+          `\`${w.name}\` was not renamed to \`${match.replaceWith}\` because the element already has \`${match.replaceWith}\`; merge them by hand.`,
         );
       } else {
-        rename(w.at, w.name, row.replaceWith);
+        rename(w.at, w.name, match.replaceWith);
       }
     }
     if (w.kind !== 'output') {
