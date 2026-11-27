@@ -39,6 +39,7 @@ const EDITOR_FOCUS = 'input, textarea, select, button, [role="combobox"], [tabin
  */
 @Directive({
   selector: 'td[fxEditableCell]',
+  exportAs: 'fxEditableCell',
   host: {
     '[class]': 'styles()',
     '[attr.tabindex]': 'enabled() ? 0 : null',

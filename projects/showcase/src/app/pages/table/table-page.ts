@@ -18,6 +18,7 @@ import { TableCustomCellsExample } from './examples/custom-cells.example';
 import { TableLoadingExample } from './examples/loading.example';
 import { TableEmptyExample } from './examples/empty.example';
 import { TableCellEditingExample } from './examples/cell-editing.example';
+import { TableConfigCellEditingExample } from './examples/config-cell-editing.example';
 import { TABLE_API } from './table-page.api';
 
 @Component({
@@ -42,6 +43,7 @@ import { TABLE_API } from './table-page.api';
     TableLoadingExample,
     TableEmptyExample,
     TableCellEditingExample,
+    TableConfigCellEditingExample,
   ],
   templateUrl: './table-page.html',
 })

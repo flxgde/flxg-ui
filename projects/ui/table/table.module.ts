@@ -16,6 +16,7 @@ import { FxTableCheckbox } from './table-checkbox';
 import { FxTableHeaderCheckbox } from './table-header-checkbox';
 import { FxSelectableRow } from './table-selectable-row';
 import { FxRowToggler } from './table-row-toggler';
+import { FxColumnEditor } from './table-column-editor';
 import { FxEditableCell } from './table-editable-cell';
 import { FxCellEditor } from './table-cell-editor';
 import { FxCellInput } from './table-cell-input';
@@ -51,6 +52,7 @@ export const FX_TABLE = [
   FxCellEditor,
   FxCellInput,
   FxCellOutput,
+  FxColumnEditor,
 ] as const;
 
 /** NgModule form of `FX_TABLE` for NgModule-based apps (PrimeNG migration: `TableModule` becomes `FxTableModule`). */

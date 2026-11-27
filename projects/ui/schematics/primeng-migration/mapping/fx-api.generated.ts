@@ -513,6 +513,7 @@ export const fxDirectives: Readonly<Record<string, ElementApi>> = {
   fxCell: { inputs: ['fxCell'], outputs: [] },
   fxCellInput: { inputs: [], outputs: [] },
   fxCellOutput: { inputs: [], outputs: [] },
+  fxColumnEditor: { inputs: ['fxColumnEditor'], outputs: [] },
   fxContextMenuTrigger: { inputs: ['fxContextMenuDisabled', 'fxContextMenuTrigger'], outputs: [] },
   fxDialogContent: { inputs: [], outputs: [] },
   fxDialogFooter: { inputs: [], outputs: [] },

@@ -36,6 +36,7 @@ export * from './table-editable-cell';
 export * from './table-cell-editor';
 export * from './table-cell-input';
 export * from './table-cell-output';
+export * from './table-column-editor';
 export * from './table-filter-display';
 export * from './table-filter-panel';
 export * from './table-filter-toggle';

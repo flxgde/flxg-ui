@@ -152,6 +152,10 @@
         <td
           cdk-cell
           *cdkCellDef="let row"
+          #edit="fxEditableCell"
+          [fxEditableCell]="row"
+          [fxEditableCellField]="column.field"
+          [fxEditableCellDisabled]="skeleton() || !editorOf(column)"
           [class]="styles.cell + ' ' + styles.align[column.align ?? 'start']"
           [class.opacity-60]="loading() && !skeleton()"
         >
@@ -172,6 +176,8 @@
                 (toggled)="toggleExpanded(row)"
               />
             }
+          } @else if (edit.editing() && editorOf(column); as editor) {
+            <ng-container *ngTemplateOutlet="editor; context: editorContext(row, column)" />
           } @else if (templateOf(column); as template) {
             <ng-container *ngTemplateOutlet="template; context: context(row, column)" />
           } @else {

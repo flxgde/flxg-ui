@@ -31,6 +31,8 @@ import { FxSkeleton } from '@flxg/ui/skeleton';
 import { fxDetailLeave } from './table-detail-leave';
 import { FxTableColumn } from './column';
 import { FxTableCell, FxTableCellContext } from './table-cell';
+import { FxColumnEditor, FxColumnEditorContext } from './table-column-editor';
+import { FxEditableCell } from './table-editable-cell';
 import { FxTableColumnFilter } from './table-column-filter';
 import { FxTableFilterPanel } from './table-filter-panel';
 import { FxTableFilterToggle } from './table-filter-toggle';
@@ -83,6 +85,7 @@ import { TABLE_DETAIL_BODY, TABLE_DETAIL_ENTER, TABLE_HOST, TABLE_STYLES } from 
     FxTableFilterToggle,
     FxCheckbox,
     FxTableExpandToggle,
+    FxEditableCell,
   ],
   providers: [{ provide: FX_TABLE_API, useFactory: () => inject(FxTable).api }],
   host: { class: TABLE_HOST },
@@ -106,6 +109,7 @@ export class FxTable<T = unknown> extends FxTableScroll<T> {
   readonly label = input<string>();
 
   private readonly cells = contentChildren(FxTableCell);
+  private readonly editors = contentChildren(FxColumnEditor);
 
   protected readonly skeleton = computed(() => this.loading() && this.value().length === 0);
   protected readonly displayRows = computed<readonly unknown[]>(() =>
@@ -120,6 +124,10 @@ export class FxTable<T = unknown> extends FxTableScroll<T> {
     () => new Map(this.cells().map((cell) => [cell.field(), cell.template])),
   );
 
+  private readonly editorTemplates = computed(
+    () => new Map(this.editors().map((editor) => [editor.field(), editor.template])),
+  );
+
   constructor() {
     super();
     afterNextRender(() => this.ready.set(true));
@@ -127,6 +135,11 @@ export class FxTable<T = unknown> extends FxTableScroll<T> {
 
   protected templateOf(column: FxTableColumn<T>): TemplateRef<FxTableCellContext> | undefined {
     return this.templates().get(column.field);
+  }
+
+  /** The editor template of an editable data column; `undefined` keeps the column read-only. */
+  protected editorOf(column: FxTableColumn<T>): TemplateRef<FxColumnEditorContext> | undefined {
+    return column.editable && !column.type ? this.editorTemplates().get(column.field) : undefined;
   }
 
   protected filterTemplateOf(
@@ -137,6 +150,10 @@ export class FxTable<T = unknown> extends FxTableScroll<T> {
 
   protected cellValue(row: unknown, column: FxTableColumn<T>): unknown {
     return resolveField(row, column.field);
+  }
+
+  protected editorContext(row: unknown, column: FxTableColumn<T>): FxColumnEditorContext {
+    return { $implicit: row, value: this.cellValue(row, column), column: column as FxTableColumn };
   }
 
   protected context(row: unknown, column: FxTableColumn<T>): FxTableCellContext {

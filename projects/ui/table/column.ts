@@ -26,6 +26,11 @@ export interface FxTableColumn<T = unknown> {
   width?: string;
   /** Horizontal alignment of header and cells; default `start`. */
   align?: 'start' | 'center' | 'end';
+  /**
+   * Makes the cells editable (click, Enter or F2): the editor is the `ng-template[fxColumnEditor="field"]`; without
+   * one the column stays read-only. Not for `selection` / `expansion` columns. Events: `editInit`, `editComplete`, `editCancel`.
+   */
+  editable?: boolean;
   /** Makes the header a sort button (`aria-sort`, sort icon); sorts by `field`. */
   sortable?: boolean;
   /**

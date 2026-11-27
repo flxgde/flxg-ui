@@ -292,6 +292,9 @@ out of the core bundle.
   with `assignField`. Opening a cell commits the one that is open, and renders the editor synchronously
   (`ApplicationRef.tick()` in the click handler) so the input has focus before the next key press; no text is
   selected (PrimeNG only focuses).
+  - **Config mode** reuses `FxEditableCell` itself: the `td` of every data cell carries `[fxEditableCell]="row"`
+    (disabled unless the column is `editable` and has an `fxColumnEditor` template, so it is inert elsewhere) and
+    the cell template swaps in the editor via the `#edit="fxEditableCell"` reference. No second implementation.
   - **Escape** is a `document` keydown listener while editing (registered in an `effect`): popups of the editor
     (`fx-select`) handle Escape on `body` via the CDK overlay dispatcher and call `preventDefault()`, so the first
     Escape closes only the popup. A "some overlay is open" check would be wrong (toasts are overlays too).

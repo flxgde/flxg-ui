@@ -102,6 +102,13 @@ export const TABLE_TEMPLATE_API: ApiRow[] = [
   },
   {
     kind: 'template',
+    name: 'ng-template[fxColumnEditor]',
+    type: 'T',
+    description:
+      'Config mode: the editor of the column `field` (column with `editable: true`), shown instead of the cell content while editing; context `$implicit` = row, `value`, `column`. Same keys, events and Escape restore as `fxEditableCell`; a column without an editor stays read-only.',
+  },
+  {
+    kind: 'template',
     name: 'fx-cell-editor',
     type: 'component',
     description:

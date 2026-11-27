@@ -2,7 +2,7 @@
   title="Table"
   importPath="@flxg/ui/table"
   bundle="FX_TABLE"
-  symbols="FX_TABLE, FxTableModule, FxTable, FxTableCell, FxTableColumn, FxTableState, FxTableLazyLoadEvent, FxTableFilterTemplate, FxTableHeaderTemplate, FxTableRowTemplate, FxTableCaption, FxTableEmpty, FxTableColgroup, FxTableFilter, FxTableSortIcon, FxTableCheckbox, FxTableHeaderCheckbox, FxSortable, FxSelectableRow, FxRowExpansion, FxRowToggler, FxEditableCell, FxCellEditor, FxCellInput, FxCellOutput, FxTableEditEvent"
+  symbols="FX_TABLE, FxTableModule, FxTable, FxTableCell, FxTableColumn, FxTableState, FxTableLazyLoadEvent, FxTableFilterTemplate, FxTableHeaderTemplate, FxTableRowTemplate, FxTableCaption, FxTableEmpty, FxTableColgroup, FxTableFilter, FxTableSortIcon, FxTableCheckbox, FxTableHeaderCheckbox, FxSortable, FxSelectableRow, FxRowExpansion, FxRowToggler, FxEditableCell, FxCellEditor, FxCellInput, FxCellOutput, FxColumnEditor, FxTableEditEvent"
 >
   <span intro>
     Data table on top of the CDK table. This is config mode: pass <code>[value]</code> and
@@ -160,6 +160,15 @@
     example="table/cell-editing"
   >
     <sc-table-cell-editing-example />
+  </sc-demo>
+
+  <sc-demo
+    [split]="false"
+    title="Cell editing in config mode"
+    description="Columns with editable: true and an ng-template[fxColumnEditor] per field. Same keys, events and Escape restore as in template mode (the restore uses the column's field). The Note column has no editor and stays read-only."
+    example="table/config-cell-editing"
+  >
+    <sc-table-config-cell-editing-example />
   </sc-demo>
 
   <sc-api [rows]="api" />
