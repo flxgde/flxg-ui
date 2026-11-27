@@ -275,6 +275,27 @@ out of the core bundle.
   mode or row expansion (the CDK rejects conditional row defs inside the viewport, so the detail row def and the
   toggle are not rendered). Needs `scrollHeight` and a fixed row height (`virtualScrollItemSize`).
 
+## Trees (M8)
+
+- **Model:** `FxTreeNode` (`lib/tree.ts`, PrimeNG `TreeNode`-shaped) is plain data and is never mutated. A node's key is
+  `node.key ?? '#' + path` (e.g. `#0-2`), so index keys cannot collide with app keys. Keyless nodes keep a selection
+  only by identity: a re-fetched tree needs `key` on its nodes.
+- **Flat rendering:** Tree, TreeSelect (popup is an `fx-tree`) and TreeTable render a flat list of the visible nodes
+  (`flattenTree`) with `level` / `posinset` / `setsize`, as `role="tree"` / `role="treegrid"` rows. No `CdkTree`.
+  Checkbox state is derived (`tree-check.ts`): a stored parent counts as checked with all descendants, `partial` is
+  never stored.
+- **Own key handling, not `TreeKeyManager`:** the flat list is rebuilt on every expand / filter change, and RTL and
+  type-ahead need own control. `tree-keys.ts` / `tree-table-keys.ts` are pure functions following the APG tree
+  pattern (roving focus, one tab stop).
+- **`expandedKeys` is a model** (`Record<key, boolean>`), `node.expanded` is only the initial value for keys not in the
+  map. Apps replace `node.expanded = true` with `expandedKeys.update(...)`.
+- **Filter-time expansion map:** while filtering, ancestors of matches are shown expanded unless the user collapsed
+  them during this filter (an explicit `false` wins). This map is not persisted after the filter is cleared.
+- **OrganizationChart is different:** a recursive nested `<ul>` / `<li>` list (CSS connector lines), not the flat
+  list. No `role="tree"` and no arrow keys (owner decision 2026-11-27): with `selectionMode` each card is a
+  `<button>` with `aria-pressed`, Tab moves card to card. Its `expandedKeys` has the inverted default (open unless
+  `false`) and only applies with `collapsible`; without it the chart is always fully open.
+
 ## Dates and the DatePicker (M6)
 
 - **No date library.** Pure `Date` + `Intl`. Dates are **local dates** (no time zones, no UTC handling); without
