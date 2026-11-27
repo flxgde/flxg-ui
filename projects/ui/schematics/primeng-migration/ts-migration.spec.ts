@@ -249,4 +249,44 @@ describe('primeng-migration: TypeScript', () => {
       text.match(/TODO\(flxg-migration\)/g)!.length,
     );
   });
+
+  it('gives a second identical call next to a migrated one its own TODO on re-run', async () => {
+    const source = [
+      "import { MessageService } from 'primeng/api';",
+      'export class A {',
+      '  constructor(private readonly messages: MessageService) {}',
+      '  go() {',
+      "    this.messages.add({ severity: 'success', summary: 's' });",
+      '  }',
+      '}',
+      '',
+    ].join('\n');
+    const tree = new HostTree();
+    tree.create('/a.ts', source);
+    const runner = new SchematicTestRunner('@flxg/ui', collection);
+    const options = { path: '/', report: false };
+    const first = await runner.runSchematic('primeng-migration', options, tree);
+    const call = "    this.messages.add({ severity: 'success', summary: 's' });\n";
+    const edited = new HostTree();
+    edited.create('/a.ts', first.readText('/a.ts').replace(call, call + call));
+    const second = await runner.runSchematic('primeng-migration', options, edited);
+    const out = second.readText('/a.ts');
+    const lines = out.split('\n');
+    const calls = lines.flatMap((line, i) => (line.includes('this.messages.add(') ? [i] : []));
+    expect(calls).toHaveLength(2);
+    for (const i of calls) expect(lines[i - 1]).toContain('TODO(flxg-migration)');
+    const third = await runner.runSchematic('primeng-migration', options, second);
+    expect(third.readText('/a.ts')).toBe(out);
+  });
+
+  it('writes one TODO above a decorator whose imports and exports both name a removed module', async () => {
+    const tree = new HostTree();
+    tree.create(
+      '/m.ts',
+      "import { ToastModule } from 'primeng/toast';\n@NgModule({ imports: [ToastModule], exports: [ToastModule] })\nexport class M {}\n",
+    );
+    const runner = new SchematicTestRunner('@flxg/ui', collection);
+    const out = await runner.runSchematic('primeng-migration', { path: '/', report: false }, tree);
+    expect(out.readText('/m.ts').match(/`ToastModule` removed/g)).toHaveLength(1);
+  });
 });

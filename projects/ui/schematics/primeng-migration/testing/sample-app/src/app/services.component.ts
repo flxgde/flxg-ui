@@ -32,5 +32,6 @@ export class Services {
   remove(): void {
     this.confirmation.confirm({ message: 'Sure?', accept: () => this.save() });
     inject(MessageService).add({ severity: 'info', summary: 'Removed' });
+    inject(MessageService).add({ severity: 'info', summary: 'Removed' });
   }
 }

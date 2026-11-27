@@ -1,5 +1,6 @@
 import * as ts from 'typescript';
 import { todoEdit, type Edit } from './edit';
+import { todoAnchor } from './todo-anchor';
 import type { PrimengSpec } from './imports';
 import { createChecker, type Ref } from './references';
 import { calleeName, holderOf, providerEntry, unwrap } from './service-nodes';
@@ -27,7 +28,7 @@ export function serviceTodos(
   /** Where the TODOs go (by line start) and which texts. */
   const notes = new Map<number, { pos: number; texts: string[] }>();
   const note = (at: ts.Node, text: string): void => {
-    const pos = at.getStart();
+    const pos = todoAnchor(at);
     const line = sf.text.lastIndexOf('\n', pos - 1) + 1;
     const entry = notes.get(line) ?? { pos, texts: [] };
     entry.texts.push(text);

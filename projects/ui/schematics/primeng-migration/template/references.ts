@@ -5,7 +5,8 @@ const source = (ast: unknown): string => (ast as { source?: string | null } | nu
 
 /**
  * The source text of every expression in the template (bindings, events, interpolations, blocks, `@let`).
- * Templates that declare a `let-<shadowed>` variable are left out (the variable shadows a reference of that name).
+ * The children of a template that declares a `let-<shadowed>` variable are left out (the variable shadows a
+ * reference of that name there); the template's own bindings are still collected.
  */
 export function expressionText(
   compiler: AngularCompiler,
@@ -25,8 +26,13 @@ export function expressionText(
       add(t.value);
     }
     override visitTemplate(t: Compiler.TmplAstTemplate): void {
-      if (shadowed && t.variables.some((v) => v.name === shadowed)) return;
       t.templateAttrs.forEach((a) => 'value' in a && typeof a.value !== 'string' && add(a.value));
+      if (shadowed && t.variables.some((v) => v.name === shadowed)) {
+        // Its own bindings (`[ngTemplateOutlet]`, the right side of `*ngFor`) are evaluated in the parent scope.
+        t.inputs.forEach((input) => add(input.value));
+        t.outputs.forEach((output) => add(output.handler));
+        return;
+      }
       super.visitTemplate(t);
     }
     override visitIfBlockBranch(b: Compiler.TmplAstIfBlockBranch): void {

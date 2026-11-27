@@ -10,9 +10,9 @@ import { FxMenuItem } from '@flxg/ui/menu';
 // TODO(flxg-migration): `Ripple` has no @flxg/ui mapping, migrate it by hand (docs/MIGRATION.md).
 import { Ripple } from 'primeng/ripple';
 
+// TODO(flxg-migration): `ToastModule` removed from imports – no element needed, `provideFxUi()` is enough; remove `<p-toast>` from the template.
 @Component({
   selector: 'app-root',
-  // TODO(flxg-migration): `ToastModule` removed from imports – no element needed, `provideFxUi()` is enough; remove `<p-toast>` from the template.
   imports: [FxButton, FX_CARD, FxInput, FX_TABLE, Ripple],
   templateUrl: './app.html',
 })

@@ -2,6 +2,7 @@ import * as ts from 'typescript';
 import { migrateTemplate, parseErrorTodo } from '../template/migrate-template';
 import type { AngularCompiler } from '../template/load-compiler';
 import { todoEdit } from './edit';
+import { todoAnchor } from './todo-anchor';
 import { inlineTemplates } from './inline-templates';
 import { componentQueries } from './queried-refs';
 import { mergeRewrites } from '../report/rewrites';
@@ -30,7 +31,7 @@ export function migrateInlineTemplates(
       if (insertTodos && /<p-/.test(template.text)) {
         result.todos += todoEdit(
           source,
-          template.property.getStart(),
+          todoAnchor(template.property),
           [
             `${NOT_MIGRATED[template.reason!]} and was not migrated; migrate it by hand (docs/MIGRATION.md).`,
           ],
@@ -43,7 +44,7 @@ export function migrateInlineTemplates(
     if (inner.parseError && insertTodos && /<p-/.test(template.text)) {
       result.todos += todoEdit(
         source,
-        template.property.getStart(),
+        todoAnchor(template.property),
         [parseErrorTodo(inner.parseError)],
         result.edits,
       );

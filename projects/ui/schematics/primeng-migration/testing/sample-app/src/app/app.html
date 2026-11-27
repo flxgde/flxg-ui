@@ -51,9 +51,9 @@
     <ng-template pTemplate="footer">Full</ng-template>
   }
 </p-card>
-<p-checkbox [binary]="true" [(ngModel)]="agreed" />
+<p-checkbox [binary]="true" [(ngModel)]="agreed" (onChange)="agree($event.checked)" />
 <p-datepicker [(ngModel)]="range" selectionMode="range" />
-<p-datepicker [(ngModel)]="day" />
+<p-datepicker [(ngModel)]="day" (onSelect)="pickDay($event)" />
 <p-table [value]="rows">
   <ng-template pTemplate="header">
     <tr>

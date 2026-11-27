@@ -14,6 +14,18 @@ export const todos: TodoPattern[] = [
     text: 'Replace by `<button fxButton (click)="…">Label</button>`: `label` becomes content, `(onClick)` becomes `(click)`, `icon` is projected content.',
   },
   {
+    id: 'change-event-value',
+    text: '`(valueChange)` emits the new value itself, not `{ originalEvent, value }` (`itemValue` of p-multiselect is gone): replace `$event.value` by `$event`.',
+  },
+  {
+    id: 'change-event-checked',
+    text: '`(valueChange)` emits the new boolean value itself, not `{ originalEvent, checked }`: replace `$event.checked` by `$event`.',
+  },
+  {
+    id: 'select-event-date',
+    text: '`(valueChange)` emits the whole value (`Date`, an `FxDateRange` with `selectionMode="range"` or `null`) and also fires when the value is cleared or typed: check the use of `$event`.',
+  },
+  {
     id: 'checkbox',
     element: 'p-checkbox',
     text: 'fx-checkbox is boolean only (drop `[binary]`); the label is projected content.',

@@ -1,5 +1,7 @@
 import type * as Compiler from '@angular/compiler';
 import { eolOf, type Edit } from '../ts/edit';
+import { treeTableBodyContext } from '../mapping';
+import { contextEdits } from './context-edits';
 import { elementEdits, type TemplateContext } from './element-edits';
 import { elementTemplateTodo, templateEdits } from './template-edits';
 import { registerExisting, type Frame } from './frames';
@@ -80,7 +82,18 @@ export function migrateTemplate(
       super();
     }
     override visitTemplate(template: Compiler.TmplAstTemplate): void {
-      templateEdits(template, this.frames, this.target, isReferenced);
+      const applied = templateEdits(template, this.frames, this.target, isReferenced);
+      const parent = this.frames.at(-1);
+      const context = treeTableBodyContext;
+      if (
+        this.guardI18n &&
+        parent?.name &&
+        context.hosts.includes(parent.name) &&
+        (applied === context.directive ||
+          template.attributes.some((a) => a.name === context.directive))
+      ) {
+        contextEdits(compiler, template, context, this.target);
+      }
       registerExisting(this.frames, template.attributes);
       // A real `<ng-template>` is a new scope; structural wrappers (`*ngIf`) are transparent.
       const scope = template.tagName === 'ng-template';

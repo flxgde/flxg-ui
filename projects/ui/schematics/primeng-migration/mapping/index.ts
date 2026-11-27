@@ -5,6 +5,7 @@ export { inputs } from './inputs';
 export { modules } from './modules';
 export { outputs } from './outputs';
 export { symbols } from './symbols';
+export { treeTableBodyContext, type ContextMapping } from './template-context';
 export { templateMappings, unmappedTemplates } from './templates';
 export { todos } from './todos';
 export { values } from './values';

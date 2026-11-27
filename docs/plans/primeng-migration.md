@@ -149,12 +149,35 @@ Implemented in `projects/ui/schematics/primeng-migration/theme/` (`migrate-theme
 ### Step 8 – Report, docs, real-app trial (done)
 
 - Report: files changed, rewrites per kind, TODOs per file (also written to `flxg-migration-report.md` in the
-  workspace root).
+  workspace root). Written whenever something changed **or TODOs are open** (a run without changes still refreshes
+  the report while TODOs remain; only a run without changes and without open TODOs writes nothing).
 - Docs: MIGRATION.md "Automatic migration" section at the top, README, ROADMAP; `resources/guides/migration.md`
   for the agent docs.
 - Complete the sample app (decision 4) with every MIGRATION.md row, review the golden output by hand, record the
   remaining TODOs in this plan and fix the top findings in the mapping. Hand-check once: `npm pack` the built
   library into a scratch Angular app and run `ng g @flxg/ui:primeng-migration` there.
+
+### Fix commit after Step 8 – review findings F1, F2, decisions 12 and 13 (done)
+
+- **F1** (`ts/edit.ts`, `ts/todo-anchor.ts`): `hasTodoAbove` counts only the contiguous block of `//` comment lines directly
+  above the TODO line (a second identical call below a migrated one gets its own TODO on re-run). TODOs for
+  properties inside a decorator (`imports`, `providers`, `template:`, `templateUrl` ...) are anchored at the start of
+  the **decorator** (`todoAnchor`), so after prettier splits a one-line decorator the TODO is still directly above it
+  and the re-run finds it. Consequence (golden files): such TODOs now sit above `@Component({` instead of above the property.
+- **F2** (`template/references.ts`): a template with a same-named `let-` variable skips only its children; its own
+  bindings (`[ngTemplateOutlet]`, `*ngFor` right side, outputs) still count as references.
+- **D12** (`mapping/outputs.ts`, `PropertyMapping.todoWithEvent`): `(onChange)` of select, multiselect, selectbutton,
+  checkbox, toggleswitch, listbox and `(onSelect)` of the datepicker become `(valueChange)` (all have a `value` model,
+  checked in projects/ui); the TODO (`change-event-value`, `change-event-checked`, `select-event-date`) is added when
+  the handler uses `$event` in any form (also passed whole, not only `$event.`: the shape changes either way).
+- **D13** (`mapping/template-context.ts`, `template/context-edits.ts`, `template/variable-uses.ts`): in the `body` template
+  of `p-treetable` (converted in this run or already `fxTreeTableRow`) `let-rowNode` → `let-row`, `let-rowData="rowData"` →
+  `let-node="node"` (an existing `let-x="node"` is reused), reads renamed on the parsed expression ASTs
+  (nested `let-`, `@for`, `@if as`, `@let` shadow; `{ rowData }` shorthand handled). TODOs: `rowNode.level` (1-based
+  now), `.parent` / `.visible`, `columns`, other context keys, and a name clash (`row` / `node` already used).
+  Report kind `contexts`.
+- Open: `$event` TODO text of `p-select` mentions `itemValue` of p-multiselect (shared text); `rowNode` is only
+  renamed when it carries the PrimeNG name (`let-r` keeps `r`, the shape of `$implicit` is the same).
 
 ## Decisions (owner, 2026-11-27 – do not change without asking)
 
@@ -212,8 +235,8 @@ Implemented in `projects/ui/schematics/primeng-migration/theme/` (`migrate-theme
 
 - **Step 8 – findings** (sample app: every MIGRATION.md component row has a usage, golden output reviewed by hand; the packed library was run in a scratch workspace, see below):
   - **Fixed in Step 8:** `#node let-node` of `p-tree`, `p-treeselect`, `p-organization-chart` was reported as "referenced elsewhere" because the template's own `let-node` variable matched the textual reference check (every tree template got a TODO); templates that declare a same-named `let-` variable are now skipped. `#content` of `p-step-panel` (the real place in PrimeNG 21) was only handled directly under `p-stepper`; `p-step-panel` is a host now. `[value]` of `p-tableCheckbox` → `[row]`, `[rowNode]` of `p-treetable-toggler` → `[row]`; `scrollable` of `p-table` gets a TODO (there is no such input). `npm pack` dropped `schematics/package.json` (ng-packagr writes `**/package.json` to `dist/ui/.npmignore`), so the CLI loaded the CommonJS schematics as ES modules ("exports is not defined"): `scripts/build-schematics.mjs` appends `!schematics/package.json`. Re-runs were not idempotent once the CLI's prettier had reformatted a file (a TODO written above a one-line decorator / array ended up away from its construct and was added again): an identical TODO anywhere in the 20 lines above (up to a blank line) now counts as present.
-  - **Open, `(onChange)` of the select family** (`p-select`, `p-multiselect`, `p-selectbutton`, `p-checkbox`, `p-toggleswitch`, `p-listbox`, `p-datepicker` `onSelect`, ...) is neither mapped nor TODO'd (MIGRATION.md only documents slider and the table filter example); `$event.value` then fails to compile (`Property 'value' does not exist on type 'Event'`). Needs a decision: `(onChange)="f($event.value)"` → `(valueChange)="f($event)"` where the control has a `value` model, otherwise a TODO.
-  - **Open, `p-treetable` template context:** `let-rowNode` / `let-rowData="rowData"` become `let-row` (`row.node`, `row.node.data`); the `fxTreeTableRow` template is converted but its context variables and the `[row]="rowNode"` binding are not (compile errors `Property 'rowData' does not exist on type 'FxTreeTableRowContext'`). Template rows have no TODO field yet.
+  - **Resolved (decision 12, fix commit), `(onChange)` of the select family** (`p-select`, `p-multiselect`, `p-selectbutton`, `p-checkbox`, `p-toggleswitch`, `p-listbox`, `p-datepicker` `onSelect`, ...) is neither mapped nor TODO'd (MIGRATION.md only documents slider and the table filter example); `$event.value` then fails to compile (`Property 'value' does not exist on type 'Event'`). Needs a decision: `(onChange)="f($event.value)"` → `(valueChange)="f($event)"` where the control has a `value` model, otherwise a TODO.
+  - **Resolved (decision 13, fix commit), `p-treetable` template context:** `let-rowNode` / `let-rowData="rowData"` become `let-row` (`row.node`, `row.node.data`); the `fxTreeTableRow` template is converted but its context variables and the `[row]="rowNode"` binding are not (compile errors `Property 'rowData' does not exist on type 'FxTreeTableRowContext'`). Template rows have no TODO field yet.
   - **Open, inputs without counterpart that are not TODO'd:** `[showMenu]` of `p-columnFilter` (outside the multiselect filter template), `[style]` etc. of other elements; the compile error names them. A generic "unknown input of a mapped element" check would need the component API of `@flxg/ui` (not available to the schematic).
   - **Open, fixture limits:** the sample app is not compilable (PrimeNG is not installed, a few types are loose); it checks the rewrites, not a build. Remaining TODOs per construct are in `testing/sample-app.migrated/flxg-migration-report.md`.
   - **Hand check (2026-11-27):** `npm pack` of `dist/ui` extracted into `node_modules/@flxg/ui` of a hand-built workspace in the scratchpad (angular.json + package.json, `node_modules` = symlinks to this repo's), `CI=1 npx ng g @flxg/ui:primeng-migration --path src/app` on a copy of the sample app: 11 files changed, report written, files prettier-formatted by the CLI, second run changes no source file. `ng build` of the result fails only where expected: missing `primeng/*` modules (kept imports with TODOs, PrimeNG is not installed there), constructor injections of PrimeNG services, removed inputs (`popup`, `inline`, `fullScreen`), `severity="help"`, `op.toggle($event)` / `menu.toggle($event)`, `ref.onClose`, plus the open items above and fixture errors. `ng new` was not tried (needs the network).

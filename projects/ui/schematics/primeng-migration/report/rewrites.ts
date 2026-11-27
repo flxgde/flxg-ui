@@ -9,6 +9,7 @@ export const REWRITE_KINDS = [
   'outputs',
   'values',
   'templates',
+  'contexts',
   'providers',
   'stylesheet',
 ] as const;

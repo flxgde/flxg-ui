@@ -22,22 +22,17 @@ export function indentAt(source: string, pos: number): string {
   return /^[ \t]*/.exec(source.slice(lineStart))![0];
 }
 
-/** How far above a TODO position an identical TODO still counts as present (see `hasTodoAbove`). */
-const DEDUPE_LINES = 20;
-
 /**
- * True when this TODO is already present above `pos`: directly above the line, or within the lines above
- * it up to the next blank line. The wider window keeps re-runs idempotent after prettier (the Angular CLI runs
- * it on written files) moved code below a TODO that was written above a one-line decorator or array.
+ * True when this TODO is already present: in the block of comment lines directly above the line that
+ * contains `pos` (a blank or code line ends the block). Callers anchor TODOs at the start of the statement or
+ * decorator (`todoAnchor`), so the block stays directly above it when prettier reformats the code below.
  */
 export function hasTodoAbove(source: string, pos: number, text: string): boolean {
   const lines = source.slice(0, source.lastIndexOf('\n', pos - 1) + 1).split('\n');
   lines.pop();
   const wanted = todoComment(text);
-  for (let i = lines.length - 1; i >= Math.max(0, lines.length - DEDUPE_LINES); i--) {
-    const line = lines[i].trim();
-    if (line === '') return false;
-    if (line === wanted) return true;
+  for (let i = lines.length - 1; i >= 0 && lines[i].trim().startsWith('//'); i--) {
+    if (lines[i].trim() === wanted) return true;
   }
   return false;
 }
@@ -63,7 +58,13 @@ export function todoBlock(
 export function todoEdit(source: string, pos: number, texts: string[], edits: Edit[]): number {
   const lineStart = source.lastIndexOf('\n', pos - 1) + 1;
   const at = lineStart + /^[ \t]*/.exec(source.slice(lineStart))![0].length;
-  const { block, count } = todoBlock(source, at, texts);
+  // An edit of this run at the same spot may already carry the text (anchored at a shared decorator).
+  const queued = edits.filter((edit) => edit.pos === at).map((edit) => edit.text);
+  const { block, count } = todoBlock(
+    source,
+    at,
+    texts.filter((text) => !queued.some((q) => q.includes(todoComment(text)))),
+  );
   if (count) edits.push({ pos: at, length: 0, text: block });
   return count;
 }

@@ -207,6 +207,6 @@ describe('primeng-migration: service calls', () => {
         'export class J {}',
       ].join('\n'),
     );
-    expect(todosAbove(out, '{ provide: MessageService')[0]).toContain("providedIn: 'root'");
+    expect(todosAbove(out, '@Component({')[0]).toContain("providedIn: 'root'");
   });
 });

@@ -158,6 +158,7 @@ for (const [kind, rows] of [
   for (const p of rows) {
     const where = `${kind} ${p.replace} on ${JSON.stringify(p.limitedTo)}`;
     need(p.todo, where);
+    need(p.todoWithEvent, where);
     if (p.replaceWith === 'class') continue; // generic `styleClass` row
     if (!p.replaceWith) {
       if (!p.todo) fail(`${where}: no replacement and no todo`);

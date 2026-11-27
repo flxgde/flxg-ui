@@ -1,5 +1,6 @@
 import * as ts from 'typescript';
 import { todoEdit, type Edit } from './edit';
+import { todoAnchor } from './todo-anchor';
 
 const URL_TODO =
   'This `templateUrl` points outside the migrated path or is not an .html file; migrate that template by hand (docs/MIGRATION.md).';
@@ -28,7 +29,7 @@ export function templateUrlTodos(
       !isMigrated(node.initializer.text)
     ) {
       result.skipped.push(node.initializer.text);
-      if (insertTodos) result.todos += todoEdit(source, node.getStart(), [URL_TODO], result.edits);
+      if (insertTodos) result.todos += todoEdit(source, todoAnchor(node), [URL_TODO], result.edits);
     }
     ts.forEachChild(node, visit);
   };

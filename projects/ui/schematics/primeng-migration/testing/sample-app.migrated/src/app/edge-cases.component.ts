@@ -13,9 +13,9 @@ export function shadowed(TagModule: number): number {
   return TagModule + 1;
 }
 
+// TODO(flxg-migration): `ToastModule` removed from imports – no element needed, `provideFxUi()` is enough; remove `<p-toast>` from the template.
 @Component({
   selector: 'app-edge-cases',
-  // TODO(flxg-migration): `ToastModule` removed from imports – no element needed, `provideFxUi()` is enough; remove `<p-toast>` from the template.
   imports: [
     // keep me
     FxTag,

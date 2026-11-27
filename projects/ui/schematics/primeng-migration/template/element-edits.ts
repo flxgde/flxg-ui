@@ -61,6 +61,12 @@ function hasTemplate(el: Compiler.TmplAstElement, name: string): boolean {
   );
 }
 
+/** True when the handler of an output uses `$event` (the shape of the event changes with the rename). */
+function usesEvent(node: Attr): boolean {
+  const handler = (node as Compiler.TmplAstBoundEvent).handler as { source?: string | null };
+  return /(?<![\w$.])\$event(?![\w$])/.test(handler.source ?? '');
+}
+
 /** Renames and TODOs for one element, relative to the template text. */
 export function elementEdits(el: Compiler.TmplAstElement, ctx: TemplateContext): void {
   const written = writtenAttributes(el, ctx.text);
@@ -93,6 +99,8 @@ export function elementEdits(el: Compiler.TmplAstElement, ctx: TemplateContext):
     const match =
       w.kind === 'output' ? findOutput(w.name, info) : (attribute ?? findInput(w.name, info));
     if (match?.todo) notes.push(todoText(match.todo));
+    const withEvent = w.kind === 'output' ? findOutput(w.name, info)?.todoWithEvent : undefined;
+    if (withEvent && usesEvent(w.node)) notes.push(todoText(withEvent));
     if (match?.replaceWith) {
       if (info.attrs.has(match.replaceWith)) {
         notes.push(

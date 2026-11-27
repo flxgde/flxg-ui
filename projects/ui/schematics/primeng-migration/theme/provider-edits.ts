@@ -2,6 +2,7 @@ import * as ts from 'typescript';
 import { arrayEdits } from '../ts/array-edits';
 import { bump, type Rewrites } from '../report/rewrites';
 import { eolOf, indentAt, todoEdit, type Edit } from '../ts/edit';
+import { todoAnchor } from '../ts/todo-anchor';
 import { removePresetImports } from './preset-imports';
 import {
   findCalls,
@@ -47,17 +48,17 @@ export function providerEdits(source: string, keep: boolean, insertTodos: boolea
   if (keep) {
     const call = calls[0];
     todo(
-      call.getStart(),
+      todoAnchor(call),
       `Remove \`providePrimeNG\` and the \`primeng/config\` import once no \`primeng/*\` import is left.`,
     );
     if (fxCalls.length) return result;
     if (!inArray(call)) {
-      todo(call.getStart(), BY_HAND);
+      todo(todoAnchor(call), BY_HAND);
       return result;
     }
     const lineStart = source.lastIndexOf('\n', call.getStart() - 1) + 1;
     const ownLine = source.slice(lineStart, call.getStart()).trim() === '';
-    const sep = ownLine ? `,${eol}${indentAt(source, call.getStart())}` : ', ';
+    const sep = ownLine ? `,${eol}${indentAt(source, todoAnchor(call))}` : ', ';
     edits.push({ pos: call.getEnd(), length: 0, text: `${sep}provideFxUi()` });
     fxImport(sf, edits, (text) =>
       edits.push({ pos: configs[0].getEnd(), length: 0, text: eol + text }),
@@ -68,7 +69,7 @@ export function providerEdits(source: string, keep: boolean, insertTodos: boolea
 
   const handled = calls.filter(inArray);
   const byHand = [...calls.filter((c) => !inArray(c)), ...plainReferences(sf, name)];
-  for (const node of byHand) todo(node.getStart(), BY_HAND);
+  for (const node of byHand) todo(todoAnchor(node), BY_HAND);
   const anchor: ts.Node | undefined = fxCalls[0] ?? handled[0];
   if (handled.length === 0 || !anchor) return result;
 
@@ -81,7 +82,7 @@ export function providerEdits(source: string, keep: boolean, insertTodos: boolea
     const keys = optionKeys(call);
     if (keys.length)
       todo(
-        anchor.getStart(),
+        todoAnchor(anchor),
         `\`providePrimeNG({ ${keys.join(', ')} })\` became \`provideFxUi()\`; its options were dropped. Configure @flxg/ui via provideFxUi({ … }) and the theme CSS (docs/MIGRATION.md, theming).`,
       );
   });
@@ -92,7 +93,7 @@ export function providerEdits(source: string, keep: boolean, insertTodos: boolea
   const gone = removePresetImports(sf, handled, edits);
   for (const from of gone)
     todo(
-      anchor.getStart(),
+      todoAnchor(anchor),
       `The PrimeNG theme preset \`${from}\` is no longer used and its import was removed. Pick a @flxg/ui preset in the global stylesheet (\`@import '@flxg/ui/themes/relief.css'\`, soft or sharp; docs/MIGRATION.md, theming).`,
     );
 

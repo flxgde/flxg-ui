@@ -58,6 +58,8 @@ export interface PropertyMapping {
   replaceWith: string | null;
   limitedTo: LimitedTo;
   todo?: string;
+  /** Output rows only: a TODO id reported when the handler expression uses `$event` (its shape changed). */
+  todoWithEvent?: string;
 }
 
 /** A static attribute value rename (`size="small"` → `size="sm"`). */

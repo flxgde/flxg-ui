@@ -4,12 +4,12 @@ import { DialogService, DynamicDialogConfig } from 'primeng/dynamicdialog';
 import { FxDialogRef } from '@flxg/ui/dialog';
 import { DialogComponent } from './dialog.component';
 
+// TODO(flxg-migration): `ConfirmationService` is not needed in `providers`: `FxConfirm` is `providedIn: 'root'`, remove the entry.
+// TODO(flxg-migration): `MessageService` is not needed in `providers`: `FxToast` is `providedIn: 'root'`, remove the entry.
+// TODO(flxg-migration): `DialogService` is not needed in `providers`: `FxDialog` is `providedIn: 'root'`, remove the entry.
 @Component({
   selector: 'app-services',
   template: '',
-  // TODO(flxg-migration): `ConfirmationService` is not needed in `providers`: `FxConfirm` is `providedIn: 'root'`, remove the entry.
-  // TODO(flxg-migration): `MessageService` is not needed in `providers`: `FxToast` is `providedIn: 'root'`, remove the entry.
-  // TODO(flxg-migration): `DialogService` is not needed in `providers`: `FxDialog` is `providedIn: 'root'`, remove the entry.
   providers: [MessageService, { provide: ConfirmationService, useClass: ConfirmationService }, DialogService],
 })
 export class Services {
@@ -46,6 +46,9 @@ export class Services {
   remove(): void {
     // TODO(flxg-migration): Replace `ConfirmationService.confirm({ accept, reject })` by `if (await this.confirm.confirm({ message, header }))`; declare the field `private readonly confirm = inject(FxConfirm)`, `inject()` throws in a method.
     this.confirmation.confirm({ message: 'Sure?', accept: () => this.save() });
+    // TODO(flxg-migration): Replace `MessageService` by `inject(FxToast)` in a field or constructor: `private readonly toast = inject(FxToast)`; show toasts with `this.toast.success(summary, detail)`.
+    // TODO(flxg-migration): Replace `MessageService.add({ severity, summary, detail })` by `this.toast.success(summary, detail)` (also `info`, `warn`, `error`); declare the field `private readonly toast = inject(FxToast)`, `inject()` throws in a method.
+    inject(MessageService).add({ severity: 'info', summary: 'Removed' });
     // TODO(flxg-migration): Replace `MessageService` by `inject(FxToast)` in a field or constructor: `private readonly toast = inject(FxToast)`; show toasts with `this.toast.success(summary, detail)`.
     // TODO(flxg-migration): Replace `MessageService.add({ severity, summary, detail })` by `this.toast.success(summary, detail)` (also `info`, `warn`, `error`); declare the field `private readonly toast = inject(FxToast)`, `inject()` throws in a method.
     inject(MessageService).add({ severity: 'info', summary: 'Removed' });

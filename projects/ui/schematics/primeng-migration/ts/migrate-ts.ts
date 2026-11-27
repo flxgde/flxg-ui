@@ -2,6 +2,7 @@ import * as ts from 'typescript';
 import { todos as todoTable } from '../mapping';
 import { arrayEdits } from './array-edits';
 import { todoEdit, type Edit } from './edit';
+import { todoAnchor } from './todo-anchor';
 import {
   addName,
   collectSpecs,
@@ -115,7 +116,7 @@ export function migrateTs(source: string, options: TsMigrationOptions): TsMigrat
     propTodos.clear();
   }
   for (const [prop, texts] of propTodos) {
-    result.todos += todoEdit(source, prop.getStart(), texts, result.edits);
+    result.todos += todoEdit(source, todoAnchor(prop), texts, result.edits);
   }
   const decl = declarationEdits(sf, specs, migrated, additions, declTodos);
   result.edits.push(...decl.edits);

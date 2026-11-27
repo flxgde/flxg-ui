@@ -42,27 +42,29 @@ function find(template: Compiler.TmplAstTemplate, host: string | undefined): Fou
 /**
  * `<ng-template pTemplate="x">` / `#x` directly inside a PrimeNG host: gets our template directive
  * (`directive`), or becomes a `<div>` with it (`container`). Everything that cannot be converted
- * safely (unknown names, referenced `#x`, i18n, repeated names, wrapped) gets a TODO.
+ * safely (unknown names, referenced `#x`, i18n, repeated names, wrapped) gets a TODO. Returns the directive
+ * that was put on the template in this run.
  */
 export function templateEdits(
   template: Compiler.TmplAstTemplate,
   frames: Frame[],
   ctx: TemplateContext,
   isReferenced: IsReferenced,
-): void {
-  if (template.tagName !== 'ng-template') return;
+): string | undefined {
+  if (template.tagName !== 'ng-template') return undefined;
   const parent = frames.at(-1);
   const direct = isHost(parent) ? parent : undefined;
   const host = direct ?? nearestHost(frames);
   const found = find(template, host?.name);
-  if (!host || !found) return;
+  if (!host || !found) return undefined;
   const start = template.startSourceSpan.start.offset;
   const notes: string[] = [];
+  let converted: string | undefined;
   const edit = (pos: number, length: number, text: string): void => {
     ctx.edits.push({ pos, length, text });
   };
   if (!direct) {
-    if (found.form === 'reference' && !found.row) return;
+    if (found.form === 'reference' && !found.row) return undefined;
     notes.push(
       `\`${found.name}\` of \`${host.name}\` is not a direct child of it; move it into the host and migrate it by hand (docs/MIGRATION.md).`,
     );
@@ -88,6 +90,7 @@ export function templateEdits(
     );
     bump(ctx.rewrites, 'templates');
     direct.converted.add(found.row.replace);
+    converted = found.row.replaceWith;
   } else {
     const end = template.endSourceSpan;
     const closeAt = end && end.start.offset !== start ? end.start.offset + 2 : -1;
@@ -108,6 +111,7 @@ export function templateEdits(
     }
   }
   addTodos(ctx, start, notes);
+  return converted;
 }
 
 /** `pTemplate="x"` on an element that is not an `<ng-template>` inside a PrimeNG host cannot work. */

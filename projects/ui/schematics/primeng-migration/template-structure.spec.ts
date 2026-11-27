@@ -119,6 +119,14 @@ describe('primeng-migration: templates, structure', () => {
       );
     });
 
+    it('counts the own bindings of a template that declares a same-named let- variable', async () => {
+      const out = await html(
+        '<p-tree [value]="nodes"><ng-template #node let-n>{{ n.label }}</ng-template></p-tree>\n<ng-template [ngTemplateOutlet]="node" let-node></ng-template>',
+      );
+      expect(out).toContain('#node');
+      expect(out).toContain('`#node` is referenced elsewhere');
+    });
+
     it('does not convert templates with i18n', async () => {
       const out = await html(
         '<p-card><ng-template pTemplate="footer" i18n>f</ng-template></p-card>',

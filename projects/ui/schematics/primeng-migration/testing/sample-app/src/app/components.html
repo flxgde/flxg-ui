@@ -1,5 +1,5 @@
 <button pButton type="button">Plain</button>
-<p-toggleswitch [(ngModel)]="on" />
+<p-toggleswitch [(ngModel)]="on" (onChange)="flip($event.checked)" />
 <p-badge value="3" severity="danger" />
 <p-card header="Panel host" subheader="sub">
   <p-panel header="Details" [toggleable]="true" [(collapsed)]="collapsed">Content</p-panel>
@@ -70,10 +70,10 @@
 <p-overlaybadge value="2" severity="danger">
   <p-avatar label="B" />
 </p-overlaybadge>
-<p-listbox [options]="options" optionLabel="name" optionValue="code" [multiple]="true" [checkbox]="true" [filter]="true" [(ngModel)]="chosen" />
-<p-select [options]="options" optionLabel="name" optionValue="code" [filter]="true" [showClear]="true" placeholder="Pick" [(ngModel)]="selected" />
+<p-listbox [options]="options" optionLabel="name" optionValue="code" [multiple]="true" [checkbox]="true" [filter]="true" [(ngModel)]="chosen" (onChange)="pick($event.value)" />
+<p-select [options]="options" optionLabel="name" optionValue="code" [filter]="true" [showClear]="true" placeholder="Pick" [(ngModel)]="selected" (onChange)="pick($event.value)" />
 <p-multiselect [options]="options" optionLabel="name" optionValue="code" display="chip" [maxSelectedLabels]="3" [selectionLimit]="5" [filter]="true" [(ngModel)]="chosen" />
-<p-selectbutton [options]="options" optionLabel="name" optionValue="code" [multiple]="true" [allowEmpty]="false" [(ngModel)]="chosen" />
+<p-selectbutton [options]="options" optionLabel="name" optionValue="code" [multiple]="true" [allowEmpty]="false" [(ngModel)]="chosen" (onChange)="refresh()" />
 <p-table [value]="rows" [lazy]="true" (onLazyLoad)="load($event)" [totalRecords]="total" [loading]="blocked" stateStorage="session" stateKey="k">
   <ng-template pTemplate="header">
     <tr>
@@ -112,7 +112,7 @@
 <p-treetable [value]="nodes" selectionMode="checkbox" [(selection)]="selected" dataKey="key" [loading]="blocked">
   <ng-template #header><tr><th>Name</th></tr></ng-template>
   <ng-template #body let-rowNode let-rowData="rowData">
-    <tr><td><p-treetable-toggler [rowNode]="rowNode" />{{ rowData.name }}</td></tr>
+    <tr [class.deep]="rowNode.level > 1"><td><p-treetable-toggler [rowNode]="rowNode" />{{ rowData.name }} {{ rowNode.node.label }}</td><td>{{ rowData?.size }}</td></tr>
   </ng-template>
 </p-treetable>
 <p-treeselect [options]="nodes" selectionMode="multiple" display="chip" [filter]="true" placeholder="Pick" [showClear]="true" [(ngModel)]="selected" />

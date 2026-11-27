@@ -1,5 +1,13 @@
 import type { PropertyMapping } from './types';
 
+/** `(onChange)` of the select family: PrimeNG emits an event object, our `[(value)]` model emits the value. */
+const valueChange = (elements: string[], todoWithEvent: string, replace = 'onChange') => ({
+  replace,
+  replaceWith: 'valueChange',
+  limitedTo: { elements },
+  todoWithEvent,
+});
+
 /** Output renames; `(onX)` handlers keep their bodies, only the event name changes. */
 export const outputs: PropertyMapping[] = [
   { replace: 'onActivate', replaceWith: 'activated', limitedTo: { elements: ['p-inplace'] } },
@@ -10,6 +18,13 @@ export const outputs: PropertyMapping[] = [
   { replace: 'onRemove', replaceWith: 'removed', limitedTo: { elements: ['p-chip'] } },
   { replace: 'onSlideEnd', replaceWith: 'slideEnded', limitedTo: { elements: ['p-slider'] } },
   { replace: 'onChange', replaceWith: 'valueChange', limitedTo: { elements: ['p-slider'] } },
+  valueChange(['p-select'], 'change-event-value'),
+  valueChange(['p-multiselect', 'p-multiSelect', 'p-multi-select'], 'change-event-value'),
+  valueChange(['p-selectbutton', 'p-selectButton', 'p-select-button'], 'change-event-value'),
+  valueChange(['p-listbox', 'p-listBox'], 'change-event-value'),
+  valueChange(['p-checkbox'], 'change-event-checked'),
+  valueChange(['p-toggleswitch', 'p-toggleSwitch'], 'change-event-checked'),
+  valueChange(['p-datepicker', 'p-datePicker'], 'select-event-date', 'onSelect'),
   { replace: 'onLazyLoad', replaceWith: 'lazyLoad', limitedTo: { elements: ['p-table'] } },
   ...[
     'p-tree',
