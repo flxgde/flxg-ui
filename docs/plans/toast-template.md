@@ -1,6 +1,6 @@
 # Toast custom content template: implementation plan
 
-Status: done 2026-11-27 (merged; browser check open – Chrome not connected). One step, runs in its own git worktree in parallel to the menu work. Read `CLAUDE.md`,
+Status: done 2026-11-27 (merged; browser-checked 2026-11-27). One step, runs in its own git worktree in parallel to the menu work. Read `CLAUDE.md`,
 `docs/CONVENTIONS.md`, `docs/TESTING.md`, `docs/ARCHITECTURE.md` and `docs/plans/M3.md` ("How to work" applies).
 
 ROADMAP item: "Toast: custom content template". Current state: `projects/ui/toast` – global service `FxToast`

@@ -260,13 +260,13 @@ model, lenient filter, slim TreeTable, simple OrganizationChart).
       dark, 390 / 1920 px): nothing blocking; fixes chosen by the owner in `docs/plans/m0-m2-fixes.md`. Not checked:
       Default / Soft / Sharp presets on those pages, reduced motion.
 - [x] Float label for textareas (2026-11-27, `docs/plans/float-label-textarea.md`; offsets per textarea size via
-      `fx-ta-*` markers, computed – browser check open)
+      `fx-ta-*` markers, browser-checked 2026-11-27)
 - [ ] Float label for the DatePicker (later)
 - [x] Menu: submenus, `routerLink` items, context menu trigger (2026-11-27, `docs/plans/menu-extensions.md`: groups,
-      links, `tiered`, `[fxContextMenuTrigger]`; migration maps p-tieredMenu / p-contextMenu; browser check open)
+      links, `tiered`, `[fxContextMenuTrigger]`; migration maps p-tieredMenu / p-contextMenu; browser-checked 2026-11-27)
 - [x] Toast: exit animation and pause on hover (motion, 2026-11-26)
 - [x] Toast: custom content template (2026-11-27, `docs/plans/toast-template.md`; `template` + `data` options, no
-      headless mode; browser check open)
+      headless mode; browser-checked 2026-11-27)
 - [ ] Optional facade service bundling toast/confirm/dialog (`inject(FxOverlay)`) – only if it proves useful
 - [ ] Signal Forms: switch boolean controls to `checked` / the pure signal contract once Angular 21 support is dropped
 - [x] Showcase: theme designer (2026-11-26, page `theme-designer`, plan `docs/plans/theme-designer.md`) – edit every theme token of `theme.css` (colors, radii, sizes, fonts, light + dark)
