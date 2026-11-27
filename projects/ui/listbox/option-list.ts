@@ -65,7 +65,6 @@ export class FxOptionList {
   private readonly filterInput = viewChild<ElementRef<HTMLInputElement>>('filterInput');
   private readonly list = viewChild<unknown, ElementRef<HTMLElement>>('list', { read: ElementRef });
   protected readonly config = injectFxConfig();
-
   /** Already filtered entries (see `buildEntries`). */
   readonly entries = input<readonly FxOptionEntry[]>([]);
   readonly listId = input.required<string>();
@@ -77,6 +76,7 @@ export class FxOptionList {
   readonly filterPlaceholder = input<string>();
   /** The list itself takes focus (Listbox); Select / MultiSelect keep it on their trigger. */
   readonly focusable = input(false, { transform: booleanAttribute });
+  readonly invalid = input(false, { transform: booleanAttribute });
   readonly ariaLabel = input<string>(undefined, { alias: 'aria-label' });
   readonly optionTemplate = input<FxOptionTemplateRef>();
   readonly groupTemplate = input<FxOptionGroupTemplateRef>();
@@ -89,13 +89,16 @@ export class FxOptionList {
   /** Filter text. */
   readonly query = model('');
   readonly optionSelect = output<FxOptionItem>();
-  /** Focus left the list element (`focusable`). */
-  readonly blurred = output();
+  readonly blurred = output<void>(); // focus left the list element (`focusable`)
 
   private readonly activeIndex = signal(-1);
-  private readonly keys: ListKeyManager<FxOptionItem>;
 
   protected readonly items = computed(() => flattenEntries(this.entries()));
+  private readonly keys = new ListKeyManager<FxOptionItem>(this.items, this.injector)
+    .withWrap(false)
+    .withHomeAndEnd()
+    .withPageUpDown()
+    .withTypeAhead();
   protected readonly blocks = computed(() => buildBlocks(this.entries(), this.listId()));
   protected readonly rows = computed(() => buildRows(this.blocks()));
   protected readonly viewportHeight = computed(
@@ -108,11 +111,6 @@ export class FxOptionList {
   );
 
   constructor() {
-    this.keys = new ListKeyManager<FxOptionItem>(this.items, this.injector)
-      .withWrap(false)
-      .withHomeAndEnd()
-      .withPageUpDown()
-      .withTypeAhead();
     this.keys.change.subscribe((index) => this.activeIndex.set(index));
     inject(DestroyRef).onDestroy(() => this.keys.destroy());
     afterRenderEffect(() => this.scrollToActive(this.activeIndex(), this.viewport()));

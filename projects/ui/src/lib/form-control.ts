@@ -14,6 +14,7 @@ import {
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { FX_FIELD_CONTROL, FxField, isEmptyValue } from './field';
+import { injectNgControlInvalid } from './ng-control-state';
 
 /**
  * Base class for every @flxg/ui form control.
@@ -29,7 +30,10 @@ import { FX_FIELD_CONTROL, FxField, isEmptyValue } from './field';
  * (never `value.set()` directly, otherwise the form is not notified).
  */
 @Directive({
-  host: { '(focusin)': 'focusedState.set(true)', '(focusout)': 'handleFocusOut($event)' },
+  host: {
+    '(focusin)': 'focusedState.set(true)',
+    '(focusout)': 'handleFocusOut($event)',
+  },
 })
 export abstract class FxFormControl<T> implements ControlValueAccessor, FxField {
   abstract readonly value: ModelSignal<T>;
@@ -41,6 +45,7 @@ export abstract class FxFormControl<T> implements ControlValueAccessor, FxField 
   readonly touched = model(false);
 
   private readonly formDisabled = signal(false);
+  private readonly ngControlInvalid = injectNgControlInvalid();
   private readonly hostElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   /** @internal Written by the host listeners. */
   protected readonly focusedState = signal(false);
@@ -52,10 +57,12 @@ export abstract class FxFormControl<T> implements ControlValueAccessor, FxField 
 
   /**
    * Error state shown to the user: invalid *and* touched, so untouched required fields are not
-   * red on load (as recommended for Signal Forms; reactive forms behave the same via
-   * `ng-invalid.ng-touched`). Drives `aria-invalid` and the error styling.
+   * red on load. Comes from the `invalid` / `touched` inputs (Signal Forms) or from the bound `NgControl`
+   * (ngModel, reactive forms). Drives `aria-invalid`, and the error styling.
    */
-  readonly errorState = computed(() => this.invalid() && this.touched());
+  readonly errorState = computed(
+    () => (this.invalid() && this.touched()) || this.ngControlInvalid(),
+  );
 
   /** Disabled through the input or through the bound form control. */
   readonly isDisabled = computed(() => this.disabled() || this.formDisabled());

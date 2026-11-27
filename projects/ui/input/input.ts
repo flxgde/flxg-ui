@@ -9,14 +9,20 @@ import {
   input,
   signal,
 } from '@angular/core';
-import { FX_FIELD_CONTROL, FxField, FxSize, injectFxConfig } from '@flxg/ui';
+import {
+  FX_FIELD_CONTROL,
+  FxField,
+  FxSize,
+  injectFxConfig,
+  injectNgControlInvalid,
+} from '@flxg/ui';
 import { INPUT_BASE, INPUT_SIZES, INPUT_TEXTAREA_SIZES } from './input.styles';
 
 /**
  * Styles native text inputs, textareas and selects. Works with `ngModel`, `formControl`,
  * Signal Forms and plain value bindings – there is no wrapper component.
  *
- * Invalid state: automatically for `ng-invalid.ng-touched` (ngModel / reactive forms) and for Signal
+ * Invalid state: automatically for an invalid + touched `NgControl` (ngModel / reactive forms) and for Signal
  * Forms (`[formField]` binds `invalid` and `touched`), or explicitly via `[invalid]` + `[touched]`.
  *
  * ```html
@@ -31,7 +37,7 @@ import { INPUT_BASE, INPUT_SIZES, INPUT_TEXTAREA_SIZES } from './input.styles';
   providers: [{ provide: FX_FIELD_CONTROL, useExisting: forwardRef(() => FxInput) }],
   host: {
     '[class]': 'classes()',
-    '[attr.aria-invalid]': 'invalid() && touched() ? true : null',
+    '[attr.aria-invalid]': 'errorState() ? true : null',
     '(input)': 'syncFilled()',
     '(focus)': 'focusedState.set(true)',
     '(blur)': 'focusedState.set(false)',
@@ -56,6 +62,12 @@ export class FxInput implements FxField {
   readonly touched = input(false, { transform: booleanAttribute });
   /** Full width. */
   readonly fluid = input(false, { transform: booleanAttribute });
+
+  private readonly ngControlInvalid = injectNgControlInvalid();
+  /** Invalid and touched, from the inputs (Signal Forms) or the bound `NgControl` (ngModel, reactive forms). */
+  protected readonly errorState = computed(
+    () => (this.invalid() && this.touched()) || this.ngControlInvalid(),
+  );
 
   protected readonly classes = computed(() => {
     const size = this.size() ?? this.config.size;

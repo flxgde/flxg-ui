@@ -14,6 +14,31 @@ function fieldOf(fixture: ComponentFixture<unknown>, selector: string) {
   };
 }
 
+describe('FxInput error state', () => {
+  it('sets aria-invalid for an invalid and touched ngModel control', async () => {
+    @Component({
+      imports: [FxInput, FormsModule],
+      template: `<input fxInput [(ngModel)]="text" required />`,
+    })
+    class Host {
+      text = '';
+    }
+    const fixture = TestBed.createComponent(Host);
+    await fixture.whenStable();
+    const input: HTMLInputElement = fixture.nativeElement.querySelector('input');
+    expect(input.hasAttribute('aria-invalid')).toBe(false);
+
+    input.dispatchEvent(new Event('blur'));
+    await fixture.whenStable();
+    expect(input.getAttribute('aria-invalid')).toBe('true');
+
+    input.value = 'ok';
+    input.dispatchEvent(new Event('input'));
+    await fixture.whenStable();
+    expect(input.hasAttribute('aria-invalid')).toBe(false);
+  });
+});
+
 describe('FxInput field contract', () => {
   it('reports filled for typing, ngModel, reactive forms and Signal Forms', async () => {
     @Component({

@@ -14,7 +14,7 @@ export const INPUT_API: ApiRow[] = [
     type: 'boolean',
     default: 'false',
     description:
-      'Error state + aria-invalid, shown together with touched. Automatic for ng-invalid.ng-touched and Signal Forms.',
+      'Error state + aria-invalid, shown together with touched. Automatic for ngModel, reactive forms and Signal Forms.',
   },
   { kind: 'input', name: 'fluid', type: 'boolean', default: 'false', description: 'Full width.' },
   {
