@@ -8,8 +8,12 @@ const collection = resolve(__dirname, '../../../../tmp/schematics/collection.jso
 async function run(files: Record<string, string>, tree = new HostTree()) {
   for (const [path, content] of Object.entries(files)) tree.create(path, content);
   const runner = new SchematicTestRunner('@flxg/ui', collection);
-  const first = await runner.runSchematic('primeng-migration', { path: '/' }, tree);
-  const second = await runner.runSchematic('primeng-migration', { path: '/' }, first);
+  const first = await runner.runSchematic('primeng-migration', { path: '/', report: false }, tree);
+  const second = await runner.runSchematic(
+    'primeng-migration',
+    { path: '/', report: false },
+    first,
+  );
   const read = (path: string) => first.readText(path);
   // The second run must not change anything (idempotency).
   for (const path of Object.keys(files)) expect(second.readText(path)).toBe(read(path));
@@ -216,5 +220,33 @@ describe('primeng-migration: TypeScript', () => {
       expect(out).toContain("export { TagModule } from 'primeng/tag';");
       expect(out.match(/TODO\(flxg-migration\)/g)).toHaveLength(2);
     });
+  });
+
+  it('adds no second TODO when prettier moved the code below a TODO written above a one-line decorator', async () => {
+    const source = [
+      "import { ConfirmationService } from 'primeng/api';",
+      "@Component({ selector: 'a', providers: [{ provide: ConfirmationService, useClass: ConfirmationService }] })",
+      'export class A {}',
+      '',
+    ].join('\n');
+    const tree = new HostTree();
+    tree.create('/a.ts', source);
+    const runner = new SchematicTestRunner('@flxg/ui', collection);
+    const options = { path: '/', report: false };
+    const first = runner.runSchematic('primeng-migration', options, tree);
+    const text = (await first).readText('/a.ts');
+    const formatted = text
+      .replace('({ selector', '({\n  selector')
+      .replace(
+        ', providers: [{ provide: ConfirmationService, useClass: ConfirmationService }] })',
+        ',\n  providers: [\n    { provide: ConfirmationService, useClass: ConfirmationService },\n  ],\n})',
+      );
+    expect(formatted).not.toBe(text);
+    const again = new HostTree();
+    again.create('/a.ts', formatted);
+    const second = await runner.runSchematic('primeng-migration', options, again);
+    expect(second.readText('/a.ts').match(/TODO\(flxg-migration\)/g)).toHaveLength(
+      text.match(/TODO\(flxg-migration\)/g)!.length,
+    );
   });
 });

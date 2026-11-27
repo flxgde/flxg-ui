@@ -14,6 +14,11 @@
       "type": "boolean",
       "description": "Insert TODO(flxg-migration) comments where a construct cannot be converted automatically.",
       "default": true
+    },
+    "report": {
+      "type": "boolean",
+      "description": "Write flxg-migration-report.md (changed files, rewrites and open TODOs) to the workspace root.",
+      "default": true
     }
   }
 }

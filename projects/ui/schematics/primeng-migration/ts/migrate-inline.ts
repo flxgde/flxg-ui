@@ -4,6 +4,7 @@ import type { AngularCompiler } from '../template/load-compiler';
 import { todoEdit } from './edit';
 import { inlineTemplates } from './inline-templates';
 import { componentQueries } from './queried-refs';
+import { mergeRewrites } from '../report/rewrites';
 import type { TsMigrationResult } from './migrate-ts';
 
 const NOT_MIGRATED = {
@@ -18,10 +19,14 @@ export function migrateInlineTemplates(
   insertTodos: boolean,
 ): TsMigrationResult {
   const sf = ts.createSourceFile('file.ts', source, ts.ScriptTarget.ES2022, true);
-  const result: TsMigrationResult = { edits: [], rewrites: 0, todos: 0 };
+  const result: TsMigrationResult = { edits: [], rewrites: {}, todos: 0, warnings: [] };
   const queried = componentQueries(source).refs;
   for (const template of inlineTemplates(sf)) {
     if (!template.migratable) {
+      if (/<p-/.test(template.text))
+        result.warnings.push(
+          `inline template skipped (${NOT_MIGRATED[template.reason!].toLowerCase()}).`,
+        );
       if (insertTodos && /<p-/.test(template.text)) {
         result.todos += todoEdit(
           source,
@@ -43,8 +48,10 @@ export function migrateInlineTemplates(
         result.edits,
       );
     }
+    if (inner.parseError && /<p-/.test(template.text))
+      result.warnings.push(`inline template: syntax error: ${inner.parseError}`);
     for (const edit of inner.edits) result.edits.push({ ...edit, pos: edit.pos + template.offset });
-    result.rewrites += inner.rewrites;
+    mergeRewrites(result.rewrites, inner.rewrites);
     result.todos += inner.todos;
   }
   return result;

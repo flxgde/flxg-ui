@@ -1,0 +1,143 @@
+<button fxButton type="button">Plain</button>
+<fx-toggle [(ngModel)]="on" />
+<fx-badge value="3" severity="danger" />
+<fx-card header="Panel host" subheader="sub">
+  <fx-panel header="Details" [toggleable]="true" [(collapsed)]="collapsed">Content</fx-panel>
+</fx-card>
+<fx-inplace [(active)]="active" [closable]="true" (activated)="load($event)" (deactivated)="load($event)">
+  <ng-template fxInplaceDisplay>Click to edit</ng-template>
+  <ng-template fxInplaceContent><input fxInput /></ng-template>
+</fx-inplace>
+<!-- TODO(flxg-migration): Replace `[style]` by `size`; `[fullScreen]="true"` becomes `position="full"`. -->
+<fx-drawer [(visible)]="drawer" header="Menu" position="right" [modal]="true" [showCloseIcon]="true" [fullScreen]="false">
+  Side
+</fx-drawer>
+<fx-tabs [(value)]="tab" [scrollable]="true">
+  <fx-tablist>
+    <fx-tab value="a">A</fx-tab>
+    <fx-tab value="b">B</fx-tab>
+  </fx-tablist>
+  <fx-tabpanels>
+    <fx-tabpanel value="a">First</fx-tabpanel>
+    <fx-tabpanel value="b">Second</fx-tabpanel>
+  </fx-tabpanels>
+</fx-tabs>
+<fx-tabs>
+  <fx-tablist>
+    <!-- TODO(flxg-migration): fx-tab is not a link: use a `<nav>` with `<a routerLink routerLinkActive>` or bind `[value]` to the URL. -->
+    <a pTab routerLink="/home">Home</a>
+  </fx-tablist>
+</fx-tabs>
+<fx-stepper [(value)]="step" [linear]="true">
+  <fx-step-list>
+    <fx-step [value]="1">One</fx-step>
+    <fx-step [value]="2">Two</fx-step>
+  </fx-step-list>
+  <fx-step-panels>
+    <fx-step-panel [value]="1">
+      <ng-template fxStepContent let-activateCallback="activateCallback">
+        <button fxButton type="button" (click)="activateCallback(2)">Next</button>
+      </ng-template>
+    </fx-step-panel>
+    <fx-step-panel [value]="2">Done</fx-step-panel>
+  </fx-step-panels>
+</fx-stepper>
+<fx-progressbar [value]="40" [showValue]="false" />
+<fx-progressbar mode="indeterminate" />
+<button fxButton type="button" (click)="op.toggle($event)">Info</button>
+<!-- TODO(flxg-migration): Replace `(click)="op.toggle($event)"` by `[fxPopoverTrigger]="op"`; `op.hide()` becomes `op.close()`. -->
+<fx-popover #op>Popover body</fx-popover>
+<button fxButton type="button" (click)="menu.toggle($event)">Actions</button>
+<!-- TODO(flxg-migration): Rename `[model]` to `[items]` and `[popup]` + `menu.toggle($event)` to `[fxMenuTrigger]="menu"`. -->
+<fx-menu #menu [items]="items" [popup]="true" />
+<fx-skeleton width="10rem" height="1rem" shape="circle" animation="pulse" />
+<fx-divider layout="vertical" type="dashed" align="center">or</fx-divider>
+<!-- TODO(flxg-migration): `iconPosition` moves to the icon: `<fx-input-icon position="start|end">`. -->
+<fx-icon-field iconPosition="left">
+  <!-- TODO(flxg-migration): The icon is projected content: `<fx-input-icon><i class="pi pi-search"></i></fx-input-icon>`. -->
+  <fx-input-icon class="pi pi-search" />
+  <input fxInput placeholder="Search" />
+</fx-icon-field>
+<fx-input-group>
+  <fx-input-group-addon>$</fx-input-group-addon>
+  <input fxInput />
+</fx-input-group>
+<fx-float-label variant="over">
+  <input fxInput id="f" [(ngModel)]="selected" />
+  <label for="f">Label</label>
+</fx-float-label>
+<fx-ifta-label>
+  <input fxInput id="i" />
+  <label for="i">Ifta</label>
+</fx-ifta-label>
+<fx-avatar label="A" size="lg" shape="circle" />
+<fx-chip label="Tag" [removable]="true" (removed)="load($event)" />
+<fx-meter-group [value]="[{ label: 'Used', value: 40, color: 'red' }]" [max]="100" labelPosition="end" />
+<fx-overlay-badge value="2" severity="danger">
+  <fx-avatar label="B" />
+</fx-overlay-badge>
+<fx-listbox [options]="options" optionLabel="name" optionValue="code" [multiple]="true" [checkbox]="true" [filter]="true" [(ngModel)]="chosen" />
+<fx-select [options]="options" optionLabel="name" optionValue="code" [filter]="true" [showClear]="true" placeholder="Pick" [(ngModel)]="selected" />
+<fx-multiselect [options]="options" optionLabel="name" optionValue="code" display="chip" [maxSelectedLabels]="3" [selectionLimit]="5" [filter]="true" [(ngModel)]="chosen" />
+<fx-select-button [options]="options" optionLabel="name" optionValue="code" [multiple]="true" [allowEmpty]="false" [(ngModel)]="chosen" />
+<fx-table [value]="rows" [lazy]="true" (lazyLoad)="load($event)" [totalRecords]="total" [loading]="blocked" stateStorage="session" stateKey="k">
+  <ng-template fxTableHeader>
+    <tr>
+      <th><fx-table-header-checkbox /></th>
+      <th fxSortable="name">Name <fx-table-sort-icon field="name" /></th>
+    </tr>
+  </ng-template>
+  <ng-template fxTableRow let-row>
+    <tr fxSelectableRow [fxSelectableRow]="row">
+      <td><fx-table-checkbox [row]="row" /></td>
+      <td><button fxButton fxRowToggler type="button">Open</button>{{ row.name }}</td>
+    </tr>
+  </ng-template>
+  <ng-template fxTableEmpty>Nothing</ng-template>
+</fx-table>
+<!-- TODO(flxg-migration): There is no `scrollable` input: remove it, `scrollHeight` alone makes the body scroll (`virtualScroll` needs `scrollHeight`). -->
+<fx-table [value]="rows" [scrollable]="true" scrollHeight="400px" [virtualScroll]="true" [virtualScrollItemSize]="46">
+  <ng-template fxTableColgroup><colgroup><col /></colgroup></ng-template>
+</fx-table>
+<fx-table [value]="rows">
+  <ng-template fxTableHeader>
+    <tr>
+      <th>
+        <fx-table-filter field="joined" type="date" />
+        <!-- TODO(flxg-migration): A filter template with a multiselect becomes `filter: 'options'` (column config) or `<fx-table-filter type="options" [options]>`. -->
+        <fx-table-filter field="team" matchMode="in" [showMenu]="false">
+          <ng-template pTemplate="filter" let-value let-filter="filterCallback">
+            <fx-multiselect [options]="teams" optionLabel="name" optionValue="code" [ngModel]="value" (onChange)="filter($event.value)" />
+          </ng-template>
+        </fx-table-filter>
+      </th>
+    </tr>
+  </ng-template>
+</fx-table>
+<fx-tree [value]="nodes" selectionMode="single" [(selection)]="selected" [filter]="true" filterPlaceholder="Find" [loading]="blocked" emptyMessage="None" aria-label="Tree" (nodeExpand)="load($event)" (nodeSelect)="load($event)">
+  <ng-template fxTreeNode let-node>{{ node.label }}</ng-template>
+</fx-tree>
+<fx-tree-table [value]="nodes" selectionMode="checkbox" [(selection)]="selected" dataKey="key" [loading]="blocked">
+  <ng-template fxTreeTableHeader><tr><th>Name</th></tr></ng-template>
+  <ng-template fxTreeTableRow let-rowNode let-rowData="rowData">
+    <tr><td><fx-tree-table-toggler [row]="rowNode" />{{ rowData.name }}</td></tr>
+  </ng-template>
+</fx-tree-table>
+<fx-tree-select [options]="nodes" selectionMode="multiple" display="chip" [filter]="true" placeholder="Pick" [showClear]="true" [(ngModel)]="selected" />
+<fx-organization-chart [value]="nodes" selectionMode="single" [collapsible]="true" [(selection)]="selected" (nodeSelect)="load($event)">
+  <ng-template fxTreeNode let-node>{{ node.label }}</ng-template>
+</fx-organization-chart>
+<fx-datepicker [(ngModel)]="selected" dateFormat="dd.mm.yy" [showTime]="true" [showButtonBar]="true" [showClear]="true" placeholder="Date" appendTo="body" />
+<!-- TODO(flxg-migration): Range values are `FxDateRange { start, end }` instead of `[from, to]`. -->
+<!-- TODO(flxg-migration): Inline calendar: use `<fx-calendar>` (import `FxCalendar` from `@flxg/ui/datepicker`). -->
+<fx-datepicker [inline]="true" selectionMode="range" [showTime]="true" [firstDayOfWeek]="1" />
+<fx-timeline [value]="rows" align="alternate" layout="horizontal">
+  <ng-template fxTimelineOpposite let-event>{{ event.date }}</ng-template>
+  <ng-template fxTimelineMarker let-event><span class="dot"></span></ng-template>
+  <ng-template fxTimelineContent let-event>{{ event.title }}</ng-template>
+</fx-timeline>
+<button fxButton type="button" fxTooltip="Hint" tooltipPosition="top">Hover</button>
+<!-- TODO(flxg-migration): Replace `[style]="{ width }"` by `width` (or move the content into a component opened with `FxDialog`). -->
+<fx-inline-dialog [(visible)]="drawer" header="Full" [closable]="true" [closeOnEscape]="true" [dismissableMask]="true" [style]="{ width: '30rem' }" (shown)="load($event)" (hidden)="load($event)">
+  Body
+</fx-inline-dialog>

@@ -429,7 +429,8 @@ Decisions behind the responsive docs (details in `docs/CONVENTIONS.md` → Showc
 The npm package ships markdown for AI agents, announced in `projects/ui/package.json` under the `flxg` key
 (`bestPractices`, `docs`; modelled on Angular's `angular` key). `projects/ui/resources/best-practices.md` is hand-written
 and copied by the ng-package `assets`. Component and guide pages are generated at build time from the showcase into
-`dist/ui/resources/` and not committed, see `docs/plans/agent-docs.md`. The same generator run renders once and also
+`dist/ui/resources/` and not committed, see `docs/plans/agent-docs.md`; hand-written guides in
+`projects/ui/resources/guides/*.md` (the migration guide) are merged into the output by the same script. The same generator run renders once and also
 writes `projects/showcase/public/llms.txt` + `llms/**` (git-ignored), so the showcase serves `/llms.txt` and
 `/llms/{best-practices,components/*,guides/*}.md`. It runs in `prestart` / `prebuild`, needs no `dist/`, and writes
 `dist/ui/resources` only when `dist/ui` exists (`build:ui`). See `docs/plans/llms-docs.md`.
@@ -455,20 +456,36 @@ The page is skipped by the agent docs generator.
 
 ## Migration schematic
 
-`ng generate @flxg/ui:primeng-migration` (plan: `docs/plans/primeng-migration.md`) lives **inside** the package
-like the schematics of `@angular/cdk`: `projects/ui/schematics/` is no entry point (no `ng-package.json`), it is
-excluded from `tsconfig.lib.json` and from `ng test ui`, and nothing in library code may import it. It is compiled
-to CommonJS by `scripts/build-schematics.mjs` (part of `build:ui`) into `dist/ui/schematics`; `projects/ui/package.json`
-points to it with `"schematics"`. The tarball grows by a few KB, app bundles not. `@angular-devkit/*` and
-`typescript` come from the consumer's Angular CLI (not declared, as in CDK); templates will be parsed with
-`@angular/compiler`, which every Angular app has. The specs run with plain Vitest
-(`npm run test:schematics`); the schematic engine only `require`s JS, so a global setup compiles the schematics to
-`tmp/schematics` first (emptied on every build, like `dist/ui/schematics`). Fixtures under `schematics/primeng-migration/testing/sample-app` are not compiled, linted or
-formatted; golden output is regenerated with `UPDATE_GOLDEN=1`.
+`ng generate @flxg/ui:primeng-migration` (plan: `docs/plans/primeng-migration.md`, user docs: MIGRATION.md →
+"Automatic migration") lives **inside** the package like the schematics of `@angular/cdk`: `projects/ui/schematics/`
+is no entry point (no `ng-package.json`), it is excluded from `tsconfig.lib.json` and from `ng test ui`, and nothing in
+library code may import it. It is compiled to CommonJS by `scripts/build-schematics.mjs` (part of `build:ui`) into
+`dist/ui/schematics`; `projects/ui/package.json` points to it with `"schematics"`. The tarball grows by a few KB, app
+bundles not. `@angular-devkit/*`, `typescript` and `@angular/compiler` come from the consumer's Angular CLI / app (not
+declared, as in CDK); the compiler is ESM and loaded with a real dynamic `import()`.
+
+Layout of `schematics/primeng-migration/`: `mapping/` (data tables, one file per kind: modules, components, symbols,
+elements, attributes, inputs, outputs, values, templates, todos, service-todos; `scripts/check-migration-mapping.mjs`
+checks them against the built library and MIGRATION.md), `ts/` (imports, decorator arrays, type references, inline
+templates, service calls), `template/` (Angular template parser, edits at source spans), `theme/` (`providePrimeNG`,
+global stylesheet), `report/` (the result object, Markdown rendering, open-TODO scan). All rewriters only compute text
+edits (`Edit { pos, length, text }`) that `UpdateRecorder` applies, so the user's formatting is kept; nothing prints
+an AST. Every rewriter returns `rewrites` per kind (`Rewrites`) and a TODO count; `index.ts` collects them in one
+`MigrationReport`, so a file touched by several steps (e.g. `app.config.ts`: imports and provider) is counted once.
+The run logs a one-line summary and warnings and writes `flxg-migration-report.md` to the workspace root (option
+`report`, default on; skipped when nothing changed and no TODO is open). The report is never read by the migration, so
+a second run leaves all source files unchanged (idempotency is tested per step).
 
 Every `.html` file under `path` is migrated, whether or not a component references it (orphan files included); a
 `templateUrl` that points elsewhere only gets a TODO. Elements inside `i18n` messages are never renamed (the message id
-depends on tag names) – the host gets a TODO instead.
+depends on tag names) – the host gets a TODO instead. The Angular CLI formats every file a schematic writes with
+prettier when it is installed (no flag), so output is prettier-formatted; the specs run with plain Vitest
+(`npm run test:schematics`): the schematic engine only `require`s JS, so a global setup compiles the schematics to
+`tmp/schematics` first (emptied on every build, like `dist/ui/schematics`). Fixtures under
+`schematics/primeng-migration/testing/sample-app` (one usage of every MIGRATION.md component row) are not compiled,
+linted or formatted; the golden output `sample-app.migrated` (including the report) is regenerated with
+`UPDATE_GOLDEN=1` and reviewed by hand. The agent guide `resources/guides/migration.md` is hand-written;
+`scripts/build-agent-docs.mjs` merges `projects/ui/resources/guides/*.md` into the generated guides and indexes.
 
 ## Global config
 

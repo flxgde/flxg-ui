@@ -10,6 +10,10 @@ import { migrateInlineTemplates } from './ts/migrate-inline';
 import { componentQueries } from './ts/queried-refs';
 import { templateUrlTodos } from './ts/template-urls';
 import { migrateTs, type TsMigrationResult } from './ts/migrate-ts';
+import { MigrationReport } from './report/migration-report';
+import { findTodos, type OpenTodo } from './report/open-todos';
+import { REPORT_FILE, renderReport } from './report/render-markdown';
+import { mergeRewrites, type Rewrites } from './report/rewrites';
 
 const BUILD_DIRS = ['dist', '.angular'];
 
@@ -36,22 +40,35 @@ export function collectFiles(tree: Tree, path: string): string[] {
   return files;
 }
 
+/** Writes `flxg-migration-report.md` (not on a run without changes and open TODOs). */
+function writeReport(tree: Tree, report: MigrationReport, files: string[]): void {
+  const open = new Map<string, OpenTodo[]>();
+  for (const file of new Set([...files, ...report.files.keys()])) {
+    if (!tree.exists(file)) continue;
+    const todos = findTodos(tree.readText(file));
+    if (todos.length) open.set(file, todos);
+  }
+  if (report.files.size === 0 && open.size === 0) return;
+  const text = renderReport(report, open);
+  const path = '/' + REPORT_FILE;
+  if (tree.exists(path)) tree.overwrite(path, text);
+  else tree.create(path, text);
+}
+
 /** Entry point of `ng generate @flxg/ui:primeng-migration`. */
 export function primengMigration(options: PrimengMigrationOptions): Rule {
   return async (tree, context) => {
     const compiler = await loadCompiler();
     const files = collectFiles(tree, options.path);
-    let changed = 0;
-    let rewrites = 0;
-    let todos = 0;
+    const report = new MigrationReport();
+    report.scanned = files.length;
     const apply = (file: string, result: TsMigrationResult): void => {
+      result.warnings.forEach((warning) => report.warn(`${file}: ${warning}`));
       if (result.edits.length === 0) return;
       const recorder = tree.beginUpdate(file);
       applyEdits(recorder, result.edits);
       tree.commitUpdate(recorder);
-      changed++;
-      rewrites += result.rewrites;
-      todos += result.todos;
+      report.add(file, result.rewrites, result.todos);
     };
     let usedPrimeng = false;
     const queriedRefs = new Map<string, Set<string>>();
@@ -75,21 +92,19 @@ export function primengMigration(options: PrimengMigrationOptions): Rule {
         options.insertTodos,
       );
       for (const url of urls.skipped) {
-        context.logger.warn(
-          `${file}: templateUrl "${url}" is outside the migrated path or not .html.`,
-        );
+        report.warn(`${file}: templateUrl "${url}" is outside the migrated path or not .html.`);
       }
+      const rewrites: Rewrites = {};
+      mergeRewrites(rewrites, ts.rewrites);
+      mergeRewrites(rewrites, inline.rewrites);
       apply(file, {
         edits: [...ts.edits, ...inline.edits, ...urls.edits],
-        rewrites: ts.rewrites + inline.rewrites,
+        rewrites,
         todos: ts.todos + inline.todos + urls.todos,
+        warnings: [...ts.warnings, ...inline.warnings],
       });
     }
-    const theme = await migrateTheme(tree, files, options.path, options.insertTodos, usedPrimeng);
-    changed += theme.changed;
-    rewrites += theme.rewrites;
-    todos += theme.todos;
-    theme.warnings.forEach((warning) => context.logger.warn(warning));
+    await migrateTheme(report, tree, files, options.path, options.insertTodos, usedPrimeng);
     for (const file of files.filter((f) => f.endsWith('.html'))) {
       const result = migrateTemplate(
         compiler,
@@ -98,11 +113,13 @@ export function primengMigration(options: PrimengMigrationOptions): Rule {
         options.insertTodos,
         queriedRefs.get(file),
       );
-      if (result.parseError) context.logger.warn(`${file}: syntax error: ${result.parseError}`);
-      apply(file, result);
+      apply(file, {
+        ...result,
+        warnings: result.parseError ? [`syntax error: ${result.parseError}`] : [],
+      });
     }
-    context.logger.info(
-      `Scanned ${files.length} files, ${changed} files changed, ${rewrites} rewrites, ${todos} TODOs added.`,
-    );
+    if (options.report) writeReport(tree, report, files);
+    report.warnings.forEach((warning) => context.logger.warn(warning));
+    context.logger.info(report.summary());
   };
 }

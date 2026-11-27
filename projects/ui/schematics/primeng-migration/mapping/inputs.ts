@@ -45,6 +45,18 @@ export const inputs: PropertyMapping[] = [
       ),
     },
   },
+  { replace: 'value', replaceWith: 'row', limitedTo: { elements: ['p-tableCheckbox'] } },
+  {
+    replace: 'rowNode',
+    replaceWith: 'row',
+    limitedTo: { elements: ['p-treetable-toggler', 'p-treeTableToggler'] },
+  },
+  {
+    replace: 'scrollable',
+    replaceWith: null,
+    limitedTo: { elements: ['p-table'] },
+    todo: 'table-scrollable',
+  },
   { replace: 'model', replaceWith: 'items', limitedTo: { elements: ['p-menu'] } },
   // Generic: PrimeNG class names do not carry over, but the attribute does.
   {

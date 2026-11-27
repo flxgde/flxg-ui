@@ -4,6 +4,7 @@ import type { Edit } from '../ts/edit';
 import { findAttribute, findInput, findOutput, todoText, type ElementInfo } from './match';
 import { valueFor } from './value-edits';
 import { todoInsert, type TemplateSite } from './todo-comment';
+import { bump, type RewriteKind, type Rewrites } from '../report/rewrites';
 
 type Attr =
   Compiler.TmplAstTextAttribute | Compiler.TmplAstBoundAttribute | Compiler.TmplAstBoundEvent;
@@ -22,7 +23,7 @@ export interface TemplateContext {
   eol: string;
   insertTodos: boolean;
   edits: Edit[];
-  rewrites: number;
+  rewrites: Rewrites;
   todos: number;
 }
 
@@ -65,10 +66,10 @@ export function elementEdits(el: Compiler.TmplAstElement, ctx: TemplateContext):
   const written = writtenAttributes(el, ctx.text);
   const info: ElementInfo = { name: el.name, attrs: new Set(written.map((w) => w.name)) };
   const notes: string[] = [];
-  const rename = (at: number, from: string, to: string): void => {
+  const rename = (at: number, from: string, to: string, kind: RewriteKind): void => {
     if (ctx.text.slice(at, at + from.length) !== from) return;
     ctx.edits.push({ pos: at, length: from.length, text: to });
-    ctx.rewrites++;
+    bump(ctx.rewrites, kind);
   };
 
   const row = elements.find((r) => r.replace === el.name);
@@ -78,20 +79,19 @@ export function elementEdits(el: Compiler.TmplAstElement, ctx: TemplateContext):
   const target = row?.replaceWith ? row : undefined;
   if (target) {
     const open = el.startSourceSpan.start.offset + 1;
-    rename(open, el.name, target.replaceWith!);
+    rename(open, el.name, target.replaceWith!, 'elements');
     const end = el.endSourceSpan;
     if (end && end.start.offset !== el.startSourceSpan.start.offset) {
       const closing = end.start.offset + 2;
       if (ctx.text.slice(end.start.offset, closing) === '</')
-        rename(closing, el.name, target.replaceWith!);
+        rename(closing, el.name, target.replaceWith!, 'elements');
     }
   }
 
   for (const w of written) {
+    const attribute = w.kind === 'output' ? undefined : findAttribute(w.name);
     const match =
-      w.kind === 'output'
-        ? findOutput(w.name, info)
-        : (findAttribute(w.name) ?? findInput(w.name, info));
+      w.kind === 'output' ? findOutput(w.name, info) : (attribute ?? findInput(w.name, info));
     if (match?.todo) notes.push(todoText(match.todo));
     if (match?.replaceWith) {
       if (info.attrs.has(match.replaceWith)) {
@@ -99,14 +99,19 @@ export function elementEdits(el: Compiler.TmplAstElement, ctx: TemplateContext):
           `\`${w.name}\` was not renamed to \`${match.replaceWith}\` because the element already has \`${match.replaceWith}\`; merge them by hand.`,
         );
       } else {
-        rename(w.at, w.name, match.replaceWith);
+        rename(
+          w.at,
+          w.name,
+          match.replaceWith,
+          w.kind === 'output' ? 'outputs' : attribute ? 'attributes' : 'inputs',
+        );
       }
     }
     if (w.kind !== 'output') {
       const attr = w.node as Compiler.TmplAstTextAttribute | Compiler.TmplAstBoundAttribute;
       const value = valueFor(ctx.text, attr, w.kind === 'static', w.name, info);
       notes.push(...value.notes);
-      if (value.rename) rename(value.rename.at, value.rename.from, value.rename.to);
+      if (value.rename) rename(value.rename.at, value.rename.from, value.rename.to, 'values');
     }
   }
 

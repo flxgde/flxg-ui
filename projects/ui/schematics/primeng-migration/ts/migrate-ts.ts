@@ -10,6 +10,7 @@ import {
   type PrimengSpec,
 } from './imports';
 import { keptSymbolTodo, moduleTodo, targetName } from './lookup';
+import { bump, type Rewrites } from '../report/rewrites';
 import { collectRefs } from './references';
 import { serviceTodos } from './service-calls';
 import { componentTemplates } from './template-text';
@@ -18,8 +19,10 @@ import { unsupportedEdits } from './unsupported';
 export interface TsMigrationResult {
   edits: Edit[];
   /** Identifiers renamed or removed (imports themselves are not counted). */
-  rewrites: number;
+  rewrites: Rewrites;
   todos: number;
+  /** Problems the log should mention (without the file name). */
+  warnings: string[];
 }
 
 export interface TsMigrationOptions {
@@ -34,7 +37,7 @@ const todoText = (id: string): string => todoTable.find((todo) => todo.id === id
 export function migrateTs(source: string, options: TsMigrationOptions): TsMigrationResult {
   const sf = ts.createSourceFile('file.ts', source, ts.ScriptTarget.ES2022, true);
   const specs = collectSpecs(sf);
-  const result: TsMigrationResult = { edits: [], rewrites: 0, todos: 0 };
+  const result: TsMigrationResult = { edits: [], rewrites: {}, todos: 0, warnings: [] };
   if (options.insertTodos) result.todos += unsupportedEdits(sf, result.edits);
   if (specs.length === 0) return result;
 
@@ -83,7 +86,7 @@ export function migrateTs(source: string, options: TsMigrationOptions): TsMigrat
     migrated.add(spec);
     own.forEach((ref, i) => {
       const name = names[i] as string | null;
-      result.rewrites++;
+      bump(result.rewrites, ref.array ? 'decorators' : 'symbols');
       if (name) addName(additions, spec, name);
       if (ref.array) {
         arrays.add(ref.array);
@@ -104,6 +107,7 @@ export function migrateTs(source: string, options: TsMigrationOptions): TsMigrat
     }
   }
 
+  bump(result.rewrites, 'imports', migrated.size);
   if (options.insertTodos) result.todos += serviceTodos(sf, specs, refs, result.edits);
   for (const array of arrays) result.edits.push(...arrayEdits(array, decisions));
   if (!options.insertTodos) {

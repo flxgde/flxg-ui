@@ -1,15 +1,9 @@
 import type { Tree } from '@angular-devkit/schematics';
+import type { MigrationReport } from '../report/migration-report';
 import { applyEdits } from '../ts/edit';
 import { hasRemainingPrimeng } from './remaining';
 import { providerEdits } from './provider-edits';
 import { addThemeImport } from './stylesheet';
-
-export interface ThemeMigrationResult {
-  changed: number;
-  rewrites: number;
-  todos: number;
-  warnings: string[];
-}
 
 const BUILD_DIRS = ['dist', '.angular'];
 
@@ -31,13 +25,13 @@ function workspaceTsFiles(tree: Tree): string[] {
  * `.ts` rewrite, so the tree already holds the migrated text.
  */
 export async function migrateTheme(
+  report: MigrationReport,
   tree: Tree,
   files: string[],
   path: string,
   insertTodos: boolean,
   usedPrimeng: boolean,
-): Promise<ThemeMigrationResult> {
-  const result: ThemeMigrationResult = { changed: 0, rewrites: 0, todos: 0, warnings: [] };
+): Promise<void> {
   const texts = files
     .filter((file) => file.endsWith('.ts'))
     .map((file) => ({ file, text: tree.readText(file) }));
@@ -49,9 +43,7 @@ export async function migrateTheme(
     const recorder = tree.beginUpdate(file);
     applyEdits(recorder, edits.edits);
     tree.commitUpdate(recorder);
-    result.changed++;
-    result.rewrites += edits.rewrites;
-    result.todos += edits.todos;
+    report.add(file, edits.rewrites, edits.todos);
   }
   const templates = files.filter((file) => file.endsWith('.html'));
   if (
@@ -60,12 +52,10 @@ export async function migrateTheme(
     templates.some((file) => tree.readText(file).includes('<p-'))
   ) {
     const styles = await addThemeImport(tree, path, insertTodos);
-    result.changed += styles.files.length;
-    result.rewrites += styles.files.length;
-    result.warnings = styles.notes.map(
-      (note) =>
+    for (const { file, todos } of styles.files) report.add(file, { stylesheet: 1 }, todos);
+    for (const note of styles.notes)
+      report.warn(
         `Theme import not added: ${note}. Add @import '@flxg/ui/theme.css' to your global stylesheet by hand.`,
-    );
+      );
   }
-  return result;
 }

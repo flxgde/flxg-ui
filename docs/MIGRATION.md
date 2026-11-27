@@ -1,5 +1,52 @@
 # Migration: PrimeNG → @flxg/ui
 
+## Automatic migration
+
+`ng generate @flxg/ui:primeng-migration` converts most of what the tables below describe. It ships inside the package
+(like the schematics of `@angular/cdk`), so install `@flxg/ui` first, commit your work and run it:
+
+```bash
+npm i @flxg/ui @angular/cdk
+ng g @flxg/ui:primeng-migration --path src/app
+```
+
+Options: `--path` (directory or a single `.ts` / `.html` file below the workspace root, default `./`),
+`--insert-todos` (default on), `--report` (default on), `--dry-run`.
+
+**Converts:** `primeng/*` imports and the `imports` / `exports` arrays of components and NgModules (module →
+`FX_*` bundle or class), types (`MenuItem` → `FxMenuItem`, `TreeNode` → `FxTreeNode`), templates in `.html` files and
+inline `template:` strings (elements, attribute directives, inputs, outputs, static values, `pTemplate` / `#x`
+templates of a PrimeNG host), `providePrimeNG(...)` → `provideFxUi()` and the theme import in the global stylesheet.
+
+**Becomes a TODO:** everything without a safe equivalent – `MessageService` / `ConfirmationService` / `DialogService`
+injections and calls (the TODO carries the replacement snippet), removed modules (`ToastModule`, `ConfirmDialogModule`,
+`DynamicDialogModule`), inputs that need a manual change, templates that are referenced elsewhere, symbols without a
+mapping, templates it cannot parse. The comment is `TODO(flxg-migration): …` (`//` in TS, `<!-- -->` in templates,
+`/* */` in CSS):
+
+```bash
+grep -rn "TODO(flxg-migration)" src
+```
+
+**Report:** every run writes `flxg-migration-report.md` to the workspace root (changed files with rewrites per kind,
+open TODOs with file and line, warnings such as a `templateUrl` outside `--path`, syntax errors, skipped inline
+templates or a theme import that could not be added). It is overwritten each time, not written when nothing changed and
+no TODO is open, and switched off with `--no-report`.
+
+**Re-runs and idempotency:** a second run changes no source file, so fix the TODOs, delete the comments and run again.
+Both libraries coexist: migrate folder by folder (`--path src/app/orders`); `providePrimeNG` stays (with a TODO) while
+any `primeng/*` import remains in the workspace.
+
+**i18n:** elements inside an element with `i18n` are not renamed (the message id depends on the tag names), the host
+gets a TODO. ICU messages and `<!-- i18n -->` blocks are not detected.
+
+**Formatting:** the Angular CLI runs prettier on every file a schematic writes when prettier is installed in the
+workspace (no flag turns it off), so migrated files come out prettier-formatted – a partly migrated `primeng/*`
+import line is written on one line. List the files in `.prettierignore` to opt out.
+
+The tables below are the source of the mapping (`scripts/check-migration-mapping.mjs` keeps them in sync) and the
+reference for everything the schematic leaves to you.
+
 Both libraries can coexist – migrate component by component, remove PrimeNG at the end,
 then upgrade Angular. Icons: keep `primeicons` (MIT) if you like – project them into buttons.
 

@@ -2,8 +2,8 @@ import type { Tree } from '@angular-devkit/schematics';
 import { dirname, normalize, workspaces } from '@angular-devkit/core';
 
 export interface StylesheetResult {
-  /** Stylesheets that received the import. */
-  files: string[];
+  /** Stylesheets that received the import, with the number of TODO comments written into each. */
+  files: { file: string; todos: number }[];
   /** Why a stylesheet was skipped (for the log). */
   notes: string[];
 }
@@ -132,7 +132,7 @@ export async function addThemeImport(
     const recorder = tree.beginUpdate(full);
     recorder.insertLeft(pos, text);
     tree.commitUpdate(recorder);
-    result.files.push(file);
+    result.files.push({ file, todos: text.split('TODO(flxg-migration)').length - 1 });
   }
   return result;
 }

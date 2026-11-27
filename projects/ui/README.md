@@ -42,6 +42,17 @@ export class Signup {
 }
 ```
 
+## Migrating from PrimeNG
+
+```bash
+ng g @flxg/ui:primeng-migration --path src/app
+```
+
+Converts imports, templates, providers and the global theme import as far as possible and leaves
+`TODO(flxg-migration)` comments (find them with `grep -rn "TODO(flxg-migration)" src`) plus a
+`flxg-migration-report.md` for the rest. Re-runs are safe, both libraries can coexist. Mapping and details:
+`resources/guides/migration.md`.
+
 ## Components
 
 button · input · checkbox · radio · toggle · tag · badge · spinner · card · panel · toast · dialog · confirm · tooltip · popover · menu
@@ -65,7 +76,7 @@ Overrides work globally, per subtree and per instance (`style="--fx-button-radiu
 The package ships markdown docs for coding agents, announced in `package.json` under the `flxg` key (same shape as
 Angular's `angular` key): `resources/best-practices.md` (rules for using the library) and `resources/components/`
 (one file per component with API, examples and PrimeNG migration notes, start with `index.md`) plus
-`resources/guides/` (getting started, theming, forms).
+`resources/guides/` (getting started, theming, forms, automatic PrimeNG migration).
 
 ## License
 

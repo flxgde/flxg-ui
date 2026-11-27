@@ -105,6 +105,11 @@ export const todos: TodoPattern[] = [
     text: 'Rename `[model]` to `[items]` and `[popup]` + `menu.toggle($event)` to `[fxMenuTrigger]="menu"`.',
   },
   {
+    id: 'table-scrollable',
+    element: 'p-table',
+    text: 'There is no `scrollable` input: remove it, `scrollHeight` alone makes the body scroll (`virtualScroll` needs `scrollHeight`).',
+  },
+  {
     id: 'treetable-checkbox',
     element: 'p-treetable-checkbox',
     text: 'The checkbox is part of `<fx-tree-table-toggler [row]>`; remove this element.',

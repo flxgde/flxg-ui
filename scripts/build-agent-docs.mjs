@@ -1,4 +1,5 @@
 // Generates the markdown docs for AI agents from the showcase (see docs/plans/agent-docs.md).
+// Hand-written guides live in projects/ui/resources/guides and are merged in.
 // Output (git-ignored), rendered once and written to two targets:
 //  - dist/ui/resources/{components,guides}/*.md (npm package; only when dist/ui exists, i.e. after `ng build ui`)
 //  - projects/showcase/public/{llms.txt,llms/**} (served by the showcase, see docs/plans/llms-docs.md)
@@ -194,6 +195,20 @@ for (const page of pages) {
   if (!isGuide) checkSymbols(page, header);
   const summary = header.intro.split(/(?<=\.)\s/)[0];
   indexRows[folder].push({ item, header, summary });
+}
+
+// Hand-written guides (projects/ui/resources/guides/*.md) are copied as they are and listed after the generated ones.
+const handGuides = join(root, 'projects/ui/resources/guides');
+if (existsSync(handGuides)) {
+  for (const file of readdirSync(handGuides).filter((f) => f.endsWith('.md'))) {
+    const text = read(join(handGuides, file));
+    const [, label, body] = /^# (.+)\n+([^]*)$/.exec(text) ?? [];
+    if (!label) throw new Error(`agent docs: guides/${file} must start with a "# Title" line`);
+    const summary = body.split(/(?<=\.)\s/)[0].replace(/\s+/g, ' ');
+    const item = { label, path: file.replace(/\.md$/, '') };
+    output.set(`guides/${file}`, text);
+    indexRows.guides.push({ item, header: { importPath: '' }, summary });
+  }
 }
 
 const list = (rows, prefix, withImport) =>

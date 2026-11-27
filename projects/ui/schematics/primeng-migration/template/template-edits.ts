@@ -2,9 +2,13 @@ import type * as Compiler from '@angular/compiler';
 import type { TemplateMapping } from '../mapping';
 import { todoInsert } from './todo-comment';
 import type { TemplateContext } from './element-edits';
+import { bump } from '../report/rewrites';
 import { isHost, knownNames, nearestHost, rowOf, type Frame } from './frames';
 
-/** Answers whether a `#name` is referenced by an expression of the template or a component query. */
+/**
+ * Answers whether a `#name` is referenced by an expression of the template or a component query; templates with a
+ * same-named `let-name` variable do not count (the variable shadows the reference there).
+ */
 export type IsReferenced = (name: string) => boolean;
 
 interface Found {
@@ -56,7 +60,6 @@ export function templateEdits(
   const notes: string[] = [];
   const edit = (pos: number, length: number, text: string): void => {
     ctx.edits.push({ pos, length, text });
-    ctx.rewrites++;
   };
   if (!direct) {
     if (found.form === 'reference' && !found.row) return;
@@ -83,6 +86,7 @@ export function templateEdits(
       found.span.end.offset - found.span.start.offset,
       found.row.replaceWith,
     );
+    bump(ctx.rewrites, 'templates');
     direct.converted.add(found.row.replace);
   } else {
     const end = template.endSourceSpan;
@@ -99,6 +103,7 @@ export function templateEdits(
       );
       edit(start + 1, 'ng-template'.length, 'div');
       edit(closeAt, 'ng-template'.length, 'div');
+      bump(ctx.rewrites, 'templates');
       direct.converted.add(found.row.replace);
     }
   }

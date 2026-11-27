@@ -5,12 +5,13 @@ import { elementTemplateTodo, templateEdits } from './template-edits';
 import { registerExisting, type Frame } from './frames';
 import { expressionText, mentions } from './references';
 import type { AngularCompiler } from './load-compiler';
+import type { Rewrites } from '../report/rewrites';
 import { todoInsert, type TemplateSite } from './todo-comment';
 
 export interface TemplateMigrationResult {
   /** Positions relative to the template text. */
   edits: Edit[];
-  rewrites: number;
+  rewrites: Rewrites;
   todos: number;
   /** First parser message when the template has syntax errors (nothing was migrated). */
   parseError?: string;
@@ -45,7 +46,7 @@ export function migrateTemplate(
     eol,
     insertTodos: todos,
     edits: [],
-    rewrites: 0,
+    rewrites: {},
     todos: 0,
   });
   const ctx = context(insertTodos);
@@ -54,7 +55,7 @@ export function migrateTemplate(
     const message = parsed.errors[0].msg.split('\n')[0].trim();
     const result: TemplateMigrationResult = {
       edits: [],
-      rewrites: 0,
+      rewrites: {},
       todos: 0,
       parseError: message,
     };
@@ -66,8 +67,8 @@ export function migrateTemplate(
     return result;
   }
 
-  const expressions = expressionText(compiler, parsed.nodes);
-  const isReferenced = (name: string): boolean => queried.has(name) || mentions(expressions, name);
+  const isReferenced = (name: string): boolean =>
+    queried.has(name) || mentions(expressionText(compiler, parsed.nodes, name), name);
   const frame = (name?: string): Frame => ({ name, converted: new Set() });
 
   class Visitor extends compiler.TmplAstRecursiveVisitor {

@@ -37,7 +37,11 @@ async function migrate(
   const runner = new SchematicTestRunner('@flxg/ui', collection);
   logs.length = 0;
   runner.logger.subscribe((entry) => logs.push(entry.message));
-  const result = await runner.runSchematic('primeng-migration', options, tree);
+  const result = await runner.runSchematic(
+    'primeng-migration',
+    { report: false, ...options },
+    tree,
+  );
   return new Map(result.files.map((path) => [path, result.readText(path)]));
 }
 

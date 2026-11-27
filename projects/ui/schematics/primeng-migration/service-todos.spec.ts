@@ -9,8 +9,12 @@ async function run(source: string): Promise<string> {
   const tree = new HostTree();
   tree.create('/s.ts', source);
   const runner = new SchematicTestRunner('@flxg/ui', collection);
-  const first = await runner.runSchematic('primeng-migration', { path: '/' }, tree);
-  const second = await runner.runSchematic('primeng-migration', { path: '/' }, first);
+  const first = await runner.runSchematic('primeng-migration', { path: '/', report: false }, tree);
+  const second = await runner.runSchematic(
+    'primeng-migration',
+    { path: '/', report: false },
+    first,
+  );
   // The second run must not change anything (idempotency).
   expect(second.readText('/s.ts')).toBe(first.readText('/s.ts'));
   return first.readText('/s.ts');

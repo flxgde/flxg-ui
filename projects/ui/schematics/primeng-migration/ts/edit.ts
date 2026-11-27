@@ -22,13 +22,22 @@ export function indentAt(source: string, pos: number): string {
   return /^[ \t]*/.exec(source.slice(lineStart))![0];
 }
 
-/** True when the comment lines directly above `pos` already contain this TODO (idempotency). */
+/** How far above a TODO position an identical TODO still counts as present (see `hasTodoAbove`). */
+const DEDUPE_LINES = 20;
+
+/**
+ * True when this TODO is already present above `pos`: directly above the line, or within the lines above
+ * it up to the next blank line. The wider window keeps re-runs idempotent after prettier (the Angular CLI runs
+ * it on written files) moved code below a TODO that was written above a one-line decorator or array.
+ */
 export function hasTodoAbove(source: string, pos: number, text: string): boolean {
   const lines = source.slice(0, source.lastIndexOf('\n', pos - 1) + 1).split('\n');
   lines.pop();
   const wanted = todoComment(text);
-  for (let i = lines.length - 1; i >= 0 && lines[i].trim().startsWith('//'); i--) {
-    if (lines[i].trim() === wanted) return true;
+  for (let i = lines.length - 1; i >= Math.max(0, lines.length - DEDUPE_LINES); i--) {
+    const line = lines[i].trim();
+    if (line === '') return false;
+    if (line === wanted) return true;
   }
   return false;
 }

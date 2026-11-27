@@ -10,8 +10,16 @@ async function run(files: Record<string, string>, options: Record<string, unknow
   const tree = new HostTree();
   for (const [path, content] of Object.entries(files)) tree.create(path, content);
   const runner = new SchematicTestRunner('@flxg/ui', collection);
-  const first = await runner.runSchematic('primeng-migration', { path: '/', ...options }, tree);
-  const second = await runner.runSchematic('primeng-migration', { path: '/', ...options }, first);
+  const first = await runner.runSchematic(
+    'primeng-migration',
+    { path: '/', report: false, ...options },
+    tree,
+  );
+  const second = await runner.runSchematic(
+    'primeng-migration',
+    { path: '/', report: false, ...options },
+    first,
+  );
   for (const path of Object.keys(files)) expect(second.readText(path)).toBe(first.readText(path));
   return (path: string) => first.readText(path);
 }
@@ -19,6 +27,12 @@ async function run(files: Record<string, string>, options: Record<string, unknow
 const html = async (template: string) => (await run({ '/t.html': template }))('/t.html');
 
 describe('primeng-migration: templates', () => {
+  it('adds a TODO for the removed scrollable input of p-table', async () => {
+    expect(await html('<p-table [scrollable]="true" />')).toContain(
+      'There is no `scrollable` input',
+    );
+  });
+
   it('renames elements including the closing tag and attribute directives', async () => {
     const out = await html('<p-card><p-tag /></p-card>\n<input pInputText pTooltip="x" />');
     expect(out).toBe('<fx-card><fx-tag /></fx-card>\n<input fxInput fxTooltip="x" />');
@@ -30,10 +44,14 @@ describe('primeng-migration: templates', () => {
         '<p-inplace (onActivate)="a()" />',
         '<p-overlayBadge badgeSize="small" [badgeSize]="s" />',
         '<input pInputText pTooltip="x" [showDelay]="1" showDelay="2" [(pSize)]="s" />',
+        '<p-tableCheckbox [value]="r" />',
+        '<p-treetable-toggler [rowNode]="n" />',
       ].join('\n'),
     );
     expect(out).toContain('<fx-inplace (activated)="a()" />');
     expect(out).toContain('<fx-overlay-badge size="small" [size]="s" />');
+    expect(out).toContain('<fx-table-checkbox [row]="r" />');
+    expect(out).toContain('<fx-tree-table-toggler [row]="n" />');
     expect(out).toContain(
       'fxTooltip="x" [tooltipShowDelay]="1" tooltipShowDelay="2" [(fxSize)]="s"',
     );

@@ -21,13 +21,18 @@ function readDir(root: string): Map<string, string> {
   return files;
 }
 
-async function migrate(files: Map<string, string>): Promise<Map<string, string>> {
+async function migrate(
+  files: Map<string, string>,
+  options: object = {},
+): Promise<Map<string, string>> {
   const tree = new HostTree();
   for (const [path, content] of files) tree.create(path, content);
   const runner = new SchematicTestRunner('@flxg/ui', collection);
-  const result = await runner.runSchematic('primeng-migration', { path: '/' }, tree);
+  const result = await runner.runSchematic('primeng-migration', { path: '/', ...options }, tree);
   return new Map(result.files.map((path) => [path, result.readText(path)]));
 }
+
+const REPORT = '/flxg-migration-report.md';
 
 describe('primeng-migration', () => {
   it('leaves files unchanged (no-op skeleton)', async () => {
@@ -47,5 +52,35 @@ describe('primeng-migration', () => {
     }
     expect(existsSync(golden)).toBe(true);
     expect(actual).toEqual(readDir(golden));
+  });
+
+  describe('report', () => {
+    const files = new Map([
+      [
+        '/src/a.ts',
+        "import { TagModule } from 'primeng/tag';\n@Component({ imports: [TagModule], templateUrl: './a.html' })\nclass A {}\n",
+      ],
+      ['/src/a.html', '<p-tag severity="help" value="x" />\n<p-tag value="y" />\n'],
+    ]);
+
+    it('counts every file once and lists the open TODOs; a second run keeps the sources', async () => {
+      const first = await migrate(files);
+      const report = first.get(REPORT)!;
+      expect(report).toContain('- Files changed: 2');
+      expect(report).toContain('| `src/a.html` |');
+      expect(report).toContain('`help` and `contrast` have no equivalent');
+      const second = await migrate(first);
+      for (const [path, content] of first)
+        if (path !== REPORT) expect(second.get(path)).toBe(content);
+      expect(second.get(REPORT)).toContain('- Files changed: 0');
+      expect(second.get(REPORT)).toContain('`help` and `contrast` have no equivalent');
+    });
+
+    it('is not written with the option off or when there is nothing to report', async () => {
+      expect((await migrate(files, { report: false })).has(REPORT)).toBe(false);
+      expect((await migrate(new Map([['/src/a.ts', 'export const a = 1;\n']]))).has(REPORT)).toBe(
+        false,
+      );
+    });
   });
 });

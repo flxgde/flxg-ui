@@ -10,8 +10,12 @@ async function migrate(files: Record<string, string>): Promise<(path: string) =>
   const tree = new HostTree();
   for (const [path, content] of Object.entries(files)) tree.create(path, content);
   const runner = new SchematicTestRunner('@flxg/ui', collection);
-  const first = await runner.runSchematic('primeng-migration', { path: '/' }, tree);
-  const second = await runner.runSchematic('primeng-migration', { path: '/' }, first);
+  const first = await runner.runSchematic('primeng-migration', { path: '/', report: false }, tree);
+  const second = await runner.runSchematic(
+    'primeng-migration',
+    { path: '/', report: false },
+    first,
+  );
   for (const path of Object.keys(files)) expect(second.readText(path)).toBe(first.readText(path));
   return (path) => first.readText(path);
 }
@@ -45,6 +49,15 @@ describe('primeng-migration: templates, structure', () => {
     expect(await html('<my-box><ng-template pTemplate="header"></ng-template></my-box>')).toBe(
       '<my-box><ng-template pTemplate="header"></ng-template></my-box>',
     );
+  });
+
+  it('converts #node of a tree despite its same-named let-node and finds #content of a step panel', async () => {
+    const out = await html(
+      '<p-tree><ng-template #node let-node>{{ node.label }}</ng-template></p-tree>\n<p-stepper><p-step-panel><ng-template #content let-go="activateCallback">x</ng-template></p-step-panel></p-stepper>',
+    );
+    expect(out).toContain('<ng-template fxTreeNode let-node>');
+    expect(out).toContain('<ng-template fxStepContent let-go="activateCallback">');
+    expect(todos(out)).toBe(0);
   });
 
   it('adds a TODO for unknown templates and for container templates with variables', async () => {

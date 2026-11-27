@@ -42,7 +42,7 @@ export const templateMappings: TemplateMapping[] = [
     display: 'fxInplaceDisplay',
     content: 'fxInplaceContent',
   }),
-  ...templates(['p-stepper'], 'directive', { content: 'fxStepContent' }),
+  ...templates(['p-stepper', 'p-step-panel'], 'directive', { content: 'fxStepContent' }),
   ...templates(['p-timeline'], 'directive', {
     content: 'fxTimelineContent',
     opposite: 'fxTimelineOpposite',

@@ -1,5 +1,6 @@
 import * as ts from 'typescript';
 import { arrayEdits } from '../ts/array-edits';
+import { bump, type Rewrites } from '../report/rewrites';
 import { eolOf, indentAt, todoEdit, type Edit } from '../ts/edit';
 import { removePresetImports } from './preset-imports';
 import {
@@ -13,7 +14,7 @@ import {
 
 export interface ProviderResult {
   edits: Edit[];
-  rewrites: number;
+  rewrites: Rewrites;
   todos: number;
 }
 
@@ -28,7 +29,7 @@ const BY_HAND = 'Add `provideFxUi()` (from `@flxg/ui`) to the providers by hand.
  */
 export function providerEdits(source: string, keep: boolean, insertTodos: boolean): ProviderResult {
   const sf = ts.createSourceFile('file.ts', source, ts.ScriptTarget.ES2022, true);
-  const result: ProviderResult = { edits: [], rewrites: 0, todos: 0 };
+  const result: ProviderResult = { edits: [], rewrites: {}, todos: 0 };
   const configs = importsOf(sf, (t) => t === 'primeng/config');
   const local = localName(configs);
   if (!local) return result;
@@ -61,7 +62,7 @@ export function providerEdits(source: string, keep: boolean, insertTodos: boolea
     fxImport(sf, edits, (text) =>
       edits.push({ pos: configs[0].getEnd(), length: 0, text: eol + text }),
     );
-    result.rewrites++;
+    bump(result.rewrites, 'providers');
     return result;
   }
 
@@ -86,7 +87,7 @@ export function providerEdits(source: string, keep: boolean, insertTodos: boolea
   });
   for (const [array, decisions] of arrays)
     edits.push(...arrayEdits(array as ts.ArrayLiteralExpression, decisions));
-  result.rewrites += handled.length;
+  bump(result.rewrites, 'providers', handled.length);
 
   const gone = removePresetImports(sf, handled, edits);
   for (const from of gone)

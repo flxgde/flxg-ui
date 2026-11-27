@@ -1,0 +1,132 @@
+<button pButton type="button">Plain</button>
+<p-toggleswitch [(ngModel)]="on" />
+<p-badge value="3" severity="danger" />
+<p-card header="Panel host" subheader="sub">
+  <p-panel header="Details" [toggleable]="true" [(collapsed)]="collapsed">Content</p-panel>
+</p-card>
+<p-inplace [(active)]="active" [closable]="true" (onActivate)="load($event)" (onDeactivate)="load($event)">
+  <ng-template pTemplate="display">Click to edit</ng-template>
+  <ng-template pTemplate="content"><input pInputText /></ng-template>
+</p-inplace>
+<p-drawer [(visible)]="drawer" header="Menu" position="right" [modal]="true" [showCloseIcon]="true" [fullScreen]="false">
+  Side
+</p-drawer>
+<p-tabs [(value)]="tab" [scrollable]="true">
+  <p-tablist>
+    <p-tab value="a">A</p-tab>
+    <p-tab value="b">B</p-tab>
+  </p-tablist>
+  <p-tabpanels>
+    <p-tabpanel value="a">First</p-tabpanel>
+    <p-tabpanel value="b">Second</p-tabpanel>
+  </p-tabpanels>
+</p-tabs>
+<p-tabs>
+  <p-tablist>
+    <a pTab routerLink="/home">Home</a>
+  </p-tablist>
+</p-tabs>
+<p-stepper [(value)]="step" [linear]="true">
+  <p-step-list>
+    <p-step [value]="1">One</p-step>
+    <p-step [value]="2">Two</p-step>
+  </p-step-list>
+  <p-step-panels>
+    <p-step-panel [value]="1">
+      <ng-template #content let-activateCallback="activateCallback">
+        <button pButton type="button" (click)="activateCallback(2)">Next</button>
+      </ng-template>
+    </p-step-panel>
+    <p-step-panel [value]="2">Done</p-step-panel>
+  </p-step-panels>
+</p-stepper>
+<p-progressbar [value]="40" [showValue]="false" />
+<p-progressbar mode="indeterminate" />
+<button pButton type="button" (click)="op.toggle($event)">Info</button>
+<p-popover #op>Popover body</p-popover>
+<button pButton type="button" (click)="menu.toggle($event)">Actions</button>
+<p-menu #menu [model]="items" [popup]="true" />
+<p-skeleton width="10rem" height="1rem" shape="circle" animation="wave" />
+<p-divider layout="vertical" type="dashed" align="center">or</p-divider>
+<p-iconfield iconPosition="left">
+  <p-inputicon class="pi pi-search" />
+  <input pInputText placeholder="Search" />
+</p-iconfield>
+<p-inputgroup>
+  <p-inputgroup-addon>$</p-inputgroup-addon>
+  <input pInputText />
+</p-inputgroup>
+<p-floatlabel variant="over">
+  <input pInputText id="f" [(ngModel)]="selected" />
+  <label for="f">Label</label>
+</p-floatlabel>
+<p-iftalabel>
+  <input pInputText id="i" />
+  <label for="i">Ifta</label>
+</p-iftalabel>
+<p-avatar label="A" size="large" shape="circle" />
+<p-chip label="Tag" [removable]="true" (onRemove)="load($event)" />
+<p-metergroup [value]="[{ label: 'Used', value: 40, color: 'red' }]" [max]="100" labelPosition="end" />
+<p-overlaybadge value="2" severity="danger">
+  <p-avatar label="B" />
+</p-overlaybadge>
+<p-listbox [options]="options" optionLabel="name" optionValue="code" [multiple]="true" [checkbox]="true" [filter]="true" [(ngModel)]="chosen" />
+<p-select [options]="options" optionLabel="name" optionValue="code" [filter]="true" [showClear]="true" placeholder="Pick" [(ngModel)]="selected" />
+<p-multiselect [options]="options" optionLabel="name" optionValue="code" display="chip" [maxSelectedLabels]="3" [selectionLimit]="5" [filter]="true" [(ngModel)]="chosen" />
+<p-selectbutton [options]="options" optionLabel="name" optionValue="code" [multiple]="true" [allowEmpty]="false" [(ngModel)]="chosen" />
+<p-table [value]="rows" [lazy]="true" (onLazyLoad)="load($event)" [totalRecords]="total" [loading]="blocked" stateStorage="session" stateKey="k">
+  <ng-template pTemplate="header">
+    <tr>
+      <th><p-tableHeaderCheckbox /></th>
+      <th pSortableColumn="name">Name <p-sortIcon field="name" /></th>
+    </tr>
+  </ng-template>
+  <ng-template pTemplate="body" let-row>
+    <tr pSelectableRow [pSelectableRow]="row">
+      <td><p-tableCheckbox [value]="row" /></td>
+      <td><button pButton pRowToggler type="button">Open</button>{{ row.name }}</td>
+    </tr>
+  </ng-template>
+  <ng-template pTemplate="emptymessage">Nothing</ng-template>
+</p-table>
+<p-table [value]="rows" [scrollable]="true" scrollHeight="400px" [virtualScroll]="true" [virtualScrollItemSize]="46">
+  <ng-template pTemplate="colgroup"><colgroup><col /></colgroup></ng-template>
+</p-table>
+<p-table [value]="rows">
+  <ng-template pTemplate="header">
+    <tr>
+      <th>
+        <p-columnFilter field="joined" type="date" />
+        <p-columnFilter field="team" matchMode="in" [showMenu]="false">
+          <ng-template pTemplate="filter" let-value let-filter="filterCallback">
+            <p-multiselect [options]="teams" optionLabel="name" optionValue="code" [ngModel]="value" (onChange)="filter($event.value)" />
+          </ng-template>
+        </p-columnFilter>
+      </th>
+    </tr>
+  </ng-template>
+</p-table>
+<p-tree [value]="nodes" selectionMode="single" [(selection)]="selected" [filter]="true" filterPlaceholder="Find" [loading]="blocked" emptyMessage="None" ariaLabel="Tree" (onNodeExpand)="load($event)" (onNodeSelect)="load($event)">
+  <ng-template #node let-node>{{ node.label }}</ng-template>
+</p-tree>
+<p-treetable [value]="nodes" selectionMode="checkbox" [(selection)]="selected" dataKey="key" [loading]="blocked">
+  <ng-template #header><tr><th>Name</th></tr></ng-template>
+  <ng-template #body let-rowNode let-rowData="rowData">
+    <tr><td><p-treetable-toggler [rowNode]="rowNode" />{{ rowData.name }}</td></tr>
+  </ng-template>
+</p-treetable>
+<p-treeselect [options]="nodes" selectionMode="multiple" display="chip" [filter]="true" placeholder="Pick" [showClear]="true" [(ngModel)]="selected" />
+<p-organization-chart [value]="nodes" selectionMode="single" [collapsible]="true" [(selection)]="selected" (onNodeSelect)="load($event)">
+  <ng-template #node let-node>{{ node.label }}</ng-template>
+</p-organization-chart>
+<p-datepicker [(ngModel)]="selected" dateFormat="dd.mm.yy" [showTime]="true" [showButtonBar]="true" [showClear]="true" placeholder="Date" appendTo="body" />
+<p-datepicker [inline]="true" selectionMode="range" [showTime]="true" [firstDayOfWeek]="1" />
+<p-timeline [value]="rows" align="alternate" layout="horizontal">
+  <ng-template #opposite let-event>{{ event.date }}</ng-template>
+  <ng-template #marker let-event><span class="dot"></span></ng-template>
+  <ng-template #content let-event>{{ event.title }}</ng-template>
+</p-timeline>
+<button pButton type="button" pTooltip="Hint" tooltipPosition="top">Hover</button>
+<p-dialog [(visible)]="drawer" header="Full" [closable]="true" [closeOnEscape]="true" [dismissableMask]="true" [style]="{ width: '30rem' }" (onShow)="load($event)" (onHide)="load($event)">
+  Body
+</p-dialog>

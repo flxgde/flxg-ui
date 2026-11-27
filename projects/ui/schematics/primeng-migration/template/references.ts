@@ -3,8 +3,15 @@ import type { AngularCompiler } from './load-compiler';
 
 const source = (ast: unknown): string => (ast as { source?: string | null } | null)?.source ?? '';
 
-/** The source text of every expression in the template (bindings, events, interpolations, blocks, `@let`). */
-export function expressionText(compiler: AngularCompiler, nodes: Compiler.TmplAstNode[]): string {
+/**
+ * The source text of every expression in the template (bindings, events, interpolations, blocks, `@let`).
+ * Templates that declare a `let-<shadowed>` variable are left out (the variable shadows a reference of that name).
+ */
+export function expressionText(
+  compiler: AngularCompiler,
+  nodes: Compiler.TmplAstNode[],
+  shadowed?: string,
+): string {
   const parts: string[] = [];
   const add = (...asts: unknown[]): void => void parts.push(...asts.map(source));
   class Collector extends compiler.TmplAstRecursiveVisitor {
@@ -18,6 +25,7 @@ export function expressionText(compiler: AngularCompiler, nodes: Compiler.TmplAs
       add(t.value);
     }
     override visitTemplate(t: Compiler.TmplAstTemplate): void {
+      if (shadowed && t.variables.some((v) => v.name === shadowed)) return;
       t.templateAttrs.forEach((a) => 'value' in a && typeof a.value !== 'string' && add(a.value));
       super.visitTemplate(t);
     }
