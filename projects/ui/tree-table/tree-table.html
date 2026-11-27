@@ -1,0 +1,75 @@
+<div [class]="styles.scroll">
+  <table
+    role="treegrid"
+    [class]="styles.root + (rowTemplate() ? ' ' + styles.template : '')"
+    [attr.aria-label]="ariaLabel()"
+    [attr.aria-labelledby]="ariaLabelledby()"
+    [attr.aria-multiselectable]="selectionMode() === 'checkbox' ? true : null"
+    [attr.aria-busy]="loading()"
+  >
+    <thead>
+      @if (headerTemplate(); as header) {
+        <ng-container *ngTemplateOutlet="header.template" />
+      } @else {
+        <tr>
+          @for (column of columns(); track column.field) {
+            <th scope="col" [class]="styles.header" [style.width]="column.width">
+              {{ column.header }}
+            </th>
+          }
+        </tr>
+      }
+    </thead>
+    <tbody #body [class.opacity-60]="loading() && rows().length > 0">
+      @for (row of rows(); track row.key) {
+        <tr
+          [class]="rowClass(row)"
+          [attr.tabindex]="row.key === focusKey() ? 0 : -1"
+          [attr.aria-level]="row.level"
+          [attr.aria-posinset]="row.posInSet"
+          [attr.aria-setsize]="row.setSize"
+          [attr.aria-expanded]="row.expandable ? row.expanded : null"
+          [attr.aria-selected]="selectionMode() ? row.selected : null"
+          (focus)="setActive(row.key)"
+          (click)="onRowClick($event, row)"
+          (keydown)="onRowKey($event, row)"
+        >
+          @if (rowTemplate(); as template) {
+            <ng-container
+              *ngTemplateOutlet="
+                template.template;
+                context: {
+                  $implicit: row,
+                  node: row.node,
+                  level: row.level,
+                  expanded: row.expanded,
+                }
+              "
+            />
+          } @else {
+            @for (column of columns(); track column.field; let first = $first) {
+              <td [class]="styles.cell">
+                @if (first) {
+                  <fx-tree-table-toggler [row]="row">
+                    {{ readField(row.node.data, column.field) }}
+                  </fx-tree-table-toggler>
+                } @else {
+                  {{ readField(row.node.data, column.field) }}
+                }
+              </td>
+            }
+          }
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>
+@if (rows().length === 0) {
+  <div [class]="styles.empty">
+    @if (loading()) {
+      <fx-spinner size="1.5rem" />
+    } @else {
+      {{ emptyMessage() ?? config.labels.noRecords }}
+    }
+  </div>
+}

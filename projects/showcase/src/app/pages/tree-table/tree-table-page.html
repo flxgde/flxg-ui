@@ -1,0 +1,49 @@
+<sc-page
+  title="Tree Table"
+  importPath="@flxg/ui/tree-table"
+  symbols="FX_TREE_TABLE, FxTreeTableModule, FxTreeTable, FxTreeTableColumn, FxTreeTableHeader, FxTreeTableRowTemplate, FxTreeTableToggler, FxTreeTableRow, FxTreeTableNodeEvent, FxTreeNode"
+>
+  <span intro>
+    A tree in table form (<code>p-treetable</code>), a native <code>table</code> with
+    <code>role="treegrid"</code>. Expansion is the <code>[(expandedKeys)]</code> model, nodes are
+    never mutated. Sorting, paging, filtering and scrolling are not built.
+  </span>
+
+  <sc-demo
+    [split]="false"
+    title="Basic"
+    description="Columns read their value from node.data; the first column holds the toggler. Use the arrow keys on a row: Right / Left expand and collapse."
+    example="tree-table/basic"
+  >
+    <sc-tree-table-basic-example />
+  </sc-demo>
+
+  <sc-demo
+    [split]="false"
+    title="Checkbox selection"
+    description="Checking a parent checks its descendants; a parent with some checked children is partial."
+    example="tree-table/checkbox"
+  >
+    <sc-tree-table-checkbox-example />
+  </sc-demo>
+
+  <sc-demo
+    [split]="false"
+    title="Template mode with single selection"
+    description="Write the header and the cells yourself; the table renders the rows."
+    example="tree-table/template"
+  >
+    <sc-tree-table-template-example />
+  </sc-demo>
+
+  <sc-demo
+    [split]="false"
+    title="Lazy loading"
+    description="A node with leaf: false is expandable without children; nodeExpand lets the app load them."
+    example="tree-table/loading"
+  >
+    <sc-tree-table-loading-example />
+  </sc-demo>
+
+  <sc-api [rows]="api" />
+</sc-page>
