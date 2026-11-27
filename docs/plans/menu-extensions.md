@@ -38,7 +38,7 @@ seems necessary, stop and write it into "Open questions".
   `routerLink` navigates (RouterTestingHarness or `provideRouter`), `url` item renders a link.
 - Showcase: groups + links demo (`*.example.ts`), API table update, MIGRATION row for `p-menu` updated.
 
-## Step 2 – Tiered menu (submenus) (done 2026-11-27, browser-checked 2026-11-27) (done 2026-11-27, browser check open)
+## Step 2 – Tiered menu (submenus) (done 2026-11-27, browser-checked 2026-11-27)
 
 - Input `tiered` (boolean): items with `items` become submenu triggers (`cdkMenuTriggerFor` to a nested
   `ng-template` with `cdkMenu`, recursive), chevron icon (RTL-aware), ArrowRight / ArrowLeft / Escape from the CDK.
@@ -46,7 +46,7 @@ seems necessary, stop and write it into "Open questions".
   `command` of a nested item fires and closes the whole menu.
 - Showcase: tiered demo; MIGRATION row for `p-tieredMenu`.
 
-## Step 3 – Context menu (done 2026-11-27, browser-checked 2026-11-27) (done 2026-11-27, browser check open)
+## Step 3 – Context menu (done 2026-11-27, browser-checked 2026-11-27)
 
 - Directive `[fxContextMenuTrigger]="menu"` on any element (CDK `CdkContextMenuTrigger` as host directive, like
   `FxMenuTrigger`), opens `fx-menu` at the pointer on right click / Shift+F10 / the context menu key; submenus as in
