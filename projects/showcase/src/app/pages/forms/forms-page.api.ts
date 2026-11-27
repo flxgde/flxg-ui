@@ -38,7 +38,7 @@ export const FORMS_API: ApiRow[] = [
       'Sets aria-required. Set automatically by [formField] from required() in the schema.',
   },
   {
-    kind: 'input',
+    kind: 'property',
     name: 'ControlValueAccessor',
     type: 'NG_VALUE_ACCESSOR',
     description:

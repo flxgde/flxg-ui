@@ -1,5 +1,5 @@
 /** Group of an API row; the page shows the groups in the order of `API_KINDS`. */
-export type ApiKind = 'input' | 'output' | 'method' | 'template' | 'css';
+export type ApiKind = 'input' | 'output' | 'method' | 'property' | 'template' | 'css';
 
 export interface ApiRow {
   kind: ApiKind;

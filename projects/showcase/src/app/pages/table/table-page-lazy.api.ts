@@ -33,7 +33,7 @@ export const TABLE_LAZY_API: ApiRow[] = [
     description: 'Total number of records in lazy mode; drives the paginator and the report.',
   },
   {
-    kind: 'input',
+    kind: 'output',
     name: 'lazyLoad',
     type: 'output<FxTableLazyLoadEvent>',
     description:

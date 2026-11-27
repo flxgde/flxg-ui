@@ -5,6 +5,7 @@ export const API_KINDS: readonly { kind: ApiKind; title: string }[] = [
   { kind: 'input', title: 'Inputs' },
   { kind: 'output', title: 'Outputs' },
   { kind: 'method', title: 'Methods' },
+  { kind: 'property', title: 'Properties' },
   { kind: 'template', title: 'Templates' },
   { kind: 'css', title: 'CSS variables' },
 ];

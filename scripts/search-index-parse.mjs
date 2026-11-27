@@ -18,12 +18,12 @@ const decode = (s) =>
     .replace(/&gt;/g, '>')
     .replace(/&quot;/g, '"');
 
-/** String literal pattern (single, double or backtick quotes); `group` = number of its own quote group. */
 /** API groups of the showcase (`API_KINDS` in shared/api-groups.ts), in display order. */
 export const API_KINDS = [
   { kind: 'input', title: 'Inputs' },
   { kind: 'output', title: 'Outputs' },
   { kind: 'method', title: 'Methods' },
+  { kind: 'property', title: 'Properties' },
   { kind: 'template', title: 'Templates' },
   { kind: 'css', title: 'CSS variables' },
 ];
@@ -37,6 +37,7 @@ export function groupApiRows(rows) {
   })).filter((g) => g.rows.length);
 }
 
+/** String literal pattern (single, double or backtick quotes); `group` = number of its own quote group. */
 const str = (g) => `(['"\`])((?:\\\\.|(?!\\${g})[^\\\\])*)\\${g}`;
 
 const unescape = (s) => s.replace(/\\(.)/g, '$1');

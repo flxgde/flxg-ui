@@ -110,7 +110,11 @@ Layout and API conventions (docs layout milestone):
   the query param `?tab=api` (the tabs are links). Pages without API show no tabs. The TOC lists the sections of
   the active tab.
 - **`[toc]="false"`** on `sc-page` drops the table of contents (pages that need the width, e.g. the theme designer).
-- **API rows** (`*.api.ts`): the shape of the `name` decides the badge – `[x]` input, `(x)` output, `[(x)]` model,
+- **API rows** (`*.api.ts`): every row has a required `kind` (`input`, `output`, `method`, `property`, `template`,
+  `css`). `sc-api` groups the rows in that order under the headings Inputs, Outputs, Methods, Properties,
+  Templates, CSS variables (empty groups are hidden); directive/sub-component inputs are `input`, service calls
+  `method`, read-only state, signals and provider contracts `property`, components and `ng-template`s used inside a
+  template `template`. The shape of the `name` decides the badge – `[x]` input, `(x)` output, `[(x)]` model,
   `x()` method, `--x` css; type `Slot` gives a slot badge, a function type (`(…) => T`, except predicates returning
   `boolean`) a method badge; anything else has none. Backticks in `description` render as inline code. Keep
   descriptions to one sentence.
@@ -120,7 +124,7 @@ The docs search index is generated from the `*.api.ts` files and page templates 
 what users search for.
 
 `ScPage` builds the "on this page" table of contents from all `<sc-demo>` and `<sc-api>` blocks automatically,
-in page order. New section types extend `ScSection` and provide themselves under that token.
+in page order; an `sc-api` lists its groups as indented sub-entries (`ScSection.subsections`). New section types extend `ScSection` and provide themselves under that token.
 
 ## Checklist: new component
 

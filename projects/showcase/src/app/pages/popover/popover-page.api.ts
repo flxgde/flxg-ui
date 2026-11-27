@@ -26,7 +26,7 @@ export const POPOVER_API: ApiRow[] = [
     type: 'method',
     description: 'Programmatic control.',
   },
-  { kind: 'input', name: 'isOpen', type: 'Signal<boolean>', description: 'State.' },
+  { kind: 'property', name: 'isOpen', type: 'Signal<boolean>', description: 'State.' },
   { kind: 'output', name: '(closed)', type: 'output', description: 'Emits after closing.' },
   {
     kind: 'css',

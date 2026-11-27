@@ -45,14 +45,14 @@ export const TABLE_TEMPLATE_API: ApiRow[] = [
       'Sorts by the given field on click or Enter / Space (PrimeNG `pSortableColumn`): whole cell is the target, sets `aria-sort`, ctrl / meta click adds a column in `sortMode="multiple"`. Clicks on controls inside the cell are ignored.',
   },
   {
-    kind: 'input',
+    kind: 'template',
     name: 'fx-table-sort-icon',
     type: 'component',
     description:
       'Sort direction arrows (PrimeNG `p-sortIcon`); follows the surrounding `th[fxSortable]`, or the `field` input.',
   },
   {
-    kind: 'input',
+    kind: 'template',
     name: 'fx-table-filter',
     type: 'component',
     description:

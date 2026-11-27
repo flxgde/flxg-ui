@@ -40,7 +40,7 @@ export const TABLE_PANEL_API: ApiRow[] = [
     description: 'Open and close the filter panel from code.',
   },
   {
-    kind: 'input',
+    kind: 'template',
     name: 'fx-table-filter-toggle',
     type: 'component',
     description:

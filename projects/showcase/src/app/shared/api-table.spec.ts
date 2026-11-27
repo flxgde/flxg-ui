@@ -11,6 +11,16 @@ describe('ScApi groups', () => {
     description: name,
   });
 
+  const original = globalThis.IntersectionObserver;
+  beforeEach(() => {
+    // jsdom has no IntersectionObserver.
+    globalThis.IntersectionObserver = class {
+      observe() {}
+      disconnect() {}
+    } as unknown as typeof IntersectionObserver;
+  });
+  afterEach(() => (globalThis.IntersectionObserver = original));
+
   @Component({
     imports: [SC_DOC],
     template: `<sc-page title="Test"><sc-api [rows]="rows" /></sc-page>`,
@@ -26,10 +36,6 @@ describe('ScApi groups', () => {
   }
 
   it('shows the groups in a fixed order, omits empty ones and lists them in the table of contents', async () => {
-    globalThis.IntersectionObserver ??= class {
-      observe() {}
-      disconnect() {}
-    } as unknown as typeof IntersectionObserver;
     TestBed.configureTestingModule({ providers: [provideRouter([])] });
     await TestBed.inject(Router).navigateByUrl('/?tab=api');
     const fixture = TestBed.createComponent(Host);

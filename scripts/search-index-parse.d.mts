@@ -10,8 +10,9 @@ export interface ParsedSection {
   id: string;
   rows?: string;
 }
+export type ApiKind = 'input' | 'output' | 'method' | 'property' | 'template' | 'css';
 export interface ParsedRow {
-  kind: string;
+  kind: ApiKind;
   name: string;
   type: string;
   default?: string;
@@ -61,7 +62,7 @@ export function plainText(html: string): string;
 export function parsePageHeader(html: string): PageHeader;
 export function parseBlocks(html: string): ParsedBlock[];
 
-export const API_KINDS: readonly { kind: string; title: string }[];
+export const API_KINDS: readonly { kind: ApiKind; title: string }[];
 export function groupApiRows(
   rows: readonly ParsedRow[],
-): { kind: string; title: string; rows: ParsedRow[] }[];
+): { kind: ApiKind; title: string; rows: ParsedRow[] }[];

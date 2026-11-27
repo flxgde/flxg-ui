@@ -28,7 +28,7 @@ export const TOAST_API: ApiRow[] = [
     description: 'Removes one or all toasts.',
   },
   {
-    kind: 'input',
+    kind: 'property',
     name: 'messages',
     type: 'Signal<FxToastMessage[]>',
     description: 'Currently visible toasts.',

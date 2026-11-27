@@ -38,13 +38,13 @@ export const DIALOG_API: ApiRow[] = [
 
 export const DIALOG_REF_API: ApiRow[] = [
   {
-    kind: 'method',
+    kind: 'property',
     name: 'ref.closed',
     type: 'Promise<R | undefined>',
     description: 'Result once the dialog is gone (after its leave animation).',
   },
   {
-    kind: 'method',
+    kind: 'property',
     name: 'ref.result / ref.isOpen',
     type: 'Signal',
     description: 'Result and state as signals; isOpen is false as soon as closing starts.',
