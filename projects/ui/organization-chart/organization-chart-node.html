@@ -1,0 +1,41 @@
+<div class="relative flex flex-col items-center">
+  <!-- eslint-disable-next-line @angular-eslint/template/click-events-have-key-events, @angular-eslint/template/interactive-supports-focus -->
+  <div data-card [id]="cardId" [class]="cardClasses()" (click)="choose()">
+    @if (template(); as tpl) {
+      <ng-container *ngTemplateOutlet="tpl; context: context()" />
+    } @else {
+      {{ node().label }}
+    }
+  </div>
+  @if (toggleable()) {
+    <button
+      type="button"
+      [class]="toggleClasses"
+      [attr.aria-label]="ctx().toggleLabel()"
+      [attr.aria-expanded]="open()"
+      (click)="toggle()"
+    >
+      <svg class="size-3.5" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+        <path d="M3.5 8h9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+        @if (!open()) {
+          <path d="M8 3.5v9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+        }
+      </svg>
+    </button>
+  }
+</div>
+@if (open()) {
+  <ul role="group" [class]="childrenClasses()">
+    @for (child of node().children; track $index) {
+      <li
+        fxOrgChartNode
+        [node]="child"
+        [ctx]="ctx()"
+        [path]="childPath($index)"
+        [level]="level() + 1"
+        [posInSet]="$index + 1"
+        [setSize]="node().children!.length"
+      ></li>
+    }
+  </ul>
+}

@@ -205,6 +205,11 @@
               },
               {
                 "glob": "*.example.ts",
+                "input": "projects/showcase/src/app/pages/organization-chart/examples",
+                "output": "examples/organization-chart"
+              },
+              {
+                "glob": "*.example.ts",
                 "input": "projects/showcase/src/app/pages/block-ui/examples",
                 "output": "examples/block-ui"
               },

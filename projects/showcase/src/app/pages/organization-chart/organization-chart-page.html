@@ -1,0 +1,25 @@
+<sc-page
+  title="Organization Chart"
+  importPath="@flxg/ui/organization-chart"
+  symbols="FX_ORGANIZATION_CHART, FxOrganizationChart, FxTreeNodeTemplate, FxTreeNode"
+>
+  <span intro>
+    A top-down chart of cards joined by connector lines (<code>p-organization-chart</code>). It uses
+    the same <code>TreeNode</code> shape as <code>fx-tree</code> and the same
+    <code>fxTreeNode</code> template. Wide charts scroll horizontally inside the component.
+  </span>
+
+  <sc-demo
+    title="Team with avatars, collapse and selection"
+    example="organization-chart/team"
+    [split]="false"
+  >
+    <sc-organization-chart-team-example />
+  </sc-demo>
+
+  <sc-demo title="Labels only" example="organization-chart/plain" [split]="false">
+    <sc-organization-chart-plain-example />
+  </sc-demo>
+
+  <sc-api [rows]="api" />
+</sc-page>
