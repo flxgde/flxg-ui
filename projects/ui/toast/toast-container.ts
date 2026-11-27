@@ -19,7 +19,8 @@ import { TOAST_STACK } from './toast.styles';
         <fx-toast-item
           class="min-h-0"
           [message]="message"
-          (dismiss)="store.dismiss(message.id)"
+          [attr.data-toast-id]="message.id"
+          (dismiss)="close(message.id)"
           (hold)="store.hold(message.id, $event)"
         />
       </div>
@@ -37,12 +38,33 @@ export class FxToastContainer {
       `pointer-events-none flex w-[var(--fx-toast-width,22rem)] max-w-[calc(100vw-2rem)] gap-2 ${TOAST_STACK[this.position]}`,
   );
 
-  /** Escape closes the newest toast unless it was handled already or another overlay (dialog, menu, …) is open. */
+  /**
+   * Escape closes the toast that contains focus, otherwise the newest one. Ignored when it was handled already
+   * or another overlay (dialog, menu, …) is open.
+   */
   protected dismissNewest(event: Event): void {
-    const newest = this.store.messages().at(-1);
-    if (!newest || event.defaultPrevented) return;
+    const messages = this.store.messages();
+    if (!messages.length || event.defaultPrevented) return;
     const pane = this.host.closest('.cdk-overlay-pane');
     if ([...document.querySelectorAll('.cdk-overlay-pane')].some((other) => other !== pane)) return;
-    this.store.dismiss(newest.id);
+    const focused = (document.activeElement as Element | null)?.closest('[data-toast-id]');
+    const id = focused ? Number(focused.getAttribute('data-toast-id')) : messages.at(-1)!.id;
+    this.close(id);
+  }
+
+  /** Dismisses a toast. If it held focus, focus moves to the next remaining toast (else it is left alone). */
+  protected close(id: number): void {
+    const item = this.host.querySelector(`[data-toast-id="${id}"]`);
+    const hadFocus = !!item?.contains(document.activeElement);
+    const list = this.store.messages();
+    const index = list.findIndex((m) => m.id === id);
+    const nextId = (list[index + 1] ?? list[index - 1])?.id;
+    this.store.dismiss(id);
+    if (!hadFocus || nextId === undefined) return;
+    this.host
+      .querySelector<HTMLElement>(
+        `[data-toast-id="${nextId}"] :is(button, [tabindex]:not([tabindex="-1"]))`,
+      )
+      ?.focus();
   }
 }

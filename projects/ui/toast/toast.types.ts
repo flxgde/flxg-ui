@@ -12,7 +12,9 @@ export interface FxToastOptions {
   closable?: boolean;
   /**
    * Custom content rendered instead of summary and detail, inside the usual frame (icon, close button, timer).
-   * `summary` is still required: it is announced to screen readers.
+   * `summary` (and `detail`) are still announced to screen readers.
+   * Template reads must be signals: plain fields of an OnPush host go stale. The toast keeps rendering after the
+   * declaring component is destroyed – keep `life` > 0 or dismiss it in `ngOnDestroy` / a `DestroyRef`.
    */
   template?: TemplateRef<FxToastTemplateContext>;
   /** Any data for the template, available as `message.data`. */

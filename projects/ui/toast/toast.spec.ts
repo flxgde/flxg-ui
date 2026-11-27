@@ -7,7 +7,7 @@ import { FxToastTemplateContext } from './toast.types';
 @Component({
   template: `<ng-template #tpl let-message let-dismiss="dismiss">
     <span>{{ message.data.name }}</span>
-    <button class="undo" (click)="dismiss()">Undo</button>
+    <button (click)="dismiss()">Undo</button>
   </ng-template>`,
 })
 class TemplateHost {
@@ -104,8 +104,22 @@ describe('FxToast', () => {
     expect(overlay.textContent).not.toContain('Item moved');
     expect(announce).toHaveBeenCalledWith('Item moved', 'polite');
 
-    overlay.querySelector<HTMLButtonElement>('.undo')!.click();
+    [...overlay.querySelectorAll('button')].find((b) => b.textContent === 'Undo')!.click();
     TestBed.tick();
     expect(toast.messages()).toEqual([]);
+  });
+
+  it('Escape closes the toast that has focus and focus moves to the next toast', () => {
+    const toast = TestBed.inject(FxToast);
+    toast.info('First', undefined, { life: 0 });
+    toast.info('Second', undefined, { life: 0 });
+    TestBed.tick();
+    const buttons = document.querySelectorAll<HTMLButtonElement>('fx-toast-item button');
+    buttons[0].focus();
+
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
+    TestBed.tick();
+    expect(toast.messages().map((m) => m.summary)).toEqual(['Second']);
+    expect(document.activeElement).toBe(buttons[1]);
   });
 });

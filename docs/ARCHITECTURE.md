@@ -143,7 +143,8 @@ source code without building the library.
     and a negative margin cancelling the stack gap, so the others move up; `grid-rows-[0fr]!` and `ease-fx-in!` need `!` against the equal-specificity base classes).
     Custom content: `FxToastOptions.template` (an `<ng-template>` of the caller, no template element exists) is rendered by
     `fx-toast-item` with `ngTemplateOutlet` instead of summary and detail, inside the same frame (stripe, close button,
-    timer, hover pause); context `{ $implicit: message, dismiss }`, `data` rides on the message. `summary` stays required for the `LiveAnnouncer`.
+    timer, hover pause); context `{ $implicit: message, dismiss }`, `data` rides on the message. `summary` stays required and, with `detail`, is announced by the `LiveAnnouncer`. Template reads must be signals (plain fields of an OnPush host go stale); the toast outlives the declaring component, so keep `life` > 0 or dismiss it on destroy.
+    Escape closes the toast that contains focus (else the newest); dismissing a toast that held focus moves focus to the next remaining toast, otherwise focus is left alone (timer dismissals do not move focus).
     Life bar: `scaleX` keyframe
     `fx-toast-life` with the life as inline duration, hidden under `motion-reduce`. `FxToastStore` owns one
     `FxToastTimer` per message; hover or focus inside the toast pauses timer and bar (remaining time is kept). This only helps with WCAG 2.2.1 (time limits), it does not satisfy it: sticky toasts
