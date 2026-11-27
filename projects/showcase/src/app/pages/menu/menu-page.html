@@ -2,7 +2,7 @@
   title="Menu"
   importPath="@flxg/ui/menu"
   bundle="FX_MENU"
-  symbols="FX_MENU, FxMenuModule, FxMenu, FxMenuTrigger, FxMenuItem, FxMenuItemCommandEvent"
+  symbols="FX_MENU, FxMenuModule, FxMenu, FxMenuTrigger, FxContextMenuTrigger, FxMenuItem, FxMenuItemCommandEvent"
 >
   <span intro>
     Action menu built on <code>&#64;angular/cdk/menu</code>: arrow keys, typeahead, Escape and focus
@@ -36,6 +36,14 @@
     example="menu/tiered"
   >
     <sc-menu-tiered-example />
+  </sc-demo>
+
+  <sc-demo
+    title="Context menu"
+    description="[fxContextMenuTrigger] opens the menu at the pointer on right click, Shift+F10 or the context menu key. Context menus are always tiered."
+    example="menu/context"
+  >
+    <sc-menu-context-example />
   </sc-demo>
 
   <sc-api [rows]="api" />

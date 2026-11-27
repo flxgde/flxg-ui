@@ -46,7 +46,7 @@ seems necessary, stop and write it into "Open questions".
   `command` of a nested item fires and closes the whole menu.
 - Showcase: tiered demo; MIGRATION row for `p-tieredMenu`.
 
-## Step 3 – Context menu
+## Step 3 – Context menu (done 2026-11-27, browser check open)
 
 - Directive `[fxContextMenuTrigger]="menu"` on any element (CDK `CdkContextMenuTrigger` as host directive, like
   `FxMenuTrigger`), opens `fx-menu` at the pointer on right click / Shift+F10 / the context menu key; submenus as in
@@ -68,5 +68,9 @@ page on your own dev server port (Chrome) if connected, otherwise say what was n
 - Only the root list of a non-tiered menu renders groups; every `items` below the root (inside a group or a submenu) is a submenu.
 - `p-tieredMenu` has no own MIGRATION row / schematic mapping yet (the mapping lives in `projects/ui/schematics`, off-limits here; documented in the `p-menu` row). The main session adds the mapping after the merge.
 - Step 2 tests cover ArrowRight/ArrowLeft and nested command closing; Escape comes from the CDK and is not unit-tested.
+- Step 3: `p-contextMenu` has no own MIGRATION row / schematic mapping (documented in the `p-menu` row; the main
+  session adds the mapping). `global` is not built (workaround: directive on a wrapper element). Shift+F10 / menu key
+  rely on the browser firing `contextmenu`; only the synthetic event is unit-tested. Focus return after close is
+  our own addition (CDK does it only for button triggers).
 - Enter on link items relies on the browser's native click (CDK `eventDispatchesNativeClick`); synthetic untrusted
   Enter events do not click, so only Space is covered by a unit test.

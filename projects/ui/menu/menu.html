@@ -9,7 +9,7 @@
   >
     @for (item of listAt(path); track $index; let i = $index) {
       @if (item.visible !== false) {
-        @if (item.items && !tiered() && path.length === 0) {
+        @if (item.items && !isTiered() && path.length === 0) {
           @if (hasVisibleChild(item)) {
             <div role="group" [attr.aria-labelledby]="id + '-g' + i">
               <div

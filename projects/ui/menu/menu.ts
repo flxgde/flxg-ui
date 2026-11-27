@@ -5,7 +5,9 @@ import {
   Component,
   TemplateRef,
   booleanAttribute,
+  computed,
   input,
+  signal,
   viewChild,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
@@ -16,7 +18,7 @@ import { FxMenuItem } from './menu.types';
 
 /**
  * Action menu built on `@angular/cdk/menu` (arrow keys, typeahead, Escape, focus handling).
- * Open it with `[fxMenuTrigger]`. Items with `items` render as groups (or submenus with `tiered`); items with `routerLink` or `url` are links
+ * Open it with `[fxMenuTrigger]` (or `[fxContextMenuTrigger]`, always tiered). Items with `items` render as groups (or submenus with `tiered`); items with `routerLink` or `url` are links
  * (`routerLink` needs `provideRouter` only when such an item is rendered).
  *
  * ```html
@@ -42,6 +44,10 @@ export class FxMenu {
    * (PrimeNG `p-tieredMenu`). Without it only the root list renders groups; every `items` below is a submenu.
    */
   readonly tiered = input(false, { transform: booleanAttribute });
+
+  /** @internal Set by `FxContextMenuTrigger`: context menus are always tiered. */
+  readonly contextual = signal(false);
+  protected readonly isTiered = computed(() => this.tiered() || this.contextual());
 
   /** @internal Used by `FxMenuTrigger`. */
   readonly template = viewChild.required<TemplateRef<unknown>>('menu');

@@ -37,6 +37,20 @@ export const MENU_API: ApiRow[] = [
     description: 'Position relative to the trigger.',
   },
   {
+    kind: 'input',
+    name: '[fxContextMenuTrigger]',
+    type: 'FxMenu',
+    description:
+      'Opens the menu at the pointer (right click, Shift+F10, context menu key); always tiered. Give a non-button host `tabindex="0"` so focus returns to it.',
+  },
+  {
+    kind: 'input',
+    name: 'fxContextMenuDisabled',
+    type: 'boolean',
+    default: 'false',
+    description: 'Keeps the native browser context menu.',
+  },
+  {
     kind: 'css',
     name: '--fx-menu-min-width',
     type: 'CSS',
