@@ -3,7 +3,7 @@
     <h1 class="m-0 text-3xl font-bold tracking-tight">{{ title() }}</h1>
     @if (importPath()) {
       @if (bundle(); as bundle) {
-        <fx-inplace closable class="w-fit">
+        <fx-inplace closable class="-my-0.5 w-fit">
           <ng-template fxInplaceDisplay>
             <code class="rounded-fx bg-fx-bg-muted px-2 py-0.5 text-sm text-fx-fg-muted"
               >import {{ '{' }} {{ bundle }} {{ '}' }} from '{{ bundleImportPath() }}';</code
@@ -12,15 +12,23 @@
             <span class="sr-only">Show all imports</span>
           </ng-template>
           <ng-template fxInplaceContent>
-            <code class="rounded-fx bg-fx-bg-muted px-2 py-0.5 text-sm text-fx-fg-muted"
-              >import {{ '{' }} {{ symbols() }} {{ '}' }} from '{{ importPath() }}';</code
-            >
+            <div class="flex flex-col items-start gap-1">
+              @for (line of imports(); track line.path) {
+                <code class="rounded-fx bg-fx-bg-muted px-2 py-0.5 text-sm text-fx-fg-muted"
+                  >import {{ '{' }} {{ line.symbols }} {{ '}' }} from '{{ line.path }}';</code
+                >
+              }
+            </div>
           </ng-template>
         </fx-inplace>
       } @else {
-        <code class="w-fit rounded-fx bg-fx-bg-muted px-2 py-0.5 text-sm text-fx-fg-muted"
-          >import {{ '{' }} {{ symbols() }} {{ '}' }} from '{{ importPath() }}';</code
-        >
+        <div class="flex flex-col items-start gap-1">
+          @for (line of imports(); track line.path) {
+            <code class="rounded-fx bg-fx-bg-muted px-2 py-0.5 text-sm text-fx-fg-muted"
+              >import {{ '{' }} {{ line.symbols }} {{ '}' }} from '{{ line.path }}';</code
+            >
+          }
+        </div>
       }
     }
     <p class="m-0 max-w-3xl text-fx-fg-muted"><ng-content select="[intro]" /></p>

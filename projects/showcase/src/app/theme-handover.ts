@@ -36,8 +36,8 @@ export class ThemeHandover {
     const shared: ThemeOverrides = {};
     const accent = PRIMARY_PRESETS.find((p) => p.label === this.theme.primary());
     if (accent && accent.label !== presetAccent(this.theme.preset())) {
-      Object.assign(light, accentTokens(accent, 'light'));
-      Object.assign(dark, accentTokens(accent, 'dark'));
+      Object.assign(light, accentTokens(accent, 'light', this.theme.preset()));
+      Object.assign(dark, accentTokens(accent, 'dark', this.theme.preset()));
     }
     const radius = this.theme.radius();
     if (radius !== null) {

@@ -42,4 +42,16 @@ theme.
 
 ## Open questions
 
-- (fill in while implementing)
+- Done: 12 optional tokens (six `-text`, five `-shade` besides warn, `button-radius`); list is the literal
+  `OPTIONAL_NAMES` array in `optional-tokens.ts` (own file, theme-tokens.ts is at the 150-line limit). Derived values
+  are CSS expressions resolved at the probe, so the dark tab shows dark-derived colors. Contrast hint: `-text` on
+  `--fx-bg`; `-shade` has none.
+- Per-component hooks (`--fx-card-radius`, `--fx-toast-width`, … read with a fallback in components) are not in the
+  designer; only theme.css and `themes/*.css` are checked. Add them as optional tokens too?
+- Not checked visually (no dev server): placeholder text "derived: color-mix(…)" is long in the narrow input.
+- Review fixes: the Theme menu handover pins `--fx-primary-text` only for an accent with a real `text` value (a preset
+  that sets its own primary-text then keeps it under other accents; check visually). The `-shade` tokens of
+  success/info/danger are only read in `projects/ui/src/lib/types.ts`, so the build check also scans library `.ts`
+  sources (no specs, comments stripped) for `var(--fx-<severity>-…, fallback)`; other `--fx-*` fallbacks there are
+  per-component hooks and stay out until the owner decides. Optional tokens nobody reads or sets fail the check, and
+  the `TEXT_MIX` percentages are compared with theme.css.

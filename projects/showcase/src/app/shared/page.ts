@@ -35,6 +35,12 @@ export class ScPage {
   /** Set `[toc]="false"` to drop the table of contents (pages that need the width). */
   readonly toc = input(true, { transform: booleanAttribute });
 
+  /** One import line per entry point: `importPath` and `symbols` are both split by ` · `. */
+  protected readonly imports = computed(() => {
+    const paths = (this.importPath() ?? '').split(' · ');
+    const groups = (this.symbols() ?? '').split(' · ');
+    return paths.map((path, i) => ({ path, symbols: groups[i] ?? '' }));
+  });
   protected readonly bundleImportPath = computed(() => this.importPath()?.split(' · ')[0]);
 
   private readonly route = inject(ActivatedRoute);

@@ -129,3 +129,8 @@ Decisions taken while implementing (all in `projects/showcase/src/app/pages/them
   limitation, no DoCheck hook); no extra `data-fx-invalid` host attribute (`aria-invalid` is the styling hook);
   FloatLabel / IftaLabel only turn red for controls that set `aria-invalid` (fxInput and our components), not for a
   plain native input. Alternatives: follow control swaps via a check hook; keep a host attribute for apps.
+- **Theme designer: component hooks** (owner 2026-11-27): only preset tokens (`-text`, `-shade`,
+  `--fx-button-radius`) are in the "Optional overrides" group; component hooks such as `--fx-card-radius` stay in the
+  API tab of their page.
+- **Slider forms demo** – taken: the slider's forms demo lives on the slider page only, not on the shared forms
+  integration page. Alternative: add it there too.

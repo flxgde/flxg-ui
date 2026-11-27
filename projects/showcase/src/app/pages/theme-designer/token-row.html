@@ -11,7 +11,8 @@
   class="font-mono"
   [attr.aria-label]="token().name + ' (' + scopeLabel() + ')'"
   [value]="override()"
-  [placeholder]="effective()"
+  [placeholder]="placeholder()"
+  [title]="token().derived ? 'Derived from: ' + token().derived : ''"
   (input)="set(text.value)"
 />
 @if (hex(); as hex) {
@@ -29,7 +30,7 @@
 @if (contrast(); as ratio) {
   <span
     [class]="ratio < 4.5 ? 'font-semibold text-fx-danger-text' : 'text-fx-fg-muted'"
-    [title]="'WCAG contrast of this color on ' + token().name.replace('-contrast', '')"
+    [title]="'WCAG contrast of this color on ' + contrastOn()"
     ><span class="sr-only">Contrast ratio </span>{{ ratio.toFixed(2) }}:1<span class="sr-only">{{
       ratio < 4.5 ? ', below AA 4.5' : ', passes AA'
     }}</span></span

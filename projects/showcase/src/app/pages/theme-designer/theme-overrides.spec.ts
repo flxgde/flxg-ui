@@ -1,4 +1,5 @@
 import { TestBed } from '@angular/core/testing';
+import { themeCss } from './theme-css';
 import { ScThemeOverrides } from './theme-overrides';
 
 const styleText = () => document.getElementById('fx-theme-designer')?.textContent ?? null;
@@ -34,6 +35,22 @@ describe('ScThemeOverrides', () => {
     overrides.resetAll();
     expect(styleText()).toBeNull();
     expect(localStorage.getItem('fx-theme-designer')).toBeNull();
+  });
+
+  it('pins an optional token into the style and export CSS and clears it again', () => {
+    const overrides = TestBed.inject(ScThemeOverrides);
+
+    overrides.set('light', '--fx-primary-text', 'navy');
+    overrides.set('shared', '--fx-button-radius', '999px');
+    expect(styleText()).toMatch(/--fx-primary-text: navy/);
+    expect(styleText()).toMatch(/--fx-button-radius: 999px/);
+    expect(themeCss(overrides.light(), overrides.dark(), overrides.shared())).toContain(
+      '--fx-button-radius: 999px;',
+    );
+
+    overrides.reset('light', '--fx-primary-text');
+    overrides.reset('shared', '--fx-button-radius');
+    expect(styleText()).toBeNull();
   });
 
   it('applies stored overrides when the service is created', () => {
