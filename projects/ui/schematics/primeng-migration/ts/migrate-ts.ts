@@ -95,8 +95,7 @@ export function migrateTs(source: string, options: TsMigrationOptions): TsMigrat
       const id = moduleTodo(target);
       if (name === null && id) {
         const prop = ref.array!.parent;
-        const text = `\`${spec.imported}\` was removed from imports (no element needed, \`provideFxUi()\` is enough). ${todoText(id)}`;
-        propTodos.set(prop, [...(propTodos.get(prop) ?? []), text]);
+        propTodos.set(prop, [...(propTodos.get(prop) ?? []), todoText(id)]);
       }
     });
     if (own.length && 'symbol' in target && target.symbol.todo === 'menuitem-breadcrumb') {

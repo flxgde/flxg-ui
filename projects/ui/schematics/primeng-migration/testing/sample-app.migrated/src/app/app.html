@@ -19,9 +19,9 @@
 <!-- TODO(flxg-migration): Elements inside this i18n message were not renamed (renaming changes the i18n message id); migrate them by hand and update the translations. -->
 <p i18n="@@greeting">Hello <p-tag value="x" severity="error" /></p>
 <fx-message [severity]="'warn'" [size]="'sm'" text="Bound" />
-<!-- TODO(flxg-migration): Remove the element; show toasts with `inject(FxToast).success(summary, detail)`. -->
+<!-- TODO(flxg-migration): Remove the element; show toasts with `this.toast.success(summary, detail)` (field `private readonly toast = inject(FxToast)`). -->
 <p-toast />
-<!-- TODO(flxg-migration): Remove the element; use `if (await inject(FxConfirm).confirm({ message, header }))`. -->
+<!-- TODO(flxg-migration): Remove the element; use `if (await this.confirm.confirm({ message, header }))` (field `private readonly confirm = inject(FxConfirm)`). -->
 <p-confirmDialog />
 <fx-card header="Totals" class="mt-2">
   Body

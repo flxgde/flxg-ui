@@ -76,7 +76,7 @@ describe('primeng-migration: TypeScript', () => {
       ].join('\n'),
     });
     const out = read('/t.ts');
-    expect(out).toMatch(/\/\/ TODO\(flxg-migration\): `ToastModule` was removed/);
+    expect(out).toMatch(/\/\/ TODO\(flxg-migration\): `ToastModule` removed from imports/);
     expect(out).toContain('imports: []');
     expect(out).toContain("import { FxMenuItem } from '@flxg/ui/menu';");
     expect(out).toContain('items: FxMenuItem[]');

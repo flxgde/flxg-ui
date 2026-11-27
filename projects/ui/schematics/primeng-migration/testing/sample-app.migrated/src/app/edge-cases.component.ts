@@ -15,7 +15,7 @@ export function shadowed(TagModule: number): number {
 
 @Component({
   selector: 'app-edge-cases',
-  // TODO(flxg-migration): `ToastModule` was removed from imports (no element needed, `provideFxUi()` is enough). Replace `MessageService.add({ severity, summary, detail })` by `inject(FxToast).success(summary, detail)`.
+  // TODO(flxg-migration): `ToastModule` removed from imports – no element needed, `provideFxUi()` is enough; remove `<p-toast>` from the template.
   imports: [
     // keep me
     FxTag,
@@ -27,6 +27,6 @@ export class EdgeCases {
   options: SelectItem[] = [];
 }
 
-// TODO(flxg-migration): `ToastModule` was removed from imports (no element needed, `provideFxUi()` is enough). Replace `MessageService.add({ severity, summary, detail })` by `inject(FxToast).success(summary, detail)`.
+// TODO(flxg-migration): `ToastModule` removed from imports – no element needed, `provideFxUi()` is enough; remove `<p-toast>` from the template.
 @Component({ selector: 'app-toast-only', imports: [], template: '' })
 export class ToastOnly {}

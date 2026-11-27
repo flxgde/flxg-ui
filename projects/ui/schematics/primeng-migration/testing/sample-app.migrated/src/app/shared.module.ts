@@ -4,7 +4,7 @@ import { FxDialogModule } from '@flxg/ui/dialog';
 import { FxTableModule } from '@flxg/ui/table';
 
 @NgModule({
-  // TODO(flxg-migration): `DynamicDialogModule` was removed from imports (no element needed, `provideFxUi()` is enough). Replace `DialogService.open(Comp, { data, header })` by `inject(FxDialog).open(Comp, { data })`; the header lives in the component.
+  // TODO(flxg-migration): `DynamicDialogModule` removed from imports – no element needed, `provideFxUi()` is enough; open dialogs with `FxDialog`.
   imports: [FxButton, FxTableModule],
   exports: [FxButton, FxTableModule, FxDialogModule],
 })

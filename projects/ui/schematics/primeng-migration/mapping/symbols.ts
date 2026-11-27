@@ -40,6 +40,7 @@ export const symbols: SymbolMapping[] = [
     from: 'primeng/dynamicdialog',
     to: '@flxg/ui/dialog',
     replaceWith: 'FxDialogRef',
+    todo: 'dialog-ref',
   },
   {
     replace: 'DynamicDialogConfig',

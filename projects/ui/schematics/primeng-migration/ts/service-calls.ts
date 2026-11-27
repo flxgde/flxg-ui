@@ -2,20 +2,14 @@ import * as ts from 'typescript';
 import { todoEdit, type Edit } from './edit';
 import type { PrimengSpec } from './imports';
 import { createChecker, type Ref } from './references';
+import { calleeName, holderOf, providerEntry, unwrap } from './service-nodes';
 import { SERVICES, anchorOf, todoText } from './service-table';
-
-function unwrap(node: ts.Expression): ts.Expression {
-  while (ts.isParenthesizedExpression(node) || ts.isNonNullExpression(node)) node = node.expression;
-  return node;
-}
-
-const calleeName = (call: ts.CallExpression): string | undefined =>
-  ts.isIdentifier(call.expression) ? call.expression.text : undefined;
 
 /**
  * TODOs for the PrimeNG services that stay in the code (`MessageService` & co.): above each
- * injection (constructor parameter, `inject()`, `@Inject`), each call of a mapped method and each
- * `providers` entry. Receivers are resolved with the single-file type checker; the code is unchanged.
+ * injection (constructor parameter, `inject()`, `@Inject`), each call of a mapped method, each
+ * unsupported member of `DynamicDialogRef` and each `providers` entry. Receivers are resolved with
+ * the single-file type checker; the code is unchanged.
  */
 export function serviceTodos(
   sf: ts.SourceFile,
@@ -41,53 +35,47 @@ export function serviceTodos(
   };
   /** Declarations (parameter, property, variable) that hold a service, and the service key. */
   const holders = new Map<ts.Node, string>();
+  const isDeclaration = (node: ts.Node): node is ts.ParameterDeclaration =>
+    ts.isParameter(node) || ts.isPropertyDeclaration(node) || ts.isVariableDeclaration(node);
 
   for (const [local, key] of keys) {
     const service = SERVICES[key];
+    const injected = (at: ts.Node): void => {
+      if (service.injectionTodo !== false) note(at, todoText(service.id));
+    };
     for (const { node } of refs.get(local) ?? []) {
       const parent = node.parent;
       if (ts.isTypeReferenceNode(parent)) {
-        const decl = parent.parent;
-        if (
-          ts.isParameter(decl) ||
-          ts.isPropertyDeclaration(decl) ||
-          ts.isVariableDeclaration(decl)
-        ) {
+        const decl = holderOf(parent);
+        if (isDeclaration(decl)) {
           holders.set(decl, key);
-          if (ts.isParameter(decl) && ts.isConstructorDeclaration(decl.parent))
-            note(decl, todoText(service.id));
+          if (ts.isParameter(decl) && ts.isConstructorDeclaration(decl.parent)) injected(decl);
         }
       } else if (ts.isCallExpression(parent) && parent.arguments[0] === node) {
         const name = calleeName(parent);
         if (name === 'inject') {
-          const decl = parent.parent;
-          if (ts.isPropertyDeclaration(decl) || ts.isVariableDeclaration(decl))
-            holders.set(decl, key);
-          note(anchorOf(parent), todoText(service.id));
+          const decl = holderOf(parent);
+          if (isDeclaration(decl)) holders.set(decl, key);
+          injected(anchorOf(parent));
         } else if (name === 'Inject' && ts.isDecorator(parent.parent)) {
           const decl = parent.parent.parent;
           holders.set(decl, key);
-          if (!ts.isParameter(decl) || ts.isConstructorDeclaration(decl.parent))
-            note(decl, todoText(service.id));
+          if (!ts.isParameter(decl) || ts.isConstructorDeclaration(decl.parent)) injected(decl);
         }
-      } else if (ts.isArrayLiteralExpression(parent) && service.provided) {
-        const prop = parent.parent;
-        if (
-          ts.isPropertyAssignment(prop) &&
-          ts.isIdentifier(prop.name) &&
-          (prop.name.text === 'providers' || prop.name.text === 'viewProviders')
-        ) {
+      } else if (service.provided) {
+        const provider = providerEntry(node);
+        if (provider)
           note(
-            prop,
-            `\`${local}\` is not needed in \`${prop.name.text}\`: \`${service.provided}\` is \`providedIn: 'root'\`, remove the entry.`,
+            provider.at,
+            `\`${local}\` is not needed in \`${provider.property}\`: \`${service.provided}\` is \`providedIn: 'root'\`, remove the entry.`,
           );
-        }
       }
     }
   }
 
   const checker = createChecker(sf);
-  const serviceOf = (receiver: ts.Expression): string | undefined => {
+  /** Service key of a receiver; `seen` guards against alias cycles (`let a = b; let b = a`). */
+  const serviceOf = (receiver: ts.Expression, seen = new Set<ts.Node>()): string | undefined => {
     const expr = unwrap(receiver);
     if (ts.isCallExpression(expr) && calleeName(expr) === 'inject') {
       const arg = expr.arguments[0];
@@ -98,16 +86,28 @@ export function serviceTodos(
       : ts.isIdentifier(expr)
         ? expr
         : undefined;
-    const declarations = name ? checker.getSymbolAtLocation(name)?.declarations : undefined;
-    return declarations?.map((decl) => holders.get(decl)).find(Boolean);
+    for (const decl of (name && checker.getSymbolAtLocation(name)?.declarations) || []) {
+      const key = holders.get(decl);
+      if (key) return key;
+      // Local alias: `const t = this.messageService; t.add()`
+      const init = isDeclaration(decl) ? decl.initializer : undefined;
+      if (init && !seen.has(decl)) {
+        const aliased = serviceOf(init, seen.add(decl));
+        if (aliased) return aliased;
+      }
+    }
+    return undefined;
   };
   const visit = (node: ts.Node): void => {
-    if (ts.isCallExpression(node) && ts.isPropertyAccessExpression(node.expression)) {
-      const key = serviceOf(node.expression.expression);
+    if (ts.isPropertyAccessExpression(node)) {
+      const key = serviceOf(node.expression);
       const service = key ? SERVICES[key] : undefined;
-      const method = node.expression.name.text;
-      if (service && Object.hasOwn(service.methods, method))
-        note(anchorOf(node), service.methods[method] ?? todoText(service.id));
+      const member = node.name.text;
+      const isCall = ts.isCallExpression(node.parent) && node.parent.expression === node;
+      if (service && isCall && Object.hasOwn(service.methods, member))
+        note(anchorOf(node), service.methods[member]);
+      else if (service?.members && !service.members.supported.includes(member))
+        note(anchorOf(node), service.members.texts[member] ?? service.members.fallback);
     }
     ts.forEachChild(node, visit);
   };

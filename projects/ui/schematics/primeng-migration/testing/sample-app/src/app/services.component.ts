@@ -6,7 +6,7 @@ import { DialogComponent } from './dialog.component';
 @Component({
   selector: 'app-services',
   template: '',
-  providers: [MessageService, ConfirmationService, DialogService],
+  providers: [MessageService, { provide: ConfirmationService, useClass: ConfirmationService }, DialogService],
 })
 export class Services {
   private readonly toast = inject(MessageService);
@@ -24,6 +24,9 @@ export class Services {
     this.legacy.clear();
     this.dialogs.open(DialogComponent, { data: this.config.data, header: 'Edit' });
     this.ref.close();
+    this.ref.onClose.subscribe(() => undefined);
+    const alias = this.toast as MessageService;
+    alias.clear();
   }
 
   remove(): void {

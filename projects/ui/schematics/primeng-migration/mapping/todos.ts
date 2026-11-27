@@ -1,3 +1,4 @@
+import { serviceTodos } from './service-todos';
 import type { TodoPattern } from './types';
 
 /**
@@ -6,6 +7,7 @@ import type { TodoPattern } from './types';
  * Snippets come from docs/MIGRATION.md.
  */
 export const todos: TodoPattern[] = [
+  ...serviceTodos,
   {
     id: 'button-label',
     element: 'p-button',
@@ -24,12 +26,12 @@ export const todos: TodoPattern[] = [
   {
     id: 'toast-element',
     element: 'p-toast',
-    text: 'Remove the element; show toasts with `inject(FxToast).success(summary, detail)`.',
+    text: 'Remove the element; show toasts with `this.toast.success(summary, detail)` (field `private readonly toast = inject(FxToast)`).',
   },
   {
     id: 'confirm-element',
     element: 'p-confirmDialog',
-    text: 'Remove the element; use `if (await inject(FxConfirm).confirm({ message, header }))`.',
+    text: 'Remove the element; use `if (await this.confirm.confirm({ message, header }))` (field `private readonly confirm = inject(FxConfirm)`).',
   },
   {
     id: 'blockui',
@@ -111,22 +113,6 @@ export const todos: TodoPattern[] = [
     id: 'selection-keys',
     element: 'p-treetable',
     text: '`selectionKeys` / `dataKey` become `[(selection)]` with nodes; expansion is the `[(expandedKeys)]` model.',
-  },
-  {
-    id: 'toast-service',
-    text: 'Replace `MessageService.add({ severity, summary, detail })` by `inject(FxToast).success(summary, detail)`.',
-  },
-  {
-    id: 'confirm-service',
-    text: 'Replace `ConfirmationService.confirm({ accept, reject })` by `if (await inject(FxConfirm).confirm({ message, header }))`.',
-  },
-  {
-    id: 'dialog-service',
-    text: 'Replace `DialogService.open(Comp, { data, header })` by `inject(FxDialog).open(Comp, { data })`; the header lives in the component.',
-  },
-  {
-    id: 'dialog-config',
-    text: 'Replace `DynamicDialogConfig` data access by `injectDialogData()`.',
   },
   {
     id: 'badge-directive',

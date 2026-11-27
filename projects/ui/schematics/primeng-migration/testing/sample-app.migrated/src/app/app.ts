@@ -12,7 +12,7 @@ import { Ripple } from 'primeng/ripple';
 
 @Component({
   selector: 'app-root',
-  // TODO(flxg-migration): `ToastModule` was removed from imports (no element needed, `provideFxUi()` is enough). Replace `MessageService.add({ severity, summary, detail })` by `inject(FxToast).success(summary, detail)`.
+  // TODO(flxg-migration): `ToastModule` removed from imports – no element needed, `provideFxUi()` is enough; remove `<p-toast>` from the template.
   imports: [FxButton, FX_CARD, FxInput, FX_TABLE, Ripple],
   templateUrl: './app.html',
 })
@@ -20,6 +20,6 @@ export class App {
   crumbs: FxMenuItem[] = [{ label: 'Home' }];
   options: SelectItem[] = [];
 
-  // TODO(flxg-migration): Replace `MessageService.add({ severity, summary, detail })` by `inject(FxToast).success(summary, detail)`.
+  // TODO(flxg-migration): Replace `MessageService` by `inject(FxToast)` in a field or constructor: `private readonly toast = inject(FxToast)`; show toasts with `this.toast.success(summary, detail)`.
   constructor(private readonly messages: MessageService) {}
 }

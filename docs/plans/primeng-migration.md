@@ -133,11 +133,17 @@ Implemented in `projects/ui/schematics/primeng-migration/theme/` (`migrate-theme
   stylesheet from `angular.json`; leave `primeicons`.
 - Tests: app config with and without remaining PrimeNG usages; stylesheet import added once.
 
-### Step 7 – TODOs for service calls (decision 3)
+### Step 7 – TODOs for service calls (decision 3) (done)
 
 - Calls of `MessageService.add`, `ConfirmationService.confirm`, `DialogService.open` and injections of these
   services (constructor or `inject()`) get a TODO with the target snippet from MIGRATION.md (e.g.
-  `inject(FxToast).success(summary, detail)`); the code itself stays unchanged.
+  `private readonly toast = inject(FxToast)` field + `this.toast.success(summary, detail)`: call-site snippets must be
+  valid in a method, `inject()` there throws NG0203); the code itself stays unchanged.
+- Review fixes: removed modules (`ToastModule`, `DynamicDialogModule`, `ConfirmDialogModule`) have their own TODO ids
+  (no service text); `DynamicDialogRef` members `FxDialogRef` lacks (`onClose` …) get a TODO on the member access;
+  receivers are seen through `as` / `satisfies` / `!` / union types / local aliases; `{ provide: MessageService }`
+  providers get the "not needed" TODO. Known and kept: one TODO per line (several services/calls on one line share
+  the comment block above that line).
 - Tests: one TODO per service, constructor injection and `inject()`.
 
 ### Step 8 – Report, docs, real-app trial
