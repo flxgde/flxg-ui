@@ -23,11 +23,13 @@
       [attr.aria-labelledby]="thumb.labelledby"
       [attr.aria-disabled]="isDisabled() || null"
       [attr.aria-invalid]="errorState() || null"
-      [attr.aria-required]="required() || null"
       [style.inset-inline-start.%]="horizontal() ? thumb.percent : null"
       [style.bottom.%]="horizontal() ? null : thumb.percent"
       (keydown)="onKeydown($event, $index)"
       (blur)="markTouched()"
     ></div>
+    @if (thumb.name) {
+      <span class="sr-only" [id]="thumb.nameId">{{ thumb.name }}</span>
+    }
   }
 </div>

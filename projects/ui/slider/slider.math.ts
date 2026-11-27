@@ -1,21 +1,24 @@
 /** Number of decimals of a number (`0.25` → 2); used to avoid float noise like `0.30000000000000004`. */
 export function decimals(n: number): number {
-  const text = String(n);
-  if (text.includes('e-')) {
-    return Number(text.split('e-')[1]);
-  }
-  return text.split('.')[1]?.length ?? 0;
+  const [mantissa, exponent] = String(n).split('e-');
+  const own = mantissa.split('.')[1]?.length ?? 0;
+  return own + (exponent ? Number(exponent) : 0);
 }
 
 export function clamp(value: number, min: number, max: number): number {
   return Math.min(Math.max(value, min), max);
 }
 
-/** Snaps `value` to the nearest `min + n * step` inside `[min, max]`, rounded to the step's precision. */
+/**
+ * Snaps `value` to the nearest `min + n * step` inside `[min, max]`, rounded to the step's precision.
+ * Like a native range input, the last reachable value is the last step below `max` when `step` does
+ * not divide the range.
+ */
 export function snap(value: number, min: number, max: number, step: number): number {
-  const stepped = step > 0 ? min + Math.round((value - min) / step) * step : value;
+  const last = min + Math.floor((max - min) / step + 1e-9) * step;
+  const stepped = min + Math.round((value - min) / step) * step;
   const digits = Math.max(decimals(step), decimals(min));
-  return clamp(Number(stepped.toFixed(digits)), min, max);
+  return clamp(Number(stepped.toFixed(digits)), min, Number(last.toFixed(digits)));
 }
 
 /** Position of `value` between `min` and `max` in percent. */
@@ -85,4 +88,18 @@ export function pointerRatio(
   }
   const ratio = clamp((event.clientX - rect.left) / rect.width, 0, 1);
   return rtl ? 1 - ratio : ratio;
+}
+
+/** `numberAttribute` for a step: positive numbers only, otherwise 1. */
+export function stepAttribute(value: unknown): number {
+  const step = Number(value);
+  return step > 0 ? step : 1;
+}
+
+/** Normalizes a value written by a form: numbers or a `[from, to]` tuple, anything else becomes 0. */
+export function coerceSliderValue(value: unknown): number | [number, number] {
+  if (Array.isArray(value)) {
+    return [Number(value[0]) || 0, Number(value[1]) || 0];
+  }
+  return Number(value) || 0;
 }

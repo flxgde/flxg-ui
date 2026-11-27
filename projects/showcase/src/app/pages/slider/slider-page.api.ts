@@ -36,7 +36,8 @@ export const SLIDER_API: ApiRow[] = [
     name: 'disabled / invalid / required',
     type: 'boolean',
     default: 'false',
-    description: 'Error styling is shown once the control is touched (invalid && touched).',
+    description:
+      'Error styling is shown once the control is touched; `required` is validation only (no `aria-required` on sliders).',
   },
   {
     kind: 'input',

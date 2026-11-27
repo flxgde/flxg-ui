@@ -9,6 +9,9 @@ export interface SliderThumb {
   percent: number;
   label: string | null;
   labelledby: string | null;
+  /** Hidden label element of a range thumb that has `aria-labelledby`: its id and text. */
+  nameId: string;
+  name: string | null;
 }
 
 export interface SliderThumbOptions {
@@ -27,6 +30,7 @@ export function buildThumbs(values: number[], o: SliderThumbOptions): SliderThum
     const id = `${o.baseId}-${i}`;
     const label = o.range ? [o.ariaLabel, o.names[i]].filter(Boolean).join(' ') : o.ariaLabel;
     const own = o.ariaLabelledby;
+    const nameId = `${id}-name`;
     return {
       id,
       value,
@@ -34,7 +38,9 @@ export function buildThumbs(values: number[], o: SliderThumbOptions): SliderThum
       max: i === 0 && values.length > 1 ? values[1] : o.max,
       percent: percent(value, o.min, o.max),
       label: label || null,
-      labelledby: own && o.range ? `${own} ${id}` : (own ?? null),
+      labelledby: own && o.range ? `${own} ${nameId}` : (own ?? null),
+      nameId,
+      name: own && o.range ? o.names[i] : null,
     };
   });
 }

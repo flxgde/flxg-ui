@@ -8,6 +8,7 @@ import { FxInput } from '@flxg/ui/input';
 import { FxMultiSelect } from '@flxg/ui/multiselect';
 import { FxRadio, FxRadioGroup } from '@flxg/ui/radio';
 import { FxSelect } from '@flxg/ui/select';
+import { FxSlider } from '@flxg/ui/slider';
 import { FxToggle } from '@flxg/ui/toggle';
 
 interface SignupData {
@@ -17,6 +18,7 @@ interface SignupData {
   interests: string[];
   birthday: Date | null;
   newsletter: boolean;
+  volume: number;
   terms: boolean;
 }
 
@@ -33,6 +35,7 @@ interface SignupData {
     FxInput,
     FxRadio,
     FxRadioGroup,
+    FxSlider,
     FxToggle,
     FxSelect,
     FxMultiSelect,
@@ -74,6 +77,7 @@ interface SignupData {
           aria-label="Birthday"
           [formField]="signupForm.birthday"
         />
+        <fx-slider [formField]="signupForm.volume" aria-label="Volume" />
         <fx-toggle [formField]="signupForm.newsletter">Newsletter</fx-toggle>
         <div class="flex flex-col gap-1.5">
           <fx-checkbox [formField]="signupForm.terms">Accept terms *</fx-checkbox>
@@ -108,6 +112,7 @@ export class FormsSignalFormsExample {
     interests: [],
     birthday: null,
     newsletter: false,
+    volume: 50,
     terms: false,
   });
 
