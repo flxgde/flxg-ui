@@ -24,7 +24,7 @@ import {
 } from '@angular/core';
 import { FX_OPTION_ITEM_SIZE, injectFxConfig } from '@flxg/ui';
 import { keepIndexInView } from '@flxg/ui/scrolling';
-import { trackActiveItem } from './active-index';
+import { indexOfSelectedOrFirst, trackActiveItem } from './active-index';
 import { buildBlocks, buildRows } from './build-blocks';
 import { flattenEntries } from './build-entries';
 import {
@@ -86,6 +86,8 @@ export class FxOptionList {
   readonly noResultsMessage = input('');
   readonly virtualScroll = input(false, { transform: booleanAttribute });
   readonly virtualScrollItemSize = input(FX_OPTION_ITEM_SIZE);
+  /** Matches the active option across rebuilt options, as in the parent's selection. */
+  readonly dataKey = input<string>();
   /** Filter text. */
   readonly query = model('');
   readonly optionSelect = output<FxOptionItem>();
@@ -111,7 +113,7 @@ export class FxOptionList {
   );
 
   constructor() {
-    trackActiveItem(this.items, this.keys, this.activeIndex);
+    trackActiveItem(this.items, this.dataKey, this.keys, this.activeIndex);
     inject(DestroyRef).onDestroy(() => this.keys.destroy());
     afterRenderEffect(() => this.scrollToActive(this.activeIndex(), this.viewport()));
   }
@@ -128,7 +130,7 @@ export class FxOptionList {
   handleKeydown(event: KeyboardEvent): void {
     const typing = event.target instanceof HTMLInputElement;
     if (event.key === 'Enter' || (event.key === ' ' && !typing)) {
-      const item = this.items()[this.activeIndex()];
+      const item = this.keys.activeItem;
       if (item && !item.disabled) this.optionSelect.emit(item);
       event.preventDefault();
     } else if (
@@ -141,9 +143,7 @@ export class FxOptionList {
 
   /** Selected option, else the first enabled one. */
   activateSelectedOrFirst(): void {
-    const items = this.items();
-    const selected = items.findIndex((i) => i.selected && !i.disabled);
-    this.setActive(selected >= 0 ? selected : items.findIndex((i) => !i.disabled));
+    this.setActive(indexOfSelectedOrFirst(this.items()));
   }
 
   focusFilter(): void {

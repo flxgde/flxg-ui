@@ -43,6 +43,7 @@ import { FxOptionsControl } from './options-control';
       [noResultsMessage]="emptyFilterMessage() ?? config.labels.noResults"
       [virtualScroll]="virtualScroll()"
       [virtualScrollItemSize]="virtualScrollItemSize()"
+      [dataKey]="dataKey()"
       [(query)]="query"
       (optionSelect)="select($event)"
       (blurred)="markTouched()"

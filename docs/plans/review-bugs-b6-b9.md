@@ -1,6 +1,6 @@
 # Unverified review bugs B6, B7, B9 (full-project review 2026-11-29): implementation plan
 
-Status: planned. Written for `milestone-implementer`, one run, one commit. "How to work" of `docs/plans/M3.md`
+Status: done (2026-11-29) – B6 not reproducible, B7 + B9 fixed (aec4d55, review fixes after it). Written for `milestone-implementer`, one run, one commit. "How to work" of `docs/plans/M3.md`
 applies.
 
 B8 (virtual-scroll item size `NaN`) is already fixed by `fxItemSizeAttribute` (clean-code step 3).
@@ -70,3 +70,8 @@ B8 (virtual-scroll item size `NaN`) is already fixed by `fxItemSizeAttribute` (c
 - **B9 reproduced and fixed.** Test: `slider.math.spec.ts` "pointerRatio has no ratio for a track without size"
   (returned `NaN` before). Fix: `pointerRatio` returns `null` for a zero-size track; `FxSlider` ignores pointerdown
   / pointermove then. Not tested through the component (jsdom/browser layout of a hidden slider is not worth a test).
+- Main session (review of aec4d55): the B7 match now honours `dataKey` (the option list gets it from
+  Listbox / Select / MultiSelect) and keeps the old position for duplicate values; Enter reads the key manager's
+  active item. Filtering still activates the selected-or-first match (`setQuery` → `activateSelectedOrFirst`), so
+  Select (single value, usually not in the filtered list) highlights the first match while MultiSelect / Listbox
+  keep a selected one – unchanged behavior, not a B7 regression.

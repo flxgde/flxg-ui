@@ -189,6 +189,7 @@ export const fxApi: Readonly<Record<string, ElementApi>> = {
       'aria-label',
       'checkbox',
       'checkmark',
+      'dataKey',
       'emptyMessage',
       'entries',
       'filter',

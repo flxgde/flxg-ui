@@ -46,7 +46,8 @@ Status of @flxg/ui. Tick items off when done (lint + tests + build + showcase pa
       `aria-sort` 2×), output naming rule (`chosen`/`picked`/`pick`, `closed`/`dismiss`/`closeRequest`,
       `valueChange` vs `model()` in table filters), table inheritance diagram, magic numbers, non-null assertions,
       dead exports (`startOfMonth`), files at the 150-line limit, `tslib` dependency in ARCHITECTURE.
-    - **Unverified bugs** B6–B9: lazy table may load twice on init (`table-source.ts`), option list keeps the active
+    - ~~**Unverified bugs** B6–B9~~ done (2026-11-29, `docs/plans/review-bugs-b6-b9.md`: B6 not reproducible, B7 +
+      B9 fixed, B8 fixed by the clean-code plan): lazy table may load twice on init (`table-source.ts`), option list keeps the active
       index when options change, virtual-scroll item size NaN, slider division by zero.
     - **Browser:** cell editor changes column widths / row height (`/table`); ~35 pages only checked for overflow at
       375 px (no laptop/wide, dark mode only on a few pages); datepicker close after Enter unclear.

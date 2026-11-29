@@ -93,6 +93,39 @@ describe('FxListbox', () => {
     expect(t.host.value()).toEqual({ label: 'B' });
   });
 
+  it('keeps the highlight on a re-fetched object with the same dataKey', async () => {
+    @Component({
+      imports: [FxListbox],
+      template: `<fx-listbox
+        [options]="options()"
+        optionLabel="label"
+        dataKey="id"
+        [(value)]="value"
+      />`,
+    })
+    class Host {
+      readonly value = signal<unknown>(null);
+      readonly options = signal([
+        { id: 1, label: 'A' },
+        { id: 2, label: 'B' },
+      ]);
+    }
+    const t = mount(Host);
+    await t.stable();
+    press(t.list(), 'ArrowDown');
+    press(t.list(), 'ArrowDown');
+    await t.stable();
+    t.host.options.set([
+      { id: 1, label: 'A' },
+      { id: 2, label: 'B (renamed)' },
+    ]);
+    await t.stable();
+    expect(t.list().getAttribute('aria-activedescendant')).toBe(t.options()[1].id);
+    press(t.list(), 'Enter');
+    await t.stable();
+    expect(t.host.value()).toEqual({ id: 2, label: 'B (renamed)' });
+  });
+
   it('collects several values, toggles them off and matches objects deeply', async () => {
     @Component({
       imports: [FxListbox, FormsModule],
