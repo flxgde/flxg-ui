@@ -41,7 +41,7 @@ export abstract class FxOptionsControl<T> extends FxFormControl<T> {
   readonly emptyFilterMessage = input<string>();
   /** Renders only the visible rows (fixed row height). */
   readonly virtualScroll = input(false, { transform: booleanAttribute });
-  /** Row height in px for `virtualScroll`. */
+  /** Row height in px for `virtualScroll`, default 36; values that are not a positive number fall back to 36. */
   readonly virtualScrollItemSize = input(FX_OPTION_ITEM_SIZE, {
     transform: fxItemSizeAttribute(FX_OPTION_ITEM_SIZE),
   });

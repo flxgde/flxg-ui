@@ -27,7 +27,7 @@ export class FxTableOptionsFilter {
   protected readonly styles = { list: OPTIONS_LIST, empty: OPTIONS_EMPTY };
 
   readonly column = input.required<FxTableColumn>();
-  /** Selected option values. */
+  /** Selected option values (an array). A model: the filter writes it itself and emits `valueChange`; typed `unknown` because one field hosts every filter type. */
   readonly value = model<unknown>();
   /** Accessible name of the list (the column header). */
   readonly label = input<string>();

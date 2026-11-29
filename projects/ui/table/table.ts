@@ -169,7 +169,10 @@ export class FxTable<T = unknown> extends FxTableScroll<T> {
   }
 
   /** `FxTableCellContext` and `FxColumnEditorContext` have the same shape. */
-  private cellContext(row: unknown, column: FxTableColumn<T>) {
+  private cellContext(
+    row: unknown,
+    column: FxTableColumn<T>,
+  ): FxTableCellContext & FxColumnEditorContext {
     return { $implicit: row, value: this.cellValue(row, column), column: column as FxTableColumn };
   }
 }

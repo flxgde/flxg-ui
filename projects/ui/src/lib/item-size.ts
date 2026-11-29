@@ -1,6 +1,9 @@
 import { numberAttribute } from '@angular/core';
 
-/** Default row height in px of option lists (`virtualScrollItemSize` of listbox, select, multiselect). */
+/**
+ * Default row height in px of option lists (`virtualScrollItemSize` of listbox, select, multiselect).
+ * Building block, not part of the documented API.
+ */
 export const FX_OPTION_ITEM_SIZE = 36;
 
 /**

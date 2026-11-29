@@ -1,6 +1,6 @@
 # Clean code (full-project review 2026-11-29, findings C2–C20): implementation plan
 
-Status: planned. Written for `milestone-implementer`, one step per run. "How to work" of `docs/plans/M3.md`
+Status: steps 1–3 done (9345e4e + dac472b, e052688 + 022563d, 02b1c8f + review fixes), step 4 open. Written for `milestone-implementer`, one step per run. "How to work" of `docs/plans/M3.md`
 applies (steps in order, one commit per step, stop and report instead of guessing).
 
 Pure refactoring: **no behavior change, no public API change** (component selectors, documented inputs/outputs,
@@ -136,3 +136,5 @@ A shared base class does not fit (`FxOptionsControl` is also the base of `FxList
 - Step 3: `virtualScrollItemSize` of the internal `FxOptionList` is a plain `input(FX_OPTION_ITEM_SIZE)` (no
   transform, file limit); the documented inputs on Listbox/Select/MultiSelect use `fxItemSizeAttribute`, so garbage
   values fall back to 36 / 42 there.
+  - Main session (2026-11-29): accepted – parents always pass the transformed number; the fallback on the
+    documented inputs is the planned B8 fix (before: `0` / garbage gave 0 px / `NaN` rows), documented in the JSDoc.

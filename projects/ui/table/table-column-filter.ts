@@ -32,7 +32,7 @@ export class FxTableColumnFilter {
   };
 
   readonly column = input.required<FxTableColumn>();
-  /** Current filter value of the column. */
+  /** Current filter value of the column. A model: the filter writes it itself and emits `valueChange`; typed `unknown` because one field hosts every filter type. */
   readonly value = model<unknown>();
   /** The `ng-template[fxFilter]` of a `custom` column. */
   readonly template = input<TemplateRef<FxTableFilterContext>>();

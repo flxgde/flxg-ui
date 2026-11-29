@@ -32,7 +32,7 @@ export class FxTableDateFilter {
   protected readonly inputId = injectId('table-date-filter');
 
   readonly column = input.required<FxTableColumn>();
-  /** The filter value: `Date`, `FxDateRange` or ISO strings of them. */
+  /** The filter value: `Date`, `FxDateRange` or ISO strings of them. A model: the filter writes it itself and emits `valueChange`; typed `unknown` because one field hosts every filter type. */
   readonly value = model<unknown>();
   /** Accessible name of the field (the column header). */
   readonly label = input<string>();
