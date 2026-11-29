@@ -40,7 +40,8 @@ Status of @flxg/ui. Tick items off when done (lint + tests + build + showcase pa
     no longer swallows Escape, live tooltip text, injected `DOCUMENT`, showcase copy fallback). Follow-ups:
     - **Public API cut before 0.1.0** (review C1): `public-api.ts`, `listbox`, `table` (~45 exports), `tree` export
       internal building blocks – decide what stays public, document it.
-    - **Clean-code plan** (review C2–C17): shared `FxDropdownTrigger` (Select/MultiSelect/TreeSelect), core helpers
+    - **Clean-code plan** (`docs/plans/clean-code.md`, 4 steps; owner decisions 2026-11-29: past-tense output names,
+      table only gets a layer diagram – composition instead of the 9-layer inheritance stays a TODO) (review C2–C17): shared `FxDropdownTrigger` (Select/MultiSelect/TreeSelect), core helpers
       (`getPath` 3×, id encoding 2×, FOCUSABLE 5×, placeholder format 6×, `fxDevWarn`, copy feedback 3×,
       `aria-sort` 2×), output naming rule (`chosen`/`picked`/`pick`, `closed`/`dismiss`/`closeRequest`,
       `valueChange` vs `model()` in table filters), table inheritance diagram, magic numbers, non-null assertions,
