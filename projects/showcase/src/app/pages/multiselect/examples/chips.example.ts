@@ -12,7 +12,7 @@ interface City {
   imports: [FxMultiSelect],
   template: `
     <fx-multiselect
-      class="w-80"
+      class="w-full max-w-80"
       [options]="cities"
       optionLabel="name"
       dataKey="id"

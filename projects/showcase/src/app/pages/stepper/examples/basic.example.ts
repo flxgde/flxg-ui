@@ -16,13 +16,13 @@ import { FX_STEPPER } from '@flxg/ui/stepper';
       <fx-step-panels>
         <fx-step-panel [value]="1">
           <ng-template fxStepContent let-activateCallback="activateCallback">
-            <p class="mt-0 text-sm">Content I</p>
+            <p class="mt-0 mb-3 text-sm">Content I</p>
             <button fxButton (click)="activateCallback(2)">Next</button>
           </ng-template>
         </fx-step-panel>
         <fx-step-panel [value]="2">
           <ng-template fxStepContent let-activateCallback="activateCallback">
-            <p class="mt-0 text-sm">Content II</p>
+            <p class="mt-0 mb-3 text-sm">Content II</p>
             <div class="flex gap-2">
               <button fxButton variant="outlined" (click)="activateCallback(1)">Back</button>
               <button fxButton (click)="activateCallback(3)">Next</button>
@@ -31,7 +31,7 @@ import { FX_STEPPER } from '@flxg/ui/stepper';
         </fx-step-panel>
         <fx-step-panel [value]="3">
           <ng-template fxStepContent let-activateCallback="activateCallback">
-            <p class="mt-0 text-sm">Content III</p>
+            <p class="mt-0 mb-3 text-sm">Content III</p>
             <button fxButton variant="outlined" (click)="activateCallback(2)">Back</button>
           </ng-template>
         </fx-step-panel>

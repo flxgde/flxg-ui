@@ -14,7 +14,7 @@ interface Person {
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [FX_ORGANIZATION_CHART, FxAvatar],
   template: `
-    <div class="flex flex-col gap-3">
+    <div class="flex w-full min-w-0 flex-col gap-3">
       <fx-organization-chart
         aria-label="Team"
         collapsible

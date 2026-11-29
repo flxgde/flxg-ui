@@ -9,7 +9,7 @@ import { FxTreeSelect } from '@flxg/ui/tree-select';
   template: `
     <div class="flex flex-wrap items-start gap-4">
       <fx-tree-select
-        class="w-72"
+        class="w-full max-w-72"
         aria-label="Regions"
         placeholder="Comma list"
         selectionMode="checkbox"
@@ -17,7 +17,7 @@ import { FxTreeSelect } from '@flxg/ui/tree-select';
         [(value)]="commaValue"
       />
       <fx-tree-select
-        class="w-96"
+        class="w-full max-w-96"
         aria-label="Regions as chips"
         placeholder="Chips"
         selectionMode="checkbox"

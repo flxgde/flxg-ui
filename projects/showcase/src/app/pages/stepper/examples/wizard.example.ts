@@ -55,7 +55,9 @@ import { FX_STEPPER } from '@flxg/ui/stepper';
         </fx-step-panel>
         <fx-step-panel [value]="3">
           <ng-template fxStepContent let-activateCallback="activateCallback">
-            <p class="mt-0 text-sm">{{ name() || '(no name)' }} – {{ email() || '(no email)' }}</p>
+            <p class="mt-0 mb-3 text-sm">
+              {{ name() || '(no name)' }} – {{ email() || '(no email)' }}
+            </p>
             <button fxButton variant="outlined" (click)="activateCallback(2)">Back</button>
           </ng-template>
         </fx-step-panel>

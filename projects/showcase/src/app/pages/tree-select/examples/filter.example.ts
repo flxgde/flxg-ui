@@ -8,7 +8,7 @@ import { FxTreeSelect } from '@flxg/ui/tree-select';
   imports: [FxTreeSelect],
   template: `
     <fx-tree-select
-      class="w-80"
+      class="w-full max-w-80"
       aria-label="Countries"
       placeholder="Select countries"
       filter

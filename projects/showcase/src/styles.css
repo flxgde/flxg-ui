@@ -10,6 +10,7 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 html {
+  scrollbar-gutter: stable; /* a scroll lock (popover, drawer, dialog) must not shift the layout */
   font-family:
     'Inter',
     ui-sans-serif,

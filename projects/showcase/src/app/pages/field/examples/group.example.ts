@@ -8,12 +8,12 @@ import { FxInput } from '@flxg/ui/input';
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [FxInputGroup, FxInputGroupAddon, FxInput, FxButton],
   template: `
-    <fx-input-group>
+    <fx-input-group class="min-w-0">
       <fx-input-group-addon>https://</fx-input-group-addon>
       <input fxInput placeholder="example.com" />
       <button fxButton>Go</button>
     </fx-input-group>
-    <fx-input-group>
+    <fx-input-group class="min-w-0">
       <input fxInput placeholder="Price" />
       <fx-input-group-addon>€</fx-input-group-addon>
     </fx-input-group>

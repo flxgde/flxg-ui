@@ -1,6 +1,6 @@
 import { JsonPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { FormsModule } from '@angular/forms';
+import { FormsModule, NgForm } from '@angular/forms';
 import { FxButton } from '@flxg/ui/button';
 import { FxCheckbox } from '@flxg/ui/checkbox';
 import { FxDatePicker } from '@flxg/ui/datepicker';
@@ -73,13 +73,7 @@ import { FxToggle } from '@flxg/ui/toggle';
         <fx-checkbox name="terms" [(ngModel)]="model.terms">Accept terms</fx-checkbox>
         <div class="flex gap-2">
           <button fxButton type="submit">Submit</button>
-          <button
-            fxButton
-            type="button"
-            variant="outlined"
-            severity="secondary"
-            (click)="f.resetForm()"
-          >
+          <button fxButton type="button" variant="outlined" severity="secondary" (click)="reset(f)">
             Reset
           </button>
         </div>
@@ -97,7 +91,7 @@ export class FormsTemplateDrivenExample {
     { id: 'team', label: 'Team' },
   ];
   protected readonly interestOptions = ['Angular', 'Signals', 'CDK', 'Tailwind'];
-  protected readonly model = {
+  private readonly initial = {
     name: '',
     plan: 'free',
     tier: null as string | null,
@@ -107,4 +101,11 @@ export class FormsTemplateDrivenExample {
     birthday: null as Date | null,
     terms: false,
   };
+  protected readonly model = { ...this.initial };
+
+  /** `resetForm()` without a value would set every control to null (the slider to 0), so pass the initial values. */
+  protected reset(form: NgForm): void {
+    Object.assign(this.model, this.initial);
+    form.resetForm({ ...this.initial });
+  }
 }

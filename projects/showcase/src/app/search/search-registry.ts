@@ -2,6 +2,9 @@ import { Injectable, inject } from '@angular/core';
 import { Router } from '@angular/router';
 import { GigamenuService } from '@flxgde/gigamenu';
 import { SearchEntry } from './search-entry';
+import { rankSearch } from './search-rank';
+
+const MAX_RESULTS = 12;
 
 /** Loads the generated search index and registers it with the command palette. */
 @Injectable({ providedIn: 'root' })
@@ -14,14 +17,13 @@ export class SearchRegistry {
       placeholder: 'Search components, sections and API…',
       frecency: false, // docs results must not reorder by usage
       showFooter: false,
-      maxResults: 12,
       // gigamenu knows two categories: pages (components, sections) and commands (used for API members).
       labels: {
         pageTag: 'Page',
         commandTag: 'API',
         pageBadge: '#',
         commandBadge: '{}',
-        noResults: 'No matching component, section or API member',
+        noResults: 'Type to search – no match for an empty or unknown term',
       },
     });
   }
@@ -38,29 +40,26 @@ export class SearchRegistry {
   }
 
   register(entries: SearchEntry[]): void {
-    for (const entry of entries) {
-      const path = entry.fragment ? `${entry.path}#${entry.fragment}` : entry.path;
-      if (entry.kind === 'api') {
-        this.gigamenu.registerItem({
-          id: entry.id,
-          label: entry.label,
-          description: entry.description,
-          keywords: entry.keywords,
-          category: 'command',
-          action: () =>
-            void this.router.navigateByUrl(
-              `${entry.path}?tab=api${entry.fragment ? `#${entry.fragment}` : ''}`,
-            ),
-        });
-        continue;
-      }
-      this.gigamenu.registerPage({
-        id: entry.id,
-        label: entry.label,
-        description: entry.description,
-        keywords: entry.keywords,
-        path,
-      });
-    }
+    // One provider with its own ranking: gigamenu's built-in filter keeps registration order, so page titles
+    // could not rank above API members.
+    this.gigamenu.registerProvider(
+      'docs',
+      (query) =>
+        rankSearch(entries, query)
+          .slice(0, MAX_RESULTS)
+          .map((entry) => ({
+            id: entry.id,
+            label: entry.label,
+            description: entry.description,
+            category: entry.kind === 'api' ? ('command' as const) : ('page' as const),
+            action: () => {
+              const hash = entry.fragment ? `#${entry.fragment}` : '';
+              void this.router.navigateByUrl(
+                entry.kind === 'api' ? `${entry.path}?tab=api${hash}` : `${entry.path}${hash}`,
+              );
+            },
+          })),
+      { minQueryLength: 1, debounceMs: 0 },
+    );
   }
 }

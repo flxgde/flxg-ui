@@ -17,7 +17,7 @@ import { FX_STEPPER } from '@flxg/ui/stepper';
         @for (n of steps; track n) {
           <fx-step-panel [value]="n">
             <ng-template fxStepContent let-activateCallback="activateCallback">
-              <p class="mt-0 text-sm">Content {{ n }}</p>
+              <p class="mt-0 mb-3 text-sm">Content {{ n }}</p>
               <div class="flex gap-2">
                 @if (n > 1) {
                   <button fxButton variant="outlined" (click)="activateCallback(n - 1)">

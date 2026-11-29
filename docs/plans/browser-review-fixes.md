@@ -105,3 +105,13 @@ Step 1 (implementer, no Chrome permission was granted, so CSS fixes are unverifi
 - Item 8: the backdrop of a leaving overlay gets `pointer-events: none`; no test (it would assert an inline style).
 - Item 9: `required` also comes from `Validators.required` on the bound control (`FxFormControl.isRequired`); the
   other controls (datepicker, checkbox, toggle, radio group) still bind `required()` only.
+
+Step 2 (implementer):
+
+- Item 2: gigamenu's built-in filter keeps registration order and cannot rank per query, so the docs index is now one
+  `registerProvider('docs', …)` provider backed by `search-rank.ts`. Side effect: with an empty query the palette
+  shows the "no results" text (hint text changed to "Type to search …") instead of the first 12 entries. Acceptable,
+  or should the empty state list the pages?
+- Item 5: the gap was added in the demos (`mb-3` on the content paragraph), not in `fx-step-panel`, because the
+  footer buttons are demo content.
+- Datepicker "Float label" has no placeholder on purpose (the label floats).

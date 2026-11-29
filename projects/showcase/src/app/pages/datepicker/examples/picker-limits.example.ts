@@ -7,13 +7,19 @@ import { FxDatePicker, FxDateRange } from '@flxg/ui/datepicker';
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [FxDatePicker],
   template: `
-    <fx-datepicker [minDate]="min()" [maxDate]="max()" [(value)]="bounded" />
+    <fx-datepicker [placeholder]="hint" [minDate]="min()" [maxDate]="max()" [(value)]="bounded" />
     <span class="text-sm text-fx-fg-muted">Value: {{ show(bounded()) }}</span>
   `,
 })
 export class DatepickerPickerLimitsExample {
   private readonly locale = injectFxConfig().locale;
   protected readonly bounded = signal<Date | FxDateRange | null>(null);
+
+  /** The expected format of the locale as placeholder, e.g. `mm/dd/yyyy`. */
+  protected readonly hint = new Intl.DateTimeFormat(this.locale)
+    .formatToParts(new Date(2026, 0, 31))
+    .map(({ type, value }) => ({ day: 'dd', month: 'mm', year: 'yyyy' })[type as string] ?? value)
+    .join('');
 
   /** Allowed from 5 days ago to 20 days ahead, so the limits are visible in any month. */
   protected readonly min = computed(() => this.offset(-5));
