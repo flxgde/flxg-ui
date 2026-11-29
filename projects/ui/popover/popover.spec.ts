@@ -34,6 +34,26 @@ describe('FxPopover', () => {
     expect(document.activeElement).toBe(trigger);
   });
 
+  it('focuses the first enabled control, skipping disabled ones', async () => {
+    @Component({
+      imports: [FxPopover, FxPopoverTrigger],
+      template: `
+        <button id="trigger" [fxPopoverTrigger]="pop">Open</button>
+        <fx-popover #pop aria-label="Filter">
+          <button disabled>Off</button>
+          <div contenteditable="false">Static</div>
+          <input id="inner" />
+        </fx-popover>
+      `,
+    })
+    class Host {}
+    const fixture = TestBed.createComponent(Host);
+    await fixture.whenStable();
+    fixture.nativeElement.querySelector('#trigger').click();
+    await fixture.whenStable();
+    expect(document.activeElement?.id).toBe('inner');
+  });
+
   it('a popover that is closing does not swallow the next Escape', async () => {
     @Component({
       imports: [FxPopover, FxPopoverTrigger],

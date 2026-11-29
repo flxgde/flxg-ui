@@ -1,5 +1,4 @@
 import { fxDevWarn } from '@flxg/ui';
-import { isDevMode } from '@angular/core';
 
 export type FxDateToken =
   | { type: 'day' | 'month' | 'hour' | 'minute'; pad: boolean }
@@ -51,7 +50,7 @@ function parseDateFormat(format: string): FxDateToken[] {
       );
       i += token.length;
     } else {
-      if (isDevMode() && /[a-zA-Z]/.test(rest[0])) {
+      if (/[a-zA-Z]/.test(rest[0])) {
         fxDevWarn('datepicker', `Unsupported dateFormat token "${rest[0]}" in "${format}".`);
       }
       pushLiteral(rest[0]);

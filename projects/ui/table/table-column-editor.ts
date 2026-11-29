@@ -1,5 +1,5 @@
 import { fxDevWarn } from '@flxg/ui';
-import { Directive, TemplateRef, inject, input } from '@angular/core';
+import { Directive, TemplateRef, inject, input, isDevMode } from '@angular/core';
 import { FxTableColumn } from './column';
 
 /** Context of `ng-template[fxColumnEditor]`. */
@@ -41,7 +41,7 @@ export function warnEditableColumns(
   columns: readonly FxTableColumn[],
   editors: readonly FxColumnEditor[],
 ): void {
-  if (typeof ngDevMode === 'undefined' || !ngDevMode) return;
+  if (!isDevMode()) return;
   for (const column of columns) {
     if (!column.editable) continue;
     const problem = column.type
