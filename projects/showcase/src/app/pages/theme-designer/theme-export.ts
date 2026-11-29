@@ -1,13 +1,7 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  DestroyRef,
-  computed,
-  inject,
-  signal,
-} from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { FxButton } from '@flxg/ui/button';
 import { ScCodeBlock } from '../../shared/code-block';
+import { copyFeedback } from '../../shared/copy-feedback';
 import { presetExportHeader } from '../../theme-presets';
 import { themeCss } from './theme-css';
 import { ScThemeOverrides } from './theme-overrides';
@@ -34,25 +28,22 @@ import { ScThemeOverrides } from './theme-overrides';
 })
 export class ScThemeExport {
   private readonly overrides = inject(ScThemeOverrides);
-  private timer: ReturnType<typeof setTimeout> | undefined;
-  protected readonly label = signal('Copy');
+  private readonly feedback = copyFeedback(1500);
+  protected readonly label = computed(() => {
+    const result = this.feedback.result();
+    return result === 'copied' ? 'Copied ✓' : result === 'failed' ? 'Copy failed' : 'Copy';
+  });
   protected readonly css = computed(() => {
     const css = themeCss(this.overrides.light(), this.overrides.dark(), this.overrides.shared());
     return [presetExportHeader(this.overrides.preset()), css].filter(Boolean).join('\n\n');
   });
 
-  constructor() {
-    inject(DestroyRef).onDestroy(() => clearTimeout(this.timer));
-  }
-
   protected async copy(css: string): Promise<void> {
     try {
       await navigator.clipboard.writeText(css);
-      this.label.set('Copied ✓');
+      this.feedback.show();
     } catch {
-      this.label.set('Copy failed');
+      this.feedback.show('failed');
     }
-    clearTimeout(this.timer);
-    this.timer = setTimeout(() => this.label.set('Copy'), 1500);
   }
 }

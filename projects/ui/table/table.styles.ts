@@ -15,25 +15,25 @@ export const TABLE_CELL = `${TABLE_CELL_PADDING} border-b border-fx-border`;
 /** Building block for flxg table components. */
 export const TABLE_EMPTY = 'px-3 py-8 text-center text-fx-fg-muted';
 
-export const TABLE_ALIGN = {
+const TABLE_ALIGN = {
   start: 'text-start',
   center: 'text-center',
   end: 'text-end',
 } as const;
 
 /** Fills the whole header cell (the cell has no padding then), so the entire cell is the click target. */
-export const TABLE_SORT_BUTTON =
+const TABLE_SORT_BUTTON =
   `${TABLE_CELL_PADDING} flex min-w-0 flex-1 cursor-pointer items-center gap-1 border-0 bg-transparent font-[inherit] text-inherit [text-transform:inherit] [letter-spacing:inherit] ` +
   'transition-colors hover:bg-[color-mix(in_oklab,currentColor_7%,transparent)] focus-visible:outline-2 focus-visible:-outline-offset-2 ' +
   'focus-visible:outline-(--fx-ring-color)';
 
-export const TABLE_SORT_JUSTIFY = {
+const TABLE_SORT_JUSTIFY = {
   start: 'justify-start',
   center: 'justify-center',
   end: 'justify-end',
 } as const;
-export const TABLE_SORT_INDEX = 'ms-1 text-[0.7em] font-normal tabular-nums text-fx-fg-muted';
-export const TABLE_HEADER_INNER = 'flex items-center gap-1';
+const TABLE_SORT_INDEX = 'ms-1 text-[0.7em] font-normal tabular-nums text-fx-fg-muted';
+const TABLE_HEADER_INNER = 'flex items-center gap-1';
 
 /** Building block for flxg table components. */
 export const TABLE_ROW_SELECTABLE =
@@ -41,18 +41,18 @@ export const TABLE_ROW_SELECTABLE =
 /** Building block for flxg table components. */
 export const TABLE_ROW_SELECTED =
   'bg-fx-primary-subtle focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-(--fx-ring-color)';
-export const TABLE_DETAIL = 'border-b border-fx-border bg-fx-bg-muted/40 p-0';
+const TABLE_DETAIL = 'border-b border-fx-border bg-fx-bg-muted/40 p-0';
 /** Expansion detail: grid rows 0fr → 1fr (leave via `animate.leave` on the row in the template). */
 export const TABLE_DETAIL_BODY =
   'grid grid-rows-[1fr] transition-[grid-template-rows] duration-fx-slow ease-fx-out';
 /** Added after the first render only, so initially expanded rows do not animate on first paint. */
 export const TABLE_DETAIL_ENTER = 'starting:grid-rows-[0fr]';
 /** Detail row: the leave is `data-leaving:` (set by `fxDetailLeave`): fade out and collapse the grid rows. */
-export const TABLE_DETAIL_ROW =
+const TABLE_DETAIL_ROW =
   'transition-opacity duration-fx-slow ease-fx-in data-leaving:opacity-0 ' +
   'data-leaving:[&>td>div]:grid-rows-[0fr]! data-leaving:[&>td>div]:ease-fx-in!';
-export const TABLE_DETAIL_INNER = `min-h-0 overflow-hidden`;
-export const TABLE_DETAIL_CONTENT = TABLE_CELL_PADDING;
+const TABLE_DETAIL_INNER = `min-h-0 overflow-hidden`;
+const TABLE_DETAIL_CONTENT = TABLE_CELL_PADDING;
 
 /**
  * Building block for flxg table components. Template mode: styles the consumer's own `th` / `td` like config mode
@@ -70,8 +70,8 @@ export const TABLE_SORTABLE_CELL =
   'cursor-pointer select-none transition-colors hover:bg-[color-mix(in_oklab,currentColor_7%,transparent)] ' +
   'focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-(--fx-ring-color)';
 
-export const TABLE_CAPTION = 'pb-3';
-export const TABLE_TOOLBAR = 'flex items-center gap-3';
+const TABLE_CAPTION = 'pb-3';
+const TABLE_TOOLBAR = 'flex items-center gap-3';
 
 /** Building block for flxg table components. Class groups used by `table.html`. */
 export const TABLE_STYLES = {

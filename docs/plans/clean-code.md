@@ -138,3 +138,12 @@ A shared base class does not fit (`FxOptionsControl` is also the base of `FxList
   values fall back to 36 / 42 there.
   - Main session (2026-11-29): accepted – parents always pass the transformed number; the fallback on the
     documented inputs is the planned B8 fix (before: `0` / garbage gave 0 px / `NaN` rows), documented in the JSDoc.
+- Step 4: `tree/tree.ts` (150 lines), `slider.ts`, `option-list.ts`, `calendar.ts` (149), `config.ts` (148),
+  `theme-presets.ts` (148) stay at the limit: no natural seam (tree state, key handling and expansion share
+  `flat` / `activeKey` / `tabKey`; splitting would only move signals around).
+- Step 4: the latch in `tabpanel.ts` / `step-panel.ts` is now `linkedSignal` (source `active`). It is lazy: if a panel
+  was active and inactive again before `activated()` was ever read (only read inside `@if (lazy())`), it starts
+  `false`. Not reachable in practice (the panel is read in the first render); behavior otherwise unchanged.
+- Step 4: `export` was dropped from `table.styles.ts` / `dropdown.styles.ts` constants and `table-sort` /
+  `table-options-filter` symbols, which are barrel-exported with `export *` from their entry points; nothing in
+  `projects/` imported them, but they disappear from the (undocumented) package surface.

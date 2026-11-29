@@ -1,5 +1,6 @@
 import { Injector, TemplateRef, ViewContainerRef, afterNextRender } from '@angular/core';
-import { FxDropdown, FxDropdownCloseReason } from './dropdown';
+import { FxDropdown } from './dropdown';
+import { FxDropdownCloseReason } from './listbox.types';
 
 const OPEN_KEYS = ['ArrowDown', 'ArrowUp', 'Enter', ' '];
 

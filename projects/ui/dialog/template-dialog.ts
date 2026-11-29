@@ -1,4 +1,4 @@
-import { Dialog, DialogConfig, DialogRef } from '@angular/cdk/dialog';
+import { Dialog, DialogRef } from '@angular/cdk/dialog';
 import {
   DestroyRef,
   Injector,
@@ -11,14 +11,7 @@ import {
 import { DIALOG_AUTOFOCUS, fxFocusDialogFallback } from './dialog-focus';
 import { fxAnimateDialogLeave } from './dialog-leave';
 import { FxDialogRef } from './dialog-ref';
-
-/** CDK dialog options plus the dismiss behavior `FxTemplateDialog` implements itself. */
-export interface FxTemplateDialogConfig extends Partial<DialogConfig<unknown, DialogRef>> {
-  /** Escape closes the dialog (default `true`). */
-  closeOnEscape?: boolean;
-  /** A click on the backdrop closes the dialog (default `false`). */
-  closeOnBackdrop?: boolean;
-}
+import { FxTemplateDialogConfig } from './dialog.types';
 
 /** Callbacks fired after the dialog was opened / closed. */
 export interface FxTemplateDialogHooks {

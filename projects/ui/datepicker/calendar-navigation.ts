@@ -19,7 +19,7 @@ export function viewTitle(
 }
 
 /** First and last day covered by the view, to disable the navigation at `minDate` / `maxDate`. */
-export function viewPeriod(view: FxCalendarView, focused: Date): [Date, Date] {
+function viewPeriod(view: FxCalendarView, focused: Date): [Date, Date] {
   const year = focused.getFullYear();
   const decade = decadeStart(year) + 1;
   return {

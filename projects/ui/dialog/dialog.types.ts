@@ -1,4 +1,4 @@
-import { DIALOG_DATA } from '@angular/cdk/dialog';
+import { DIALOG_DATA, DialogConfig, DialogRef } from '@angular/cdk/dialog';
 import { inject } from '@angular/core';
 
 export interface FxDialogConfig<D = unknown> {
@@ -21,4 +21,12 @@ export const FX_DIALOG_DATA = DIALOG_DATA;
 /** Typed access to the dialog data inside a dialog component. */
 export function injectDialogData<D>(): D {
   return inject<D>(FX_DIALOG_DATA);
+}
+
+/** CDK dialog options plus the dismiss behavior `FxTemplateDialog` implements itself. */
+export interface FxTemplateDialogConfig extends Partial<DialogConfig<unknown, DialogRef>> {
+  /** Escape closes the dialog (default `true`). */
+  closeOnEscape?: boolean;
+  /** A click on the backdrop closes the dialog (default `false`). */
+  closeOnBackdrop?: boolean;
 }

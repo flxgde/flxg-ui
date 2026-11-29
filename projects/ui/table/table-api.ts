@@ -4,7 +4,7 @@ import { FxTableColumn } from './column';
 import { FxTableFilterContext } from './table-filter-template';
 import { FxEditCell } from './table-edit-cell';
 import { FxTableEditEvent } from './table-edit-event';
-import { FxSelectionMode } from './table-selection';
+import { FxSelectionMode } from './table.types';
 import { FxSortOrder } from './table-sort';
 
 /** State of the select-all checkbox: over all rows of the filtered result. */

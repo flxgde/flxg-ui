@@ -4,7 +4,7 @@ import { FxSize } from '@flxg/ui';
  * Same look as `fxInput` (copied here on purpose to keep `listbox` free of an `input` import; the datepicker, which
  * needs `fxInput`'s classes anyway, imports them from `@flxg/ui/input`, see ARCHITECTURE.md → Styling).
  */
-export const SELECT_TRIGGER =
+const SELECT_TRIGGER =
   'flex w-full min-w-0 cursor-pointer items-center gap-2 rounded-[var(--fx-input-radius,var(--fx-radius))] border border-(--fx-control-border) ' +
   'bg-(--fx-control-bg) px-3 text-start text-fx-fg [box-shadow:var(--fx-inset-shadow)] transition-[border-color,box-shadow] duration-fx-fast ease-fx outline-none ' +
   'hover:border-fx-fg-subtle focus-visible:border-fx-primary aria-expanded:border-fx-primary ' +
@@ -13,7 +13,7 @@ export const SELECT_TRIGGER =
   'aria-disabled:cursor-not-allowed aria-disabled:bg-(--fx-control-disabled-bg) aria-disabled:text-fx-fg-muted aria-disabled:hover:border-(--fx-control-border) ' +
   'aria-invalid:border-fx-danger';
 
-export const SELECT_TRIGGER_SIZES: Record<FxSize, string> = {
+const SELECT_TRIGGER_SIZES: Record<FxSize, string> = {
   sm: 'min-h-(--fx-control-height-sm) text-sm',
   md: 'min-h-(--fx-control-height) text-sm',
   lg: 'min-h-(--fx-control-height-lg) text-base',

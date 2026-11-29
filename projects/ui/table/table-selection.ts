@@ -2,10 +2,8 @@ import { Directive, booleanAttribute, computed, input, model } from '@angular/co
 import { fxEquals, isSelected, toggleValue } from '@flxg/ui';
 import { FxTableFilterDisplay } from './table-filter-display';
 import { fromInteractive, hasTextSelectionIn } from './table-interactive';
+import { FxSelectionMode } from './table.types';
 import { TABLE_ROW_SELECTABLE, TABLE_ROW_SELECTED } from './table.styles';
-
-/** `single`: one row, `multiple`: any number of rows. */
-export type FxSelectionMode = 'single' | 'multiple';
 
 /** Row selection of `FxTable`, derived from the `selection` value (no extra state). */
 @Directive()

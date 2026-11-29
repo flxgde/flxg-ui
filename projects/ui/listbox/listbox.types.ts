@@ -52,3 +52,6 @@ export interface FxOptionGroupContext {
 
 export type FxOptionTemplateRef = TemplateRef<FxOptionContext>;
 export type FxOptionGroupTemplateRef = TemplateRef<FxOptionGroupContext>;
+
+/** Why a dropdown closed. */
+export type FxDropdownCloseReason = 'escape' | 'tab' | 'outside' | 'programmatic';

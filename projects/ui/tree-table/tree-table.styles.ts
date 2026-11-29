@@ -9,7 +9,7 @@ import {
 } from '@flxg/ui/table';
 
 /** The tree table shares root, cell, header and empty-state looks with the table. */
-export const TREE_TABLE_HEADER = `${TABLE_CELL_PADDING} ${TABLE_HEADER_CELL} text-start`;
+const TREE_TABLE_HEADER = `${TABLE_CELL_PADDING} ${TABLE_HEADER_CELL} text-start`;
 
 export const TREE_TABLE_ROW =
   'focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-(--fx-ring-color)';

@@ -7,8 +7,7 @@ import {
 import { TemplatePortal } from '@angular/cdk/portal';
 import { DestroyRef, Injector, TemplateRef, ViewContainerRef, signal } from '@angular/core';
 import { FX_VIEWPORT_MARGIN, fxConnectedPositions, fxLeaveOverlay } from '@flxg/ui';
-
-export type FxDropdownCloseReason = 'escape' | 'tab' | 'outside' | 'programmatic';
+import { FxDropdownCloseReason } from './listbox.types';
 
 /**
  * Popup below a trigger (by default with the trigger's width): closes on Escape, Tab and clicks outside.

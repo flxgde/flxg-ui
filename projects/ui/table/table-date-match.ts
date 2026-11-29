@@ -47,7 +47,7 @@ const isSet = (value: unknown) => value !== null && value !== undefined;
  * The range of a filter value with real dates; `null` when the value is no range or a side that is set cannot be
  * parsed (a half-broken range is wrong-shaped, not open).
  */
-export function toDateRange(value: unknown): FxDateRange | null {
+function toDateRange(value: unknown): FxDateRange | null {
   if (!isRangeShaped(value)) return null;
   const range = { start: toDate(value.start), end: toDate(value.end) };
   const broken = (isSet(value.start) && !range.start) || (isSet(value.end) && !range.end);

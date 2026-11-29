@@ -3,7 +3,6 @@ import {
   ChangeDetectionStrategy,
   Component,
   booleanAttribute,
-  DestroyRef,
   computed,
   effect,
   inject,
@@ -13,6 +12,7 @@ import {
   untracked,
 } from '@angular/core';
 import { SC_LANGS, SC_LANG_LABELS, ScCode, ScLang } from './code';
+import { copyFeedback } from './copy-feedback';
 import { copyViaSelection } from './copy-via-selection';
 import { ScCodeBlock } from './code-block';
 import { mediaQuery } from './media-query';
@@ -93,13 +93,12 @@ export class ScDemo extends ScSection {
     const loaded = this.loaded()?.path === example ? this.loaded() : null;
     return { lang, source: loaded?.source ?? '// Loading…', ready: !!loaded?.ok };
   });
-  protected readonly copied = signal(false);
+  private readonly feedback = copyFeedback(1500);
+  protected readonly copied = this.feedback.copied;
   private readonly announcer = inject(LiveAnnouncer);
-  private timer?: ReturnType<typeof setTimeout>;
 
   constructor() {
     super();
-    inject(DestroyRef).onDestroy(() => clearTimeout(this.timer));
     effect(() => {
       const path = this.example();
       if (!path || this.active() !== 'ts') return;
@@ -115,7 +114,7 @@ export class ScDemo extends ScSection {
 
   protected select(tab: Tab): void {
     this.active.set(tab);
-    this.copied.set(false);
+    this.feedback.reset();
   }
 
   /** Arrow-key navigation between tabs (WAI-ARIA tabs pattern). */
@@ -137,9 +136,7 @@ export class ScDemo extends ScSection {
       void this.announcer.announce('Copying the code failed', 'polite');
       return;
     }
-    this.copied.set(true);
+    this.feedback.show();
     void this.announcer.announce('Code copied to the clipboard', 'polite');
-    clearTimeout(this.timer);
-    this.timer = setTimeout(() => this.copied.set(false), 1500);
   }
 }

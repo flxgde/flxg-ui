@@ -14,7 +14,8 @@ Upgrade the workspace to 22 once all consumers are on 22.
 
 ## Dependencies
 
-- Runtime: only `@angular/cdk` (peer) besides Angular itself. Overlays, a11y (focus trap, key managers, live
+- Runtime: only `@angular/cdk` (peer) besides Angular itself, plus `tslib` (the allowed runtime dependency:
+  `importHelpers: true` keeps the emitted helpers out of every file). Overlays, a11y (focus trap, key managers, live
   announcer), dialog, table, virtual scrolling and selection come from the CDK.
 - `@angular/router` is a (non-optional) peer dependency because `fx-breadcrumb` uses `RouterLink` and needs `provideRouter`
   (decided: no `href` fallback). Apps without a router do not use `@flxg/ui/breadcrumb`. `fx-menu` also imports
@@ -212,7 +213,7 @@ they can change freely. Planned after the app scan (2026-11-24):
 | Block                                                                                                                  | Used by                                                               | Built on                                                                                                                                                                                                     |
 | ---------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | Field contract (`FX_FIELD_CONTROL`: `filled`, `focused`; error / disabled stay CSS based via `aria-invalid`, `:has()`) | FloatLabel, IftaLabel, IconField, InputGroup around any field         | `fxInput`, `FxFormControl` implement it                                                                                                                                                                      |
-| Option list with filter (keyboard, type-to-filter = "autocomplete", empty state, option templates)                     | Select, MultiSelect, Listbox, TreeSelect, table column filters        | CDK `ListKeyManager` over the data (decided before M4)                                                                                                                                                       |
+| Option list with filter (keyboard, type-to-filter = "autocomplete", empty state, option templates)                     | Select, MultiSelect, Listbox, table column filters                    | CDK `ListKeyManager` over the data (decided before M4)                                                                                                                                                       |
 | Option accessors (`optionLabel` / `optionValue` / `optionDisabled` as key or function)                                 | Select, MultiSelect, Listbox, SelectButton, TreeSelect, table `field` | Plain functions                                                                                                                                                                                              |
 | Selection model (single / multi, compare via `dataKey`) – built in M4 (`isSelected`, `toggleValue`, `fxEquals`)        | Select, MultiSelect, Listbox, SelectButton, table and tree selection  | Pure helpers on the value model (no `SelectionModel`)                                                                                                                                                        |
 | Dropdown overlay (connected, trigger width, outside click / Escape closes)                                             | Select, MultiSelect, DatePicker, TreeSelect, column filters           | Existing `overlay.ts` (`fxConnectedPositions`)                                                                                                                                                               |
@@ -221,6 +222,18 @@ they can change freely. Planned after the app scan (2026-11-24):
 | Tree data model (flatten, expansion state, derived check state)                                                        | Tree, TreeTable, TreeSelect, OrganizationChart                        | `lib/tree.ts` + `tree-check.ts`: flat list of visible nodes (`flattenTree`), own key handling (`tree-keys.ts`, APG tree pattern); no `CdkTree` (its data source / outlets do not fit signals and table rows) |
 
 Reusable visual pieces stay normal components that others import: Skeleton (table loading), Paginator (table).
+
+Small core helpers (`projects/ui/src/lib`, exported from `@flxg/ui`, internal, no stable API): `fxDevWarn(scope,
+message)` (dev-mode `console.warn`), `FX_FOCUSABLE` (tabbable selector), `fxFormat(template, values)` (`{0}` /
+`{name}` placeholders for labels), `fxIdFragment(value)` (injective id part for option ids), `getPath(source, path)`
+(`a.b.c`), `FX_OPTION_ITEM_SIZE` + `fxItemSizeAttribute(fallback)` (row height input transform for option lists) and
+`FX_VIEWPORT_MARGIN` / `fxConnectedPositions` / `fxLeaveOverlay` (overlay placement and leave animation).
+
+**`FxDropdownTrigger`** (`@flxg/ui/listbox`) is the shared open / close logic of Select, MultiSelect and TreeSelect:
+a plain class created by the owner (composition, like `FxDropdown`), configured with `FxDropdownTriggerOptions`
+(trigger element, panel template, disabled, `markTouched`, `afterOpen`, `onClosed`). It opens on ArrowDown /
+ArrowUp / Enter / Space, marks the control touched on close and returns the focus to the trigger unless the user
+clicked outside. TreeSelect renders an `fx-tree` in the popup, not the option list.
 
 The field contract and the status icon were built in M3; option accessors, option list, dropdown overlay and the
 selection helpers in M4.
@@ -270,10 +283,25 @@ out of the core bundle.
 
 ## Table (M5)
 
-- **Layer chain instead of one big class:** `FxTableSource` (value, state, rows, lazy, state storage) → `FxTableData`
-  (filter / sort / page pipeline) → selection / expansion layers → `FxTableTemplate` (template mode, building-block
-  API behind the `FX_TABLE_API` token) → `FxTableScroll` (`scrollHeight`, virtual scroll) → `FxTable` (inputs of the
-  config columns and the template). Each file stays under 150 lines; the building blocks only talk to `FxTableApi`.
+- **Layer chain instead of one big class:** each layer is an abstract class extending the one below, so every file
+  stays under 150 lines; the building blocks only talk to `FxTableApi` (token `FX_TABLE_API`). Bottom to top:
+
+  ```
+  FxTable            inputs of the config columns and the template, the actual component
+  FxTableScroll      scrollHeight, virtual scroll (viewport injector)
+  FxTableTemplate    template mode, building-block API behind FX_TABLE_API
+  FxTableEditing     the one open cell (inline cell editing)
+  FxTableExpansion   row expansion (detail rows)
+  FxTableSelection   row selection derived from the `selection` value
+  FxTableFilterDisplay  filter UI mode (menu / panel), open filter state
+  FxTableColumnOrder column order (keyboard + drag), locked columns
+  FxTableData        filter / sort / page pipeline
+  FxTableSource      value, state, rows, lazy mode, state storage
+  ```
+
+  Composition would be cleaner (open TODO in the roadmap); the chain is kept because the layers share one `T` and
+  the signal state of the base.
+
 - **Lazy mode:** the table skips filter, sort and paging and returns `value()` as the current page. `lazyLoad` is
   emitted from an `effect()` over the state (plus `first` / `rows`, JSON equality, so unrelated state writes do not
   re-emit). `first` is not clamped in lazy mode (without `totalRecords` the total is only the current page).

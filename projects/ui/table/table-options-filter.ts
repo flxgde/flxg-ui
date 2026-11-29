@@ -6,7 +6,7 @@ import { FxTableColumn } from './column';
 import { OPTIONS_EMPTY, OPTIONS_LIST } from './table-options-filter.styles';
 
 /** An `options` filter shows a search field from this many options on. */
-export const OPTIONS_FILTER_SEARCH_THRESHOLD = 8;
+const OPTIONS_FILTER_SEARCH_THRESHOLD = 8;
 
 /**
  * The control of an `options` column filter: a list of checkboxes built from `filterOptions` (labels, values and

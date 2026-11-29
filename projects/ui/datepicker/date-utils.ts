@@ -38,10 +38,6 @@ export function daysInMonth(year: number, month: number): number {
   return new Date(year, month + 1, 0).getDate();
 }
 
-export function startOfMonth(date: Date): Date {
-  return new Date(date.getFullYear(), date.getMonth(), 1);
-}
-
 /** Whether `date` lies within `[min, max]` by day; a missing limit is open. */
 export function isWithin(date: Date, min?: Date | null, max?: Date | null): boolean {
   return !(min && isBefore(date, min)) && !(max && isAfter(date, max));

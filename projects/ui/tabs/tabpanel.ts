@@ -4,9 +4,9 @@ import {
   Component,
   computed,
   contentChildren,
-  effect,
   inject,
   input,
+  linkedSignal,
   afterNextRender,
   signal,
 } from '@angular/core';
@@ -49,7 +49,11 @@ export class FxTabpanel {
   readonly value = input.required<FxTabValue>();
 
   protected readonly active = computed(() => this.tabs.value() === this.value());
-  protected readonly activated = signal(false);
+  /** Latch: true once the panel was active, stays true afterwards (lazy content is kept). */
+  protected readonly activated = linkedSignal<boolean, boolean>({
+    source: this.active,
+    computation: (active, previous) => active || (previous?.value ?? false),
+  });
   /** Fade-in on switch; only after the first render, so the initial panel does not animate on first paint. */
   private readonly ready = signal(false);
   protected readonly fade = computed(() =>
@@ -58,8 +62,5 @@ export class FxTabpanel {
 
   constructor() {
     afterNextRender(() => this.ready.set(true));
-    effect(() => {
-      if (this.active()) this.activated.set(true);
-    });
   }
 }

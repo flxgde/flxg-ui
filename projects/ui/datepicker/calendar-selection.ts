@@ -9,7 +9,7 @@ export type FxCalendarSelectionMode = 'single' | 'range';
  * Range picking: the first click sets `start`, the second sets `end` (swapped when it lies before `start`),
  * a click on a complete range starts a new one.
  */
-export function pickRangeDay(
+function pickRangeDay(
   range: FxDateRange | null,
   date: Date,
 ): { value: FxDateRange; complete: boolean } {

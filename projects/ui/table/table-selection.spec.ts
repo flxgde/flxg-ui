@@ -4,7 +4,7 @@ import { FxTable } from './table';
 import { FxToggle } from '@flxg/ui/toggle';
 import { FxTableCell } from './table-cell';
 import { FxTableColumn } from './column';
-import { FxSelectionMode } from './table-selection';
+import { FxSelectionMode } from './table.types';
 import { FxTableState } from './table-state';
 
 interface Row {

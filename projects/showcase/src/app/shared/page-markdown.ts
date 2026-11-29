@@ -1,13 +1,7 @@
 import { LiveAnnouncer } from '@angular/cdk/a11y';
-import {
-  ChangeDetectionStrategy,
-  Component,
-  DestroyRef,
-  inject,
-  input,
-  signal,
-} from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, input } from '@angular/core';
 import { FxButton } from '@flxg/ui/button';
+import { copyFeedback } from './copy-feedback';
 import { copyViaSelection } from './copy-via-selection';
 
 /** "Copy as Markdown" and "View as Markdown" for a page whose markdown file is served under `url`. */
@@ -35,13 +29,9 @@ import { copyViaSelection } from './copy-via-selection';
 export class ScPageMarkdown {
   /** Relative URL of the markdown file, e.g. `llms/components/button.md`. */
   readonly url = input.required<string>();
-  protected readonly copied = signal(false);
+  private readonly feedback = copyFeedback(2000);
+  protected readonly copied = this.feedback.copied;
   private readonly announcer = inject(LiveAnnouncer);
-  private timer?: ReturnType<typeof setTimeout>;
-
-  constructor() {
-    inject(DestroyRef).onDestroy(() => clearTimeout(this.timer));
-  }
 
   protected async copy(): Promise<void> {
     try {
@@ -64,9 +54,7 @@ export class ScPageMarkdown {
       void this.announcer.announce('Copying the markdown failed', 'polite');
       return;
     }
-    this.copied.set(true);
+    this.feedback.show();
     void this.announcer.announce('Markdown copied to the clipboard', 'polite');
-    clearTimeout(this.timer);
-    this.timer = setTimeout(() => this.copied.set(false), 2000);
   }
 }

@@ -49,7 +49,7 @@ export function treeKeyAction(
 }
 
 /** Key of the next row whose label starts with `text` (type-ahead), searching from the active row on. */
-export function typeaheadTarget(
+function typeaheadTarget(
   rows: readonly FxFlatNode[],
   activeKey: string | null,
   text: string,
