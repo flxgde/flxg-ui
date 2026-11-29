@@ -57,4 +57,16 @@ B8 (virtual-scroll item size `NaN`) is already fixed by `fxItemSizeAttribute` (c
 
 ## Open questions
 
-(Implementer: add questions and the "not reproducible" results here.)
+- **B6 not reproducible.** The constructor effect first runs after `ngOnInit` (first change detection), so the
+  stored state is already set. `table-lazy.spec.ts` already asserts exactly one `lazyLoad` emission, with the
+  restored state ("restores a stored state before the first lazyLoad") and without stored state ("emits lazyLoad on
+  init"). No code change, no new test.
+- **B7 reproduced and fixed.** Test: `listbox.spec.ts` "keeps the highlighted option when the options change
+  underneath it" (failed before: `aria-activedescendant` pointed at `A` after inserting an option before `B`, Enter
+  would have selected `A`). Fix: `active-index.ts` (`indexOfActive`, match by `fxEquals` on `value`) plus an effect in
+  `option-list.ts` (`trackActiveItem`) that re-resolves the active index when `items` change; a vanished option clears the highlight.
+  `dataKey` is not known to the option list, so matching uses deep value equality only.
+  `option-list.ts` is exactly at the lint limit (150 code lines) again; the logic lives in `active-index.ts`.
+- **B9 reproduced and fixed.** Test: `slider.math.spec.ts` "pointerRatio has no ratio for a track without size"
+  (returned `NaN` before). Fix: `pointerRatio` returns `null` for a zero-size track; `FxSlider` ignores pointerdown
+  / pointermove then. Not tested through the component (jsdom/browser layout of a hidden slider is not worth a test).

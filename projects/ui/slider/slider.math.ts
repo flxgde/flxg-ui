@@ -76,13 +76,16 @@ export function limitThumb(next: number, index: number, values: number[]): numbe
   return index === 0 ? Math.min(next, values[1]) : Math.max(next, values[0]);
 }
 
-/** Position of the pointer along the track from 0 (min) to 1 (max). */
+/** Position of the pointer along the track from 0 (min) to 1 (max); `null` for a track without size. */
 export function pointerRatio(
   event: PointerEvent,
   rect: DOMRect,
   horizontal: boolean,
   rtl: boolean,
-): number {
+): number | null {
+  if (!(horizontal ? rect.width : rect.height)) {
+    return null;
+  }
   if (!horizontal) {
     return clamp(1 - (event.clientY - rect.top) / rect.height, 0, 1);
   }

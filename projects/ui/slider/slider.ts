@@ -143,15 +143,13 @@ export class FxSlider extends FxFormControl<FxSliderValue> {
   }
 
   protected onPointerDown(event: PointerEvent): void {
-    if (this.isDisabled() || event.button !== 0) {
-      return;
-    }
+    const raw = this.valueAt(event);
+    if (this.isDisabled() || event.button !== 0 || raw === null) return;
     event.preventDefault();
     this.animate.set(false);
     const onThumb = (event.target as HTMLElement)
       .closest('[data-thumb]')
       ?.getAttribute('data-thumb');
-    const raw = this.valueAt(event);
     this.dragging = onThumb != null ? Number(onThumb) : nearestThumb(raw, this.values());
     (event.currentTarget as HTMLElement).setPointerCapture(event.pointerId);
     this.host.querySelector<HTMLElement>(`[data-thumb="${this.dragging}"]`)?.focus();
@@ -161,7 +159,8 @@ export class FxSlider extends FxFormControl<FxSliderValue> {
   }
 
   protected onPointerMove(event: PointerEvent): void {
-    if (this.dragging != null) this.setThumb(this.dragging, this.valueAt(event));
+    const raw = this.valueAt(event);
+    if (this.dragging != null && raw !== null) this.setThumb(this.dragging, raw);
   }
 
   protected onPointerEnd(): void {
@@ -171,11 +170,11 @@ export class FxSlider extends FxFormControl<FxSliderValue> {
     }
   }
 
-  /** Value under the pointer, before snapping. */
-  private valueAt(event: PointerEvent): number {
+  /** Value under the pointer, before snapping; `null` when the track has no size (hidden). */
+  private valueAt(event: PointerEvent): number | null {
     const rect = this.track().nativeElement.getBoundingClientRect();
     const ratio = pointerRatio(event, rect, this.horizontal(), this.dir.value === 'rtl');
-    return this.lo() + ratio * (this.hi() - this.lo());
+    return ratio === null ? null : this.lo() + ratio * (this.hi() - this.lo());
   }
 
   /** Returns whether the value changed. */

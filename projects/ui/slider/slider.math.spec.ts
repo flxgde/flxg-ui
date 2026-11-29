@@ -1,4 +1,4 @@
-import { decimals, keyTarget, nearestThumb, snap } from './slider.math';
+import { decimals, keyTarget, nearestThumb, pointerRatio, snap } from './slider.math';
 
 describe('slider math', () => {
   it('keyTarget follows the visual direction in RTL and ignores other keys', () => {
@@ -27,5 +27,16 @@ describe('slider math', () => {
     expect(snap(0.3, 0, 1, 0.1)).toBe(0.3);
     // 0..10 with step 3: the last reachable value is 9
     expect(snap(10, 0, 10, 3)).toBe(9);
+  });
+
+  it('pointerRatio has no ratio for a track without size (hidden container)', () => {
+    const rect = { left: 10, top: 10, width: 0, height: 0 } as DOMRect;
+    const at = (x: number, y: number) => ({ clientX: x, clientY: y }) as PointerEvent;
+    expect(pointerRatio(at(10, 10), rect, true, false)).toBeNull();
+    expect(pointerRatio(at(50, 10), rect, true, false)).toBeNull();
+    expect(pointerRatio(at(10, 50), rect, false, false)).toBeNull();
+    const sized = { left: 0, top: 0, width: 100, height: 100 } as DOMRect;
+    expect(pointerRatio(at(25, 0), sized, true, false)).toBe(0.25);
+    expect(pointerRatio(at(25, 0), sized, true, true)).toBe(0.75);
   });
 });

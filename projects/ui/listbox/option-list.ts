@@ -24,6 +24,7 @@ import {
 } from '@angular/core';
 import { FX_OPTION_ITEM_SIZE, injectFxConfig } from '@flxg/ui';
 import { keepIndexInView } from '@flxg/ui/scrolling';
+import { trackActiveItem } from './active-index';
 import { buildBlocks, buildRows } from './build-blocks';
 import { flattenEntries } from './build-entries';
 import {
@@ -110,7 +111,7 @@ export class FxOptionList {
   );
 
   constructor() {
-    this.keys.change.subscribe((index) => this.activeIndex.set(index));
+    trackActiveItem(this.items, this.keys, this.activeIndex);
     inject(DestroyRef).onDestroy(() => this.keys.destroy());
     afterRenderEffect(() => this.scrollToActive(this.activeIndex(), this.viewport()));
   }

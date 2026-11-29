@@ -59,6 +59,40 @@ describe('FxListbox', () => {
     expect(t.options()[2].getAttribute('aria-selected')).toBe('true');
   });
 
+  it('keeps the highlighted option when the options change underneath it', async () => {
+    @Component({
+      imports: [FxListbox],
+      template: `<fx-listbox [options]="options()" [(value)]="value" />`,
+    })
+    class Host {
+      readonly value = signal<unknown>(null);
+      readonly options = signal([{ label: 'A' }, { label: 'B' }, { label: 'C' }]);
+    }
+    const t = mount(Host);
+    await t.stable();
+    press(t.list(), 'ArrowDown');
+    press(t.list(), 'ArrowDown');
+    await t.stable();
+    const highlighted = () => t.list().getAttribute('aria-activedescendant');
+    expect(highlighted()).toBe(t.options()[1].id);
+
+    t.host.options.set([{ label: 'X' }, { label: 'A' }, { label: 'B' }, { label: 'C' }]);
+    await t.stable();
+    expect(highlighted()).toBe(t.options()[2].id);
+    expect(t.options()[2].textContent).toContain('B');
+    press(t.list(), 'Enter');
+    await t.stable();
+    expect(t.host.value()).toEqual({ label: 'B' });
+
+    // the highlighted option disappears: nothing stale stays highlighted
+    t.host.options.set([{ label: 'A' }, { label: 'C' }]);
+    await t.stable();
+    expect(highlighted()).toBeNull();
+    press(t.list(), 'Enter');
+    await t.stable();
+    expect(t.host.value()).toEqual({ label: 'B' });
+  });
+
   it('collects several values, toggles them off and matches objects deeply', async () => {
     @Component({
       imports: [FxListbox, FormsModule],
