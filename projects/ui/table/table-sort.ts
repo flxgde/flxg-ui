@@ -82,7 +82,7 @@ export function ariaSortOf(order: FxSortOrder | undefined): 'ascending' | 'desce
 }
 
 /** How a header click changes the sort. */
-interface FxSortClick {
+export interface FxSortClick {
   /** Add / toggle the column in the multi sort list instead of replacing it (ctrl / meta click). */
   additive: boolean;
   /** After descending, remove the sort instead of starting over with ascending. */

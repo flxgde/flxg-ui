@@ -123,6 +123,36 @@ describe('FxTabs', () => {
     expect(root.textContent).toContain('Lazy D');
   });
 
+  it('counts a tab as selected once even when its lazy content appears later', async () => {
+    @Component({
+      imports: [FxTabs, FxTablist, FxTab, FxTabpanels, FxTabpanel, FxTabContent],
+      template: `
+        <fx-tabs [(value)]="value">
+          <fx-tablist><fx-tab value="a">Alpha</fx-tab><fx-tab value="b">Beta</fx-tab></fx-tablist>
+          <fx-tabpanels>
+            <fx-tabpanel value="a">
+              @if (loaded()) {
+                <ng-template fxTabContent>Late A</ng-template>
+              }
+            </fx-tabpanel>
+            <fx-tabpanel value="b">Panel B</fx-tabpanel>
+          </fx-tabpanels>
+        </fx-tabs>
+      `,
+    })
+    class Late {
+      readonly value = signal<string>('a');
+      readonly loaded = signal(false);
+    }
+    const fixture = TestBed.createComponent(Late);
+    await fixture.whenStable();
+    fixture.componentInstance.value.set('b');
+    await fixture.whenStable();
+    fixture.componentInstance.loaded.set(true);
+    await fixture.whenStable();
+    expect(fixture.nativeElement.textContent).toContain('Late A');
+  });
+
   it('makes the first enabled tab the tab stop without a matching or with a disabled selection', async () => {
     const { fixture, tab, host } = await setup();
     host.value.set(undefined);

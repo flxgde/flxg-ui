@@ -223,7 +223,7 @@ they can change freely. Planned after the app scan (2026-11-24):
 
 Reusable visual pieces stay normal components that others import: Skeleton (table loading), Paginator (table).
 
-Small core helpers (`projects/ui/src/lib`, exported from `@flxg/ui`, internal, no stable API): `fxDevWarn(scope,
+Small core helpers added by the clean-code plan (`projects/ui/src/lib`, exported from `@flxg/ui`, internal, no stable API; the older option / selection / tree helpers live next to them): `fxDevWarn(scope,
 message)` (dev-mode `console.warn`), `FX_FOCUSABLE` (tabbable selector), `fxFormat(template, values)` (`{0}` /
 `{name}` placeholders for labels), `fxIdFragment(value)` (injective id part for option ids), `getPath(source, path)`
 (`a.b.c`), `FX_OPTION_ITEM_SIZE` + `fxItemSizeAttribute(fallback)` (row height input transform for option lists) and
@@ -283,7 +283,7 @@ out of the core bundle.
 
 ## Table (M5)
 
-- **Layer chain instead of one big class:** each layer is an abstract class extending the one below, so every file
+- **Layer chain instead of one big class:** each layer extends the one below (all abstract except the concrete `FxTable` on top), so every file
   stays under 150 lines; the building blocks only talk to `FxTableApi` (token `FX_TABLE_API`). Bottom to top:
 
   ```

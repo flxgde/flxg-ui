@@ -6,9 +6,9 @@ import {
   computed,
   ElementRef,
   contentChildren,
+  effect,
   inject,
   input,
-  linkedSignal,
   afterNextRender,
   signal,
 } from '@angular/core';
@@ -54,11 +54,11 @@ export class FxStepPanel {
   readonly value = input.required<FxStepValue>();
 
   protected readonly active = computed(() => this.stepper.value() === this.value());
-  /** Latch: true once the panel was active, stays true afterwards (lazy content is kept). */
-  protected readonly activated = linkedSignal<boolean, boolean>({
-    source: this.active,
-    computation: (active, previous) => active || (previous?.value ?? false),
-  });
+  /**
+   * Latch: true once the panel was active, stays true (lazy content is kept). An effect, not a `linkedSignal`: the
+   * template reads it only when lazy content exists, and a lazy latch would miss an activation before that.
+   */
+  protected readonly activated = signal(false);
   /** Fade-in on switch; only after the first render, so the initial panel does not animate on first paint. */
   private readonly ready = signal(false);
   protected readonly fade = computed(() =>
@@ -84,5 +84,8 @@ export class FxStepPanel {
 
   constructor() {
     afterNextRender(() => this.ready.set(true));
+    effect(() => {
+      if (this.active()) this.activated.set(true);
+    });
   }
 }

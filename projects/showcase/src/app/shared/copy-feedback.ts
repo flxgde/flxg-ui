@@ -17,15 +17,20 @@ export interface CopyFeedback {
 export function copyFeedback(durationMs: number): CopyFeedback {
   const result = signal<CopyResult | null>(null);
   let timer: ReturnType<typeof setTimeout> | undefined;
+  let destroyed = false;
   const reset = (): void => {
     clearTimeout(timer);
     result.set(null);
   };
-  inject(DestroyRef).onDestroy(() => clearTimeout(timer));
+  inject(DestroyRef).onDestroy(() => {
+    destroyed = true;
+    clearTimeout(timer);
+  });
   return {
     result: result.asReadonly(),
     copied: computed(() => result() === 'copied'),
     show: (value = 'copied') => {
+      if (destroyed) return; // a clipboard write may resolve after the component is gone
       result.set(value);
       clearTimeout(timer);
       timer = setTimeout(() => result.set(null), durationMs);

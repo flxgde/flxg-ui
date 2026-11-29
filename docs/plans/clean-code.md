@@ -1,6 +1,6 @@
 # Clean code (full-project review 2026-11-29, findings C2–C20): implementation plan
 
-Status: steps 1–3 done (9345e4e + dac472b, e052688 + 022563d, 02b1c8f + review fixes), step 4 open. Written for `milestone-implementer`, one step per run. "How to work" of `docs/plans/M3.md`
+Status: done (2026-11-29) – steps 1–4 (9345e4e, e052688, 02b1c8f, 4b52514), each with a review fix commit. Written for `milestone-implementer`, one step per run. "How to work" of `docs/plans/M3.md`
 applies (steps in order, one commit per step, stop and report instead of guessing).
 
 Pure refactoring: **no behavior change, no public API change** (component selectors, documented inputs/outputs,
@@ -143,7 +143,10 @@ A shared base class does not fit (`FxOptionsControl` is also the base of `FxList
   `flat` / `activeKey` / `tabKey`; splitting would only move signals around).
 - Step 4: the latch in `tabpanel.ts` / `step-panel.ts` is now `linkedSignal` (source `active`). It is lazy: if a panel
   was active and inactive again before `activated()` was ever read (only read inside `@if (lazy())`), it starts
-  `false`. Not reachable in practice (the panel is read in the first render); behavior otherwise unchanged.
+  `false`. Reachable (lazy content added after the activation) – reverted, see below.
 - Step 4: `export` was dropped from `table.styles.ts` / `dropdown.styles.ts` constants and `table-sort` /
   `table-options-filter` symbols, which are barrel-exported with `export *` from their entry points; nothing in
   `projects/` imported them, but they disappear from the (undocumented) package surface.
+- Main session (review of step 4): the `linkedSignal` latch was reverted to the effect – the template reads
+  `activated()` only when lazy content exists, so a lazy latch missed an activation before the `fxTabContent` /
+  step content appeared. `FxSortClick` stays exported (it is in the public `nextSortMeta` signature).
