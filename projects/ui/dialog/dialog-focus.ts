@@ -15,11 +15,11 @@ export function fxFocusDialogFallback(
   ref: Pick<DialogRef<unknown, unknown>, 'overlayRef'>,
   injector: Injector,
 ): void {
-  const document = injector.get(DOCUMENT);
+  const doc = injector.get(DOCUMENT);
   afterNextRender(
     () => {
       const pane = ref.overlayRef.overlayElement;
-      if (pane.contains(document.activeElement)) return;
+      if (pane.contains(doc.activeElement)) return;
       const target =
         pane.querySelector<HTMLElement>(`${TABBABLE}:not(.cdk-focus-trap-anchor)`) ??
         pane.querySelector('[role=dialog]');

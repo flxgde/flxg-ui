@@ -1,6 +1,6 @@
 # Review fixes (full-project review 2026-11-29): implementation plan
 
-Status: step 1 done (418a1e7, e8e8fe3 – dialog Escape via `OverlayKeyboardDispatcher.remove`), step 2 open. Written for `milestone-implementer`, one step per run. "How to work" of `docs/plans/M3.md`
+Status: step 1 done (418a1e7, e8e8fe3), step 2 done. Written for `milestone-implementer`, one step per run. "How to work" of `docs/plans/M3.md`
 applies (steps in order, one commit per step, only the listed tests, each test must fail without its fix, stop
 and report instead of guessing).
 

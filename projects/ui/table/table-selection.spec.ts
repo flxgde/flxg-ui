@@ -26,7 +26,7 @@ interface Row {
       dataKey="id"
     >
       <ng-template fxCell="name" let-row>
-        <button class="inner" type="button">{{ row.name }}</button>
+        <button data-testid="inner" type="button">{{ row.name }}</button>
         <fx-toggle aria-label="Watch" />
       </ng-template>
     </fx-table>
@@ -69,7 +69,7 @@ describe('FxTable selection', () => {
     expect(t.rows()[0].getAttribute('aria-selected')).toBe('true');
     expect(t.rows()[1].getAttribute('aria-selected')).toBe('false');
 
-    t.rows()[1].querySelector<HTMLElement>('.inner')!.click();
+    t.rows()[1].querySelector<HTMLElement>('[data-testid=inner]')!.click();
     await t.stable();
     expect(t.host.selection()).toHaveLength(1);
 
@@ -88,7 +88,7 @@ describe('FxTable selection', () => {
     row.querySelector<HTMLElement>('fx-toggle button')!.click();
     for (const key of ['Enter', ' ']) {
       row
-        .querySelector('.inner')!
+        .querySelector('[data-testid=inner]')!
         .dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true }));
     }
     await t.stable();

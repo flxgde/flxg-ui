@@ -12,9 +12,9 @@ function isUsable(el: HTMLElement): boolean {
  * previous one. When the page has no other focusable element the focus goes to `document.body` (nothing else is
  * left to receive it). Does nothing when the focus is not inside `host`.
  */
-export function fxMoveFocusOut(host: HTMLElement, document: Document): void {
-  if (!host.contains(document.activeElement)) return;
-  const outside = Array.from(document.querySelectorAll<HTMLElement>(FOCUSABLE)).filter(
+export function fxMoveFocusOut(host: HTMLElement, doc: Document): void {
+  if (!host.contains(doc.activeElement)) return;
+  const outside = Array.from(doc.querySelectorAll<HTMLElement>(FOCUSABLE)).filter(
     (el) => !host.contains(el) && isUsable(el),
   );
   const next = outside.find(
@@ -22,5 +22,5 @@ export function fxMoveFocusOut(host: HTMLElement, document: Document): void {
   );
   const target = next ?? outside.at(-1);
   if (target) target.focus();
-  else (document.activeElement as HTMLElement).blur();
+  else (doc.activeElement as HTMLElement).blur();
 }

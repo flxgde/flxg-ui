@@ -1,5 +1,5 @@
 import { CdkContextMenuTrigger } from '@angular/cdk/menu';
-import { DestroyRef, Directive, ElementRef, effect, inject, input } from '@angular/core';
+import { DOCUMENT, DestroyRef, Directive, ElementRef, effect, inject, input } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FxMenu } from './menu';
 
@@ -30,6 +30,7 @@ export class FxContextMenuTrigger {
   protected readonly tabindex = this.host.matches(FOCUSABLE) ? null : '0';
 
   constructor() {
+    const doc = inject(DOCUMENT);
     const trigger = inject(CdkContextMenuTrigger, { self: true });
     // Read by the root of the menu template (`tiered`); the regular trigger passes no data.
     trigger.menuData = { tiered: true };
@@ -40,7 +41,7 @@ export class FxContextMenuTrigger {
     // elsewhere (or on the body) and stays there.
     let timer: ReturnType<typeof setTimeout> | undefined;
     trigger.closed.pipe(takeUntilDestroyed()).subscribe(() => {
-      if (document.activeElement?.closest('[role=menu]')) {
+      if (doc.activeElement?.closest('[role=menu]')) {
         timer = setTimeout(() => this.host.focus());
       }
     });

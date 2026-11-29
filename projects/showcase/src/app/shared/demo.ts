@@ -1,7 +1,9 @@
+import { LiveAnnouncer } from '@angular/cdk/a11y';
 import {
   ChangeDetectionStrategy,
   Component,
   booleanAttribute,
+  DestroyRef,
   computed,
   effect,
   inject,
@@ -11,6 +13,7 @@ import {
   untracked,
 } from '@angular/core';
 import { SC_LANGS, SC_LANG_LABELS, ScCode, ScLang } from './code';
+import { copyViaSelection } from './copy-via-selection';
 import { ScCodeBlock } from './code-block';
 import { mediaQuery } from './media-query';
 import { ScExampleSource } from './example-source';
@@ -91,9 +94,12 @@ export class ScDemo extends ScSection {
     return { lang, source: loaded?.source ?? '// Loading…', ready: !!loaded?.ok };
   });
   protected readonly copied = signal(false);
+  private readonly announcer = inject(LiveAnnouncer);
+  private timer?: ReturnType<typeof setTimeout>;
 
   constructor() {
     super();
+    inject(DestroyRef).onDestroy(() => clearTimeout(this.timer));
     effect(() => {
       const path = this.example();
       if (!path || this.active() !== 'ts') return;
@@ -124,8 +130,16 @@ export class ScDemo extends ScSection {
   protected async copy(): Promise<void> {
     const code = this.activeCode();
     if (!code?.ready) return;
-    await navigator.clipboard.writeText(code.source);
+    try {
+      if (navigator.clipboard) await navigator.clipboard.writeText(code.source);
+      else copyViaSelection(code.source); // insecure context (dev server opened by IP)
+    } catch {
+      void this.announcer.announce('Copying the code failed', 'polite');
+      return;
+    }
     this.copied.set(true);
-    setTimeout(() => this.copied.set(false), 1500);
+    void this.announcer.announce('Code copied to the clipboard', 'polite');
+    clearTimeout(this.timer);
+    this.timer = setTimeout(() => this.copied.set(false), 1500);
   }
 }

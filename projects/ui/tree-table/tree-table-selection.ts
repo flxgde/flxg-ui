@@ -40,5 +40,8 @@ export function ignoresRowKey(event: KeyboardEvent): boolean {
 
 /** A click on a control inside the row or the end of a text selection must not select the row. */
 export function ignoresRowClick(event: Event): boolean {
-  return !!(event.target as Element).closest(CONTROLS) || !!window.getSelection()?.toString();
+  return (
+    !!(event.target as Element).closest(CONTROLS) ||
+    !!(event.target as Element).ownerDocument.defaultView?.getSelection()?.toString()
+  );
 }

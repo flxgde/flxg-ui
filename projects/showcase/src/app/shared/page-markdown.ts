@@ -8,6 +8,7 @@ import {
   signal,
 } from '@angular/core';
 import { FxButton } from '@flxg/ui/button';
+import { copyViaSelection } from './copy-via-selection';
 
 /** "Copy as Markdown" and "View as Markdown" for a page whose markdown file is served under `url`. */
 @Component({
@@ -68,17 +69,4 @@ export class ScPageMarkdown {
     clearTimeout(this.timer);
     this.timer = setTimeout(() => this.copied.set(false), 2000);
   }
-}
-
-/** Legacy copy through a hidden textarea, for contexts without `navigator.clipboard`. */
-function copyViaSelection(text: string): void {
-  const area = document.createElement('textarea');
-  area.value = text;
-  area.setAttribute('readonly', '');
-  area.style.cssText = 'position:fixed;opacity:0';
-  document.body.append(area);
-  area.select();
-  const ok = document.execCommand('copy');
-  area.remove();
-  if (!ok) throw new Error('copy command failed');
 }

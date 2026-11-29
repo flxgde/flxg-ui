@@ -38,7 +38,7 @@ export function fromInteractive(event: Event): boolean {
 
 /** Whether the user has selected text inside the row (a drag ends in a click that must not toggle it). */
 export function hasTextSelectionIn(row: HTMLElement): boolean {
-  const selection = window.getSelection();
+  const selection = row.ownerDocument.defaultView?.getSelection();
   if (!selection || selection.isCollapsed) return false;
   return row.contains(selection.anchorNode) || row.contains(selection.focusNode);
 }

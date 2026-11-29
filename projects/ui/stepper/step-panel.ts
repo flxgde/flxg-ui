@@ -1,6 +1,7 @@
 import { NgTemplateOutlet } from '@angular/common';
 import {
   ChangeDetectionStrategy,
+  DOCUMENT,
   Component,
   computed,
   ElementRef,
@@ -45,6 +46,7 @@ import { FX_STEPPER, FX_STEP_PANEL, FxStepContentContext, FxStepValue } from './
 export class FxStepPanel {
   protected readonly stepper = inject(FX_STEPPER);
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+  private readonly doc = inject(DOCUMENT);
   private readonly contents = contentChildren(FxStepContent, { descendants: true });
   protected readonly content = computed(() => this.contents().find((c) => c.owner === this));
 
@@ -69,7 +71,7 @@ export class FxStepPanel {
    * soon as the panel is hidden, so it moves to the new step header. Otherwise the focus is left alone.
    */
   private activate(value: FxStepValue): void {
-    const hadFocus = this.host.nativeElement.contains(document.activeElement);
+    const hadFocus = this.host.nativeElement.contains(this.doc.activeElement);
     this.stepper.activate(value);
     if (hadFocus && this.stepper.value() === value && value !== this.value()) {
       this.stepper.focusActiveStep();

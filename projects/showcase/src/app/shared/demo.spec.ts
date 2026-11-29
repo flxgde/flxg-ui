@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { LiveAnnouncer } from '@angular/cdk/a11y';
 import { ScDemo } from './demo';
 
 @Component({
@@ -76,5 +77,34 @@ describe('ScDemo', () => {
     const fixture = TestBed.createComponent(Snippet);
     await fixture.whenStable();
     expect(fixture.nativeElement.querySelector('sc-code-block').textContent).toContain('<b>hi</b>');
+  });
+
+  it('copies the source through a selection fallback without the Clipboard API', async () => {
+    const demo = await setup(async () => text(SOURCE));
+    vi.stubGlobal('navigator', {});
+    const exec = vi.fn().mockReturnValue(true);
+    document.execCommand = exec;
+    await demo.tab('TS');
+    await vi.waitFor(() => expect(demo.copy()).toBeDefined());
+
+    demo.copy()!.click();
+    await vi.waitFor(() => expect(exec).toHaveBeenCalledWith('copy'));
+    await vi.waitFor(() => expect(demo.el.textContent).toContain('Copied'));
+  });
+
+  it('announces a failed copy instead of showing "Copied"', async () => {
+    const demo = await setup(async () => text(SOURCE));
+    vi.stubGlobal('navigator', {
+      clipboard: { writeText: vi.fn().mockRejectedValue(new Error('denied')) },
+    });
+    const announce = vi.spyOn(TestBed.inject(LiveAnnouncer), 'announce');
+    await demo.tab('TS');
+    await vi.waitFor(() => expect(demo.copy()).toBeDefined());
+
+    demo.copy()!.click();
+    await vi.waitFor(() =>
+      expect(announce).toHaveBeenCalledWith('Copying the code failed', 'polite'),
+    );
+    expect(demo.el.textContent).not.toContain('Copied');
   });
 });
