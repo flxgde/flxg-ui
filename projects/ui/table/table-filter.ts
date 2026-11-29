@@ -1,7 +1,6 @@
-import { fxEquals } from '@flxg/ui';
+import { fxEquals, getPath } from '@flxg/ui';
 import { FxTableColumn } from './column';
 import { FxDateMatchMode, dateFilterValue, matchesDate, isRangeShaped } from './table-date-match';
-import { resolveField } from './table-field';
 
 /**
  * Filter control of a column. `options` is a checkbox list (filter value: array of option values), `date` a
@@ -92,7 +91,7 @@ function matchesGlobal(
   locale?: string,
 ): boolean {
   if (fields) {
-    return fields.some((field) => contains(resolveField(row, field), needle, locale));
+    return fields.some((field) => contains(getPath(row, field), needle, locale));
   }
   const own = typeof row === 'object' && row !== null ? Object.values(row) : [row];
   return own.some((value) => searchable(value) && contains(value, needle, locale));
@@ -116,7 +115,7 @@ export function filterRows<T>(
   return rows.filter(
     (row) =>
       active.every((column) =>
-        matchesFilter(resolveField(row, column.field), filters![column.field], column, locale),
+        matchesFilter(getPath(row, column.field), filters![column.field], column, locale),
       ) &&
       (!needle || matchesGlobal(row, globalFields, needle, locale)),
   );

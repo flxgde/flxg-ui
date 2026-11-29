@@ -3,7 +3,8 @@ import { DOCUMENT, DestroyRef, Directive, ElementRef, effect, inject, input } fr
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FxMenu } from './menu';
 
-const FOCUSABLE =
+/** "Is the event target interactive" (not the tabbable set of `FX_FOCUSABLE`): includes `summary` and every `[tabindex]`. */
+const INTERACTIVE =
   'button, a[href], input, select, textarea, summary, [contenteditable], [tabindex]';
 
 /**
@@ -27,7 +28,7 @@ const FOCUSABLE =
 export class FxContextMenuTrigger {
   readonly menu = input.required<FxMenu>({ alias: 'fxContextMenuTrigger' });
   private readonly host: HTMLElement = inject(ElementRef).nativeElement;
-  protected readonly tabindex = this.host.matches(FOCUSABLE) ? null : '0';
+  protected readonly tabindex = this.host.matches(INTERACTIVE) ? null : '0';
 
   constructor() {
     const doc = inject(DOCUMENT);

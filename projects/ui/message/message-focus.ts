@@ -1,5 +1,4 @@
-const FOCUSABLE =
-  'a[href], button, input:not([type=hidden]), select, textarea, [tabindex]:not([tabindex="-1"])';
+import { FX_FOCUSABLE } from '@flxg/ui';
 
 function isUsable(el: HTMLElement): boolean {
   // Without `checkVisibility` (old browsers, jsdom) only the `hidden` / `inert` checks below apply.
@@ -14,7 +13,7 @@ function isUsable(el: HTMLElement): boolean {
  */
 export function fxMoveFocusOut(host: HTMLElement, doc: Document): void {
   if (!host.contains(doc.activeElement)) return;
-  const outside = Array.from(doc.querySelectorAll<HTMLElement>(FOCUSABLE)).filter(
+  const outside = Array.from(doc.querySelectorAll<HTMLElement>(FX_FOCUSABLE)).filter(
     (el) => !host.contains(el) && isUsable(el),
   );
   const next = outside.find(

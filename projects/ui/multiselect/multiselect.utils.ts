@@ -1,4 +1,4 @@
-import { fxEquals } from '@flxg/ui';
+import { fxEquals, fxFormat } from '@flxg/ui';
 import { FxOptionItem } from '@flxg/ui/listbox';
 
 /** Keeps the value in the order of the options; values without option go last. */
@@ -16,5 +16,5 @@ export function orderByOptions(
 
 /** Text of the trigger for more selected options than `maxSelectedLabels`. */
 export function summaryLabel(template: string, count: number): string {
-  return template.replace('{0}', String(count));
+  return fxFormat(template, [count]);
 }

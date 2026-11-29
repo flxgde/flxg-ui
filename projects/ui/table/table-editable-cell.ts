@@ -11,11 +11,11 @@ import {
   input,
 } from '@angular/core';
 import { DOCUMENT } from '@angular/common';
-import { injectFxConfig } from '@flxg/ui';
+import { getPath, injectFxConfig } from '@flxg/ui';
 import { injectTable } from './table-api';
 import { FxEditCell } from './table-edit-cell';
 import { FxTableEditEvent } from './table-edit-event';
-import { assignField, resolveField } from './table-field';
+import { assignField } from './table-field';
 import { TABLE_EDITABLE_CELL, TABLE_EDITING_CELL } from './table.styles';
 
 const EDITOR_FOCUS = 'input, textarea, select, button, [role="combobox"], [tabindex]';
@@ -107,7 +107,7 @@ export class FxEditableCell implements FxEditCell {
   protected open(event: Event): void {
     if (!this.enabled() || this.editing()) return;
     const field = this.field();
-    this.original = field ? resolveField(this.row(), field) : undefined;
+    this.original = field ? getPath(this.row(), field) : undefined;
     this.table.beginEdit(this, this.eventOf(event));
     this.listen();
     // Render the editor now, so the input has focus before the next key press.

@@ -13,12 +13,9 @@ import {
   viewChild,
 } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
-import { injectFxConfig } from '@flxg/ui';
+import { FX_FOCUSABLE, injectFxConfig } from '@flxg/ui';
 import { FxInplaceContent } from './inplace-content';
 import { FxInplaceDisplay } from './inplace-display';
-
-const FOCUSABLE =
-  'input:not([disabled]), select:not([disabled]), textarea:not([disabled]), button:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])';
 
 /**
  * Display element that turns into editable or detailed content on click and back.
@@ -72,7 +69,7 @@ export class FxInplace {
       () => {
         const host = this.contentEl()?.nativeElement;
         const body = this.bodyEl()?.nativeElement;
-        (body?.querySelector<HTMLElement>(FOCUSABLE) ?? host)?.focus();
+        (body?.querySelector<HTMLElement>(FX_FOCUSABLE) ?? host)?.focus();
       },
       { injector: this.injector },
     );

@@ -1,4 +1,5 @@
-declare const ngDevMode: boolean | undefined;
+import { isDevMode } from '@angular/core';
+import { fxDevWarn } from './dev-warn';
 
 /** Node of a tree. Field names match PrimeNG's `TreeNode`, so app data needs no mapping. */
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -64,13 +65,12 @@ export interface FxFlattenOptions {
 const warnedKeys = new Set<string>();
 
 function warnDuplicateKey(key: string, seen: Set<string>): void {
-  if (typeof ngDevMode !== 'undefined' && ngDevMode) {
-    if (seen.has(key) && !warnedKeys.has(key)) {
-      warnedKeys.add(key);
-      console.warn(`[fx-tree] Duplicate node key "${key}"; keys must be unique.`);
-    }
-    seen.add(key);
+  if (!isDevMode()) return;
+  if (seen.has(key) && !warnedKeys.has(key)) {
+    warnedKeys.add(key);
+    fxDevWarn('tree', `Duplicate node key "${key}"; keys must be unique.`);
   }
+  seen.add(key);
 }
 
 /**

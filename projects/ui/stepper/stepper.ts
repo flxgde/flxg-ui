@@ -1,12 +1,5 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  booleanAttribute,
-  input,
-  isDevMode,
-  model,
-} from '@angular/core';
-import { injectId } from '@flxg/ui';
+import { ChangeDetectionStrategy, Component, booleanAttribute, input, model } from '@angular/core';
+import { fxDevWarn, injectId } from '@flxg/ui';
 import { stepIdFragment } from './step-ids';
 import { FX_STEPPER, FxStepListContext, FxStepValue, FxStepperContext } from './stepper.tokens';
 
@@ -59,8 +52,7 @@ export class FxStepper implements FxStepperContext {
 
   activate(value: FxStepValue): void {
     if (this.list?.isStepDisabled(value)) {
-      if (isDevMode())
-        console.warn(`fx-stepper: step "${value}" is disabled, activateCallback ignored.`);
+      fxDevWarn('stepper', `step "${value}" is disabled, activateCallback ignored.`);
       return;
     }
     this.select(value);

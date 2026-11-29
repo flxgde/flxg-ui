@@ -1,6 +1,5 @@
 import { Directive, computed, contentChild, model } from '@angular/core';
-import { injectId } from '@flxg/ui';
-import { resolveField } from './table-field';
+import { getPath, injectId } from '@flxg/ui';
 import { FxRowExpansion } from './table-row-expansion';
 import { FxTableSelection } from './table-selection';
 
@@ -28,7 +27,7 @@ export abstract class FxTableExpansion<T> extends FxTableSelection<T> {
   /** Key of a row in `expandedRowKeys`; `undefined` without `dataKey` or a value (the row cannot expand). */
   protected rowKey(row: unknown): string | undefined {
     const key = this.dataKey();
-    const value = key ? resolveField(row, key) : undefined;
+    const value = key ? getPath(row, key) : undefined;
     return value === null || value === undefined ? undefined : String(value);
   }
 

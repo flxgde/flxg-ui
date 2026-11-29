@@ -1,3 +1,5 @@
+import { fxFormat } from '@flxg/ui';
+
 /** Number of pages for `total` records; at least 1. */
 export function pageCount(total: number, rows: number): number {
   return Math.max(1, Math.ceil(total / rows));
@@ -27,7 +29,5 @@ export function formatReport(template: string, first: number, rows: number, tota
     totalPages: pageCount(total, rows),
     rows,
   };
-  return template.replace(/\{(\w+)\}/g, (match, key: string) =>
-    key in values ? String(values[key]) : match,
-  );
+  return fxFormat(template, values);
 }

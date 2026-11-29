@@ -6,7 +6,7 @@ import {
   input,
   output,
 } from '@angular/core';
-import { injectFxConfig } from '@flxg/ui';
+import { fxFormat, injectFxConfig } from '@flxg/ui';
 import { FxButton } from '@flxg/ui/button';
 import { FxPopover, FxPopoverTrigger } from '@flxg/ui/popover';
 import { FxTableColumn } from './column';
@@ -40,7 +40,7 @@ export class FxTableColumnFilter {
 
   protected readonly active = computed(() => isFilterActive(this.value(), this.column()));
   protected readonly label = computed(() =>
-    this.labels.filterColumn.replace('{0}', this.column().header ?? this.column().field),
+    fxFormat(this.labels.filterColumn, [this.column().header ?? this.column().field]),
   );
 
   protected clear(): void {

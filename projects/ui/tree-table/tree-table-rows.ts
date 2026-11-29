@@ -1,6 +1,6 @@
-import { FxCheckState, FxFlatNode, FxTreeNode, toggleChecked } from '@flxg/ui';
+import { FxCheckState, FxFlatNode, FxTreeNode, getPath, toggleChecked } from '@flxg/ui';
 import { FxTreeTableRow } from './tree-table-row';
-import { readField, sameNode, selectionList } from './tree-table-selection';
+import { sameNode, selectionList } from './tree-table-selection';
 
 export type FxTreeTableSelectionMode = 'single' | 'checkbox' | undefined;
 export type FxTreeTableSelection = FxTreeNode | FxTreeNode[] | null;
@@ -18,7 +18,7 @@ export interface FxTreeTableRowOptions {
 
 /** Name of a row for screen readers: `node.label`, else the first column's value. */
 function rowName(node: FxTreeNode, field: string | undefined): string {
-  const name = node.label ?? (field ? readField(node.data, field) : undefined);
+  const name = node.label ?? (field ? getPath(node.data, field) : undefined);
   return name == null ? '' : String(name);
 }
 

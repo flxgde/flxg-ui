@@ -1,4 +1,5 @@
+import { fxFormat } from '@flxg/ui';
 /** Picks the singular label for a count of 1, otherwise the plural one with `{0}` replaced by the count. */
 export function countLabel(count: number, one: string, many: string): string {
-  return count === 1 ? one : many.replace('{0}', String(count));
+  return count === 1 ? one : fxFormat(many, [count]);
 }

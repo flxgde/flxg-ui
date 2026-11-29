@@ -51,10 +51,10 @@
               <td [class]="styles.cell">
                 @if (first) {
                   <fx-tree-table-toggler [row]="row">
-                    {{ readField(row.node.data, column.field) }}
+                    {{ getPath(row.node.data, column.field) }}
                   </fx-tree-table-toggler>
                 } @else {
-                  {{ readField(row.node.data, column.field) }}
+                  {{ getPath(row.node.data, column.field) }}
                 }
               </td>
             }

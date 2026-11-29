@@ -1,3 +1,4 @@
+import { fxDevWarn, fxFormat } from '@flxg/ui';
 import {
   DestroyRef,
   ElementRef,
@@ -64,8 +65,9 @@ export abstract class FxTableColumnOrder<T> extends FxTableData<T> {
       effect(() => {
         if (this.reorderableColumns() && !this.columns().length) {
           untracked(() =>
-            console.warn(
-              'fx-table: `reorderableColumns` needs the `columns` input (also in template mode).',
+            fxDevWarn(
+              'table',
+              '`reorderableColumns` needs the `columns` input (also in template mode).',
             ),
           );
         }
@@ -147,10 +149,7 @@ export abstract class FxTableColumnOrder<T> extends FxTableData<T> {
     });
     const label = after[indexOf(after)].header ?? field;
     this.announcer.announce(
-      this.config.labels.columnMoved
-        .replace('{0}', label)
-        .replace('{1}', String(indexOf(after) + 1))
-        .replace('{2}', String(after.length)),
+      fxFormat(this.config.labels.columnMoved, [label, indexOf(after) + 1, after.length]),
     );
     return true;
   }

@@ -13,16 +13,6 @@ export function selectionList(
   return Array.isArray(selection) ? selection : [selection as FxTreeNode];
 }
 
-/** Reads a dotted field path from `data`; `undefined` when a segment is missing. */
-export function readField(data: unknown, field: string): unknown {
-  let value = data;
-  for (const key of field.split('.')) {
-    if (value == null) return undefined;
-    value = (value as Record<string, unknown>)[key];
-  }
-  return value;
-}
-
 const CONTROLS = 'a[href], button, input, select, textarea, label, [role="checkbox"]';
 
 /**

@@ -1,3 +1,5 @@
+import { getPath } from './path';
+
 /** Key (dot paths allowed) or function. */
 export type FxOptionAccessor<T, R> = string | ((option: T) => R);
 
@@ -14,16 +16,6 @@ export interface FxOptionGroupConfig {
   optionGroupLabel?: string;
   /** Default `'items'`. */
   optionGroupChildren?: string;
-}
-
-/** Reads `a.b.c` from an object; `undefined` when a step is missing. */
-export function getPath(source: unknown, path: string): unknown {
-  let current = source;
-  for (const key of path.split('.')) {
-    if (current === null || current === undefined) return undefined;
-    current = (current as Record<string, unknown>)[key];
-  }
-  return current;
 }
 
 function isObject(value: unknown): value is Record<string, unknown> {

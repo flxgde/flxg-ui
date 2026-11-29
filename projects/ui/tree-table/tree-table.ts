@@ -18,6 +18,7 @@ import {
   FxTreeNode,
   checkStates,
   flattenTree,
+  getPath,
   injectFxConfig,
 } from '@flxg/ui';
 import { FxSpinner } from '@flxg/ui/spinner';
@@ -28,7 +29,7 @@ import { FxTreeTableHeader } from './tree-table-header';
 import { FxTreeTableNodeEvent, FxTreeTableRow } from './tree-table-row';
 import { FxTreeTableSelection, buildRow, nextSelection } from './tree-table-rows';
 import { FxTreeTableRowTemplate } from './tree-table-row-template';
-import { ignoresRowClick, ignoresRowKey, readField, selectionList } from './tree-table-selection';
+import { ignoresRowClick, ignoresRowKey, selectionList } from './tree-table-selection';
 import { FxTreeTableToggler } from './tree-table-toggler';
 import { TREE_TABLE_ROW, TREE_TABLE_STYLES } from './tree-table.styles';
 
@@ -60,7 +61,7 @@ const NO_STATES = new Map<string, FxCheckState>();
 export class FxTreeTable {
   protected readonly config = injectFxConfig();
   protected readonly styles = TREE_TABLE_STYLES;
-  protected readonly readField = readField;
+  protected readonly getPath = getPath;
   private readonly body = viewChild.required<ElementRef<HTMLElement>>('body');
   private readonly activeKey = signal<string | null>(null);
 

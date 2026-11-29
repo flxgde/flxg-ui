@@ -1,3 +1,4 @@
+import { getPath } from '@flxg/ui';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -39,7 +40,6 @@ import { FxTableColumnFilter } from './table-column-filter';
 import { FxTableFilterPanel } from './table-filter-panel';
 import { FxTableFilterToggle } from './table-filter-toggle';
 import { FxTableFilterContext } from './table-filter-template';
-import { resolveField } from './table-field';
 import { FxTableExpandToggle } from './table-expand-toggle';
 import { FX_TABLE_API } from './table-api';
 import { FxTableScroll } from './table-scroll';
@@ -155,7 +155,7 @@ export class FxTable<T = unknown> extends FxTableScroll<T> {
   }
 
   protected cellValue(row: unknown, column: FxTableColumn<T>): unknown {
-    return resolveField(row, column.field);
+    return getPath(row, column.field);
   }
 
   protected editorContext(row: unknown, column: FxTableColumn<T>): FxColumnEditorContext {

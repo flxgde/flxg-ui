@@ -1,3 +1,4 @@
+import { fxDevWarn } from '@flxg/ui';
 import {
   Directive,
   OnInit,
@@ -89,7 +90,7 @@ export abstract class FxTableSource<T> implements OnInit {
       effect(() => {
         if (warned || !this.lazy() || !this.pageSize() || this.totalRecords() !== undefined) return;
         warned = true;
-        console.warn('fx-table: set `totalRecords` so the paginator knows the page count.');
+        fxDevWarn('table', 'set `totalRecords` so the paginator knows the page count.');
       });
     }
     effect(() => {
@@ -104,8 +105,7 @@ export abstract class FxTableSource<T> implements OnInit {
     if (!kind) return;
     const key = this.stateKey();
     if (!key) {
-      if (isDevMode())
-        console.warn('fx-table: `stateStorage` needs a `stateKey`; state is not stored.');
+      fxDevWarn('table', '`stateStorage` needs a `stateKey`; state is not stored.');
       return;
     }
     this.storage = tableStorage(kind);

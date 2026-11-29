@@ -1,3 +1,4 @@
+import { fxDevWarn } from '@flxg/ui';
 import { Directive, TemplateRef, inject, input } from '@angular/core';
 import { FxTableColumn } from './column';
 
@@ -50,7 +51,7 @@ export function warnEditableColumns(
         : `"${column.field}" has no ng-template[fxColumnEditor="${column.field}"] and stays read-only`;
     if (problem && !warned.has(problem)) {
       warned.add(problem);
-      console.warn(`[fx-table] editable column ${problem}.`);
+      fxDevWarn('table', `editable column ${problem}.`);
     }
   }
 }

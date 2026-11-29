@@ -20,6 +20,7 @@ import {
   viewChild,
 } from '@angular/core';
 import {
+  FX_FOCUSABLE,
   FX_OVERLAY_PANEL,
   FxPlacement,
   fxConnectedPositions,
@@ -27,8 +28,6 @@ import {
   injectId,
 } from '@flxg/ui';
 import { Subscription } from 'rxjs';
-
-const FOCUSABLE = 'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])';
 
 /**
  * Floating panel with arbitrary content, opened by `[fxPopoverTrigger]`. Closes on Escape and
@@ -81,7 +80,7 @@ export class FxPopover {
       () => {
         const pane = ref.overlayElement;
         (
-          pane.querySelector<HTMLElement>(FOCUSABLE) ??
+          pane.querySelector<HTMLElement>(FX_FOCUSABLE) ??
           pane.querySelector<HTMLElement>('[role=dialog]')
         )?.focus();
       },

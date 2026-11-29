@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, booleanAttribute, input, model } from '@angular/core';
-import { injectId } from '@flxg/ui';
+import { fxIdFragment, injectId } from '@flxg/ui';
 import { FX_TABS, FxTabValue, FxTabsContext } from './tabs.tokens';
 
 /**
@@ -50,19 +50,10 @@ export class FxTabs implements FxTabsContext {
   }
 
   tabId(value: FxTabValue): string {
-    return `${this.baseId}-tab-${sanitize(value)}`;
+    return `${this.baseId}-tab-${fxIdFragment(value)}`;
   }
 
   panelId(value: FxTabValue): string {
-    return `${this.baseId}-panel-${sanitize(value)}`;
+    return `${this.baseId}-panel-${fxIdFragment(value)}`;
   }
-}
-
-/**
- * Injective id fragment: the type is part of it (`1` vs `'1'`) and every character other than
- * `[A-Za-z0-9-.!~*'()]` becomes `_` + hex (a literal `_` is escaped too), so different values never collide.
- */
-function sanitize(value: FxTabValue): string {
-  const encoded = encodeURIComponent(String(value)).replace(/_/g, '%5F').replace(/%/g, '_');
-  return `${typeof value === 'number' ? 'n' : 's'}-${encoded}`;
 }

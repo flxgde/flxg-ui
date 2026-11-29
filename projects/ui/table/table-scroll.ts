@@ -1,3 +1,4 @@
+import { fxDevWarn } from '@flxg/ui';
 import {
   Directive,
   Injector,
@@ -54,7 +55,7 @@ export abstract class FxTableScroll<T> extends FxTableTemplate<T> {
             : this.expansionTemplate()
               ? '`virtualScroll` ignores row expansion.'
               : '';
-        if (problem) untracked(() => console.warn(`fx-table: ${problem}`));
+        if (problem) untracked(() => fxDevWarn('table', problem));
       });
     }
   }

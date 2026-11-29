@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
-import { injectFxConfig } from '@flxg/ui';
+import { fxFormat, injectFxConfig } from '@flxg/ui';
 import { FxSelect } from '@flxg/ui/select';
 import { clampFirst, formatReport, pageCount, pageWindow } from './table-page';
 import {
@@ -51,7 +51,7 @@ export class FxTablePaginator {
   });
 
   protected pageLabel(page: number): string {
-    return this.labels.pageN.replace('{0}', String(page + 1));
+    return fxFormat(this.labels.pageN, [page + 1]);
   }
 
   protected go(page: number): void {

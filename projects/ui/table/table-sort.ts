@@ -1,4 +1,4 @@
-import { resolveField } from './table-field';
+import { getPath } from '@flxg/ui';
 
 /** `1` = ascending, `-1` = descending. */
 export type FxSortOrder = 1 | -1;
@@ -57,7 +57,7 @@ export function sortRows<T>(
   const entries = rows.map((row, index) => ({
     row,
     index,
-    keys: sort.map((meta) => resolveField(row, meta.field)),
+    keys: sort.map((meta) => getPath(row, meta.field)),
   }));
   entries.sort((a, b) => {
     for (let i = 0; i < sort.length; i++) {

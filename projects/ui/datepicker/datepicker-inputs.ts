@@ -8,7 +8,7 @@ import {
   model,
   signal,
 } from '@angular/core';
-import { FxFormControl, FxSize, injectFxConfig, injectId } from '@flxg/ui';
+import { FxFormControl, FxSize, fxDevWarn, injectFxConfig, injectId } from '@flxg/ui';
 import { FxCalendarSelectionMode } from './calendar-selection';
 import { resolveDatePattern } from './date-pattern';
 import { FxDateRange } from './date-range';
@@ -81,7 +81,7 @@ export abstract class FxDatePickerInputs extends FxFormControl<Date | FxDateRang
     if (isDevMode()) {
       effect(() => {
         if (this.showTime() && this.selectionMode() === 'range') {
-          console.warn('[fx-datepicker] showTime works with selectionMode="single" only.');
+          fxDevWarn('datepicker', 'showTime works with selectionMode="single" only.');
         }
       });
     }
