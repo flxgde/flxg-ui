@@ -218,5 +218,12 @@ describe('FxCalendar', () => {
     minute.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowUp', cancelable: true }));
     await t.stable();
     expect(t.host.value()).toEqual(new Date(2026, 2, 10, 0, 36));
+
+    // back to the committed minute: the model does not change, the field must still show it
+    minute.value = '37';
+    minute.dispatchEvent(new Event('input'));
+    minute.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', cancelable: true }));
+    await t.stable();
+    expect(minute.value).toBe('36');
   });
 });

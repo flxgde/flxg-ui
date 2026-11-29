@@ -32,8 +32,10 @@ export class FxCalendarTime {
     if (delta) {
       event.preventDefault();
       // Count from the typed text: it is only committed on `change`, which arrow keys do not trigger.
-      const typed = this.parse(field, (event.target as HTMLInputElement).value);
-      this.emit(field, (typed ?? this[field]()) + delta);
+      const input = event.target as HTMLInputElement;
+      const typed = this.parse(field, input.value);
+      // Write back like `set()`: when the result equals the model, the binding does not update the field.
+      input.value = this.pad(this.emit(field, (typed ?? this[field]()) + delta));
     }
   }
 
@@ -52,7 +54,8 @@ export class FxCalendarTime {
     this.emit(field, value);
   }
 
-  private emit(field: 'hour' | 'minute', raw: number): void {
+  /** Emits the time with `field` set to `raw` (wrapped into its range) and returns the wrapped value. */
+  private emit(field: 'hour' | 'minute', raw: number): number {
     const size = field === 'hour' ? 24 : 60;
     const next = {
       hour: this.hour(),
@@ -60,5 +63,6 @@ export class FxCalendarTime {
       [field]: ((raw % size) + size) % size,
     };
     this.timeChange.emit(next);
+    return next[field];
   }
 }

@@ -9,13 +9,7 @@ import {
   input,
   signal,
 } from '@angular/core';
-import {
-  FX_FIELD_CONTROL,
-  FxField,
-  FxSize,
-  injectFxConfig,
-  injectNgControlInvalid,
-} from '@flxg/ui';
+import { FX_FIELD_CONTROL, FxField, FxSize, injectFxConfig, injectNgControlState } from '@flxg/ui';
 import { INPUT_BASE, INPUT_SIZES, INPUT_TEXTAREA_SIZES } from './input.styles';
 
 /**
@@ -63,7 +57,7 @@ export class FxInput implements FxField {
   /** Full width. */
   readonly fluid = input(false, { transform: booleanAttribute });
 
-  private readonly ngControlInvalid = injectNgControlInvalid();
+  private readonly ngControlInvalid = injectNgControlState().invalid;
   /** Invalid and touched, from the inputs (Signal Forms) or the bound `NgControl` (ngModel, reactive forms). */
   protected readonly errorState = computed(
     () => (this.invalid() && this.touched()) || this.ngControlInvalid(),

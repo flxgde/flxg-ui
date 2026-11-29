@@ -47,14 +47,12 @@ export function injectNgControlState(): FxNgControlState {
       const control = ngControl()?.control;
       return !!control && !!control.invalid && !!control.touched;
     }),
+    // `hasValidator` compares function identity: `Validators.required` is found, the template-driven `required`
+    // attribute (its own validator function) is not – components read their `required` input for that. It is
+    // re-read on control events, so `setValidators()` shows after `updateValueAndValidity()`.
     required: computed(() => {
       version();
       return !!ngControl()?.control?.hasValidator?.(Validators.required);
     }),
   };
-}
-
-/** `true` while the bound `NgControl` is invalid *and* touched (see `injectNgControlState`). */
-export function injectNgControlInvalid(): Signal<boolean> {
-  return injectNgControlState().invalid;
 }
