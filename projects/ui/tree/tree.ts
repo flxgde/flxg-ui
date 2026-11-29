@@ -46,7 +46,7 @@ import { FxTreeNodeEvent, FxTreeSelection, FxTreeSelectionMode } from './tree.ty
   imports: [FxTreeNodeItem, FxInput, FxSpinner],
   host: {
     '(keydown)': 'handleKeydown($event)',
-    '[class]': "'relative block ' + (plain() ? '' : frame)",
+    '[class]': "'relative isolate block ' + (plain() ? '' : frame)",
   },
   templateUrl: './tree.html',
 })

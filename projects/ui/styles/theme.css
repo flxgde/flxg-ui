@@ -300,3 +300,25 @@
     transform: scaleX(0);
   }
 }
+
+/*
+ * Visually hidden text of the CDK (live announcer region, screen-reader anchors). The CDK injects this rule only
+ * when a directive such as `cdkAriaLive` is used, not for `LiveAnnouncer` (toast announcements), so the theme ships it.
+ */
+.cdk-visually-hidden {
+  border: 0;
+  clip: rect(0 0 0 0);
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  padding: 0;
+  position: absolute;
+  width: 1px;
+  white-space: nowrap;
+  outline: 0;
+  left: 0;
+}
+[dir='rtl'] .cdk-visually-hidden {
+  left: auto;
+  right: 0;
+}

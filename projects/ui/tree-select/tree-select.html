@@ -9,7 +9,7 @@
   [attr.aria-expanded]="isOpen()"
   [attr.aria-controls]="isOpen() ? treeId : null"
   [attr.aria-invalid]="errorState() || null"
-  [attr.aria-required]="required() || null"
+  [attr.aria-required]="isRequired() || null"
   [attr.aria-label]="ariaLabel() || null"
   [attr.aria-labelledby]="ariaLabelledby() || null"
   [attr.aria-busy]="loading() || null"
@@ -68,7 +68,7 @@
 
 <ng-template #panel>
   <div
-    class="overflow-hidden transition-[opacity,translate] duration-fx-slow ease-fx-out starting:-translate-y-1 starting:opacity-0 data-leaving:-translate-y-1 data-leaving:opacity-0"
+    class="grow overflow-hidden transition-[opacity,translate] duration-fx-slow ease-fx-out starting:-translate-y-1 starting:opacity-0 data-leaving:-translate-y-1 data-leaving:opacity-0"
     [class]="panelClass"
   >
     <div class="max-h-(--fx-option-list-max-height,18rem) overflow-auto">

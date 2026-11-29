@@ -14,7 +14,7 @@ import {
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { FX_FIELD_CONTROL, FxField, isEmptyValue } from './field';
-import { injectNgControlInvalid } from './ng-control-state';
+import { injectNgControlState } from './ng-control-state';
 
 /**
  * Base class for every @flxg/ui form control.
@@ -45,7 +45,7 @@ export abstract class FxFormControl<T> implements ControlValueAccessor, FxField 
   readonly touched = model(false);
 
   private readonly formDisabled = signal(false);
-  private readonly ngControlInvalid = injectNgControlInvalid();
+  private readonly ngControlState = injectNgControlState();
   private readonly hostElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   /** @internal Written by the host listeners. */
   protected readonly focusedState = signal(false);
@@ -61,8 +61,11 @@ export abstract class FxFormControl<T> implements ControlValueAccessor, FxField 
    * (ngModel, reactive forms). Drives `aria-invalid`, and the error styling.
    */
   readonly errorState = computed(
-    () => (this.invalid() && this.touched()) || this.ngControlInvalid(),
+    () => (this.invalid() && this.touched()) || this.ngControlState.invalid(),
   );
+
+  /** Required through the input, or through `Validators.required` on the bound form control (`aria-required`). */
+  readonly isRequired = computed(() => this.required() || this.ngControlState.required());
 
   /** Disabled through the input or through the bound form control. */
   readonly isDisabled = computed(() => this.disabled() || this.formDisabled());

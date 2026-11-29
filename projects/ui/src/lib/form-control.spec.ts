@@ -13,7 +13,7 @@ import { FxFormControl, provideFxValueAccessor } from './form-control';
     [value]="value()"
     [disabled]="isDisabled()"
     [attr.aria-invalid]="errorState() || null"
-    [attr.aria-required]="required() || null"
+    [attr.aria-required]="isRequired() || null"
     (input)="set($any($event.target).value)"
     (blur)="markTouched()"
   />`,
@@ -99,6 +99,30 @@ describe('FxFormControl error state from the bound NgControl', () => {
     input.dispatchEvent(new Event('blur'));
     await fixture.whenStable();
     expect(input.getAttribute('aria-invalid')).toBe('true');
+  });
+});
+
+describe('FxFormControl required state', () => {
+  it('exposes aria-required for Validators.required and the required attribute', async () => {
+    @Component({
+      imports: [TestControl, ReactiveFormsModule, FormsModule],
+      template: `
+        <fx-test-control id="reactive" [formControl]="ctrl" />
+        <fx-test-control id="plain" [formControl]="optional" />
+        <fx-test-control id="attr" required />
+      `,
+    })
+    class Host {
+      ctrl = new FormControl('', Validators.required);
+      optional = new FormControl('');
+    }
+    const fixture = TestBed.createComponent(Host);
+    await fixture.whenStable();
+    const aria = (id: string) =>
+      fixture.nativeElement.querySelector(`#${id} input`).getAttribute('aria-required');
+    expect(aria('reactive')).toBe('true');
+    expect(aria('plain')).toBeNull();
+    expect(aria('attr')).toBe('true');
   });
 });
 

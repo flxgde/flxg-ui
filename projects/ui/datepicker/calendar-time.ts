@@ -31,17 +31,22 @@ export class FxCalendarTime {
     const delta = event.key === 'ArrowUp' ? 1 : event.key === 'ArrowDown' ? -1 : 0;
     if (delta) {
       event.preventDefault();
-      this.emit(field, this[field]() + delta);
+      // Count from the typed text: it is only committed on `change`, which arrow keys do not trigger.
+      const typed = this.parse(field, (event.target as HTMLInputElement).value);
+      this.emit(field, (typed ?? this[field]()) + delta);
     }
+  }
+
+  /** The text as a number clamped to the field's range, `null` when it is not a number. */
+  private parse(field: 'hour' | 'minute', text: string): number | null {
+    const parsed = parseInt(text, 10);
+    return Number.isNaN(parsed) ? null : Math.min(Math.max(parsed, 0), field === 'hour' ? 23 : 59);
   }
 
   protected set(field: 'hour' | 'minute', event: Event): void {
     const input = event.target as HTMLInputElement;
-    const parsed = parseInt(input.value, 10);
     // Reset the field when the typed text is not a number.
-    const value = Number.isNaN(parsed)
-      ? this[field]()
-      : Math.min(Math.max(parsed, 0), field === 'hour' ? 23 : 59);
+    const value = this.parse(field, input.value) ?? this[field]();
     // Always write back: an unchanged value emits nothing, so "99" would stay in the field.
     input.value = this.pad(value);
     this.emit(field, value);

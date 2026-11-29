@@ -52,7 +52,7 @@ const SIZES: Record<FxSize, string> = {
   providers: [provideFxValueAccessor(() => FxSelectButton)],
   host: {
     role: 'group',
-    '[class]': 'fluid() ? "flex w-full [&>*]:flex-1" : "inline-flex"',
+    '[class]': 'fluid() ? "isolate flex w-full [&>*]:flex-1" : "isolate inline-flex"',
     '[attr.aria-label]': 'ariaLabel() || null',
     '[attr.aria-invalid]': 'errorState() || null',
   },

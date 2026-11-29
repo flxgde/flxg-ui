@@ -68,6 +68,9 @@ source code without building the library.
   import would add a dependency between unrelated entry points (the select trigger in `listbox` copies the input look).
 - Component-specific knobs follow `var(--fx-<component>-<prop>, <global token>)`, e.g. `--fx-button-radius`.
 
+- Components never leak a z-index: internal stacking (`z-10` on a focused segment, sticky headers, masks) happens inside
+  an `isolate` host or wrapper, so a library component cannot paint over page chrome such as a sticky top bar.
+
 ## Theme presets (mechanism)
 
 - `theme.css` declares `@layer fx-base, fx-theme;`. The defaults sit in `fx-base`; a preset file puts its

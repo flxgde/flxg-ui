@@ -8,11 +8,19 @@ import {
   signal,
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { AbstractControl, NgControl } from '@angular/forms';
+import { AbstractControl, NgControl, Validators } from '@angular/forms';
+
+/** State of the `NgControl` bound to a form control host, see `injectNgControlState`. */
+export interface FxNgControlState {
+  /** The bound control is invalid *and* touched. */
+  readonly invalid: Signal<boolean>;
+  /** The bound control has `Validators.required` (reactive forms, `ngModel` with `required`). */
+  readonly required: Signal<boolean>;
+}
 
 /**
- * `true` while the `NgControl` bound to the host (ngModel, formControl, formControlName, or the interop control of a
- * Signal Forms `[formField]`) is invalid *and* touched; `false` without a bound control.
+ * State of the `NgControl` bound to the host (ngModel, formControl, formControlName, or the interop control of a
+ * Signal Forms `[formField]`); `false` without a bound control.
  *
  * `NgControl` is looked up lazily after the first render: it injects `NG_VALUE_ACCESSOR`, which is the component
  * being constructed, so injecting it in the constructor would be a cycle. Classic controls are not signal based and
@@ -20,7 +28,7 @@ import { AbstractControl, NgControl } from '@angular/forms';
  * Limitation: the control is read once after the first render. Swapping the bound control at runtime
  * (`[formControl]="a"` to `"b"`, a changed `formControlName`) is not followed. Call in an injection context.
  */
-export function injectNgControlInvalid(): Signal<boolean> {
+export function injectNgControlState(): FxNgControlState {
   const injector = inject(Injector);
   const destroyRef = inject(DestroyRef);
   const ngControl = signal<NgControl | null>(null);
@@ -33,9 +41,20 @@ export function injectNgControlInvalid(): Signal<boolean> {
     events?.pipe(takeUntilDestroyed(destroyRef)).subscribe(() => version.update((v) => v + 1));
   });
 
-  return computed(() => {
-    version();
-    const control = ngControl()?.control;
-    return !!control && !!control.invalid && !!control.touched;
-  });
+  return {
+    invalid: computed(() => {
+      version();
+      const control = ngControl()?.control;
+      return !!control && !!control.invalid && !!control.touched;
+    }),
+    required: computed(() => {
+      version();
+      return !!ngControl()?.control?.hasValidator?.(Validators.required);
+    }),
+  };
+}
+
+/** `true` while the bound `NgControl` is invalid *and* touched (see `injectNgControlState`). */
+export function injectNgControlInvalid(): Signal<boolean> {
+  return injectNgControlState().invalid;
 }

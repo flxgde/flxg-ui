@@ -208,4 +208,15 @@ describe('FxCalendar', () => {
     await t.stable();
     expect(t.host.value()).toEqual(new Date(2026, 2, 12, 14, 0));
   });
+
+  it('steps the minute from the typed text, not from the committed value', async () => {
+    vi.setSystemTime(new Date(2026, 2, 10, 9, 30));
+    const t = await mount((host) => host.time.set(true));
+    const minute = t.root.querySelector<HTMLInputElement>('input[aria-label=Minute]')!;
+    minute.value = '35'; // typed, `change` not fired yet
+    minute.dispatchEvent(new Event('input'));
+    minute.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowUp', cancelable: true }));
+    await t.stable();
+    expect(t.host.value()).toEqual(new Date(2026, 2, 10, 0, 36));
+  });
 });

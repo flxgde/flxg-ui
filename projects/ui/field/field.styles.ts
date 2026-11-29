@@ -14,7 +14,7 @@ export const INPUT_ICON: Record<FxInputIconPosition, string> = {
 };
 
 export const INPUT_GROUP =
-  'relative flex items-stretch ' +
+  'relative isolate flex items-stretch ' +
   '[&>*]:relative [&>*:focus-within]:z-10 [&>input]:flex-1 ' +
   '[&>*:not(:first-child)]:-ms-px [&>*:not(:first-child)]:rounded-s-none ' +
   '[&>*:not(:last-child)]:rounded-e-none';

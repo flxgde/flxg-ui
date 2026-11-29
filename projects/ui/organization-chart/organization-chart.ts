@@ -41,7 +41,7 @@ import { FxOrgChartContext } from './organization-chart.context';
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [FxOrgChartNode],
   host: {
-    class: 'block overflow-x-auto',
+    class: 'isolate block overflow-x-auto',
     // The name lives on the list; the attribute written on the host is dropped.
     '[attr.aria-label]': 'null',
     '[attr.aria-labelledby]': 'null',

@@ -120,6 +120,27 @@ describe('FxMultiSelect', () => {
     expect(t.trigger().textContent).toContain('3 items selected');
   });
 
+  it('never exceeds selectionLimit when options are chosen faster than change detection', async () => {
+    @Component({
+      imports: [FxMultiSelect, FormsModule],
+      template: `<fx-multiselect [options]="fruits" [selectionLimit]="2" [(ngModel)]="value" />`,
+    })
+    class Host {
+      fruits = FRUITS;
+      value: string[] = [];
+    }
+    const t = mount(Host);
+    await t.stable();
+    t.trigger().click();
+    await t.stable();
+    const [first, second, third] = t.options();
+    first.click();
+    second.click();
+    third.click(); // no change detection in between: this option is not rendered as disabled yet
+    await t.stable();
+    expect(t.host.value).toEqual(['Apple', 'Banana']);
+  });
+
   it('removes chips without opening the popup', async () => {
     @Component({
       imports: [FxMultiSelect, FormsModule],

@@ -90,6 +90,8 @@ export class FxMultiSelect extends FxDropdownControl<unknown[]> {
 
   /** Toggles an option; the value stays in the order of the options. */
   protected select(item: FxOptionItem): void {
+    // The rendered `disabled` state lags behind fast input: check the limit here, removing stays allowed.
+    if (this.disableUnselected() && !this.isSelectedValue(item.value)) return;
     this.setValue(toggleValue(this.value(), item.value, this.dataKey()));
   }
 

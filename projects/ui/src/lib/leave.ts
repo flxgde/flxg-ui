@@ -77,10 +77,16 @@ export function fxLeaveOverlay(
   const backdrop = ref.backdropElement;
   const cancel = fxLeave([pane, pane.firstElementChild], finish);
   // The backdrop fades out together with the panel instead of after the disposal (the CDK would start it only then).
-  if (pane.hasAttribute('data-leaving')) backdrop?.classList.remove(BACKDROP_SHOWING);
+  if (pane.hasAttribute('data-leaving')) {
+    backdrop?.classList.remove(BACKDROP_SHOWING);
+    // The pane is inert, but the fading backdrop would still catch the next click (e.g. on a button that opens another overlay).
+    if (backdrop) backdrop.style.pointerEvents = 'none';
+  }
   return () => {
     cancel();
-    if (pane.isConnected && !pane.hasAttribute('data-leaving'))
+    if (pane.isConnected && !pane.hasAttribute('data-leaving')) {
       backdrop?.classList.add(BACKDROP_SHOWING);
+      if (backdrop) backdrop.style.pointerEvents = '';
+    }
   };
 }

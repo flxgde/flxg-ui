@@ -93,3 +93,15 @@ the browser; the "likely cause" is from reading the code and must be confirmed b
 ## Open questions
 
 (Implementer: add questions here instead of guessing.)
+
+Step 1 (implementer, no Chrome permission was granted, so CSS fixes are unverified in the browser):
+
+- Item 3: the CDK does not load its visually-hidden rule for `LiveAnnouncer` (only for `cdkAriaLive` etc.), so the rule
+  now ships in `theme.css`. Please confirm on /toast that the text is hidden.
+- Item 6: cause assumed (not measured): `overscroll-contain` on the options lists inside the panel body blocks wheel
+  chaining even when they do not overflow; fixed with `overscroll-auto!` on descendants of the panel body.
+- Item 7: editing cell now has no padding and the editor has `w-0 min-w-full`; needs a visual check (row height,
+  column widths, `fx-select` and plain `input` editors, alignment of text 12 px left of the display text).
+- Item 8: the backdrop of a leaving overlay gets `pointer-events: none`; no test (it would assert an inline style).
+- Item 9: `required` also comes from `Validators.required` on the bound control (`FxFormControl.isRequired`); the
+  other controls (datepicker, checkbox, toggle, radio group) still bind `required()` only.

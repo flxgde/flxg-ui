@@ -37,7 +37,7 @@ import { FxSpinner } from '@flxg/ui/spinner';
   selector: 'fx-block-ui',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [NgTemplateOutlet, FxSpinner],
-  host: { class: 'relative block' },
+  host: { class: 'relative isolate block' },
   templateUrl: './block-ui.html',
 })
 export class FxBlockUi {

@@ -1,6 +1,6 @@
 export const TABLE_HOST = 'block w-full';
 /** Building block for flxg table components. */
-export const TABLE_SCROLL = 'overflow-x-auto';
+export const TABLE_SCROLL = 'isolate overflow-x-auto';
 /** Building block for flxg table components. */
 export const TABLE_ROOT =
   'w-full border-collapse text-left text-[length:var(--fx-table-font-size,0.875rem)] text-fx-fg';
@@ -98,8 +98,13 @@ export const TABLE_STYLES = {
 /** An editable cell (`td[fxEditableCell]`): focusable and clickable. */
 export const TABLE_EDITABLE_CELL =
   'cursor-pointer hover:bg-fx-bg-muted focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-(--fx-ring-color)';
-/** The cell while its editor is open: the input shows the focus ring, not the cell. */
-export const TABLE_EDITING_CELL = 'outline-none';
+/**
+ * The cell while its editor is open: the input shows the focus ring, not the cell. The editor fills the cell box
+ * instead of padding it (a control is as high as the padded row text) and has no intrinsic width (`w-0 min-w-full`),
+ * so opening it does not resize the columns.
+ */
+export const TABLE_EDITING_CELL =
+  'p-0! outline-none [&>*]:block [&>*]:w-0 [&>*]:min-w-full [&>fx-cell-editor>*]:w-full';
 
 /**
  * A reorderable header cell (`th[fxReorderableColumn]`): grab cursor, the placeholder dims, the drag preview
