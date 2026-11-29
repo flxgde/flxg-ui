@@ -14,8 +14,6 @@ import { FxDropdownControl, FxOptionItem, FxOptionList, flattenEntries } from '@
 import { FxSpinner } from '@flxg/ui/spinner';
 import { orderByOptions, summaryLabel } from './multiselect.utils';
 
-const OPEN_KEYS = ['ArrowDown', 'ArrowUp', 'Enter', ' '];
-
 /**
  * Dropdown for several values (array). Same options handling as `fx-select`; the selection is
  * shown as comma separated text or as removable chips. Selecting keeps the popup open.
@@ -88,15 +86,6 @@ export class FxMultiSelect extends FxDropdownControl<unknown[]> {
 
   protected override triggerExtra(): string {
     return this.display() === 'chip' ? 'h-auto' : '';
-  }
-
-  protected handleKeydown(event: KeyboardEvent): void {
-    if (this.isOpen()) {
-      this.optionList()?.handleKeydown(event);
-    } else if (OPEN_KEYS.includes(event.key)) {
-      event.preventDefault();
-      this.open();
-    }
   }
 
   /** Toggles an option; the value stays in the order of the options. */

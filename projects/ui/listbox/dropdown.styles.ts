@@ -21,3 +21,15 @@ export const SELECT_TRIGGER_SIZES: Record<FxSize, string> = {
 
 /** Open / close chevron at the end of the trigger. */
 export const SELECT_CHEVRON = 'size-4 shrink-0 text-fx-fg-muted';
+
+/** Host classes of a dropdown control (`fluid` = full width). */
+export function dropdownHostClasses(fluid: boolean): string {
+  return (
+    'relative min-w-0 align-middle text-sm ' + (fluid ? 'block w-full' : 'inline-block min-w-48')
+  );
+}
+
+/** Classes of the trigger element; `extra` adds component specific ones. */
+export function dropdownTriggerClasses(size: FxSize, extra = ''): string {
+  return `${SELECT_TRIGGER} ${SELECT_TRIGGER_SIZES[size]} py-1 ${extra}`;
+}

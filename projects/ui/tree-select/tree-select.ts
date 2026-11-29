@@ -6,7 +6,6 @@ import {
   Injector,
   TemplateRef,
   ViewContainerRef,
-  afterNextRender,
   booleanAttribute,
   computed,
   contentChildren,
@@ -27,11 +26,10 @@ import {
 } from '@flxg/ui';
 import { FxChip } from '@flxg/ui/chip';
 import {
-  FxDropdown,
-  FxDropdownCloseReason,
+  FxDropdownTrigger,
   SELECT_CHEVRON,
-  SELECT_TRIGGER,
-  SELECT_TRIGGER_SIZES,
+  dropdownHostClasses,
+  dropdownTriggerClasses,
 } from '@flxg/ui/listbox';
 import { FxSpinner } from '@flxg/ui/spinner';
 import {
@@ -43,8 +41,6 @@ import {
   displayedNodes,
   toggleSelection,
 } from '@flxg/ui/tree';
-
-const OPEN_KEYS = ['ArrowDown', 'ArrowUp', 'Enter', ' '];
 
 /**
  * Dropdown that selects from a tree (`p-treeselect`): the value is the node (`single`) or the array of nodes
@@ -78,7 +74,13 @@ export class FxTreeSelect extends FxFormControl<FxTreeSelection> {
   private readonly panel = viewChild.required<TemplateRef<unknown>>('panel');
   private readonly tree = viewChild(FxTree);
   protected readonly templates = contentChildren(FxTreeNodeTemplate);
-  private readonly dropdown = new FxDropdown(this.injector, (reason) => this.afterClose(reason));
+  private readonly dropdown = new FxDropdownTrigger(this.injector, this.vcr, {
+    trigger: () => this.trigger().nativeElement,
+    panel: () => this.panel(),
+    isDisabled: () => this.isDisabled(),
+    markTouched: () => this.markTouched(),
+    afterOpen: () => (this.filter() ? this.tree()?.focusFilter() : this.tree()?.focus()),
+  });
 
   protected readonly isOpen = this.dropdown.isOpen;
   protected readonly panelClass = FX_OVERLAY_PANEL;
@@ -141,35 +143,21 @@ export class FxTreeSelect extends FxFormControl<FxTreeSelection> {
   protected readonly clearVisible = computed(
     () => this.showClear() && this.selectedNodes().length > 0 && !this.isDisabled(),
   );
-  protected readonly hostClasses = computed(
-    () =>
-      `relative min-w-0 align-middle text-sm ${this.fluid() ? 'block w-full' : 'inline-block min-w-48'}`,
-  );
-  protected readonly triggerClasses = computed(
-    () => `${SELECT_TRIGGER} ${SELECT_TRIGGER_SIZES[this.size() ?? this.config.size]} py-1`,
+  protected readonly hostClasses = computed(() => dropdownHostClasses(this.fluid()));
+  protected readonly triggerClasses = computed(() =>
+    dropdownTriggerClasses(this.size() ?? this.config.size),
   );
 
   protected toggle(): void {
-    if (this.isOpen()) this.dropdown.close();
-    else this.open();
-  }
-
-  protected open(): void {
-    if (this.isDisabled() || this.isOpen()) return;
-    this.dropdown.open(this.trigger().nativeElement, this.panel(), this.vcr);
-    const focus = () => (this.filter() ? this.tree()?.focusFilter() : this.tree()?.focus());
-    afterNextRender(focus, { injector: this.injector });
+    this.dropdown.toggle();
   }
 
   protected handleKeydown(event: KeyboardEvent): void {
-    if (!this.isOpen() && OPEN_KEYS.includes(event.key)) {
-      event.preventDefault();
-      this.open();
-    }
+    this.dropdown.handleClosedKeydown(event);
   }
 
   protected handleBlur(): void {
-    if (!this.isOpen()) this.markTouched();
+    this.dropdown.handleBlur();
   }
 
   protected setSelection(selection: FxTreeSelection): void {
@@ -186,7 +174,7 @@ export class FxTreeSelect extends FxFormControl<FxTreeSelection> {
 
   protected clear(): void {
     this.updateValue(this.emptyValue());
-    this.trigger().nativeElement.focus();
+    this.dropdown.focus();
   }
 
   protected override coerceValue(value: unknown): FxTreeSelection {
@@ -195,10 +183,5 @@ export class FxTreeSelect extends FxFormControl<FxTreeSelection> {
 
   private emptyValue(): FxTreeSelection {
     return this.selectionMode() === 'single' ? null : [];
-  }
-
-  private afterClose(reason: FxDropdownCloseReason): void {
-    this.markTouched();
-    if (reason !== 'outside') this.trigger().nativeElement.focus();
   }
 }

@@ -1,6 +1,7 @@
 export * from './build-entries';
 export * from './dropdown';
 export * from './dropdown-control';
+export * from './dropdown-trigger';
 export * from './dropdown.styles';
 export * from './listbox';
 export * from './listbox.types';

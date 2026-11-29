@@ -4,7 +4,6 @@ import {
   Injector,
   TemplateRef,
   ViewContainerRef,
-  afterNextRender,
   booleanAttribute,
   computed,
   inject,
@@ -12,8 +11,8 @@ import {
   viewChild,
 } from '@angular/core';
 import { FX_OVERLAY_PANEL, FxSize, injectId } from '@flxg/ui';
-import { FxDropdown, FxDropdownCloseReason } from './dropdown';
-import { SELECT_CHEVRON, SELECT_TRIGGER, SELECT_TRIGGER_SIZES } from './dropdown.styles';
+import { SELECT_CHEVRON, dropdownHostClasses, dropdownTriggerClasses } from './dropdown.styles';
+import { FxDropdownTrigger } from './dropdown-trigger';
 import { FxOptionList } from './option-list';
 import { FxOptionsControl } from './options-control';
 
@@ -30,7 +29,17 @@ export abstract class FxDropdownControl<T> extends FxOptionsControl<T> {
   private readonly panel = viewChild.required<TemplateRef<unknown>>('panel');
   protected readonly optionList = viewChild(FxOptionList);
 
-  private readonly dropdown = new FxDropdown(this.injector, (reason) => this.afterClose(reason));
+  private readonly dropdown = new FxDropdownTrigger(this.injector, this.vcr, {
+    trigger: () => this.trigger().nativeElement,
+    panel: () => this.panel(),
+    isDisabled: () => this.isDisabled(),
+    markTouched: () => this.markTouched(),
+    afterOpen: () => {
+      this.optionList()?.activateSelectedOrFirst();
+      if (this.filter()) this.optionList()?.focusFilter();
+    },
+    onClosed: () => this.query.set(''),
+  });
   protected readonly isOpen = this.dropdown.isOpen;
   protected readonly panelClass = FX_OVERLAY_PANEL;
   protected readonly chevron = SELECT_CHEVRON;
@@ -53,14 +62,9 @@ export abstract class FxDropdownControl<T> extends FxOptionsControl<T> {
   /** Full width. */
   readonly fluid = input(false, { transform: booleanAttribute });
 
-  protected readonly hostClasses = computed(
-    () =>
-      'relative min-w-0 align-middle text-sm ' +
-      (this.fluid() ? 'block w-full' : 'inline-block min-w-48'),
-  );
-  protected readonly triggerClasses = computed(
-    () =>
-      `${SELECT_TRIGGER} ${SELECT_TRIGGER_SIZES[this.size() ?? this.config.size]} py-1 ${this.triggerExtra()}`,
+  protected readonly hostClasses = computed(() => dropdownHostClasses(this.fluid()));
+  protected readonly triggerClasses = computed(() =>
+    dropdownTriggerClasses(this.size() ?? this.config.size, this.triggerExtra()),
   );
 
   /** Additional classes of the trigger. */
@@ -69,20 +73,12 @@ export abstract class FxDropdownControl<T> extends FxOptionsControl<T> {
   }
 
   protected toggle(): void {
-    if (this.isOpen()) this.dropdown.close();
-    else this.open();
+    this.dropdown.toggle();
   }
 
-  protected open(): void {
-    if (this.isDisabled() || this.isOpen()) return;
-    this.dropdown.open(this.trigger().nativeElement, this.panel(), this.vcr);
-    afterNextRender(
-      () => {
-        this.optionList()?.activateSelectedOrFirst();
-        if (this.filter()) this.optionList()?.focusFilter();
-      },
-      { injector: this.injector },
-    );
+  protected handleKeydown(event: KeyboardEvent): void {
+    if (this.isOpen()) this.optionList()?.handleKeydown(event);
+    else this.dropdown.handleClosedKeydown(event);
   }
 
   protected closePopup(): void {
@@ -90,16 +86,10 @@ export abstract class FxDropdownControl<T> extends FxOptionsControl<T> {
   }
 
   protected focusTrigger(): void {
-    this.trigger().nativeElement.focus();
+    this.dropdown.focus();
   }
 
   protected handleBlur(): void {
-    if (!this.isOpen()) this.markTouched();
-  }
-
-  private afterClose(reason: FxDropdownCloseReason): void {
-    this.query.set('');
-    this.markTouched();
-    if (reason !== 'outside') this.focusTrigger();
+    this.dropdown.handleBlur();
   }
 }

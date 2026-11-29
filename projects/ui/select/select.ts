@@ -13,8 +13,6 @@ import { FxDropdownControl, FxOptionItem, FxOptionList, flattenEntries } from '@
 import { FxSpinner } from '@flxg/ui/spinner';
 import { FxSelectedTemplate } from './selected-template';
 
-const OPEN_KEYS = ['ArrowDown', 'ArrowUp', 'Enter', ' '];
-
 /**
  * Dropdown for a single value. Options can be strings, numbers or objects (`optionLabel`,
  * `optionValue`, `optionDisabled`, `dataKey` – same names as PrimeNG), grouped, filtered and
@@ -52,15 +50,6 @@ export class FxSelect extends FxDropdownControl<unknown> {
 
   protected isSelectedValue(optionValue: unknown): boolean {
     return isSelected(this.value(), optionValue, false, this.dataKey());
-  }
-
-  protected handleKeydown(event: KeyboardEvent): void {
-    if (this.isOpen()) {
-      this.optionList()?.handleKeydown(event);
-    } else if (OPEN_KEYS.includes(event.key)) {
-      event.preventDefault();
-      this.open();
-    }
   }
 
   protected select(item: FxOptionItem): void {
