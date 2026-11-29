@@ -34,7 +34,11 @@ async function setup(fetchMock: () => Promise<Response>) {
 }
 
 describe('ScDemo', () => {
-  afterEach(() => vi.unstubAllGlobals());
+  const execCommand = document.execCommand;
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    document.execCommand = execCommand;
+  });
 
   it('loads the example file on demand and shows it instead of the preview', async () => {
     const demo = await setup(async () => text(SOURCE));

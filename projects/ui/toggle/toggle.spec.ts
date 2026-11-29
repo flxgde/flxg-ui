@@ -3,6 +3,8 @@ import { TestBed } from '@angular/core/testing';
 import { FxToggle } from './toggle';
 
 describe('FxToggle', () => {
+  // Space/Enter are native semantics of the inner <button> (jsdom does not synthesize the click), so only the
+  // click is tested.
   it('is a switch whose aria-checked follows the value and toggles on click', async () => {
     @Component({
       imports: [FxToggle],

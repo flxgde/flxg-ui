@@ -35,6 +35,20 @@ Status of @flxg/ui. Tick items off when done (lint + tests + build + showcase pa
     (`docs/plans/primeng-migration.md`, 8 steps, each reviewed + fixed; 95 schematic specs, golden sample app, real CLI
     run on the packed library). Remaining limits are listed in the plan (ICU, unknown inputs → ROADMAP). Not yet
     tried on the real consumer app. Menu extensions and toast template done the same day; float label for textareas done too.
+14. **Full-project review (2026-11-29)** – code review (clean code) + browser review of the whole showcase. Bugs
+    B1–B5 + test hygiene fixed (`docs/plans/review-fixes.md`: MultiSelect `aria-labelledby`, a leaving dialog/popover
+    no longer swallows Escape, live tooltip text, injected `DOCUMENT`, showcase copy fallback). Follow-ups:
+    - **Public API cut before 0.1.0** (review C1): `public-api.ts`, `listbox`, `table` (~45 exports), `tree` export
+      internal building blocks – decide what stays public, document it.
+    - **Clean-code plan** (review C2–C17): shared `FxDropdownTrigger` (Select/MultiSelect/TreeSelect), core helpers
+      (`getPath` 3×, id encoding 2×, FOCUSABLE 5×, placeholder format 6×, `fxDevWarn`, copy feedback 3×,
+      `aria-sort` 2×), output naming rule (`chosen`/`picked`/`pick`, `closed`/`dismiss`/`closeRequest`,
+      `valueChange` vs `model()` in table filters), table inheritance diagram, magic numbers, non-null assertions,
+      dead exports (`startOfMonth`), files at the 150-line limit, `tslib` dependency in ARCHITECTURE.
+    - **Unverified bugs** B6–B9: lazy table may load twice on init (`table-source.ts`), option list keeps the active
+      index when options change, virtual-scroll item size NaN, slider division by zero.
+    - **Browser:** cell editor changes column widths / row height (`/table`); ~35 pages only checked for overflow at
+      375 px (no laptop/wide, dark mode only on a few pages); datepicker close after Enter unclear.
 
 ## M0 – Workspace ✅
 

@@ -26,7 +26,7 @@ interface Row {
       dataKey="id"
     >
       <ng-template fxCell="name" let-row>
-        <button data-testid="inner" type="button">{{ row.name }}</button>
+        <button type="button">{{ row.name }}</button>
         <fx-toggle aria-label="Watch" />
       </ng-template>
     </fx-table>
@@ -61,6 +61,12 @@ async function mount() {
 
 const names = (selection: unknown) => (selection as Row[]).map((row) => row.name);
 
+/** The button the cell template renders with the row's name (row 1 is "Alan"). */
+const nameButton = (row: Element, name = 'Alan') =>
+  [...row.querySelectorAll<HTMLButtonElement>('button')].find(
+    (b) => b.textContent?.trim() === name,
+  )!;
+
 describe('FxTable selection', () => {
   it('selects with dataKey, so re-fetched objects stay selected; interactive content does not toggle', async () => {
     const t = await mount();
@@ -69,7 +75,7 @@ describe('FxTable selection', () => {
     expect(t.rows()[0].getAttribute('aria-selected')).toBe('true');
     expect(t.rows()[1].getAttribute('aria-selected')).toBe('false');
 
-    t.rows()[1].querySelector<HTMLElement>('[data-testid=inner]')!.click();
+    nameButton(t.rows()[1]).click();
     await t.stable();
     expect(t.host.selection()).toHaveLength(1);
 
@@ -87,9 +93,7 @@ describe('FxTable selection', () => {
     const row = t.rows()[1];
     row.querySelector<HTMLElement>('fx-toggle button')!.click();
     for (const key of ['Enter', ' ']) {
-      row
-        .querySelector('[data-testid=inner]')!
-        .dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true }));
+      nameButton(row).dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true }));
     }
     await t.stable();
     expect(t.host.selection()).toEqual([]);

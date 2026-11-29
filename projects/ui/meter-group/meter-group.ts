@@ -7,6 +7,7 @@ import {
   numberAttribute,
 } from '@angular/core';
 import { FX_SEVERITY_VARS, FxSeverity } from '@flxg/ui';
+import { fxMeterWidths } from './meter-group.math';
 import { FxMeterItem } from './meter-group.types';
 
 const CYCLE: FxSeverity[] = ['primary', 'success', 'warn', 'danger', 'info', 'secondary'];
@@ -33,16 +34,16 @@ export class FxMeterGroup {
 
   /** Widths in percent; the segments never add up to more than the bar. */
   protected readonly segments = computed(() => {
-    let rest = 100;
-    return this.value().map((item, index) => {
-      const width = Math.max(0, Math.min((item.value / this.max()) * 100, rest));
-      rest -= width;
-      return {
-        item,
-        width,
-        color: item.color ?? null,
-        vars: FX_SEVERITY_VARS[item.severity ?? CYCLE[index % CYCLE.length]],
-      };
-    });
+    const items = this.value();
+    const widths = fxMeterWidths(
+      items.map((item) => item.value),
+      this.max(),
+    );
+    return items.map((item, index) => ({
+      item,
+      width: widths[index],
+      color: item.color ?? null,
+      vars: FX_SEVERITY_VARS[item.severity ?? CYCLE[index % CYCLE.length]],
+    }));
   });
 }
