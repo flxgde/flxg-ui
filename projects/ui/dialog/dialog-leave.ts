@@ -14,7 +14,8 @@ export function fxAnimateDialogLeave<R, C>(
   ref: DialogRef<R, C>,
   onClosing?: () => void,
 ): () => void {
-  const opener = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+  const doc = ref.overlayRef.overlayElement.ownerDocument;
+  const opener = doc.activeElement instanceof HTMLElement ? doc.activeElement : null;
   const close = ref.close.bind(ref);
   let leaving = false;
   ref.close = (result, options) => {
@@ -28,7 +29,7 @@ export function fxAnimateDialogLeave<R, C>(
     leaving = true;
     onClosing?.();
     // Keyboard users must not wait for the animation: focus moves back now (the CDK would do it on dispose).
-    if (opener?.isConnected && ref.overlayRef.overlayElement.contains(document.activeElement)) {
+    if (opener?.isConnected && ref.overlayRef.overlayElement.contains(doc.activeElement)) {
       opener.focus();
     }
     fxLeaveOverlay(ref.overlayRef, () => close(result, options));

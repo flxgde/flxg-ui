@@ -1,6 +1,7 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  DOCUMENT,
   booleanAttribute,
   computed,
   effect,
@@ -68,6 +69,7 @@ export class FxMessage {
   /** Emitted when the message is closed by the button or by `life`, after its fade-out (so `@if` on this event does not cut the animation). */
   readonly closed = output();
 
+  private readonly document = inject(DOCUMENT);
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private leaving = false;
   protected readonly visible = signal(true);
@@ -98,7 +100,7 @@ export class FxMessage {
   close(): void {
     if (!this.visible() || this.leaving) return;
     this.leaving = true;
-    fxMoveFocusOut(this.host.nativeElement);
+    fxMoveFocusOut(this.host.nativeElement, this.document);
     fxLeave(
       [this.host.nativeElement],
       () => {

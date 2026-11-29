@@ -2,8 +2,10 @@ import { NgTemplateOutlet } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
+  DOCUMENT,
   ElementRef,
   computed,
+  inject,
   input,
   viewChild,
 } from '@angular/core';
@@ -46,6 +48,7 @@ export class FxOrgChartNode {
   protected readonly rootClasses = ORG_CHART_ROOT;
   protected readonly childClasses = ORG_CHART_CHILD;
   protected readonly toggleClasses = ORG_CHART_TOGGLE;
+  private readonly document = inject(DOCUMENT);
   private readonly toggleButton = viewChild<ElementRef<HTMLElement>>('toggleButton');
   private readonly childList = viewChild<ElementRef<HTMLElement>>('childList');
 
@@ -91,7 +94,7 @@ export class FxOrgChartNode {
 
   protected toggle(): void {
     // The focused node may vanish with its subtree: keep the focus on the button.
-    if (this.childList()?.nativeElement.contains(document.activeElement)) {
+    if (this.childList()?.nativeElement.contains(this.document.activeElement)) {
       this.toggleButton()?.nativeElement.focus();
     }
     this.ctx().toggle(this.node(), this.key());

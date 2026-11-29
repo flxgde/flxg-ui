@@ -7,6 +7,7 @@ import {
 } from '@angular/cdk/overlay';
 import { ComponentPortal } from '@angular/cdk/portal';
 import {
+  ComponentRef,
   DOCUMENT,
   DestroyRef,
   Directive,
@@ -51,6 +52,7 @@ export class FxTooltip {
   private overlayRef?: OverlayRef;
   private timer?: ReturnType<typeof setTimeout>;
   private cancelLeave?: () => void;
+  private panel?: ComponentRef<FxTooltipPanel>;
 
   readonly text = input<string | null | undefined>(undefined, { alias: 'fxTooltip' });
   readonly position = input<FxPlacement>('top', { alias: 'tooltipPosition' });
@@ -67,6 +69,13 @@ export class FxTooltip {
     });
     effect(() => {
       if (this.disabled()) this.hide();
+    });
+    // A visible tooltip follows the bound text; empty text hides it (like `attach()`, which refuses it).
+    effect(() => {
+      const text = this.text();
+      if (!this.panel) return;
+      if (text) this.panel.setInput('text', text);
+      else this.hide();
     });
     inject(DestroyRef).onDestroy(() => {
       clearTimeout(this.timer);
@@ -88,6 +97,7 @@ export class FxTooltip {
     const cancel = fxLeaveOverlay(ref, () => {
       this.cancelLeave = undefined;
       this.stopEscapeListener();
+      this.panel = undefined;
       ref.detach();
     });
     // Already finished synchronously (no animation): nothing to cancel later.
@@ -110,8 +120,8 @@ export class FxTooltip {
     }
     if (this.overlayRef.hasAttached()) return;
     this.copyCssVars(this.overlayRef.overlayElement);
-    const ref = this.overlayRef.attach(new ComponentPortal(FxTooltipPanel));
-    ref.setInput('text', this.text());
+    this.panel = this.overlayRef.attach(new ComponentPortal(FxTooltipPanel));
+    this.panel.setInput('text', this.text());
     // Escape dismisses a visible tooltip even if the focus is elsewhere (WCAG 1.4.13). Capture phase, so an
     // enclosing dialog does not close at the same time; without a visible tooltip the event is left alone.
     this.document.addEventListener('keydown', this.onKeydown, true);

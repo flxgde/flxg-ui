@@ -137,6 +137,7 @@ export const fxApi: Readonly<Record<string, ElementApi>> = {
   'fx-multiselect': {
     inputs: [
       'aria-label',
+      'aria-labelledby',
       'dataKey',
       'disabled',
       'display',
@@ -245,6 +246,7 @@ export const fxApi: Readonly<Record<string, ElementApi>> = {
   'fx-select': {
     inputs: [
       'aria-label',
+      'aria-labelledby',
       'checkmark',
       'dataKey',
       'disabled',

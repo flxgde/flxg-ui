@@ -68,7 +68,15 @@ export const MULTISELECT_API: ApiRow[] = [
     name: 'inputId',
     type: 'string',
     default: 'generated',
-    description: 'Id of the trigger, for `<label for>`.',
+    description:
+      'Id of the trigger. `<label for>` does not name it (the trigger is a `div`): use `aria-labelledby`.',
+  },
+  {
+    kind: 'input',
+    name: 'aria-labelledby',
+    type: 'string',
+    default: '–',
+    description: 'Id of the element that names the trigger.',
   },
   {
     kind: 'css',

@@ -46,6 +46,21 @@ describe('FxMultiSelect', () => {
     expect(t.host.value).toEqual(['Apple']);
   });
 
+  it('is named by the element given as aria-labelledby, not on the host', async () => {
+    @Component({
+      imports: [FxMultiSelect],
+      template: `<span id="ms-label">Fruits</span
+        ><fx-multiselect [options]="fruits" aria-labelledby="ms-label" />`,
+    })
+    class Host {
+      fruits = FRUITS;
+    }
+    const t = mount(Host);
+    await t.stable();
+    expect(t.trigger().getAttribute('aria-labelledby')).toBe('ms-label');
+    expect(t.root.querySelector('fx-multiselect')!.hasAttribute('aria-labelledby')).toBe(false);
+  });
+
   it('toggles only the filtered, enabled options with the header checkbox', async () => {
     @Component({
       imports: [FxMultiSelect, FormsModule],

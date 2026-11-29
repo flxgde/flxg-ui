@@ -1,5 +1,5 @@
 import type { DialogRef } from '@angular/cdk/dialog';
-import { Injector, afterNextRender } from '@angular/core';
+import { DOCUMENT, Injector, afterNextRender } from '@angular/core';
 
 const TABBABLE =
   ':is(input:not([type=hidden]), select, textarea, button, a[href], [tabindex]):not([disabled], [tabindex="-1"])';
@@ -15,6 +15,7 @@ export function fxFocusDialogFallback(
   ref: Pick<DialogRef<unknown, unknown>, 'overlayRef'>,
   injector: Injector,
 ): void {
+  const document = injector.get(DOCUMENT);
   afterNextRender(
     () => {
       const pane = ref.overlayRef.overlayElement;

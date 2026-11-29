@@ -12,6 +12,7 @@
   [attr.aria-invalid]="errorState() || null"
   [attr.aria-required]="required() || null"
   [attr.aria-label]="ariaLabel() || null"
+  [attr.aria-labelledby]="ariaLabelledby() || null"
   [attr.aria-busy]="loading() || null"
   (click)="toggle()"
   (keydown)="handleKeydown($event)"

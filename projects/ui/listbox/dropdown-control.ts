@@ -22,7 +22,7 @@ import { FxOptionsControl } from './options-control';
  * closing, focus handling. Subclasses provide the template (`#trigger`, `#panel`) and selection.
  * Building block, not part of the documented API.
  */
-@Directive()
+@Directive({ host: { '[attr.aria-labelledby]': 'null' } })
 export abstract class FxDropdownControl<T> extends FxOptionsControl<T> {
   private readonly injector = inject(Injector);
   private readonly vcr = inject(ViewContainerRef);
@@ -39,8 +39,13 @@ export abstract class FxDropdownControl<T> extends FxOptionsControl<T> {
   /** The popup counts as focus, so a float label stays up while the user picks an option. */
   override readonly focused = computed(() => this.focusedState() || this.dropdown.isOpen());
 
-  /** Id of the trigger, for `<label for>`. */
+  /**
+   * Id of the trigger. `<label for>` names it only in Select (the trigger is a `button`); the MultiSelect trigger is a
+   * `div`, name it with `aria-labelledby`.
+   */
   readonly inputId = input(injectId('dropdown'));
+  /** Id of the element that names the trigger (use it where `<label for>` does not work). */
+  readonly ariaLabelledby = input<string>(undefined, { alias: 'aria-labelledby' });
   readonly placeholder = input<string>();
   /** Spinner instead of the chevron. */
   readonly loading = input(false, { transform: booleanAttribute });

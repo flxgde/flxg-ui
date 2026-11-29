@@ -134,4 +134,34 @@ describe('FxTooltip', () => {
     fixture.detectChanges();
     expect(document.querySelector('fx-tooltip-panel')).toBeNull();
   });
+
+  it('shows a changed text while it is visible and hides when the text becomes empty', () => {
+    vi.useFakeTimers();
+    @Component({
+      imports: [FxTooltip],
+      template: `<button [fxTooltip]="hint()" tooltipShowDelay="0">x</button>`,
+    })
+    class Host {
+      readonly hint = signal('Old');
+    }
+    const fixture = TestBed.createComponent(Host);
+    fixture.detectChanges();
+    const button: HTMLButtonElement = fixture.nativeElement.querySelector('button');
+    const panel = () => document.querySelector('fx-tooltip-panel');
+
+    button.dispatchEvent(new MouseEvent('mouseenter'));
+    vi.advanceTimersByTime(0);
+    TestBed.tick();
+    expect(panel()?.textContent).toContain('Old');
+
+    fixture.componentInstance.hint.set('New');
+    fixture.detectChanges();
+    TestBed.tick();
+    expect(panel()?.textContent).toContain('New');
+
+    fixture.componentInstance.hint.set('');
+    fixture.detectChanges();
+    TestBed.tick();
+    expect(panel()).toBeNull();
+  });
 });

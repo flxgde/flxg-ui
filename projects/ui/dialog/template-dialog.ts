@@ -8,6 +8,7 @@ import {
   effect,
   untracked,
 } from '@angular/core';
+import { Subscription } from 'rxjs';
 import { DIALOG_AUTOFOCUS, fxFocusDialogFallback } from './dialog-focus';
 import { fxAnimateDialogLeave } from './dialog-leave';
 import { FxDialogRef } from './dialog-ref';
@@ -88,7 +89,11 @@ export class FxTemplateDialog {
     if (!cdkConfig.autoFocus) fxFocusDialogFallback(ref, this.injector);
     // The dialog counts as closed when the leave starts: `visible`, `hidden` and `this.ref` are updated then, so
     // a reopen during the animation opens a fresh dialog. The CDK's `closed` follows after the animation.
+    // Escape subscription: ended when the leave starts, the overlay stays attached while it fades out and would
+    // swallow the next Escape (the CDK sends keys only to the topmost overlay with subscribers).
+    let escape: Subscription | undefined;
     this.closeNow = fxAnimateDialogLeave(ref, () => {
+      escape?.unsubscribe();
       fxRef?.markClosing();
       if (this.ref === ref) this.ref = null;
       if (this.destroyed) return;
@@ -97,7 +102,7 @@ export class FxTemplateDialog {
     });
     this.ref = ref;
     if (closeOnEscape) {
-      ref.keydownEvents.subscribe((event) => {
+      escape = ref.keydownEvents.subscribe((event) => {
         if (event.key !== 'Escape' || event.altKey || event.ctrlKey || event.metaKey) return;
         event.preventDefault();
         ref.close();

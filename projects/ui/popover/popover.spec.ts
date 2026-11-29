@@ -33,4 +33,31 @@ describe('FxPopover', () => {
     expect(document.querySelector('#inner')).toBeNull();
     expect(document.activeElement).toBe(trigger);
   });
+
+  it('a popover that is closing does not swallow the next Escape', async () => {
+    @Component({
+      imports: [FxPopover, FxPopoverTrigger],
+      template: `
+        <button id="trigger" [fxPopoverTrigger]="pop">Open</button>
+        <fx-popover #pop aria-label="Filter"><input id="inner" /></fx-popover>
+      `,
+    })
+    class Host {}
+    // jsdom has no stylesheet: give the overlay a transition so that it stays attached while it leaves.
+    const style = document.head.appendChild(document.createElement('style'));
+    style.textContent = '.cdk-overlay-pane { transition-duration: 1s; }';
+    const fixture = TestBed.createComponent(Host);
+    await fixture.whenStable();
+    const trigger: HTMLButtonElement = fixture.nativeElement.querySelector('#trigger');
+    trigger.click();
+    await fixture.whenStable();
+    const escape = () =>
+      new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true });
+    document.activeElement!.dispatchEvent(escape());
+    // right away: the overlay is still attached while it leaves
+    const next = escape();
+    trigger.dispatchEvent(next);
+    expect(next.defaultPrevented).toBe(false);
+    style.remove();
+  });
 });

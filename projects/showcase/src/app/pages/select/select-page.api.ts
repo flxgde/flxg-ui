@@ -51,6 +51,13 @@ export const SELECT_API: ApiRow[] = [
     description: 'Id of the trigger, for `<label for>`.',
   },
   {
+    kind: 'input',
+    name: 'aria-labelledby',
+    type: 'string',
+    default: '–',
+    description: 'Id of the element that names the trigger.',
+  },
+  {
     kind: 'template',
     name: 'ng-template[fxSelected]',
     type: 'template',

@@ -26,6 +26,7 @@ import {
   fxLeaveOverlay,
   injectId,
 } from '@flxg/ui';
+import { Subscription } from 'rxjs';
 
 const FOCUSABLE = 'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])';
 
@@ -52,6 +53,7 @@ export class FxPopover {
   private readonly content = viewChild.required<TemplateRef<unknown>>('content');
   private overlayRef?: OverlayRef;
   private origin?: HTMLElement;
+  private subscriptions?: Subscription[];
 
   protected readonly panelClass = FX_OVERLAY_PANEL;
   readonly id = injectId('popover');
@@ -91,6 +93,10 @@ export class FxPopover {
   close(): void {
     if (!this.isOpen()) return;
     const ref = this.overlayRef;
+    // Unsubscribed before the leave: the overlay stays attached while it leaves, and the CDK sends keys only to the
+    // topmost overlay with subscribers, so a closing popover would swallow the next Escape (of a dialog below).
+    this.subscriptions?.forEach((subscription) => subscription.unsubscribe());
+    this.subscriptions = undefined;
     this.isOpen.set(false);
     this.origin?.focus();
     this.closed.emit();
@@ -105,14 +111,16 @@ export class FxPopover {
         .withViewportMargin(8),
       scrollStrategy: createRepositionScrollStrategy(this.injector),
     });
-    ref.keydownEvents().subscribe((e) => {
-      if (e.key !== 'Escape') return;
-      e.preventDefault(); // handled: other Escape listeners (toast) must ignore it
-      this.close();
-    });
-    ref.outsidePointerEvents().subscribe((e) => {
-      if (!origin.contains(e.target as Node)) this.close();
-    });
+    this.subscriptions = [
+      ref.keydownEvents().subscribe((e) => {
+        if (e.key !== 'Escape') return;
+        e.preventDefault(); // handled: other Escape listeners (toast) must ignore it
+        this.close();
+      }),
+      ref.outsidePointerEvents().subscribe((e) => {
+        if (!origin.contains(e.target as Node)) this.close();
+      }),
+    ];
     this.overlayRef = ref;
     return ref;
   }

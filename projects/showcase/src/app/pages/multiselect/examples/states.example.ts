@@ -23,12 +23,13 @@ interface City {
     <fx-float-label variant="on">
       <fx-multiselect
         inputId="float-cities"
+        aria-labelledby="float-cities-label"
         [options]="cities"
         optionLabel="name"
         dataKey="id"
         [(value)]="floating"
       />
-      <label for="float-cities">Cities</label>
+      <label id="float-cities-label" for="float-cities">Cities</label>
     </fx-float-label>
   `,
 })

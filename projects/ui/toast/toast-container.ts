@@ -1,4 +1,11 @@
-import { ChangeDetectionStrategy, Component, ElementRef, computed, inject } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  DOCUMENT,
+  ElementRef,
+  computed,
+  inject,
+} from '@angular/core';
 import { injectFxConfig } from '@flxg/ui';
 import { FxToastStore } from './toast.store';
 import { FxToastItem } from './toast-item';
@@ -31,6 +38,7 @@ export class FxToastContainer {
   protected readonly store = inject(FxToastStore);
   private readonly position = injectFxConfig().toast.position;
 
+  private readonly document = inject(DOCUMENT);
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
 
   protected readonly classes = computed(
@@ -46,8 +54,9 @@ export class FxToastContainer {
     const messages = this.store.messages();
     if (!messages.length || event.defaultPrevented) return;
     const pane = this.host.closest('.cdk-overlay-pane');
-    if ([...document.querySelectorAll('.cdk-overlay-pane')].some((other) => other !== pane)) return;
-    const focused = (document.activeElement as Element | null)?.closest('[data-toast-id]');
+    if ([...this.document.querySelectorAll('.cdk-overlay-pane')].some((other) => other !== pane))
+      return;
+    const focused = (this.document.activeElement as Element | null)?.closest('[data-toast-id]');
     const id = focused ? Number(focused.getAttribute('data-toast-id')) : messages.at(-1)!.id;
     this.close(id);
   }
@@ -55,7 +64,7 @@ export class FxToastContainer {
   /** Dismisses a toast. If it held focus, focus moves to the next remaining toast (else it is left alone). */
   protected close(id: number): void {
     const item = this.host.querySelector(`[data-toast-id="${id}"]`);
-    const hadFocus = !!item?.contains(document.activeElement);
+    const hadFocus = !!item?.contains(this.document.activeElement);
     const list = this.store.messages();
     const index = list.findIndex((m) => m.id === id);
     const nextId = (list[index + 1] ?? list[index - 1])?.id;
