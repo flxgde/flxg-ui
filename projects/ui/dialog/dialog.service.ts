@@ -41,7 +41,7 @@ export class FxDialog {
       },
     });
     if (!config.autoFocus) fxFocusDialogFallback(cdkRef, this.injector);
-    fxAnimateDialogLeave(cdkRef, () => ref.markClosing());
+    fxAnimateDialogLeave(cdkRef, this.injector, () => ref.markClosing());
     return ref;
   }
 

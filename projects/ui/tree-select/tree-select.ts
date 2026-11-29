@@ -66,7 +66,8 @@ const OPEN_KEYS = ['ArrowDown', 'ArrowUp', 'Enter', ' '];
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [FxTree, FxTreeNodeTemplate, FxChip, FxSpinner, NgTemplateOutlet],
   providers: [provideFxValueAccessor(() => FxTreeSelect)],
-  host: { '[class]': 'hostClasses()' },
+  // aria-labelledby is an input that moves to the trigger: not on the host too.
+  host: { '[class]': 'hostClasses()', '[attr.aria-labelledby]': 'null' },
   templateUrl: './tree-select.html',
 })
 export class FxTreeSelect extends FxFormControl<FxTreeSelection> {

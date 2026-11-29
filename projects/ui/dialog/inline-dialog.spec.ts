@@ -123,4 +123,37 @@ describe('FxInlineDialog', () => {
     expect(fixture.componentInstance.open()).toBe(true);
     expect(document.querySelectorAll('[role=dialog]')).toHaveLength(1);
   });
+
+  it('passes the next Escape to the dialog below while the top one leaves', async () => {
+    @Component({
+      imports: [FxInlineDialog],
+      template: `
+        <fx-inline-dialog [(visible)]="outer" header="Outer"><p>Outer body</p></fx-inline-dialog>
+        <fx-inline-dialog [(visible)]="inner" header="Inner"><p>Inner body</p></fx-inline-dialog>
+      `,
+    })
+    class Stacked {
+      readonly outer = signal(true);
+      readonly inner = signal(false);
+    }
+    // jsdom has no stylesheet: give the panes a transition so that the top dialog stays attached while it leaves.
+    const style = document.head.appendChild(document.createElement('style'));
+    style.textContent = '.cdk-overlay-pane { transition-duration: 1s; }';
+    const fixture = TestBed.createComponent(Stacked);
+    await fixture.whenStable();
+    fixture.componentInstance.inner.set(true);
+    await fixture.whenStable();
+    const escape = () =>
+      document.body.dispatchEvent(
+        new KeyboardEvent('keydown', { key: 'Escape', keyCode: 27, bubbles: true }),
+      );
+
+    escape();
+    await fixture.whenStable();
+    expect(fixture.componentInstance.inner()).toBe(false);
+    escape(); // right away: the inner dialog is still attached while it leaves
+    await fixture.whenStable();
+    expect(fixture.componentInstance.outer()).toBe(false);
+    style.remove();
+  });
 });
