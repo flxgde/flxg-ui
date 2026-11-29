@@ -261,7 +261,8 @@ model, lenient filter, slim TreeTable, simple OrganizationChart).
 - [x] Scan the consumer app for actually used PrimeNG components/features and adjust the milestones
 - [x] Verify the Signal Forms `[formField]` integration (contract test + showcase example)
 - [ ] Precompiled CSS build for apps without Tailwind (optional)
-- [ ] Register npm scope `@flxg`, first publish (`0.x`) – name `@flxg/ui` was still free on npm
+- [ ] First publish (`0.x`) as `@flxgde/ui` (owner 2026-11-29: scope `@flxgde` exists, see `@flxgde/gigamenu`;
+      rename planned in `docs/plans/release-0.1.md` step 0)
 - [x] Visual check of the remaining showcase pages in a browser – M0–M2 pages checked 2026-11-27 (Relief, light +
       dark, 390 / 1920 px): nothing blocking; fixes chosen by the owner in `docs/plans/m0-m2-fixes.md`. Not checked:
       Default / Soft / Sharp presets on those pages, reduced motion.

@@ -3,11 +3,13 @@
 Status: planned 2026-11-27, not started. Written for `milestone-implementer`, one step per run, steps in order. Read
 `CLAUDE.md`, `docs/CONVENTIONS.md`, `docs/ARCHITECTURE.md` and the ROADMAP sections "Versioned docs" and "Open TODOs".
 
-Goal: everything is ready so that the owner only has to do the account steps (npm scope, trusted publisher, docs
-host) and push the tag `v0.1.0`. Nothing is published or pushed by the agents.
+Goal: everything is ready so that the owner only has to do the account steps (trusted publisher, docs host) and push the tag `v0.1.0`. Nothing is published or pushed by the agents.
 
 ## Decisions (owner, 2026-11-27 – do not change without asking)
 
+- **Package name `@flxgde/ui`** (owner, 2026-11-29): the owner's npm scope is `@flxgde` (it already hosts
+  `@flxgde/gigamenu`, repo `github.com/flxgde/gigamenu`), so the package is renamed from `@flxg/ui` before the first
+  publish. No scope registration needed.
 - **Version 0.1.0** (no prerelease).
 - **npm trusted publishing** (OIDC from the GitHub workflow, no `NPM_TOKEN` secret, provenance). The owner links the
   package / scope to the repo on npmjs.com.
@@ -16,6 +18,22 @@ host) and push the tag `v0.1.0`. Nothing is published or pushed by the agents.
 - **Versioned docs on the owner's own host:** CI builds one showcase per release tag under `/vX.Y/` (latest also at
   `/`) and uploads it as an artifact; the deploy step to the host is added later when the owner names target and
   access (a clearly marked placeholder, no invented secrets).
+
+## Step 0 – Rename `@flxg/ui` → `@flxgde/ui`
+
+- One mechanical commit: every `@flxg/ui` (977 occurrences in 453 files on 2026-11-29: library entry points and
+  `ng-package.json` / `package.json` name, tsconfig `paths`, imports in library, showcase and examples, schematics
+  (`collection.json` usage, `ng g @flxgde/ui:primeng-migration`, the import targets in the mapping tables and
+  `fx-api.generated.ts`, golden files), agent docs and generated `llms` files, docs, `CLAUDE.md`, README). Check
+  the generated FESM file names (`fesm2022/flxgde-ui-*.mjs`) and that nothing derives names from the old scope
+  (scripts with hard-coded `flxg-ui`, `dist/ui` paths stay).
+- Keep `flxg` where it is not the package name (`fx` prefix, `TODO(flxg-migration)`, `flxg` key in `package.json`
+  for the agent docs – decide: rename the key to `flxgde`? Keep `flxg` unless the owner says otherwise, and list it
+  under Open questions).
+- Verify: `git grep '@flxg/'` returns nothing; lint, test, build; CLI run of the migration schematic in a scratch
+  workspace with the packed tarball (`ng g @flxgde/ui:primeng-migration`).
+- Plans under `docs/plans/` keep the old name in historical text (only the README / ARCHITECTURE / MIGRATION /
+  CONVENTIONS / TESTING / ROADMAP docs are updated).
 
 ## Step 1 – Package metadata and contents
 
@@ -40,7 +58,7 @@ host) and push the tag `v0.1.0`. Nothing is published or pushed by the agents.
   PrimeNG migration schematic, supported Angular versions, known limitations (link the ROADMAP section). No
   commit-by-commit list. Shipped in `dist/ui` (assets).
 - `docs/RELEASING.md`: the release procedure (bump the version in `projects/ui/package.json`, CHANGELOG entry,
-  commit, tag `vX.Y.Z`, push the tag) and the one-time owner steps (register the npm scope `@flxg`, configure the
+  commit, tag `vX.Y.Z`, push the tag) and the one-time owner steps (configure the
   trusted publisher on npmjs.com for `flxgde/flxg-utils` and the workflow file name, set up the docs host).
 
 ## Step 3 – CI: trusted publishing and tag check
