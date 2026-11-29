@@ -12,8 +12,8 @@ export type FxDropdownCloseReason = 'escape' | 'tab' | 'outside' | 'programmatic
 
 /**
  * Popup below a trigger (by default with the trigger's width): closes on Escape, Tab and clicks outside.
- * A plain class created by Select / MultiSelect (`new FxDropdown(injector, onClose)`), disposed
- * together with its owner. Building block, not part of the documented API.
+ * A plain class created by `FxDropdownTrigger` (Select, MultiSelect, TreeSelect) and the DatePicker
+ * (`new FxDropdown(injector, onClose)`), disposed together with its owner. Building block, not part of the documented API.
  */
 export class FxDropdown {
   private ref?: OverlayRef;

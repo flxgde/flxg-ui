@@ -31,5 +31,5 @@ export function dropdownHostClasses(fluid: boolean): string {
 
 /** Classes of the trigger element; `extra` adds component specific ones. */
 export function dropdownTriggerClasses(size: FxSize, extra = ''): string {
-  return `${SELECT_TRIGGER} ${SELECT_TRIGGER_SIZES[size]} py-1 ${extra}`;
+  return `${SELECT_TRIGGER} ${SELECT_TRIGGER_SIZES[size]} py-1 ${extra}`.trimEnd();
 }

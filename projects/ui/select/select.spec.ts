@@ -136,6 +136,40 @@ describe('FxSelect', () => {
     expect(document.activeElement).toBe(t.trigger());
   });
 
+  it('marks touched and resets the filter on close; a disabled control does not open', async () => {
+    @Component({
+      imports: [FxSelect, ReactiveFormsModule],
+      template: `<fx-select [options]="cities" filter [formControl]="city" />`,
+    })
+    class Host {
+      cities = CITIES;
+      readonly city = new FormControl<string | null>(null);
+    }
+    const t = mount(Host);
+    await t.stable();
+    t.trigger().click();
+    await t.stable();
+    const input = document.querySelector<HTMLInputElement>('.cdk-overlay-container input')!;
+    input.value = 'zu';
+    input.dispatchEvent(new Event('input'));
+    press(input, 'Escape');
+    await t.stable();
+    expect(t.host.city.touched).toBe(true);
+
+    t.trigger().click();
+    await t.stable();
+    expect(t.options()).toHaveLength(3);
+    press(document.body, 'Escape');
+    await t.stable();
+
+    t.host.city.disable();
+    await t.stable();
+    t.trigger().click();
+    press(t.trigger(), 'ArrowDown');
+    await t.stable();
+    expect(t.options()).toHaveLength(0);
+  });
+
   it('clears to null and shows the label of values written by a reactive form', async () => {
     @Component({
       imports: [FxSelect, ReactiveFormsModule],
