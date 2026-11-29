@@ -59,4 +59,4 @@ npm run build      # library (dist/ui) + showcase
   connected; otherwise verify UI behavior with tests (see TESTING.md) and say what was not checked visually.
 - npm 12 warns that install scripts (esbuild, lmdb, …) are blocked – builds and tests work anyway.
 - The showcase uses Shiki only as a devDependency; the library itself must stay free of runtime dependencies
-  besides Angular + `@angular/cdk`.
+  besides Angular + `@angular/cdk` (and `tslib`, the Angular-standard helper package, owner decision 2026-11-29).
