@@ -115,7 +115,7 @@ export function filterRows<T>(
   return rows.filter(
     (row) =>
       active.every((column) =>
-        matchesFilter(getPath(row, column.field), filters![column.field], column, locale),
+        matchesFilter(getPath(row, column.field), filters?.[column.field], column, locale),
       ) &&
       (!needle || matchesGlobal(row, globalFields, needle, locale)),
   );

@@ -52,7 +52,7 @@ export class FxTreeNodeItem {
   readonly active = input(false, { transform: booleanAttribute });
   readonly template = input<TemplateRef<FxTreeNodeContext>>();
   readonly toggled = output<void>();
-  readonly chosen = output<void>();
+  readonly nodeSelected = output<void>();
   readonly focused = output<void>();
 
   protected readonly selectable = computed(
@@ -112,6 +112,6 @@ export class FxTreeNodeItem {
   }
 
   protected choose(): void {
-    if (this.selectable()) this.chosen.emit();
+    if (this.selectable()) this.nodeSelected.emit();
   }
 }

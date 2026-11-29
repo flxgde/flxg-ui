@@ -15,7 +15,7 @@ import { FxTableEmpty } from './table-empty';
 import { FxTableEditing } from './table-editing';
 import { FxTableFilterTemplate } from './table-filter-template';
 import { FxTableHeaderTemplate } from './table-header-template';
-import { FxSortMeta } from './table-sort';
+import { FxSortMeta, ariaSortOf } from './table-sort';
 import { FxTableColumn } from './column';
 import { FxTableRowContext, FxTableRowTemplate } from './table-row-template';
 
@@ -119,8 +119,7 @@ export abstract class FxTableTemplate<T> extends FxTableEditing<T> {
 
   protected ariaSort(column: FxTableColumn<T>): string | null {
     if (!column.sortable) return null;
-    const order = this.orderOf(column);
-    return order === 1 ? 'ascending' : order === -1 ? 'descending' : 'none';
+    return ariaSortOf(this.orderOf(column));
   }
 
   /** 1-based position of the column in a multi sort with more than one column. */

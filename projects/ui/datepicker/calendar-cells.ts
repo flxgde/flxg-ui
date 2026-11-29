@@ -30,7 +30,7 @@ export class FxCalendarCells {
   readonly page = input.required<number>();
   /** Id of the element that names the group (the calendar title). */
   readonly labelledBy = input<string | null>(null);
-  readonly picked = output<number>();
+  readonly selected = output<number>();
   /** Keyboard navigation by the given number of cells. */
   readonly move = output<number>();
 

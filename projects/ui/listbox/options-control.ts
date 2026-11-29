@@ -1,13 +1,11 @@
+import { Directive, booleanAttribute, computed, contentChild, input, signal } from '@angular/core';
 import {
-  Directive,
-  booleanAttribute,
-  computed,
-  contentChild,
-  input,
-  numberAttribute,
-  signal,
-} from '@angular/core';
-import { FxFormControl, FxOptionAccessor, injectFxConfig } from '@flxg/ui';
+  FX_OPTION_ITEM_SIZE,
+  FxFormControl,
+  FxOptionAccessor,
+  fxItemSizeAttribute,
+  injectFxConfig,
+} from '@flxg/ui';
 import { buildEntries } from './build-entries';
 import { FxOptionGroupTemplate } from './option-group-template';
 import { FxOptionTemplate } from './option-template';
@@ -44,7 +42,9 @@ export abstract class FxOptionsControl<T> extends FxFormControl<T> {
   /** Renders only the visible rows (fixed row height). */
   readonly virtualScroll = input(false, { transform: booleanAttribute });
   /** Row height in px for `virtualScroll`. */
-  readonly virtualScrollItemSize = input(36, { transform: numberAttribute });
+  readonly virtualScrollItemSize = input(FX_OPTION_ITEM_SIZE, {
+    transform: fxItemSizeAttribute(FX_OPTION_ITEM_SIZE),
+  });
   readonly ariaLabel = input<string>(undefined, { alias: 'aria-label' });
 
   /** All options, unfiltered; used to find the selected ones. */

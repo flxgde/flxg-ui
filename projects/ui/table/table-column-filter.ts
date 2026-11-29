@@ -4,7 +4,7 @@ import {
   TemplateRef,
   computed,
   input,
-  output,
+  model,
 } from '@angular/core';
 import { fxFormat, injectFxConfig } from '@flxg/ui';
 import { FxButton } from '@flxg/ui/button';
@@ -33,10 +33,9 @@ export class FxTableColumnFilter {
 
   readonly column = input.required<FxTableColumn>();
   /** Current filter value of the column. */
-  readonly value = input<unknown>();
+  readonly value = model<unknown>();
   /** The `ng-template[fxFilter]` of a `custom` column. */
   readonly template = input<TemplateRef<FxTableFilterContext>>();
-  readonly valueChange = output<unknown>();
 
   protected readonly active = computed(() => isFilterActive(this.value(), this.column()));
   protected readonly label = computed(() =>
@@ -44,6 +43,6 @@ export class FxTableColumnFilter {
   );
 
   protected clear(): void {
-    this.valueChange.emit(null);
+    this.value.set(null);
   }
 }

@@ -6,7 +6,7 @@ import {
 } from '@angular/cdk/overlay';
 import { TemplatePortal } from '@angular/cdk/portal';
 import { DestroyRef, Injector, TemplateRef, ViewContainerRef, signal } from '@angular/core';
-import { fxConnectedPositions, fxLeaveOverlay } from '@flxg/ui';
+import { FX_VIEWPORT_MARGIN, fxConnectedPositions, fxLeaveOverlay } from '@flxg/ui';
 
 export type FxDropdownCloseReason = 'escape' | 'tab' | 'outside' | 'programmatic';
 
@@ -43,7 +43,7 @@ export class FxDropdown {
     const ref = createOverlayRef(this.injector, {
       positionStrategy: createFlexibleConnectedPositionStrategy(this.injector, origin)
         .withPositions(fxConnectedPositions('bottom-start'))
-        .withViewportMargin(8),
+        .withViewportMargin(FX_VIEWPORT_MARGIN),
       scrollStrategy: createRepositionScrollStrategy(this.injector),
       minWidth: options.matchWidth === false ? undefined : origin.getBoundingClientRect().width,
     });

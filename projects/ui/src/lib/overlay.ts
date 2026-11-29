@@ -63,3 +63,6 @@ export const FX_OVERLAY_PANEL =
  * Tailwind utilities do not beat (unlayered CDK CSS, or its own CSS layer), so the motion tokens need `!`.
  */
 export const FX_OVERLAY_BACKDROP = ['bg-fx-backdrop', 'duration-fx-slow!', 'ease-fx-out!'];
+
+/** Minimum distance in px between a connected overlay (popover, dropdown panel) and the viewport edge. */
+export const FX_VIEWPORT_MARGIN = 8;

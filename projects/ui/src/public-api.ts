@@ -11,6 +11,7 @@ export * from './lib/format';
 export * from './lib/form-control';
 export * from './lib/id';
 export * from './lib/id-fragment';
+export * from './lib/item-size';
 export * from './lib/leave';
 export * from './lib/ng-control-state';
 export * from './lib/overlay';

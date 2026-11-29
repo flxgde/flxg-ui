@@ -22,6 +22,7 @@ import {
 import {
   FX_FOCUSABLE,
   FX_OVERLAY_PANEL,
+  FX_VIEWPORT_MARGIN,
   FxPlacement,
   fxConnectedPositions,
   fxLeaveOverlay,
@@ -107,7 +108,7 @@ export class FxPopover {
     const ref = createOverlayRef(this.injector, {
       positionStrategy: createFlexibleConnectedPositionStrategy(this.injector, origin)
         .withPositions(fxConnectedPositions(this.position()))
-        .withViewportMargin(8),
+        .withViewportMargin(FX_VIEWPORT_MARGIN),
       scrollStrategy: createRepositionScrollStrategy(this.injector),
     });
     this.subscriptions = [

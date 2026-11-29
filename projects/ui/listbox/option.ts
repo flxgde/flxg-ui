@@ -43,7 +43,7 @@ export class FxOption {
   readonly template = input<FxOptionTemplateRef>();
   readonly setSize = input(0, { transform: numberAttribute });
   readonly posInSet = input(0, { transform: numberAttribute });
-  readonly chosen = output<FxOptionItem>();
+  readonly selected = output<FxOptionItem>();
 
   protected readonly classes = computed(
     () =>
@@ -53,6 +53,6 @@ export class FxOption {
   );
 
   protected choose(): void {
-    if (!this.item().disabled) this.chosen.emit(this.item());
+    if (!this.item().disabled) this.selected.emit(this.item());
   }
 }

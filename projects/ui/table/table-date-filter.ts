@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, input, model } from '@angular/core';
 import { injectId } from '@flxg/ui';
 import { FxDatePicker, FxDateRange } from '@flxg/ui/datepicker';
 import { FxTableColumn } from './column';
@@ -33,10 +33,9 @@ export class FxTableDateFilter {
 
   readonly column = input.required<FxTableColumn>();
   /** The filter value: `Date`, `FxDateRange` or ISO strings of them. */
-  readonly value = input<unknown>();
+  readonly value = model<unknown>();
   /** Accessible name of the field (the column header). */
   readonly label = input<string>();
-  readonly valueChange = output<Date | FxDateRange | null>();
 
   protected readonly range = computed(() => this.column().matchMode === 'between');
   protected readonly pickerValue = computed(() =>
@@ -45,6 +44,6 @@ export class FxTableDateFilter {
 
   protected onPick(value: Date | FxDateRange | null): void {
     const empty = value && !(value instanceof Date) && !value.start && !value.end;
-    this.valueChange.emit(empty ? null : value);
+    this.value.set(empty ? null : value);
   }
 }

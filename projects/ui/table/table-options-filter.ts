@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, input, output, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, input, model, signal } from '@angular/core';
 import { filterOptions, fxEquals, injectFxConfig, optionLabel, optionValue } from '@flxg/ui';
 import { FxCheckbox } from '@flxg/ui/checkbox';
 import { FxInput } from '@flxg/ui/input';
@@ -28,10 +28,9 @@ export class FxTableOptionsFilter {
 
   readonly column = input.required<FxTableColumn>();
   /** Selected option values. */
-  readonly value = input<unknown>();
+  readonly value = model<unknown>();
   /** Accessible name of the list (the column header). */
   readonly label = input<string>();
-  readonly valueChange = output<unknown[]>();
 
   protected readonly query = signal('');
   private readonly options = computed(() => this.column().filterOptions ?? []);
@@ -66,6 +65,6 @@ export class FxTableOptionsFilter {
   protected toggle(value: unknown, checked: boolean): void {
     const dataKey = this.column().dataKey;
     const rest = this.selected().filter((item) => !fxEquals(item, value, dataKey));
-    this.valueChange.emit(checked ? [...rest, value] : rest);
+    this.value.set(checked ? [...rest, value] : rest);
   }
 }

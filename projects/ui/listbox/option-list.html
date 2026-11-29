@@ -28,7 +28,7 @@
     [setSize]="virtualScroll() ? items().length : 0"
     [posInSet]="virtualScroll() ? row.index + 1 : 0"
     [style.height.px]="virtualScroll() ? virtualScrollItemSize() : null"
-    (chosen)="choose($event)"
+    (selected)="choose($event)"
   />
 </ng-template>
 

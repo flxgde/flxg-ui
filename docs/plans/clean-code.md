@@ -131,3 +131,8 @@ A shared base class does not fit (`FxOptionsControl` is also the base of `FxList
 ## Open questions
 
 (Implementer: add questions here instead of guessing.)
+
+- Step 3: `tree-node` already has a `selected` input, so its output is `nodeSelected` (not `selected`).
+- Step 3: `virtualScrollItemSize` of the internal `FxOptionList` is a plain `input(FX_OPTION_ITEM_SIZE)` (no
+  transform, file limit); the documented inputs on Listbox/Select/MultiSelect use `fxItemSizeAttribute`, so garbage
+  values fall back to 36 / 42 there.

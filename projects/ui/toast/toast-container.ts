@@ -27,7 +27,7 @@ import { TOAST_STACK } from './toast.styles';
           class="min-h-0"
           [message]="message"
           [attr.data-toast-id]="message.id"
-          (dismiss)="close(message.id)"
+          (closeRequested)="close(message.id)"
           (hold)="store.hold(message.id, $event)"
         />
       </div>

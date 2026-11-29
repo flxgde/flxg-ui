@@ -15,23 +15,21 @@
       [value]="value() ?? null"
       [aria-label]="label()"
       size="sm"
-      (valueChange)="valueChange.emit($event)"
+      (valueChange)="value.set($event)"
     />
   }
   @case ('options') {
     <fx-table-options-filter
       [column]="column()"
-      [value]="value()"
+      [(value)]="value"
       [label]="column().header ?? column().field"
-      (valueChange)="valueChange.emit($event)"
     />
   }
   @case ('date') {
     <fx-table-date-filter
       [column]="column()"
-      [value]="value()"
+      [(value)]="value"
       [label]="column().header ?? column().field"
-      (valueChange)="valueChange.emit($event)"
     />
   }
   @default {

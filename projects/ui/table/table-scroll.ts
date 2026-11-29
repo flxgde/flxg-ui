@@ -1,4 +1,4 @@
-import { fxDevWarn } from '@flxg/ui';
+import { fxDevWarn, fxItemSizeAttribute } from '@flxg/ui';
 import {
   Directive,
   Injector,
@@ -8,11 +8,13 @@ import {
   inject,
   input,
   isDevMode,
-  numberAttribute,
   untracked,
 } from '@angular/core';
 import { CDK_VIRTUAL_SCROLL_VIEWPORT, CdkVirtualScrollViewport } from '@angular/cdk/scrolling';
 import { FxTableTemplate } from './table-template';
+
+/** Height in px of a one-line default row: 14px text, 1.5 line height, 0.625rem padding, 1px border. */
+const TABLE_ROW_HEIGHT = 42;
 
 /** Scroll height and virtual scroll of `FxTable` (config mode). */
 @Directive()
@@ -28,12 +30,9 @@ export abstract class FxTableScroll<T> extends FxTableTemplate<T> {
    * column layout, set `width` on columns that need more room. Paging and lazy mode work per page.
    */
   readonly virtualScroll = input(false, { transform: booleanAttribute });
-  /** Row height in px used by `virtualScroll`; default 42 = a one-line default row (14px text, 1.5 line height, 0.625rem padding, 1px border). */
-  readonly virtualScrollItemSize = input(42, {
-    transform: (value: unknown) => {
-      const size = numberAttribute(value, 42);
-      return size > 0 ? size : 42;
-    },
+  /** Row height in px used by `virtualScroll`; default 42 = a one-line default row. */
+  readonly virtualScrollItemSize = input(TABLE_ROW_HEIGHT, {
+    transform: fxItemSizeAttribute(TABLE_ROW_HEIGHT),
   });
 
   /** True while the config table is rendered inside a virtual scroll viewport. */

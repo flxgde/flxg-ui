@@ -22,7 +22,7 @@ export class FxToastItem {
   protected readonly config = injectFxConfig();
 
   readonly message = input.required<FxToastMessage>();
-  readonly dismiss = output();
+  readonly closeRequested = output();
   /** `true` while the pointer is over the toast or focus is inside it: the dismiss timer pauses. */
   readonly hold = output<boolean>();
 
@@ -36,7 +36,7 @@ export class FxToastItem {
 
   protected readonly context = computed<FxToastTemplateContext>(() => ({
     $implicit: this.message(),
-    dismiss: () => this.dismiss.emit(),
+    dismiss: () => this.closeRequested.emit(),
   }));
 
   protected setHover(value: boolean): void {

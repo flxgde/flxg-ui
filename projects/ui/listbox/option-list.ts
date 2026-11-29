@@ -18,12 +18,11 @@ import {
   inject,
   input,
   model,
-  numberAttribute,
   output,
   signal,
   viewChild,
 } from '@angular/core';
-import { injectFxConfig } from '@flxg/ui';
+import { FX_OPTION_ITEM_SIZE, injectFxConfig } from '@flxg/ui';
 import { keepIndexInView } from '@flxg/ui/scrolling';
 import { buildBlocks, buildRows } from './build-blocks';
 import { flattenEntries } from './build-entries';
@@ -85,7 +84,7 @@ export class FxOptionList {
   /** The filter matched nothing. */
   readonly noResultsMessage = input('');
   readonly virtualScroll = input(false, { transform: booleanAttribute });
-  readonly virtualScrollItemSize = input(36, { transform: numberAttribute });
+  readonly virtualScrollItemSize = input(FX_OPTION_ITEM_SIZE);
   /** Filter text. */
   readonly query = model('');
   readonly optionSelect = output<FxOptionItem>();

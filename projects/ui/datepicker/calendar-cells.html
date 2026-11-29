@@ -7,7 +7,7 @@
     [attr.aria-label]="cell.ariaLabel ?? null"
     [tabindex]="cell.value === active() ? 0 : -1"
     [disabled]="cell.disabled"
-    (click)="picked.emit(cell.value)"
+    (click)="selected.emit(cell.value)"
   >
     {{ cell.label }}
   </button>

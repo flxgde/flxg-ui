@@ -45,6 +45,11 @@ projects/ui/
 - Prefer native elements for semantics and keyboard support (native checkbox/radio, `role="switch"` button).
 - IDs via `injectId('prefix')`; a11y attributes (`aria-*`) are part of the component's contract.
 - Form controls extend `FxFormControl<T>` (see ARCHITECTURE.md).
+- **Output names:** events in the past tense (`selected`, `closed`, `removed`, `toggled`, `expanded`); model pairs
+  as `<name>Change` via `model()`; a request to the parent that the child cannot fulfil itself (closing a popover it
+  does not own) is `closeRequested`. If the past-tense name collides with an input of the same name, use
+  `<noun>Selected` (`nodeSelected`). Public names mapped from PrimeNG (`nodeSelect`, `nodeExpand`, `valueChange`, …)
+  stay as they are – the rule applies to new outputs and internal building blocks.
 - Every public class/input gets a short JSDoc, components a usage example and their CSS variables.
 
 ## Styling

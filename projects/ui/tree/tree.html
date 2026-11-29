@@ -36,7 +36,7 @@
       [active]="tabKey() === row.key"
       [template]="templateFor(row.node)"
       (toggled)="toggleRow(row)"
-      (chosen)="choose(row)"
+      (nodeSelected)="choose(row)"
       (focused)="activeKey.set(row.key)"
     />
   }

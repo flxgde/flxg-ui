@@ -53,7 +53,7 @@
       [max]="maxDate()"
       [multiple]="selectionMode() === 'range'"
       [labelledBy]="titleId"
-      (pick)="pickDay($event)"
+      (selected)="pickDay($event)"
       (move)="go($event)"
     />
   }
@@ -63,7 +63,7 @@
       [active]="focused().getMonth()"
       [page]="12"
       [labelledBy]="titleId"
-      (picked)="pickMonth($event)"
+      (selected)="pickMonth($event)"
       (move)="moveCells($event)"
     />
   }
@@ -73,7 +73,7 @@
       [active]="focused().getFullYear()"
       [page]="10"
       [labelledBy]="titleId"
-      (picked)="pickYear($event)"
+      (selected)="pickYear($event)"
       (move)="moveCells($event)"
     />
   }

@@ -18,11 +18,10 @@
   <div [class]="styles.body">
     <fx-table-filter-field
       [column]="column()"
-      [value]="value()"
+      [(value)]="value"
       [template]="template()"
       [label]="label()"
-      (valueChange)="valueChange.emit($event)"
-      (closeRequest)="popover.close()"
+      (closeRequested)="popover.close()"
     />
     <div class="flex justify-end">
       <button fxButton variant="text" size="sm" [disabled]="!active()" (click)="clear()">

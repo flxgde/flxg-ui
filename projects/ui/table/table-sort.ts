@@ -76,6 +76,11 @@ export function sortRows<T>(
   return entries.map((entry) => entry.row);
 }
 
+/** The `aria-sort` value of a sortable column with the given sort order (`undefined` = not sorted). */
+export function ariaSortOf(order: FxSortOrder | undefined): 'ascending' | 'descending' | 'none' {
+  return order === 1 ? 'ascending' : order === -1 ? 'descending' : 'none';
+}
+
 /** How a header click changes the sort. */
 export interface FxSortClick {
   /** Add / toggle the column in the multi sort list instead of replacing it (ctrl / meta click). */
@@ -98,8 +103,8 @@ export function nextSortMeta(
     return order ? [{ field, order }] : [];
   }
   const existing = current.find((meta) => meta.field === field);
-  const order = cycle(existing?.order);
-  if (!existing) return [...current, { field, order: order! }];
+  if (!existing) return [...current, { field, order: 1 }];
+  const order = cycle(existing.order);
   return order
     ? current.map((meta) => (meta === existing ? { field, order } : meta))
     : current.filter((meta) => meta !== existing);

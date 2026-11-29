@@ -1,6 +1,7 @@
 import { Directive, computed, input } from '@angular/core';
 import { injectTable } from './table-api';
 import { fromInteractive } from './table-interactive';
+import { ariaSortOf } from './table-sort';
 import { TABLE_SORTABLE_CELL } from './table.styles';
 
 /**
@@ -31,8 +32,7 @@ export class FxSortable {
   readonly field = input.required<string>({ alias: 'fxSortable' });
 
   protected readonly ariaSort = computed(() => {
-    const order = this.table.sortOrder(this.field());
-    return order === 1 ? 'ascending' : order === -1 ? 'descending' : 'none';
+    return ariaSortOf(this.table.sortOrder(this.field()));
   });
 
   protected onClick(event: MouseEvent): void {

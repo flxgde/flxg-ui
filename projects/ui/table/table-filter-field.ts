@@ -5,6 +5,7 @@ import {
   TemplateRef,
   computed,
   input,
+  model,
   output,
 } from '@angular/core';
 import { injectFxConfig } from '@flxg/ui';
@@ -31,14 +32,13 @@ export class FxTableFilterField {
 
   readonly column = input.required<FxTableColumn>();
   /** Current filter value of the column. */
-  readonly value = input<unknown>();
+  readonly value = model<unknown>();
   /** The `ng-template[fxFilter]` of a `custom` column. */
   readonly template = input<TemplateRef<FxTableFilterContext>>();
   /** Accessible name of the control. */
   readonly label = input<string>();
-  readonly valueChange = output<unknown>();
   /** A custom template called `close()`. */
-  readonly closeRequest = output<void>();
+  readonly closeRequested = output<void>();
 
   protected readonly booleanOptions = computed(() => [
     { label: this.labels.yes, value: true },
@@ -46,12 +46,12 @@ export class FxTableFilterField {
   ]);
   protected readonly context = computed<FxTableFilterContext>(() => ({
     $implicit: this.value(),
-    filter: (value) => this.valueChange.emit(value),
-    close: () => this.closeRequest.emit(),
+    filter: (value) => this.value.set(value),
+    close: () => this.closeRequested.emit(),
     column: this.column(),
   }));
 
   protected onText(event: Event): void {
-    this.valueChange.emit((event.target as HTMLInputElement).value);
+    this.value.set((event.target as HTMLInputElement).value);
   }
 }

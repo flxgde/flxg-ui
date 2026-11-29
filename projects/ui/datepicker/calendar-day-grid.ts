@@ -41,7 +41,7 @@ export class FxCalendarDayGrid {
   /** Id of the element that names the grid (the calendar title). */
   readonly labelledBy = input<string | null>(null);
   /** A day was clicked or confirmed with Enter / Space. */
-  readonly pick = output<Date>();
+  readonly selected = output<Date>();
   /** Keyboard navigation to this day. */
   readonly move = output<Date>();
 
@@ -65,7 +65,7 @@ export class FxCalendarDayGrid {
 
   protected select(date: Date): void {
     this.hover.set(null);
-    this.pick.emit(date);
+    this.selected.emit(date);
   }
 
   protected preview(date: Date | null): void {

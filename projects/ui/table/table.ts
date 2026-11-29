@@ -105,7 +105,9 @@ export class FxTable<T = unknown> extends FxTableScroll<T> {
   /** Shows skeleton rows while there are no rows yet, otherwise dims the rows; sets `aria-busy`. */
   readonly loading = input(false, { transform: booleanAttribute });
   /** Number of skeleton rows while loading. */
-  readonly loadingRows = input(5, { transform: numberAttribute });
+  readonly loadingRows = input(5, {
+    transform: (value: unknown) => Math.max(1, Math.floor(numberAttribute(value, 1))),
+  });
   /** Text of the empty state; defaults to `labels.noRecords`. */
   readonly emptyMessage = input<string>();
   /** Accessible name of the table. */
@@ -117,7 +119,7 @@ export class FxTable<T = unknown> extends FxTableScroll<T> {
   protected readonly skeleton = computed(() => this.loading() && this.value().length === 0);
   protected readonly displayRows = computed<readonly unknown[]>(() =>
     this.skeleton()
-      ? Array.from({ length: Math.max(1, this.loadingRows()) || 1 }, () => ({}))
+      ? Array.from({ length: this.loadingRows() }, () => ({}))
       : this.virtual()
         ? this.pageRows()
         : this.withDetails(this.pageRows()),
@@ -159,10 +161,15 @@ export class FxTable<T = unknown> extends FxTableScroll<T> {
   }
 
   protected editorContext(row: unknown, column: FxTableColumn<T>): FxColumnEditorContext {
-    return { $implicit: row, value: this.cellValue(row, column), column: column as FxTableColumn };
+    return this.cellContext(row, column);
   }
 
   protected context(row: unknown, column: FxTableColumn<T>): FxTableCellContext {
+    return this.cellContext(row, column);
+  }
+
+  /** `FxTableCellContext` and `FxColumnEditorContext` have the same shape. */
+  private cellContext(row: unknown, column: FxTableColumn<T>) {
     return { $implicit: row, value: this.cellValue(row, column), column: column as FxTableColumn };
   }
 }

@@ -13,7 +13,7 @@ export const fxApi: Readonly<Record<string, ElementApi>> = {
   },
   'fx-calendar-cells': {
     inputs: ['active', 'cells', 'labelledBy', 'page'],
-    outputs: ['move', 'picked'],
+    outputs: ['move', 'selected'],
   },
   'fx-calendar-day-grid': {
     inputs: [
@@ -26,7 +26,7 @@ export const fxApi: Readonly<Record<string, ElementApi>> = {
       'range',
       'single',
     ],
-    outputs: ['move', 'pick'],
+    outputs: ['move', 'selected'],
   },
   'fx-calendar-time': { inputs: ['value'], outputs: ['timeChange'] },
   'fx-card': { inputs: ['header', 'subheader'], outputs: [] },
@@ -182,7 +182,7 @@ export const fxApi: Readonly<Record<string, ElementApi>> = {
       'setSize',
       'template',
     ],
-    outputs: ['chosen'],
+    outputs: ['selected'],
   },
   'fx-option-list': {
     inputs: [
@@ -394,7 +394,7 @@ export const fxApi: Readonly<Record<string, ElementApi>> = {
   },
   'fx-table-filter-field': {
     inputs: ['column', 'label', 'template', 'value'],
-    outputs: ['closeRequest', 'valueChange'],
+    outputs: ['closeRequested', 'valueChange'],
   },
   'fx-table-filter-panel': { inputs: [], outputs: [] },
   'fx-table-filter-toggle': { inputs: [], outputs: [] },
@@ -415,7 +415,7 @@ export const fxApi: Readonly<Record<string, ElementApi>> = {
     outputs: [],
   },
   'fx-toast-container': { inputs: [], outputs: [] },
-  'fx-toast-item': { inputs: ['message'], outputs: ['dismiss', 'hold'] },
+  'fx-toast-item': { inputs: ['message'], outputs: ['closeRequested', 'hold'] },
   'fx-toggle': {
     inputs: ['aria-label', 'disabled', 'inputId', 'invalid', 'required', 'touched', 'value'],
     outputs: ['touchedChange', 'valueChange'],
@@ -447,7 +447,7 @@ export const fxApi: Readonly<Record<string, ElementApi>> = {
   },
   'fx-tree-node': {
     inputs: ['active', 'checkState', 'flat', 'mode', 'selected', 'template'],
-    outputs: ['chosen', 'focused', 'toggled'],
+    outputs: ['focused', 'nodeSelected', 'toggled'],
   },
   'fx-tree-select': {
     inputs: [
