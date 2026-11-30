@@ -51,7 +51,8 @@ export class FxDatePicker extends FxDatePickerInputs {
     viewChild.required<ElementRef<HTMLButtonElement>>('calendarButton');
   private readonly calendar = viewChild(FxCalendar);
   private readonly dropdown = new FxDropdown(this.injector, (reason) => this.afterClose(reason));
-  protected readonly styles = styles;
+  protected readonly iconButtonClass: string = styles.DATEPICKER_ICON_BUTTON;
+  protected readonly buttonBarClass: string = styles.DATEPICKER_BUTTON_BAR;
   protected readonly panelClass = `${FX_OVERLAY_PANEL} ${styles.DATEPICKER_PANEL}`;
   protected readonly dialogId = injectId('datepicker-dialog');
   protected readonly errorId = injectId('datepicker-error');

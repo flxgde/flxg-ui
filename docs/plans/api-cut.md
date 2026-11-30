@@ -1,6 +1,6 @@
 # Public API cut before 0.1.0: implementation plan
 
-Status: planned. Written for `milestone-implementer`, one step per run. "How to work" of `docs/plans/M3.md`
+Status: steps 1-3 done. Written for `milestone-implementer`, one step per run. "How to work" of `docs/plans/M3.md`
 applies (steps in order, one commit per step, stop and report instead of guessing). Runs **before**
 `docs/plans/release-0.1.md` (its step 0 renames `@flxg/ui` → `@flxgde/ui`; this plan keeps the current name).
 
@@ -136,7 +136,25 @@ layout", which always named `FxFormControl` and `injectId` as core API, and CONV
 
 ## Result
 
-(filled in after step 3)
+Step 3 done (2026-11-30). Export count per entry point, counted from `dist/ui/types/flxg-ui*.d.ts` (names in the
+`export {}` clauses); baseline before the cut: 358 exports in total.
+
+Public total **286** (+ 67 in `@flxg/ui/private`, internal): core 36 (baseline 59), table 58 (97), listbox 15 (29),
+tree 8 (16), dialog 14, stepper 12, tabs 11, timeline 11, tree-table 11, datepicker 10, field 10, menu 7, card 5,
+drawer 5, inplace 5, panel 5, select 5, toast 5, then 4 or fewer each (badge, divider, organization-chart, popover, radio,
+slider 4; select-button, tree-select 3; the rest 1-2).
+
+Check 2 is in `scripts/check-public-api.mjs`: it reads `dist/ui/types/flxg-ui*.d.ts` (not `-private`), collects top-level
+`declare` names and the names in `export {}` / `export declare`, and fails on a declared name that is not exported or on
+an import from `@flxg/ui/private`. Without `dist/ui/types` lint prints "skipped"; `npm run build:ui` runs it with
+`--require-types` right after `ng build ui`. It flagged the datepicker leak (42 `declare const` in the stale dist, 31 after
+fixing `datepicker.ts`, the rest from `calendar.ts` / `calendar-day-grid.ts`, which exposed the same namespace import);
+all three now expose `{ ...styles }` or single class strings, the check passes.
+
+Wording / API page: the angular.json budget has no comment (the build scripts parse it as strict JSON), the reason is in
+ARCHITECTURE "Public API and `@flxg/ui/private`". Table API page: rows for `ng-template[fxCellInput]` / `[fxCellOutput]`
+added, `fx-table-sort-icon` got its `order` input (all other template-mode directives already had rows; the page has a
+"Template mode" section). MIGRATION and README mention no private symbol.
 
 ## Open questions
 

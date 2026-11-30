@@ -1,6 +1,6 @@
 import { percent } from './slider.math';
 
-export interface SliderThumb {
+export interface FxSliderThumb {
   id: string;
   value: number;
   /** Lower / upper limit; a range thumb is limited by the other thumb. */
@@ -25,7 +25,7 @@ export interface SliderThumbOptions {
 }
 
 /** View models of the thumbs: `aria-value*` limits, accessible names and position. */
-export function buildThumbs(values: number[], o: SliderThumbOptions): SliderThumb[] {
+export function buildThumbs(values: number[], o: SliderThumbOptions): FxSliderThumb[] {
   return values.map((value, i) => {
     const id = `${o.baseId}-${i}`;
     const label = o.range ? [o.ariaLabel, o.names[i]].filter(Boolean).join(' ') : o.ariaLabel;
@@ -46,7 +46,7 @@ export function buildThumbs(values: number[], o: SliderThumbOptions): SliderThum
 }
 
 /** Start and size of the filled part in percent (a single thumb fills from the start). */
-export function fillRange(thumbs: SliderThumb[]): { from: number; size: number } {
+export function fillRange(thumbs: FxSliderThumb[]): { from: number; size: number } {
   const from = thumbs.length > 1 ? thumbs[0].percent : 0;
   return { from, size: thumbs[thumbs.length - 1].percent - from };
 }

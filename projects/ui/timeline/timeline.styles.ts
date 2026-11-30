@@ -8,7 +8,7 @@ const DOT =
 export type TimelineSide = 'start' | 'end';
 
 /** Class strings of one timeline. `symmetric` reserves the opposite column / row, which keeps the line centered. */
-export interface TimelineClasses {
+export interface FxTimelineClasses {
   readonly list: string;
   readonly item: (side: TimelineSide) => string;
   readonly separator: string;
@@ -24,7 +24,7 @@ export function timelineClasses(
   layout: FxTimelineLayout,
   align: FxTimelineAlign,
   hasOpposite: boolean,
-): TimelineClasses {
+): FxTimelineClasses {
   const symmetric = hasOpposite || align === 'alternate';
   if (layout === 'horizontal') {
     return {

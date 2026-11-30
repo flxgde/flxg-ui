@@ -17,7 +17,7 @@ import { isWithin } from './date-utils';
 import * as styles from './datepicker.styles';
 
 /**
- * Inputs and derived state of `fx-datepicker` (text, format, classes). Building block, not part of the documented API.
+ * Inputs and derived state of `fx-datepicker` (text, format, classes). Base class of `FxDatePicker` – not for direct use, may change in any release.
  */
 @Directive()
 export abstract class FxDatePickerInputs extends FxFormControl<Date | FxDateRange | null> {

@@ -34,7 +34,7 @@ import { FxOption } from './option';
  * an optional filter input and handles the keyboard on the data, not on DOM elements – so it also
  * works when most rows are not rendered (virtual scroll). The owner of the focus forwards its
  * keydown events to `handleKeydown()` and sets `aria-activedescendant` from `activeId()`.
- * Building block for select / multiselect, not part of the documented API.
+ * Embedded by `fx-listbox`, `fx-select` and `fx-multiselect` – not for direct use, may change in any release.
  *
  * CSS variables: `--fx-option-list-max-height`.
  */

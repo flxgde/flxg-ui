@@ -20,7 +20,7 @@
 @if (clearVisible()) {
   <button
     type="button"
-    [class]="styles.DATEPICKER_ICON_BUTTON + ' end-9'"
+    [class]="iconButtonClass + ' end-9'"
     [attr.aria-label]="config.labels.clear"
     (click)="clear()"
   >
@@ -38,7 +38,7 @@
   #calendarButton
   type="button"
   aria-haspopup="dialog"
-  [class]="styles.DATEPICKER_ICON_BUTTON + ' end-1.5'"
+  [class]="iconButtonClass + ' end-1.5'"
   [disabled]="isDisabled()"
   [attr.aria-expanded]="isOpen()"
   [attr.aria-controls]="isOpen() ? dialogId : null"
@@ -75,7 +75,7 @@
       (selected)="selected()"
     />
     @if (showButtonBar()) {
-      <div [class]="styles.DATEPICKER_BUTTON_BAR">
+      <div [class]="buttonBarClass">
         <button
           fxButton
           variant="text"

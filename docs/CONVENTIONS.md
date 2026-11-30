@@ -135,7 +135,8 @@ in page order; an `sc-api` lists its groups as indented sub-entries (`ScSection.
 ## Checklist: new component
 
 1. Entry point folder in `projects/ui/<name>/` (see layout above) – no registration needed, ng-packagr finds it.
-2. Implementation following the rules above, JSDoc with example + CSS variables.
+2. Implementation following the rules above, JSDoc with example + CSS variables. Export explicitly from `index.ts` (no
+   `export *`); building blocks that other entry points need go to `@flxg/ui/private`, types in public signatures stay public.
 3. Tests per `docs/TESTING.md` (only if there is logic).
 4. If the entry point has more than one template-facing declarable, add `<entry>.module.ts` with the readonly array
    `FX_<ENTRY>` and `Fx<Entry>Module` (only components, directives and pipes users put in templates; no internal

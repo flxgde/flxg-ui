@@ -1,18 +1,12 @@
 export const TABLE_HOST = 'block w-full';
-/** Building block for flxg table components. */
 export const TABLE_SCROLL = 'isolate overflow-x-auto';
-/** Building block for flxg table components. */
 export const TABLE_ROOT =
   'w-full border-collapse text-left text-[length:var(--fx-table-font-size,0.875rem)] text-fx-fg';
-/** Building block for flxg table components. */
 export const TABLE_CELL_PADDING =
   'px-[var(--fx-table-cell-padding-x,0.75rem)] py-[var(--fx-table-cell-padding-y,0.625rem)]';
-/** Building block for flxg table components. */
 export const TABLE_HEADER_CELL =
   'border-b border-fx-border bg-[var(--fx-table-header-bg,var(--fx-sunken-bg,var(--fx-bg-muted)))] fx-heading whitespace-nowrap';
-/** Building block for flxg table components. */
 export const TABLE_CELL = `${TABLE_CELL_PADDING} border-b border-fx-border`;
-/** Building block for flxg table components. */
 export const TABLE_EMPTY = 'px-3 py-8 text-center text-fx-fg-muted';
 
 const TABLE_ALIGN = {
@@ -35,10 +29,8 @@ const TABLE_SORT_JUSTIFY = {
 const TABLE_SORT_INDEX = 'ms-1 text-[0.7em] font-normal tabular-nums text-fx-fg-muted';
 const TABLE_HEADER_INNER = 'flex items-center gap-1';
 
-/** Building block for flxg table components. */
 export const TABLE_ROW_SELECTABLE =
   'cursor-pointer hover:bg-fx-bg-muted focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-(--fx-ring-color)';
-/** Building block for flxg table components. */
 export const TABLE_ROW_SELECTED =
   'bg-fx-primary-subtle focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-(--fx-ring-color)';
 const TABLE_DETAIL = 'border-b border-fx-border bg-fx-bg-muted/40 p-0';
@@ -55,7 +47,7 @@ const TABLE_DETAIL_INNER = `min-h-0 overflow-hidden`;
 const TABLE_DETAIL_CONTENT = TABLE_CELL_PADDING;
 
 /**
- * Building block for flxg table components. Template mode: styles the consumer's own `th` / `td` like config mode
+ * Template mode: styles the consumer's own `th` / `td` like config mode
  * (`:where` keeps specificity at zero).
  */
 export const TABLE_TEMPLATE_ROOT =
@@ -73,7 +65,7 @@ export const TABLE_SORTABLE_CELL =
 const TABLE_CAPTION = 'pb-3';
 const TABLE_TOOLBAR = 'flex items-center gap-3';
 
-/** Building block for flxg table components. Class groups used by `table.html`. */
+/** Class groups used by `table.html`. */
 export const TABLE_STYLES = {
   root: TABLE_ROOT,
   header: TABLE_HEADER_CELL,

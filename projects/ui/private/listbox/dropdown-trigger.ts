@@ -18,7 +18,7 @@ export interface FxDropdownTriggerOptions {
 /**
  * Open / close logic of a trigger element with a popup, shared by Select, MultiSelect and TreeSelect (composition,
  * like `FxDropdown`): opens on the usual keys, marks the control touched on close and returns the focus to the
- * trigger unless the user clicked outside. Building block, not part of the documented API.
+ * trigger unless the user clicked outside.
  */
 export class FxDropdownTrigger {
   private readonly dropdown: FxDropdown;

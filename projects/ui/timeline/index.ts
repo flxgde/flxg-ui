@@ -4,4 +4,4 @@ export { FxTimelineMarker } from './timeline-marker';
 export { FxTimelineOpposite } from './timeline-opposite';
 export { FX_TIMELINE, FxTimelineModule } from './timeline.module';
 export type { FxTimelineAlign, FxTimelineLayout, FxTimelineContext } from './timeline.types';
-export type { TimelineClasses, TimelineSide } from './timeline.styles';
+export type { FxTimelineClasses, TimelineSide } from './timeline.styles';

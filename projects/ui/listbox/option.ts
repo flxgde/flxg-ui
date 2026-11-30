@@ -13,7 +13,7 @@ import { FxOptionItem } from '@flxg/ui';
 
 /**
  * One row of the option list: presentation only, state and keyboard live in `fx-option-list`.
- * Building block for select / multiselect, not part of the documented API.
+ * Embedded by `fx-option-list` – not for direct use, may change in any release.
  */
 @Component({
   selector: 'fx-option',

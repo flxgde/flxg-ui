@@ -37,6 +37,35 @@ field contract).
 In the workspace, `tsconfig.json` `paths` map `@flxg/ui/*` to the sources, so the showcase runs against
 source code without building the library.
 
+## Public API and `@flxg/ui/private`
+
+**Public** is what a consumer writes: component / directive classes and selectors, their `*Module` and `FX_*` import
+arrays, injected services (`FxDialog`, `FxToast`, …), `provideFxUi` and its config types, the documented helper
+functions (`fxEquals`, `optionLabel`, `getPath`, …) and **every type in a public signature** (inputs, outputs, models,
+method parameters and returns, template contexts). The table's template-mode directives (`th[fxSortable]`,
+`tr[fxSelectableRow]`, `fx-cell-editor`, …) are official API. Everything else is internal.
+
+- **Explicit barrels.** Every `index.ts` / `public-api.ts` lists its exports by name, no `export *`. A symbol that
+  nobody outside its file needs is not exported from the barrel (it may stay exported from its file for specs).
+- **`@flxg/ui/private`** (`projects/ui/private`, modelled on `@angular/cdk/private`) holds the building blocks that
+  several entry points share (form-control helpers that are not public, overlay / leave helpers, `FxDropdown`, tree
+  and table style helpers, `keepIndexInView`, …). No stability guarantee, not for apps; the showcase must not import it.
+- **Direction.** `@flxg/ui/private` may import `@flxg/ui` and other private files; the public core must not import
+  `@flxg/ui/private` (ng-packagr would see a cycle). Public entry points import private freely, but no public `.d.ts`
+  may reference it. A type that appears in a public signature therefore lives in the core or its public entry point.
+- **Exception: internal-use base classes stay exported.** Public components extend or embed them, so they appear in
+  the `.d.ts`: the `FxTable` layer chain (`FxTableSource` … `FxTableScroll`), `FxDropdownControl`, `FxOptionsControl`,
+  `FxOptionList`, `FxOption`, `FxTemplateDialog` (+ hooks / config), `FxDatePickerInputs`. Their JSDoc says "not for
+  direct use, may change in any release". Replacing inheritance by composition is a ROADMAP TODO.
+- **Checks** (`scripts/check-public-api.mjs`, part of `npm run lint`): (1) no `export *` in a barrel; (2) no public
+  `dist/ui/types/flxg-ui*.d.ts` (except `flxg-ui-private`) declares a symbol it does not export (an exposed namespace
+  import of a styles file leaks dozens of `declare const`) or imports `@flxg/ui/private` – it needs a library build, so
+  lint skips it without `dist/ui/types` and `npm run build:ui` enforces it right after `ng build ui`; (3) nothing in
+  `projects/showcase` imports `@flxg/ui/private`.
+- **Bundle budget.** The public `FxFormControl` in the core pulls `@angular/forms` into the initial chunk of an app
+  that only imports `provideFxUi` from `@flxg/ui` (about +42 kB raw / +8 kB transfer), hence the 520 kB initial
+  warning budget of the showcase (`angular.json`).
+
 ## Styling & theming
 
 - Components are styled with Tailwind utilities in their templates / `*.styles.ts` files. The consumer's
@@ -137,7 +166,7 @@ source code without building the library.
   Existing exceptions: progressbar `width`, radio `border-width`, field label `transition-all`, and the indeterminate
   progressbar loop (`1.4s` keyframe animation, `motion-safe` only – a loop, not a transition).
 - Leave animations of overlays: CDK overlays are removed by code, so `fxLeave` / `fxLeaveOverlay` (`@flxg/ui`; building
-  blocks like `FxDropdown`, not part of the documented API) set `data-leaving` + `inert` on the pane and its content
+  blocks like `FxDropdown` from `@flxg/ui/private`) set `data-leaving` + `inert` on the pane and its content
   root and run the real close (dispose / detach) after `transitionend` or, at the latest, duration + delay + 50 ms;
   with a 0 ms duration (reduced motion) they close synchronously. Style the leave with `data-leaving:` variants next
   to the `starting:` ones. The CDK backdrop fade uses the tokens (`FX_OVERLAY_BACKDROP`, `!` because the CDK's own 400 ms

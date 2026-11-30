@@ -25,7 +25,7 @@ import {
 
 /**
  * One node of the chart and, recursively, its children. State lives in `fx-organization-chart`.
- * Building block of the chart, not part of the documented API.
+ * Internal to the chart, not exported.
  */
 @Component({
   // The host is the list item of the tree; an attribute selector keeps the native element.

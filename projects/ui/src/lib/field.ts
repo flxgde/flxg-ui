@@ -6,7 +6,7 @@ import { InjectionToken, Signal } from '@angular/core';
  * `aria-invalid` from the bound form control, a plain native input does not.
  *
  * Provided by `FxFormControl` subclasses (via `provideFxValueAccessor`) and by `fxInput`.
- * Shared building block, not part of the documented API.
+ * Implemented by custom controls that extend `FxFormControl`; `fx-field` and the float label read it.
  */
 export interface FxField {
   /** The field holds a value (non-empty string, non-empty array, any other non-null value). */

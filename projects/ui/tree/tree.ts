@@ -176,6 +176,7 @@ export class FxTree {
     this.keys(event, this.flat(), this.tabKey(), this.dir.value === 'rtl');
   }
 
+  /** Writes the persistent model, or the temporary filter map while a filter is active. */
   protected setExpanded(rows: FxFlatNode[], expanded: boolean): void {
     const changed = rows.filter((r) => r.expandable && r.expanded !== expanded);
     if (!changed.length) return;

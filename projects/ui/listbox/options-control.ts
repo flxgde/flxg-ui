@@ -7,7 +7,7 @@ import { FxOptionTemplate } from './option-template';
 /**
  * Inputs and option handling shared by Listbox, Select and MultiSelect: options + accessors,
  * groups, filter, templates, virtual scroll. Subclasses say which option values are selected.
- * Building block, not part of the documented API.
+ * Base class of `FxListbox`, `FxSelect` and `FxMultiSelect` – not for direct use, may change in any release.
  */
 @Directive()
 export abstract class FxOptionsControl<T> extends FxFormControl<T> {

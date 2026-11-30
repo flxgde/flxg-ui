@@ -24,7 +24,7 @@ import { FxOptionsControl } from './options-control';
 /**
  * Shared part of Select and MultiSelect: trigger element + popup with the option list, opening,
  * closing, focus handling. Subclasses provide the template (`#trigger`, `#panel`) and selection.
- * Building block, not part of the documented API.
+ * Base class of `FxSelect` and `FxMultiSelect` – not for direct use, may change in any release.
  */
 @Directive({ host: { '[attr.aria-labelledby]': 'null' } })
 export abstract class FxDropdownControl<T> extends FxOptionsControl<T> {

@@ -5,6 +5,7 @@ Lightweight, signal-only Angular components built on Angular CDK and Tailwind CS
 - Angular 21 / 22, standalone, OnPush, zoneless-ready
 - Only peer dependency besides Angular: `@angular/cdk`
 - Every component is its own entry point (`@flxg/ui/button`, `@flxg/ui/checkbox`, …)
+- `@flxg/ui/private` is internal (shared building blocks, no stability guarantee) – do not import it
 - Fully themeable through CSS custom properties (`--fx-*`), dark mode included
 - Form controls support `[(value)]`, `ngModel`, reactive forms and the Signal Forms contract
 

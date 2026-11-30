@@ -2,13 +2,13 @@ import { FxCheckState, FxTreeNode, FxTreeSelection, FxTreeSelectionMode } from '
 import { childPath, nodeKey } from '../tree';
 import { checkStates, toggleChecked, topCheckedNodes } from '../tree-check';
 
-/** The selection as an array (`single` holds one node, none holds an empty array). Building block for flxg tree components. */
+/** The selection as an array (`single` holds one node, none holds an empty array). */
 export function selectionList(selection: FxTreeSelection): FxTreeNode[] {
   if (!selection) return [];
   return Array.isArray(selection) ? selection : [selection];
 }
 
-/** The nodes a trigger shows: in `checkbox` mode only the top-most checked ones (a checked parent stands for its subtree), else all. Building block for flxg tree components. */
+/** The nodes a trigger shows: in `checkbox` mode only the top-most checked ones (a checked parent stands for its subtree), else all. */
 export function displayedNodes(
   mode: FxTreeSelectionMode,
   nodes: readonly FxTreeNode[],
@@ -18,12 +18,12 @@ export function displayedNodes(
   return mode === 'checkbox' ? topCheckedNodes(nodes, list) : list;
 }
 
-/** Same node by identity or by `key`, so a re-fetched tree keeps its selection. Building block for flxg tree components. */
+/** Same node by identity or by `key`, so a re-fetched tree keeps its selection. */
 export function sameNode(a: FxTreeNode, b: FxTreeNode): boolean {
   return a === b || (a.key !== undefined && a.key === b.key);
 }
 
-/** Keys (`nodeKey`) of the nodes of the tree that are part of `selected`. Building block for flxg tree components. */
+/** Keys (`nodeKey`) of the nodes of the tree that are part of `selected`. */
 export function selectedKeys(
   nodes: readonly FxTreeNode[],
   selected: readonly FxTreeNode[],
@@ -41,7 +41,7 @@ export function selectedKeys(
   return keys;
 }
 
-/** New selection after a click / Enter on `node`; `selected` tells whether it was selected before. Building block for flxg tree components. */
+/** New selection after a click / Enter on `node`; `selected` tells whether it was selected before. */
 export function toggleSelection(
   mode: FxTreeSelectionMode,
   nodes: readonly FxTreeNode[],

@@ -12,7 +12,6 @@ export interface FxTreeKeyAction {
  * Keyboard behavior of the WAI-ARIA tree view pattern on the flat list of visible rows: Up / Down,
  * Home / End, Right / Left (expand, first child, collapse, parent; swapped in RTL), Enter / Space
  * (select) and `*` (expand all siblings). Returns `null` for keys that are not handled.
- * Building block for flxg tree components.
  */
 export function treeKeyAction(
   key: string,

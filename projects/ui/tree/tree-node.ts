@@ -17,7 +17,7 @@ import { CHECKBOX_BOX, CHECKBOX_BOX_ON, CHECKBOX_GLYPH } from '@flxg/ui/private'
 
 /**
  * One row of the flattened tree: presentation only, state and keyboard live in `fx-tree`.
- * Building block of the tree, not part of the documented API.
+ * Internal to the tree, not exported.
  */
 @Component({
   selector: 'fx-tree-node',

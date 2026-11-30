@@ -66,6 +66,5 @@ export const FX_OVERLAY_BACKDROP = ['bg-fx-backdrop', 'duration-fx-slow!', 'ease
 
 /**
  * Minimum distance in px between a connected overlay (popover, dropdown panel) and the viewport edge.
- * Building block, not part of the documented API.
  */
 export const FX_VIEWPORT_MARGIN = 8;

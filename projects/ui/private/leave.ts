@@ -16,7 +16,7 @@ function transitionTimes(element: Element): { duration: number; delay: number } 
 }
 
 /**
- * Building block, not part of the documented API. Leave animation for elements that are removed by code (CDK overlays), not by `@if`/`@for` (use `animate.leave`
+ * Leave animation for elements that are removed by code (CDK overlays), not by `@if`/`@for` (use `animate.leave`
  * there). Sets `data-leaving` on `elements` (style it with `data-leaving:opacity-0` and the like), makes them `inert` (no
  * clicks, no focus; `options.inert: false` for in-flow elements whose focus you handle yourself) and calls `done` once their transitions ended – or after the longest duration plus 50 ms, whichever comes
  * first. `done` runs synchronously when nothing animates (duration 0, `prefers-reduced-motion`, detached element).
@@ -66,7 +66,7 @@ export function fxLeave(
 }
 
 /**
- * Building block, not part of the documented API. `fxLeave` for an overlay: the pane and its content root leave together (the backdrop fades out with them), then `finish` runs
+ * `fxLeave` for an overlay: the pane and its content root leave together (the backdrop fades out with them), then `finish` runs
  * (default: dispose the overlay). Restore focus *before* calling this, it must not wait for the animation.
  */
 export function fxLeaveOverlay(

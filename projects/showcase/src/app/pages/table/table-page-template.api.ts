@@ -49,7 +49,7 @@ export const TABLE_TEMPLATE_API: ApiRow[] = [
     name: 'fx-table-sort-icon',
     type: 'component',
     description:
-      'Sort direction arrows (PrimeNG `p-sortIcon`); follows the surrounding `th[fxSortable]`, or the `field` input.',
+      'Sort direction arrows (PrimeNG `p-sortIcon`); follows the surrounding `th[fxSortable]`, or the `field` input; `order` (`1` ascending, `-1` descending) overrides the shown direction.',
   },
   {
     kind: 'template',
@@ -113,6 +113,20 @@ export const TABLE_TEMPLATE_API: ApiRow[] = [
     type: 'component',
     description:
       'Inside the editable cell (PrimeNG `p-cellEditor`): shows `ng-template[fxCellInput]` (PrimeNG `#input`, focus goes to its first input) while editing, otherwise `ng-template[fxCellOutput]` (`#output`).',
+  },
+  {
+    kind: 'template',
+    name: 'ng-template[fxCellInput]',
+    type: 'FxCellInput',
+    description:
+      'Inside `fx-cell-editor` (PrimeNG `#input`): the editor shown while the cell is open; focus goes to its first input.',
+  },
+  {
+    kind: 'template',
+    name: 'ng-template[fxCellOutput]',
+    type: 'FxCellOutput',
+    description:
+      'Inside `fx-cell-editor` (PrimeNG `#output`): the read-only content shown while the cell is closed.',
   },
   {
     kind: 'output',

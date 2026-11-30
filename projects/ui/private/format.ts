@@ -1,6 +1,5 @@
 /**
  * Replaces `{0}`, `{1}`, … (array) or `{name}` (record) in `template`; unknown placeholders stay as they are.
- * Building block, not part of the documented API.
  */
 export function fxFormat(
   template: string,
