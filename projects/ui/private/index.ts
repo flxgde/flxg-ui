@@ -10,7 +10,7 @@ export { fxIdFragment } from './id-fragment';
 export { INPUT_BASE, INPUT_SIZES, INPUT_TEXTAREA_SIZES } from './input/input.styles';
 export { FX_OPTION_ITEM_SIZE, fxItemSizeAttribute } from './item-size';
 export { fxLeave, fxLeaveOverlay } from './leave';
-export { type FxEntryConfig, buildEntries, flattenEntries } from './listbox/build-entries';
+export { buildEntries, flattenEntries } from './listbox/build-entries';
 export { FxDropdown, type FxDropdownCloseReason } from './listbox/dropdown';
 export { FxDropdownTrigger } from './listbox/dropdown-trigger';
 export {
@@ -18,7 +18,6 @@ export {
   dropdownHostClasses,
   dropdownTriggerClasses,
 } from './listbox/dropdown.styles';
-export { groupChildren, groupLabel } from './option-group';
 export {
   FX_OVERLAY_BACKDROP,
   FX_OVERLAY_PANEL,
@@ -48,8 +47,8 @@ export {
   TABLE_STYLES,
   TABLE_TEMPLATE_ROOT,
 } from './table/table.styles';
-export { childPath, flattenTree, type FxFlattenOptions, isExpandable, nodeKey } from './tree';
-export { checkStates, toggleChecked, topCheckedNodes } from './tree-check';
+export { childPath, flattenTree, isExpandable, nodeKey } from './tree';
+export { checkStates, toggleChecked } from './tree-check';
 export { createTreeKeyHandler, treeKeyAction } from './tree/tree-keys';
 export {
   displayedNodes,

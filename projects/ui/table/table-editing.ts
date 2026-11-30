@@ -3,7 +3,11 @@ import { FxEditCell } from './table-edit-cell';
 import { FxTableEditEvent } from './table-edit-event';
 import { FxTableExpansion } from './table-expansion';
 
-/** Cell editing of `FxTable`: which cell is in edit mode, and the three edit events. */
+/**
+ * Cell editing of `FxTable`: which cell is in edit mode, and the three edit events.
+ *
+ * Base class of `FxTable` – not for direct use, may change in any release.
+ */
 @Directive()
 export abstract class FxTableEditing<T> extends FxTableExpansion<T> {
   /** A cell (`td[fxEditableCell]`) switched to its editor. */

@@ -8,7 +8,11 @@ import { FILTER_PANEL_HOST, FILTER_PANEL_HOST_OPEN } from './table-filter-panel.
 /** How the column filters are shown: a popover per column header or one panel over the table. */
 export type FxFilterDisplay = 'menu' | 'panel';
 
-/** Filter panel state of `FxTable`: display mode, open flag, active filter count and the toggle button to focus. */
+/**
+ * Filter panel state of `FxTable`: display mode, open flag, active filter count and the toggle button to focus.
+ *
+ * Base class of `FxTable` – not for direct use, may change in any release.
+ */
 @Directive()
 export abstract class FxTableFilterDisplay<T> extends FxTableColumnOrder<T> {
   /**

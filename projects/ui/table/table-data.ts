@@ -8,7 +8,11 @@ import { FxTableCustomSort, nextSortMeta, sortRows } from './table-sort';
 import { FxTableSource } from './table-source';
 import { FxSortMode, FxTableState, sortMetaOf, withSortMeta } from './table-state';
 
-/** State and the filter, sort, page pipeline of `FxTable`; the view lives in `FxTable`. */
+/**
+ * State and the filter, sort, page pipeline of `FxTable`; the view lives in `FxTable`.
+ *
+ * Base class of `FxTable` – not for direct use, may change in any release.
+ */
 @Directive()
 export abstract class FxTableData<T> extends FxTableSource<T> {
   protected readonly config = injectFxConfig();

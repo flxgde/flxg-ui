@@ -27,7 +27,9 @@ export class FxCalendarDayGrid {
   private readonly weekStart = injectFirstDayOfWeek(() => this.firstDayOfWeek());
   private readonly hover = signal<Date | null>(null);
   private readonly dayFormat = new Intl.DateTimeFormat(this.config.locale, { dateStyle: 'full' });
-  protected readonly styles = { ...styles };
+  protected readonly styles: Readonly<
+    Record<'day' | 'dayCell' | 'dayOutside' | 'dayText' | 'grid' | 'row' | 'weekday', string>
+  > = { ...styles };
 
   /** The day in the tab order; its month is shown. */
   readonly focused = input.required<Date>();

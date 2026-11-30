@@ -29,6 +29,8 @@ import { FxTableData } from './table-data';
 /**
  * Column reorder of `FxTable`: the order lives in `state.columnOrder`. `th[fxReorderableColumn]` cells register
  * their `DragRef` here (see `FxColumnDragLists`).
+ *
+ * Base class of `FxTable` – not for direct use, may change in any release.
  */
 @Directive()
 export abstract class FxTableColumnOrder<T> extends FxTableData<T> {

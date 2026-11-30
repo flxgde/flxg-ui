@@ -5,18 +5,18 @@ const LINE = 'bg-[var(--fx-timeline-line,var(--fx-border-strong))] ';
 const DOT =
   'block size-(--fx-timeline-marker-size,0.875rem) shrink-0 rounded-full border-2 border-fx-primary bg-fx-bg ';
 
-export type TimelineSide = 'start' | 'end';
+export type FxTimelineSide = 'start' | 'end';
 
 /** Class strings of one timeline. `symmetric` reserves the opposite column / row, which keeps the line centered. */
 export interface FxTimelineClasses {
   readonly list: string;
-  readonly item: (side: TimelineSide) => string;
+  readonly item: (side: FxTimelineSide) => string;
   readonly separator: string;
   readonly dot: string;
   readonly connector: string;
   readonly symmetric: boolean;
-  readonly opposite: (side: TimelineSide) => string;
-  readonly content: (side: TimelineSide) => string;
+  readonly opposite: (side: FxTimelineSide) => string;
+  readonly content: (side: FxTimelineSide) => string;
 }
 
 /** Classes for a layout / alignment combination. */

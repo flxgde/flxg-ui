@@ -10,7 +10,11 @@ import { FxTableFilterDisplay } from './table-filter-display';
 import { fromInteractive, hasTextSelectionIn } from './table-interactive';
 import { FxSelectionMode } from './table.types';
 
-/** Row selection of `FxTable`, derived from the `selection` value (no extra state). */
+/**
+ * Row selection of `FxTable`, derived from the `selection` value (no extra state).
+ *
+ * Base class of `FxTable` – not for direct use, may change in any release.
+ */
 @Directive()
 export abstract class FxTableSelection<T> extends FxTableFilterDisplay<T> {
   /** Enables selection; without it clicks do nothing and no `aria-selected` is set. */

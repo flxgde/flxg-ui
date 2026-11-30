@@ -20,7 +20,7 @@ export interface FxTemplateDialogHooks {
 }
 
 /**
- * Internal helper behind `fx-inline-dialog` and `fx-drawer`: opens a template as CDK dialog while a
+ * Internal helper (not for direct use, may change in any release) behind `fx-inline-dialog` and `fx-drawer`: opens a template as CDK dialog while a
  * `visible` model is `true` and writes `false` back when the CDK closes it (two-way `[(visible)]`).
  * Create it in the host's constructor: `new FxTemplateDialog(inject(Injector))`.
  */

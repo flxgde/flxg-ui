@@ -23,6 +23,8 @@ import {
 /**
  * Root of the table data layers: the rows, the state, lazy mode and state storage. In lazy mode `value` is the
  * current page and the table does not filter, sort or page it; it emits `lazyLoad` instead.
+ *
+ * Base class of `FxTable` – not for direct use, may change in any release.
  */
 @Directive()
 export abstract class FxTableSource<T> implements OnInit {

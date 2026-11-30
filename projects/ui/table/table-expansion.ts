@@ -8,7 +8,11 @@ interface FxDetailRow {
   row: unknown;
 }
 
-/** Row expansion of `FxTable`: expanded rows are keyed by `dataKey`, detail rows are interleaved into the data. */
+/**
+ * Row expansion of `FxTable`: expanded rows are keyed by `dataKey`, detail rows are interleaved into the data.
+ *
+ * Base class of `FxTable` – not for direct use, may change in any release.
+ */
 @Directive()
 export abstract class FxTableExpansion<T> extends FxTableSelection<T> {
   private readonly tableId = injectId('table');

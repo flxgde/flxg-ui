@@ -3,7 +3,7 @@ import { ChangeDetectionStrategy, Component, computed, contentChild, input } fro
 import { FxTimelineContent } from './timeline-content';
 import { FxTimelineMarker } from './timeline-marker';
 import { FxTimelineOpposite } from './timeline-opposite';
-import { TimelineSide, timelineClasses } from './timeline.styles';
+import { FxTimelineSide, timelineClasses } from './timeline.styles';
 import { FxTimelineAlign, FxTimelineLayout } from './timeline.types';
 
 /**
@@ -61,7 +61,7 @@ export class FxTimeline {
   );
 
   /** `end`: content after the line (right / below), `start`: before it. */
-  protected sideOf(index: number): TimelineSide {
+  protected sideOf(index: number): FxTimelineSide {
     const align = this.align();
     if (align === 'alternate') return index % 2 === 0 ? 'end' : 'start';
     return align === 'right' || align === 'bottom' ? 'start' : 'end';

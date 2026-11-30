@@ -43,23 +43,27 @@ if (existsSync(TYPES)) {
   typeFiles = readdirSync(TYPES).filter(
     (f) => /^flxg-ui(-.+)?\.d\.ts$/.test(f) && f !== 'flxg-ui-private.d.ts',
   );
+  if (!typeFiles.length && process.argv.includes('--require-types')) {
+    problems.push(`${TYPES} contains no flxg-ui*.d.ts files – run \`ng build ui\` first`);
+  }
   for (const name of typeFiles) {
     const text = readFileSync(join(TYPES, name), 'utf8');
     const exported = new Set();
     for (const m of text.matchAll(/^export (?:type )?\{([^}]*)\}/gms)) {
       for (const part of m[1].split(',')) {
+        // `export { A as B }` exports the local declaration A
         const id = part
           .trim()
           .replace(/^type\s+/, '')
-          .split(/\s+as\s+/)
-          .pop();
+          .split(/\s+as\s+/)[0];
         if (id) exported.add(id);
       }
     }
-    for (const m of text.matchAll(/^export declare (?:abstract )?\w+ (\w+)/gm)) exported.add(m[1]);
+    for (const m of text.matchAll(/^export declare (?:abstract |const )?\w+ (\w+)/gm))
+      exported.add(m[1]);
     const declared = [
       ...text.matchAll(
-        /^declare (?:abstract )?(?:class|const|let|var|function|interface|type|enum|namespace) (\w+)/gm,
+        /^declare (?:abstract |const )?(?:class|const|let|var|function|interface|type|enum|namespace) (\w+)/gm,
       ),
     ].map((m) => m[1]);
     const leaked = declared.filter((id) => !exported.has(id));
@@ -69,7 +73,7 @@ if (existsSync(TYPES)) {
         `${TYPES}/${name}: ${leaked.length} declaration(s) referenced but not exported (${shown}) – export the type or do not expose it in a public signature`,
       );
     }
-    if (/from '@flxg\/ui\/private'/.test(text)) {
+    if (/(?:from\s*|import\s*\(\s*)['"]@flxg\/ui\/private['"]/.test(text)) {
       problems.push(
         `${TYPES}/${name}: references @flxg/ui/private – a consumer cannot resolve it as API`,
       );

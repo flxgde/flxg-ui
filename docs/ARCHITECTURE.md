@@ -48,14 +48,15 @@ method parameters and returns, template contexts). The table's template-mode dir
 - **Explicit barrels.** Every `index.ts` / `public-api.ts` lists its exports by name, no `export *`. A symbol that
   nobody outside its file needs is not exported from the barrel (it may stay exported from its file for specs).
 - **`@flxg/ui/private`** (`projects/ui/private`, modelled on `@angular/cdk/private`) holds the building blocks that
-  several entry points share (form-control helpers that are not public, overlay / leave helpers, `FxDropdown`, tree
-  and table style helpers, `keepIndexInView`, …). No stability guarantee, not for apps; the showcase must not import it.
+  several entry points share (input and checkbox style constants, overlay / leave helpers, `FxDropdown`, `FxDropdownTrigger`,
+  tree and table style helpers, `keepIndexInView`, …). No stability guarantee, not for apps; the showcase must not import it.
 - **Direction.** `@flxg/ui/private` may import `@flxg/ui` and other private files; the public core must not import
   `@flxg/ui/private` (ng-packagr would see a cycle). Public entry points import private freely, but no public `.d.ts`
   may reference it. A type that appears in a public signature therefore lives in the core or its public entry point.
 - **Exception: internal-use base classes stay exported.** Public components extend or embed them, so they appear in
   the `.d.ts`: the `FxTable` layer chain (`FxTableSource` … `FxTableScroll`), `FxDropdownControl`, `FxOptionsControl`,
-  `FxOptionList`, `FxOption`, `FxTemplateDialog` (+ hooks / config), `FxDatePickerInputs`. Their JSDoc says "not for
+  `FxOptionList`, `FxOption`, `FxTemplateDialog` (+ hooks / config), `FxDatePickerInputs`, `FxEditCell` and
+  `FxOrgChartContext` (appear in signatures of `FxTableEditing` / the organization chart). Their JSDoc says "not for
   direct use, may change in any release". Replacing inheritance by composition is a ROADMAP TODO.
 - **Checks** (`scripts/check-public-api.mjs`, part of `npm run lint`): (1) no `export *` in a barrel; (2) no public
   `dist/ui/types/flxg-ui*.d.ts` (except `flxg-ui-private`) declares a symbol it does not export (an exposed namespace
@@ -92,8 +93,8 @@ method parameters and returns, template contexts). The table's template-mode dir
   Solid hover/active must keep 4.5:1 with the contrast text: they mix toward `--_fx-c-shade`, default `--fx-fg`
   (darker in light, lighter in dark). A severity whose contrast text is dark in light mode (warn) sets
   `--fx-<severity>-shade` to a light color, otherwise hover would darken it toward the text color (3.82 / 3.09).
-- Entry points may share class constants through a **public export of the owning entry point** (e.g. `INPUT_BASE` /
-  `INPUT_SIZES` from `@flxg/ui/input`, used by the datepicker) instead of copying strings. Copies stay where an
+- Entry points share class constants through `@flxg/ui/private` (e.g. `INPUT_BASE` / `INPUT_SIZES`, used by input and
+  datepicker) instead of copying strings; the constants are not public API. Copies stay where an
   import would add a dependency between unrelated entry points (the select trigger in `listbox` copies the input look).
 - Component-specific knobs follow `var(--fx-<component>-<prop>, <global token>)`, e.g. `--fx-button-radius`.
 
@@ -253,12 +254,11 @@ they can change freely. Planned after the app scan (2026-11-24):
 | Texts + locale (`FxLabels`, `locale`)                                                                                  | Paginator, MultiSelect, filters, DatePicker                           | `provideFxUi()`, `Intl`                                                                                                                                                                                                                                                             |
 | Tree data model (flatten, expansion state, derived check state)                                                        | Tree, TreeTable, TreeSelect, OrganizationChart                        | `private/tree.ts` + `private/tree-check.ts` (types `FxFlatNode` / `FxCheckState` in `src/lib/tree.ts`): flat list of visible nodes (`flattenTree`), own key handling (`tree-keys.ts`, APG tree pattern); no `CdkTree` (its data source / outlets do not fit signals and table rows) |
 
-Reusable visual pieces stay normal components that others import: Skeleton (table loading), Paginator (table).
+Reusable visual pieces stay normal components that others import: Skeleton (table loading). The paginator is internal to the table (no entry point).
 
 Small helpers added by the clean-code plan (`projects/ui/private`, exported from `@flxg/ui/private`, internal, no stable API; `getPath` is public in `@flxg/ui`): `fxDevWarn(scope,
 message)` (dev-mode `console.warn`), `FX_FOCUSABLE` (tabbable selector), `fxFormat(template, values)` (`{0}` /
-`{name}` placeholders for labels), `fxIdFragment(value)` (injective id part for option ids), `getPath(source, path)`
-(`a.b.c`), `FX_OPTION_ITEM_SIZE` + `fxItemSizeAttribute(fallback)` (row height input transform for option lists) and
+`{name}` placeholders for labels), `fxIdFragment(value)` (injective id part for option ids), `FX_OPTION_ITEM_SIZE` + `fxItemSizeAttribute(fallback)` (row height input transform for option lists) and
 `FX_VIEWPORT_MARGIN` / `fxConnectedPositions` / `fxLeaveOverlay` (overlay placement and leave animation).
 
 **`FxDropdownTrigger`** (`@flxg/ui/private`) is the shared open / close logic of Select, MultiSelect and TreeSelect:
@@ -346,7 +346,7 @@ out of the core bundle.
   mode or row expansion (the CDK rejects conditional row defs inside the viewport, so the detail row def and the
   toggle are not rendered). Needs `scrollHeight` and a fixed row height (`virtualScrollItemSize`).
 - **Cell editing:** `FxTableEditing` (layer between expansion and template mode) only knows the one open cell (an
-  internal `FxEditCell` handle with `finish()`, not exported) and emits `editInit` / `editComplete` / `editCancel`;
+  `FxEditCell` handle with `finish()`, exported as a type because it appears in signatures, not for direct use) and emits `editInit` / `editComplete` / `editCancel`;
   `td[fxEditableCell]` owns the behavior and `fx-cell-editor` switches between the `fxCellInput` / `fxCellOutput`
   templates. Values are not managed (PrimeNG-like): the editor mutates the row, Escape writes the stored value back
   with `assignField`. Opening a cell commits the one that is open, and renders the editor synchronously

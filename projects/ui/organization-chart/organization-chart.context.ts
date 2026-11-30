@@ -2,7 +2,7 @@ import { TemplateRef } from '@angular/core';
 import { FxTreeNode } from '@flxg/ui';
 import { FxTreeNodeContext } from '@flxg/ui/tree';
 
-/** What `fx-organization-chart` hands to its recursive nodes. Internal building block. */
+/** What `fx-organization-chart` hands to its recursive nodes. Internal building block, not for direct use, may change in any release. */
 export interface FxOrgChartContext {
   readonly selectable: (node: FxTreeNode) => boolean;
   readonly collapsible: () => boolean;

@@ -19,7 +19,11 @@ import { FxSortMeta, ariaSortOf } from './table-sort';
 import { FxTableColumn } from './column';
 import { FxTableRowContext, FxTableRowTemplate } from './table-row-template';
 
-/** Template mode of `FxTable`: the custom templates and the `FxTableApi` handed to the building blocks. */
+/**
+ * Template mode of `FxTable`: the custom templates and the `FxTableApi` handed to the building blocks.
+ *
+ * Base class of `FxTable` – not for direct use, may change in any release.
+ */
 @Directive()
 export abstract class FxTableTemplate<T> extends FxTableEditing<T> {
   private readonly header = contentChild(FxTableHeaderTemplate);

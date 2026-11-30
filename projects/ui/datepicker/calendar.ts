@@ -51,7 +51,7 @@ export class FxCalendar {
   private destroyed = false; // a pick can close the popup before the focus moves, see `focusActive`
   /** Last value written by this component; the external-value effect ignores it. */
   private own: unknown = null;
-  protected readonly styles = { ...styles };
+  protected readonly styles: Record<'header' | 'nav' | 'root' | 'time' | 'title', string> = styles;
   protected readonly labels = this.config.labels;
   protected readonly titleId = injectId('calendar-title');
   protected readonly view = signal<FxCalendarView>('day');

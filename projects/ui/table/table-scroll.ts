@@ -16,7 +16,11 @@ import { FxTableTemplate } from './table-template';
 /** Height in px of a one-line default row: 14px text, 1.5 line height, 0.625rem padding, 1px border. */
 const TABLE_ROW_HEIGHT = 42;
 
-/** Scroll height and virtual scroll of `FxTable` (config mode). */
+/**
+ * Scroll height and virtual scroll of `FxTable` (config mode).
+ *
+ * Base class of `FxTable` – not for direct use, may change in any release.
+ */
 @Directive()
 export abstract class FxTableScroll<T> extends FxTableTemplate<T> {
   /**
