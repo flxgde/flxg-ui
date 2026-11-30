@@ -1,4 +1,5 @@
-import { FxCheckState, FxFlatNode, FxTreeNode, getPath, toggleChecked } from '@flxg/ui';
+import { FxTreeNode } from '@flxg/ui';
+import { FxCheckState, FxFlatNode, getPath, toggleChecked } from '@flxg/ui/private';
 import { FxTreeTableRow } from './tree-table-row';
 import { sameNode, selectionList } from './tree-table-selection';
 

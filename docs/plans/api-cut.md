@@ -94,3 +94,14 @@ sources – pick what is reliable and fast):
 ## Open questions
 
 (Implementer: add questions here instead of guessing.)
+
+- Step 1: `getPath` exists twice. The public `optionLabel` / `fxEquals` need it and the public core must not import
+  `@flxg/ui/private`, so `src/lib/path.ts` stays in the core (not exported) and `private/path.ts` is a 9-line copy for
+  table / tree-table. Alternative: export `getPath` from the core. Kept the copy to keep the core API small.
+- Step 1: `FX_DEFAULT_CONFIG` is no longer exported (only two specs read it); they import `../src/lib/config`
+  directly. Say if it should be public instead (apps may want the default labels).
+- Step 1: `FxField` / `FX_FIELD_CONTROL` / `FxFormControl` are private although public classes `implements` / `extends`
+  them (the generated `.d.ts` will reference `@flxg/ui/private`). Check 2 (step 3) must allow references to private
+  declarations, only non-exported ones fail.
+- Step 1: `scripts/check-public-api.mjs` only enforces check 1 on `src/public-api.ts` and `private/index.ts` for now;
+  the secondary barrels still have `export *` (~170 lines). Step 2 sets `ENFORCE_SECONDARY_BARRELS = true`.

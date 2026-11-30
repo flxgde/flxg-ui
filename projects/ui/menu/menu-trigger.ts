@@ -1,6 +1,7 @@
 import { CdkMenuTrigger } from '@angular/cdk/menu';
 import { Directive, effect, inject, input } from '@angular/core';
-import { FxPlacement, fxConnectedPositions } from '@flxg/ui';
+import { FxPlacement } from '@flxg/ui';
+import { fxConnectedPositions } from '@flxg/ui/private';
 import { FxMenu } from './menu';
 
 /** Opens an `fx-menu` on click / Enter / ArrowDown. ARIA state is handled by the CDK. */

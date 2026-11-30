@@ -1,4 +1,4 @@
-import { FxFlatNode } from '@flxg/ui';
+import { FxFlatNode } from '@flxg/ui/private';
 
 /** What a key press asks the tree to do (all values are node keys). */
 export interface FxTreeKeyAction {

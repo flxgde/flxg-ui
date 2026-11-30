@@ -1,4 +1,4 @@
-import { fxDevWarn, fxItemSizeAttribute } from '@flxg/ui';
+import { fxDevWarn, fxItemSizeAttribute } from '@flxg/ui/private';
 import {
   Directive,
   Injector,

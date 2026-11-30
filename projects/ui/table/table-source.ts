@@ -1,4 +1,4 @@
-import { fxDevWarn } from '@flxg/ui';
+import { fxDevWarn } from '@flxg/ui/private';
 import {
   Directive,
   OnInit,

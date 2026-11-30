@@ -1,4 +1,5 @@
-import { FxCheckState, FxTreeNode } from '@flxg/ui';
+import { FxTreeNode } from '@flxg/ui';
+import { FxCheckState } from '@flxg/ui/private';
 
 /** A visible row of the tree table, as passed to the `fxTreeTableRow` template and `fx-tree-table-toggler`. */
 // eslint-disable-next-line @typescript-eslint/no-explicit-any

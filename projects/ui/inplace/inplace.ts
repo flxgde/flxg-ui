@@ -13,7 +13,8 @@ import {
   viewChild,
 } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
-import { FX_FOCUSABLE, injectFxConfig } from '@flxg/ui';
+import { injectFxConfig } from '@flxg/ui';
+import { FX_FOCUSABLE } from '@flxg/ui/private';
 import { FxInplaceContent } from './inplace-content';
 import { FxInplaceDisplay } from './inplace-display';
 

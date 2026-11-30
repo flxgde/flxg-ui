@@ -1,5 +1,6 @@
 import { Directive, booleanAttribute, computed, input, model } from '@angular/core';
-import { fxEquals, isSelected, toggleValue } from '@flxg/ui';
+import { fxEquals } from '@flxg/ui';
+import { isSelected, toggleValue } from '@flxg/ui/private';
 import { FxTableFilterDisplay } from './table-filter-display';
 import { fromInteractive, hasTextSelectionIn } from './table-interactive';
 import { FxSelectionMode } from './table.types';

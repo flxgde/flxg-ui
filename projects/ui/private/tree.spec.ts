@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
-import { flattenTree, FxTreeNode, nodeKey } from './tree';
+import { FxTreeNode } from '@flxg/ui';
+import { flattenTree, nodeKey } from './tree';
 import { checkStates, toggleChecked } from './tree-check';
 
 const tree = (): FxTreeNode[] => [

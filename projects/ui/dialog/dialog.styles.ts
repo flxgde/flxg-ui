@@ -1,4 +1,4 @@
-import { FX_OVERLAY_BACKDROP, FX_OVERLAY_PANEL } from '@flxg/ui';
+import { FX_OVERLAY_BACKDROP, FX_OVERLAY_PANEL } from '@flxg/ui/private';
 
 export const DIALOG_PANEL = (
   FX_OVERLAY_PANEL +

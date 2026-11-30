@@ -9,7 +9,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { FX_OVERLAY_PANEL, injectId } from '@flxg/ui';
+import { FX_OVERLAY_PANEL, injectId } from '@flxg/ui/private';
 import { FxMenuLink } from './menu-link';
 import { MENU_ITEM } from './menu.styles';
 import { FxMenuItem } from './menu.types';

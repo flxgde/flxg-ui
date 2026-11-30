@@ -11,7 +11,8 @@ import {
   output,
   viewChild,
 } from '@angular/core';
-import { injectFxConfig, injectId } from '@flxg/ui';
+import { injectFxConfig } from '@flxg/ui';
+import { injectId } from '@flxg/ui/private';
 import { FxTemplateDialog, FxTemplateDialogConfig } from '@flxg/ui/dialog';
 import { DRAWER_BACKDROP, DRAWER_PANEL } from './drawer.styles';
 import { FxDrawerPosition } from './drawer.types';

@@ -1,4 +1,4 @@
-import { fxDevWarn } from '@flxg/ui';
+import { fxDevWarn } from '@flxg/ui/private';
 
 export type FxDateToken =
   | { type: 'day' | 'month' | 'hour' | 'minute'; pad: boolean }

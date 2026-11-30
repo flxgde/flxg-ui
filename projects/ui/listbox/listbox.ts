@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, booleanAttribute, input, model } from '@angular/core';
-import { injectId, isSelected, provideFxValueAccessor, toggleValue } from '@flxg/ui';
+import { injectId, isSelected, provideFxValueAccessor, toggleValue } from '@flxg/ui/private';
 import { FxOptionItem } from './listbox.types';
 import { FxOptionList } from './option-list';
 import { FxOptionsControl } from './options-control';

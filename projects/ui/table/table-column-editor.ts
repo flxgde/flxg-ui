@@ -1,4 +1,4 @@
-import { fxDevWarn } from '@flxg/ui';
+import { fxDevWarn } from '@flxg/ui/private';
 import { Directive, TemplateRef, inject, input, isDevMode } from '@angular/core';
 import { FxTableColumn } from './column';
 

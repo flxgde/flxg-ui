@@ -7,7 +7,7 @@ import {
   model,
   numberAttribute,
 } from '@angular/core';
-import { isSelected, provideFxValueAccessor, toggleValue } from '@flxg/ui';
+import { isSelected, provideFxValueAccessor, toggleValue } from '@flxg/ui/private';
 import { FxCheckbox } from '@flxg/ui/checkbox';
 import { FxChip } from '@flxg/ui/chip';
 import { FxDropdownControl, FxOptionItem, FxOptionList, flattenEntries } from '@flxg/ui/listbox';

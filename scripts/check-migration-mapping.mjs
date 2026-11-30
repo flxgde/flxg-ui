@@ -46,7 +46,9 @@ const files = (dir) =>
     e.isDirectory() ? files(join(dir, e.name)) : [join(dir, e.name)],
   );
 const entries = readdirSync(lib, { withFileTypes: true })
-  .filter((e) => e.isDirectory() && !['schematics', 'styles', 'resources'].includes(e.name))
+  .filter(
+    (e) => e.isDirectory() && !['schematics', 'styles', 'resources', 'private'].includes(e.name),
+  )
   .map((e) => e.name);
 const sources = (entry) =>
   files(join(lib, entry)).filter((f) => /\.(ts|html)$/.test(f) && !f.endsWith('.spec.ts'));

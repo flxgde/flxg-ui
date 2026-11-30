@@ -1,5 +1,5 @@
 import { ConnectedPosition } from '@angular/cdk/overlay';
-import { FxPlacement } from './types';
+import { FxPlacement } from '@flxg/ui';
 
 const GAP = 6;
 

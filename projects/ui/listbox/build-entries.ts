@@ -2,12 +2,11 @@ import {
   FxOptionConfig,
   FxOptionGroupConfig,
   filterOptions,
-  groupChildren,
-  groupLabel,
   optionDisabled,
   optionLabel,
   optionValue,
 } from '@flxg/ui';
+import { groupChildren, groupLabel } from '@flxg/ui/private';
 import { FxOptionEntry, FxOptionItem, isOptionGroup } from './listbox.types';
 
 export interface FxEntryConfig extends FxOptionConfig<unknown>, FxOptionGroupConfig {

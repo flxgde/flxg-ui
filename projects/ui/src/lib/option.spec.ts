@@ -1,14 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import {
-  filterOptions,
-  fxEquals,
-  groupChildren,
-  groupLabel,
-  optionDisabled,
-  optionLabel,
-  optionValue,
-} from './option';
-import { isSelected, toggleValue } from './selection';
+import { filterOptions, fxEquals, optionDisabled, optionLabel, optionValue } from './option';
 
 describe('option accessors', () => {
   const city = { name: 'Berlin', address: { city: 'Berlin DE' }, id: 1, off: true };
@@ -34,20 +25,12 @@ describe('option accessors', () => {
   });
 });
 
-describe('fxEquals / selection', () => {
+describe('fxEquals', () => {
   it('compares deeply, or by dataKey', () => {
     expect(fxEquals({ a: [1, { b: new Date(5) }] }, { a: [1, { b: new Date(5) }] })).toBe(true);
     expect(fxEquals({ a: 1 }, { a: 2 })).toBe(false);
     expect(fxEquals({ id: 1, x: 1 }, { id: 1, x: 2 }, 'id')).toBe(true);
     expect(fxEquals({ id: 1 }, { id: 2 }, 'id')).toBe(false);
-  });
-
-  it('derives selection from the value', () => {
-    expect(isSelected({ id: 1 }, { id: 1 }, false)).toBe(true);
-    expect(isSelected(null, null, false)).toBe(false);
-    expect(isSelected([{ id: 1 }], { id: 1 }, true)).toBe(true);
-    expect(toggleValue(null, 1)).toEqual([1]);
-    expect(toggleValue([1, 2], 1)).toEqual([2]);
   });
 });
 
@@ -63,15 +46,5 @@ describe('filterOptions', () => {
     expect(filterOptions(options, 'xx', 'label, code', {})).toEqual([]);
     expect(filterOptions(options, 'ä', undefined, {}, 'de')).toEqual([options[0]]);
     expect(filterOptions(options, '  ', undefined, {})).toEqual(options);
-  });
-});
-
-describe('option groups', () => {
-  it('reads label and children with defaults and custom keys', () => {
-    expect(groupLabel({ label: 'G', items: [1] }, {})).toBe('G');
-    expect(groupChildren({ label: 'G', items: [1] }, {})).toEqual([1]);
-    expect(groupLabel({ name: 'N', kids: [2] }, { optionGroupLabel: 'name' })).toBe('N');
-    expect(groupChildren({ kids: [2] }, { optionGroupChildren: 'kids' })).toEqual([2]);
-    expect(groupChildren({}, {})).toEqual([]);
   });
 });

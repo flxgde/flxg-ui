@@ -1,4 +1,4 @@
-import { fxFormat } from '@flxg/ui';
+import { fxFormat } from '@flxg/ui/private';
 
 /** Number of pages for `total` records; at least 1. */
 export function pageCount(total: number, rows: number): number {

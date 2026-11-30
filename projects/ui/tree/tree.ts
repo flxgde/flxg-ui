@@ -15,7 +15,8 @@ import {
   viewChild,
   viewChildren,
 } from '@angular/core';
-import { FxFlatNode, FxTreeNode, flattenTree, injectFxConfig, injectId } from '@flxg/ui';
+import { FxTreeNode, injectFxConfig } from '@flxg/ui';
+import { FxFlatNode, flattenTree, injectId } from '@flxg/ui/private';
 import { FxInput } from '@flxg/ui/input';
 import { FxSpinner } from '@flxg/ui/spinner';
 import { FxTreeNodeItem } from './tree-node';
@@ -159,9 +160,8 @@ export class FxTree {
 
   private focusKey(key: string): void {
     this.activeKey.set(key);
-    this.rows()
-      .find((r) => r.flat().key === key)
-      ?.focus();
+    const row = this.rows().find((r) => r.flat().key === key);
+    row?.focus();
   }
 
   protected handleKeydown(event: KeyboardEvent): void {

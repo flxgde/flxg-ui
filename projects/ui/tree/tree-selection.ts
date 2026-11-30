@@ -1,12 +1,12 @@
+import { FxTreeNode } from '@flxg/ui';
 import {
   FxCheckState,
-  FxTreeNode,
   checkStates,
   childPath,
   nodeKey,
   toggleChecked,
   topCheckedNodes,
-} from '@flxg/ui';
+} from '@flxg/ui/private';
 import { FxTreeSelection, FxTreeSelectionMode } from './tree.types';
 
 /** The selection as an array (`single` holds one node, none holds an empty array). Building block for flxg tree components. */

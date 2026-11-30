@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
-import { FX_SEVERITY_VARS, FxSeverity } from './types';
+import { FxSeverity } from '@flxg/ui';
+import { FX_SEVERITY_VARS } from './severity-vars';
 
 /** Icon path per severity (16×16 viewBox, stroked). `primary` and `secondary` use the info icon. */
 export const FX_STATUS_ICONS: Record<FxSeverity, string> = {

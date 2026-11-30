@@ -12,7 +12,7 @@ import {
   untracked,
   viewChild,
 } from '@angular/core';
-import { FX_OVERLAY_PANEL, injectId, isEmptyValue, provideFxValueAccessor } from '@flxg/ui';
+import { FX_OVERLAY_PANEL, injectId, isEmptyValue, provideFxValueAccessor } from '@flxg/ui/private';
 import { FxButton } from '@flxg/ui/button';
 import { FxDropdown, FxDropdownCloseReason } from '@flxg/ui/listbox';
 import { FxCalendar } from './calendar';

@@ -1,4 +1,5 @@
-import { childPath, FxTreeNode, nodeKey } from './tree';
+import { FxTreeNode } from '@flxg/ui';
+import { childPath, nodeKey } from './tree';
 
 export type FxCheckState = 'checked' | 'partial' | 'unchecked';
 

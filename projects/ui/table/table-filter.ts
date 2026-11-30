@@ -1,4 +1,5 @@
-import { fxEquals, getPath } from '@flxg/ui';
+import { fxEquals } from '@flxg/ui';
+import { getPath } from '@flxg/ui/private';
 import { FxTableColumn } from './column';
 import { FxDateMatchMode, dateFilterValue, matchesDate, isRangeShaped } from './table-date-match';
 

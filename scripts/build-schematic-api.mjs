@@ -11,7 +11,7 @@ import ts from 'typescript';
 
 const lib = 'projects/ui';
 const target = 'projects/ui/schematics/primeng-migration/mapping/fx-api.generated.ts';
-const SKIPPED = ['schematics', 'styles', 'resources'];
+const SKIPPED = ['schematics', 'styles', 'resources', 'private'];
 
 const files = (dir) =>
   readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
@@ -162,10 +162,13 @@ const sorted = (object) =>
  * `button[fxButton]`, keyed by the attribute) with their inputs and outputs; keys and names sorted.
  * Other selector shapes (several attributes, `:not()`) are ignored, duplicate selectors throw.
  */
-export function collectApi(paths) {
-  const classes = parseClasses(paths);
+export function collectApi(paths, privatePaths = []) {
+  // `@flxg/ui/private` classes are base classes only: they resolve `extends` but emit no selector.
+  const hidden = new Set(parseClasses(privatePaths).keys());
+  const classes = parseClasses([...paths, ...privatePaths]);
   const api = { elements: {}, directives: {} };
   for (const [name, info] of classes) {
+    if (hidden.has(name)) continue;
     for (const part of (info.selector ?? '').split(',').map((s) => s.trim())) {
       const attribute = /^(?:[a-z][\w-]*)?\[(\w+)\]$/.exec(part)?.[1];
       const group = attribute ? 'directives' : /^[a-z][\w-]*$/.test(part) ? 'elements' : undefined;
@@ -213,7 +216,10 @@ async function main() {
   const paths = entries
     .flatMap(files)
     .filter((f) => f.endsWith('.ts') && !f.endsWith('.spec.ts') && !f.endsWith('.d.ts'));
-  const text = await render(collectApi(paths));
+  const privatePaths = files(join(lib, 'private')).filter(
+    (f) => f.endsWith('.ts') && !f.endsWith('.spec.ts'),
+  );
+  const text = await render(collectApi(paths, privatePaths));
   if (process.argv.includes('--check')) {
     if (readFileSync(target, 'utf8') !== text) {
       console.error(`${target} is stale: run \`node scripts/build-schematic-api.mjs\`.`);

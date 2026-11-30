@@ -1,6 +1,6 @@
 import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { FX_DEFAULT_CONFIG } from '@flxg/ui';
+import { FX_DEFAULT_CONFIG } from '../src/lib/config';
 import { FxSelect } from '@flxg/ui/select';
 import { FxDrawer } from './drawer';
 

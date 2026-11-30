@@ -1,4 +1,4 @@
-import { FX_FOCUSABLE } from '@flxg/ui';
+import { FX_FOCUSABLE } from '@flxg/ui/private';
 import type { DialogRef } from '@angular/cdk/dialog';
 import { DOCUMENT, Injector, afterNextRender } from '@angular/core';
 

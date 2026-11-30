@@ -6,7 +6,8 @@ import {
   input,
   numberAttribute,
 } from '@angular/core';
-import { FX_SEVERITY_VARS, FxSeverity } from '@flxg/ui';
+import { FxSeverity } from '@flxg/ui';
+import { FX_SEVERITY_VARS } from '@flxg/ui/private';
 import { fxMeterWidths } from './meter-group.math';
 import { FxMeterItem } from './meter-group.types';
 

@@ -6,7 +6,7 @@ import {
 } from '@angular/cdk/overlay';
 import { TemplatePortal } from '@angular/cdk/portal';
 import { DestroyRef, Injector, TemplateRef, ViewContainerRef, signal } from '@angular/core';
-import { FX_VIEWPORT_MARGIN, fxConnectedPositions, fxLeaveOverlay } from '@flxg/ui';
+import { FX_VIEWPORT_MARGIN, fxConnectedPositions, fxLeaveOverlay } from '@flxg/ui/private';
 import { FxDropdownCloseReason } from './listbox.types';
 
 /**

@@ -10,7 +10,7 @@ import {
   input,
   output,
 } from '@angular/core';
-import { FxCheckState, FxFlatNode } from '@flxg/ui';
+import { FxCheckState, FxFlatNode } from '@flxg/ui/private';
 import { CHECKBOX_BOX, CHECKBOX_BOX_ON, CHECKBOX_GLYPH } from '@flxg/ui/checkbox';
 import { FxSpinner } from '@flxg/ui/spinner';
 import { FxTreeNodeContext, FxTreeSelectionMode } from './tree.types';

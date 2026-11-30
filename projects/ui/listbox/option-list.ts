@@ -22,7 +22,8 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
-import { FX_OPTION_ITEM_SIZE, injectFxConfig } from '@flxg/ui';
+import { injectFxConfig } from '@flxg/ui';
+import { FX_OPTION_ITEM_SIZE } from '@flxg/ui/private';
 import { keepIndexInView } from '@flxg/ui/scrolling';
 import { indexOfSelectedOrFirst, trackActiveItem } from './active-index';
 import { buildBlocks, buildRows } from './build-blocks';

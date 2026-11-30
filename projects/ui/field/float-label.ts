@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, contentChild, input } from '@angular/core';
-import { FX_FIELD_CONTROL } from '@flxg/ui';
+import { FX_FIELD_CONTROL } from '@flxg/ui/private';
 import { FLOAT_LABEL_VARIANTS, FxFloatLabelVariant } from './field.styles';
 
 /**

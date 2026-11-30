@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
-import { fxFormat, injectFxConfig } from '@flxg/ui';
+import { injectFxConfig } from '@flxg/ui';
+import { fxFormat } from '@flxg/ui/private';
 import { FxSelect } from '@flxg/ui/select';
 import { clampFirst, formatReport, pageCount, pageWindow } from './table-page';
 import {

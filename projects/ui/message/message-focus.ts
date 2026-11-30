@@ -1,4 +1,4 @@
-import { FX_FOCUSABLE } from '@flxg/ui';
+import { FX_FOCUSABLE } from '@flxg/ui/private';
 
 function isUsable(el: HTMLElement): boolean {
   // Without `checkVisibility` (old browsers, jsdom) only the `hidden` / `inert` checks below apply.

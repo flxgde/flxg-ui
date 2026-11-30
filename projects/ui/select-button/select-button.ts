@@ -8,15 +8,8 @@ import {
   input,
   model,
 } from '@angular/core';
-import {
-  FxFormControl,
-  FxOptionAccessor,
-  FxSize,
-  injectFxConfig,
-  isSelected,
-  provideFxValueAccessor,
-  toggleValue,
-} from '@flxg/ui';
+import { FxOptionAccessor, FxSize, injectFxConfig } from '@flxg/ui';
+import { FxFormControl, isSelected, provideFxValueAccessor, toggleValue } from '@flxg/ui/private';
 import { FxOptionItem, FxOptionTemplate, buildEntries, flattenEntries } from '@flxg/ui/listbox';
 
 const BUTTON =

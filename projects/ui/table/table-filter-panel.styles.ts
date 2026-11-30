@@ -1,4 +1,4 @@
-import { FX_OVERLAY_PANEL } from '@flxg/ui';
+import { FX_OVERLAY_PANEL } from '@flxg/ui/private';
 
 /** Positioning context of the panel: the scroll container and the panel are siblings in it. */
 export const FILTER_PANEL_HOST = 'relative isolate @container';

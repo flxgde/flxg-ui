@@ -1,4 +1,5 @@
-import { fxEquals, fxFormat } from '@flxg/ui';
+import { fxEquals } from '@flxg/ui';
+import { fxFormat } from '@flxg/ui/private';
 import { FxOptionItem } from '@flxg/ui/listbox';
 
 /** Keeps the value in the order of the options; values without option go last. */

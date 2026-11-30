@@ -320,7 +320,6 @@ export const fxApi: Readonly<Record<string, ElementApi>> = {
     outputs: ['slideEnded', 'touchedChange', 'valueChange'],
   },
   'fx-spinner': { inputs: ['label', 'size'], outputs: [] },
-  'fx-status-icon': { inputs: ['severity'], outputs: [] },
   'fx-step': { inputs: ['disabled', 'value'], outputs: [] },
   'fx-step-list': { inputs: [], outputs: [] },
   'fx-step-panel': { inputs: ['value'], outputs: [] },

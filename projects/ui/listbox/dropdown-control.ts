@@ -10,7 +10,8 @@ import {
   input,
   viewChild,
 } from '@angular/core';
-import { FX_OVERLAY_PANEL, FxSize, injectId } from '@flxg/ui';
+import { FxSize } from '@flxg/ui';
+import { FX_OVERLAY_PANEL, injectId } from '@flxg/ui/private';
 import { SELECT_CHEVRON, dropdownHostClasses, dropdownTriggerClasses } from './dropdown.styles';
 import { FxDropdownTrigger } from './dropdown-trigger';
 import { FxOptionList } from './option-list';

@@ -6,7 +6,8 @@ import {
   input,
   model,
 } from '@angular/core';
-import { fxFormat, injectFxConfig } from '@flxg/ui';
+import { injectFxConfig } from '@flxg/ui';
+import { fxFormat } from '@flxg/ui/private';
 import { FxButton } from '@flxg/ui/button';
 import { FxPopover, FxPopoverTrigger } from '@flxg/ui/popover';
 import { FxTableColumn } from './column';
