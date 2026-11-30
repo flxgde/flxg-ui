@@ -1,6 +1,6 @@
 # Roadmap
 
-Status of @flxg/ui. Tick items off when done (lint + tests + build + showcase page + MIGRATION row).
+Status of @flxgde/ui. Tick items off when done (lint + tests + build + showcase page + MIGRATION row).
 
 ## Next steps
 
@@ -31,7 +31,7 @@ Status of @flxg/ui. Tick items off when done (lint + tests + build + showcase pa
 12. **M8 done (2026-11-27)** – Tree, TreeSelect, TreeTable, OrganizationChart (steps 2+4 and 3+5 in parallel
     worktrees). Also done: theme designer shared tokens, API tab groups. **Next:** browser check of all new pages
     (Chrome was not connected), owner decisions on the M8 open questions, then the PrimeNG migration command plan.
-13. **PrimeNG migration command done (2026-11-27)** – `ng g @flxg/ui:primeng-migration --path …`
+13. **PrimeNG migration command done (2026-11-27)** – `ng g @flxgde/ui:primeng-migration --path …`
     (`docs/plans/primeng-migration.md`, 8 steps, each reviewed + fixed; 95 schematic specs, golden sample app, real CLI
     run on the packed library). Remaining limits are listed in the plan (ICU, unknown inputs → ROADMAP). Not yet
     tried on the real consumer app. Menu extensions and toast template done the same day; float label for textareas done too.
@@ -39,8 +39,8 @@ Status of @flxg/ui. Tick items off when done (lint + tests + build + showcase pa
     B1–B5 + test hygiene fixed (`docs/plans/review-fixes.md`: MultiSelect `aria-labelledby`, a leaving dialog/popover
     no longer swallows Escape, live tooltip text, injected `DOCUMENT`, showcase copy fallback). Follow-ups:
     - ~~**Public API cut before 0.1.0**~~ **done (2026-11-30)** (review C1; 358 → 286 public exports + 67 in
-      `@flxg/ui/private`, three checks in `scripts/check-public-api.mjs`) (`docs/plans/api-cut.md`, owner 2026-11-30:
-      `@flxg/ui/private` + explicit barrels, table template directives official): `public-api.ts`, `listbox`, `table` (~45 exports), `tree` export
+      `@flxgde/ui/private`, three checks in `scripts/check-public-api.mjs`) (`docs/plans/api-cut.md`, owner 2026-11-30:
+      `@flxgde/ui/private` + explicit barrels, table template directives official): `public-api.ts`, `listbox`, `table` (~45 exports), `tree` export
       internal building blocks – decide what stays public, document it.
     - ~~**Clean-code plan**~~ **done (2026-11-29)** (`docs/plans/clean-code.md`, 4 steps; owner decisions 2026-11-29: past-tense output names,
       table only gets a layer diagram – composition instead of the 9-layer inheritance stays a TODO) (review C2–C17): shared `FxDropdownTrigger` (Select/MultiSelect/TreeSelect), core helpers
@@ -126,9 +126,9 @@ Plan: `docs/plans/M4.md`.
 
 - [x] Decide: `@angular/aria` or CDK as the base of the option list → CDK (see ARCHITECTURE.md)
 - [x] Core: option helpers (accessors, deep equality / `dataKey`, filtering), new labels
-- [x] `keepIndexInView` – shared virtual scroll helper, also for the table (was `@flxg/ui/scrolling`, now in
-      `@flxg/ui/private` since the API cut)
-- [x] `@flxg/ui/listbox`: option list (keyboard on data, filter = the autocomplete, virtual scroll), Listbox, dropdown overlay
+- [x] `keepIndexInView` – shared virtual scroll helper, also for the table (was `@flxgde/ui/scrolling`, now in
+      `@flxgde/ui/private` since the API cut)
+- [x] `@flxgde/ui/listbox`: option list (keyboard on data, filter = the autocomplete, virtual scroll), Listbox, dropdown overlay
 - [x] Select, MultiSelect incl. option groups and removable chips (no standalone AutoComplete)
 - [x] SelectButton
 - [x] Select + MultiSelect in all four forms integrations
@@ -208,7 +208,7 @@ in via `starting:`; about 20 entry points have some transition, the rest none, a
 
 ## Theme presets (owner request 2026-11-26) ✅
 
-Optional presets on top of the unchanged default theme, CSS only, `@import '@flxg/ui/themes/<name>.css'` +
+Optional presets on top of the unchanged default theme, CSS only, `@import '@flxgde/ui/themes/<name>.css'` +
 `data-fx-theme="<name>"` (global or scoped). Plan: `docs/plans/theme-presets.md`.
 
 - [x] Surface/typography hooks in the components (defaults = today's look)
@@ -284,9 +284,9 @@ model, lenient filter, slim TreeTable, simple OrganizationChart).
 - [x] Verify the Signal Forms `[formField]` integration (contract test + showcase example)
 - [ ] Precompiled CSS build for apps without Tailwind (optional)
 - [ ] First publish (`0.x`) as `@flxgde/ui` (owner 2026-11-29: scope `@flxgde` exists, see `@flxgde/gigamenu`;
-      rename planned in `docs/plans/release-0.1.md` step 0; project rename `flxg-utils` → `flxg-ui` in the same step)
+      rename planned in `docs/plans/release-0.1.md` step 0; project rename `flxg-ui` → `flxg-ui` in the same step)
 - [ ] **Owner TODOs for the release** (2026-11-29, outside the repo – Claude cannot do them):
-  - [ ] Rename the GitHub repository `flxgde/flxg-utils` → `flxgde/flxg-ui`, then
+  - [ ] Rename the GitHub repository `flxgde/flxg-ui` → `flxgde/flxg-ui`, then
         `git remote set-url origin git@github.com:flxgde/flxg-ui.git` (before the trusted publisher, npm binds it to
         the repository name)
   - [ ] Configure the npm trusted publisher for `@flxgde/ui` on npmjs.com (repo `flxgde/flxg-ui`, workflow file
@@ -298,7 +298,7 @@ model, lenient filter, slim TreeTable, simple OrganizationChart).
         shortcuts)
   - [ ] Push the commits on `main`, later the tag `v0.1.0`
   - Optional, no hurry (owner 2026-11-29): rename the local folder to `flxg-ui` (copy the Claude memory from
-    `~/.claude/projects/-home-flxg-flxgde-flxg-utils/` if needed)
+    `~/.claude/projects/-home-flxg-flxgde-flxg-ui/` if needed)
 - [x] Visual check of the remaining showcase pages in a browser – M0–M2 pages checked 2026-11-27 (Relief, light +
       dark, 390 / 1920 px): nothing blocking; fixes chosen by the owner in `docs/plans/m0-m2-fixes.md`. Not checked:
       Default / Soft / Sharp presets on those pages, reduced motion.
@@ -327,25 +327,25 @@ model, lenient filter, slim TreeTable, simple OrganizationChart).
 - [x] Showcase API tab grouped (owner request 2026-11-27, `docs/plans/api-groups.md`): Inputs · Outputs · Methods ·
       Properties · Templates · CSS variables, explicit `kind` per row, groups in the TOC. "Properties" is a sixth group
       added by the main session for read-only state (`isOpen`, `ref.result`, …) – owner may veto. Browser check open.
-- [x] PrimeNG → @flxg/ui migration command (owner request 2026-11-27, done 2026-11-27): converts a PrimeNG project "as well as
-      possible", shaped like Angular's own migrations – an `ng generate @flxg/ui:primeng-migration` schematic (see
+- [x] PrimeNG → @flxgde/ui migration command (owner request 2026-11-27, done 2026-11-27): converts a PrimeNG project "as well as
+      possible", shaped like Angular's own migrations – an `ng generate @flxgde/ui:primeng-migration` schematic (see
       `node_modules/@angular/core/schematics/collection.json`, e.g. `signal-input-migration`) with `--path`.
       Rewrites imports / module imports, selectors and inputs / outputs from the `docs/MIGRATION.md` mapping
       (ideally generated from one machine-readable mapping), `pTemplate` → our template directives, the theme setup;
       everything it cannot convert gets a `// TODO(flxg-migration): …` comment plus a summary report. Planned
-      2026-11-27 (`docs/plans/primeng-migration.md`); open questions: separate package (`@flxg/ui-migrate`) vs. inside
-      `@flxg/ui` (would need `@angular-devkit/schematics` – no runtime dependency, but check), how far to go with
+      2026-11-27 (`docs/plans/primeng-migration.md`); open questions: separate package (`@flxgde/ui-migrate`) vs. inside
+      `@flxgde/ui` (would need `@angular-devkit/schematics` – no runtime dependency, but check), how far to go with
       TS code (e.g. `MessageService` → `FxToast`, `node.expanded` → `expandedKeys`), test against a real app copy
 - [ ] **Late TODO** – Claude skill `fx-ui` (owner 2026-11-27): installable with one command, knows the docs. Owner
       leans towards the Claude Code plugin marketplace (this GitHub repo as marketplace, `/plugin install fx-ui`);
-      alternative: an `ng g @flxg/ui:ai-config` schematic like Angular's `ai-config`
+      alternative: an `ng g @flxgde/ui:ai-config` schematic like Angular's `ai-config`
       (`node_modules/@schematics/angular/ai-config`). Decided: SKILL.md stays short (rules + workflow) and reads the
-      installed, version-matched docs in `node_modules/@flxg/ui/resources` (best-practices, components, guides)
+      installed, version-matched docs in `node_modules/@flxgde/ui/resources` (best-practices, components, guides)
       instead of copying them.
 - [ ] Migration: rewrite `MessageService.add` calls to `FxToast` (v1 only adds TODOs, owner 2026-11-27)
-- [x] (2026-11-27, `docs/plans/migration-unknown-inputs.md`) Migration: generic TODO for inputs / outputs of migrated elements that @flxg/ui does not have (input table
+- [x] (2026-11-27, `docs/plans/migration-unknown-inputs.md`) Migration: generic TODO for inputs / outputs of migrated elements that @flxgde/ui does not have (input table
       generated from the library at build time; today the build reports them as NG8002) – owner 2026-11-27
-- [ ] Agent docs MCP server as a separate package (`@flxg/ui-mcp`, stdio, `@modelcontextprotocol/sdk` like `ng mcp`)
+- [ ] Agent docs MCP server as a separate package (`@flxgde/ui-mcp`, stdio, `@modelcontextprotocol/sdk` like `ng mcp`)
       with tools named after Angular's: `get_best_practices`, `list_components`, `get_component_docs`,
       `search_documentation`, `find_examples`; reads the installed, version-matched markdown files and stays inside
       the package boundary
@@ -372,7 +372,7 @@ self-contained `pages/<page>/examples/<name>.example.ts`; the code tab loads and
       with more than one directive/component (table, tabs, stepper, dialog, menu, …); update examples and MIGRATION.
 - [ ] Row-level jump for API hits (currently the API section)
 - [x] Page header import line (owner 2026-11-27, done 2026-11-27, `docs/plans/inplace.md`): show only the bundle import, e.g.
-      `import { FX_TABLE } from '@flxg/ui/table'` (plain symbol for entry points without a bundle), instead of every
+      `import { FX_TABLE } from '@flxgde/ui/table'` (plain symbol for entry points without a bundle), instead of every
       symbol; a click reveals the full list of single imports. Build it with the planned **Inplace** component
       (`fx-inplace`, M7 "later") – Inplace first, then use it in `ScPage`.
 - [x] Markdown per docs page like primeng.dev (`/llms.txt`, `/llms/components/<page>.md`, "Copy as Markdown" in the
