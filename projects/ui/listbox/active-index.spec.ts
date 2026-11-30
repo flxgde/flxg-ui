@@ -1,5 +1,5 @@
-import { FxOptionItem } from './listbox.types';
 import { indexOfActive } from './active-index';
+import { FxOptionItem } from '@flxg/ui';
 
 const items = (...values: unknown[]) => values.map((value) => ({ value }) as FxOptionItem);
 

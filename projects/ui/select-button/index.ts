@@ -1,1 +1,1 @@
-export * from './select-button';
+export { FxSelectButton } from './select-button';

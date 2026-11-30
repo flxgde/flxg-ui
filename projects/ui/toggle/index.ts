@@ -1,1 +1,1 @@
-export * from './toggle';
+export { FxToggle } from './toggle';

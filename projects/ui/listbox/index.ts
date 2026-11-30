@@ -1,13 +1,16 @@
-export * from './build-entries';
-export * from './dropdown';
-export * from './dropdown-control';
-export * from './dropdown-trigger';
-export * from './dropdown.styles';
-export * from './listbox';
-export * from './listbox.types';
-export * from './option';
-export * from './option-group-template';
-export * from './option-list';
-export * from './options-control';
-export * from './option-template';
-export * from './listbox.module';
+export { FxDropdownControl } from './dropdown-control';
+export { FxListbox } from './listbox';
+export type {
+  FxOptionRow,
+  FxOptionBlock,
+  FxOptionContext,
+  FxOptionGroupContext,
+  FxOptionTemplateRef,
+  FxOptionGroupTemplateRef,
+} from './listbox.types';
+export { FxOption } from './option';
+export { FxOptionGroupTemplate } from './option-group-template';
+export { FxOptionList } from './option-list';
+export { FxOptionsControl } from './options-control';
+export { FxOptionTemplate } from './option-template';
+export { FX_LISTBOX, FxListboxModule } from './listbox.module';

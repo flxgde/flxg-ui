@@ -81,3 +81,36 @@ export function createTypeahead(
     return typeaheadTarget(rows, activeKey, typed);
   };
 }
+
+/** What a tree does with a key action; the tree component provides these. */
+export interface FxTreeKeyHost {
+  expand(rows: FxFlatNode[], open: boolean): void;
+  choose(row: FxFlatNode): void;
+  focus(key: string): void;
+}
+
+/**
+ * Keydown handler of a tree: runs `treeKeyAction` (or the type-ahead for printable characters) on the visible rows
+ * and calls the host. Call it as `handler(event, rows, tabKey, rtl)`.
+ */
+export function createTreeKeyHandler(
+  host: FxTreeKeyHost,
+): (event: KeyboardEvent, rows: FxFlatNode[], activeKey: string | null, rtl: boolean) => void {
+  const typeahead = createTypeahead();
+  return (event, rows, activeKey, rtl) => {
+    if (event.ctrlKey || event.metaKey || event.altKey || event.target instanceof HTMLInputElement)
+      return;
+    const action = treeKeyAction(event.key, rows, activeKey, rtl);
+    if (!action) {
+      const target = event.key.length === 1 ? typeahead(event.key, rows, activeKey) : null;
+      if (target) host.focus(target);
+      return;
+    }
+    event.preventDefault();
+    const byKey = (keys: string[]) => rows.filter((r) => keys.includes(r.key));
+    if (action.expand?.length) host.expand(byKey(action.expand), true);
+    if (action.collapse) host.expand(byKey([action.collapse]), false);
+    if (action.select) host.choose(byKey([action.select])[0]);
+    if (action.focus) host.focus(action.focus);
+  };
+}

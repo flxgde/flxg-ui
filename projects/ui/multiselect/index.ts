@@ -1,1 +1,1 @@
-export * from './multiselect';
+export { FxMultiSelect } from './multiselect';

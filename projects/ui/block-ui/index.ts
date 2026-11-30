@@ -1,1 +1,1 @@
-export * from './block-ui';
+export { FxBlockUi } from './block-ui';

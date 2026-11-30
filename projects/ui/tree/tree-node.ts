@@ -10,10 +10,10 @@ import {
   input,
   output,
 } from '@angular/core';
-import { FxCheckState, FxFlatNode } from '@flxg/ui';
-import { CHECKBOX_BOX, CHECKBOX_BOX_ON, CHECKBOX_GLYPH } from '@flxg/ui/checkbox';
+import { FxCheckState, FxFlatNode, FxTreeSelectionMode } from '@flxg/ui';
 import { FxSpinner } from '@flxg/ui/spinner';
-import { FxTreeNodeContext, FxTreeSelectionMode } from './tree.types';
+import { FxTreeNodeContext } from './tree.types';
+import { CHECKBOX_BOX, CHECKBOX_BOX_ON, CHECKBOX_GLYPH } from '@flxg/ui/private';
 
 /**
  * One row of the flattened tree: presentation only, state and keyboard live in `fx-tree`.

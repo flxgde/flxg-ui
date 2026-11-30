@@ -1,7 +1,8 @@
-export * from './tree-table';
-export * from './tree-table-column';
-export * from './tree-table-header';
-export * from './tree-table-row';
-export * from './tree-table-row-template';
-export * from './tree-table-toggler';
-export * from './tree-table.module';
+export { FxTreeTable } from './tree-table';
+export type { FxTreeTableColumn } from './tree-table-column';
+export { FxTreeTableHeader } from './tree-table-header';
+export type { FxTreeTableRow, FxTreeTableNodeEvent } from './tree-table-row';
+export { type FxTreeTableRowContext, FxTreeTableRowTemplate } from './tree-table-row-template';
+export { FxTreeTableToggler } from './tree-table-toggler';
+export { FX_TREE_TABLE, FxTreeTableModule } from './tree-table.module';
+export type { FxTreeTableSelection } from './tree-table-rows';

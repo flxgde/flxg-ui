@@ -1,1 +1,2 @@
-export * from './divider';
+export { FxDivider } from './divider';
+export type { FxDividerAlign, FxDividerLayout, FxDividerType } from './divider.styles';

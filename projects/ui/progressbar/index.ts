@@ -1,1 +1,1 @@
-export * from './progressbar';
+export { FxProgressbar } from './progressbar';

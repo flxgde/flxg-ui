@@ -1,1 +1,1 @@
-export * from './avatar';
+export { type FxAvatarSize, FxAvatar } from './avatar';

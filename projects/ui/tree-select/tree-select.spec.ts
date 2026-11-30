@@ -1,8 +1,7 @@
 import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { FormControl, FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { FxTreeNode } from '@flxg/ui';
-import { FxTreeSelection } from '@flxg/ui/tree';
+import { FxTreeNode, FxTreeSelection } from '@flxg/ui';
 import { FxTreeSelect } from './tree-select';
 
 const NODES: FxTreeNode[] = [

@@ -16,7 +16,7 @@ import { injectTable } from './table-api';
 import { FxEditCell } from './table-edit-cell';
 import { FxTableEditEvent } from './table-edit-event';
 import { assignField } from './table-field';
-import { TABLE_EDITABLE_CELL, TABLE_EDITING_CELL } from './table.styles';
+import { TABLE_EDITABLE_CELL, TABLE_EDITING_CELL } from '@flxg/ui/private';
 
 const EDITOR_FOCUS = 'input, textarea, select, button, [role="combobox"], [tabindex]';
 

@@ -8,7 +8,8 @@ import {
   numberAttribute,
   output,
 } from '@angular/core';
-import { FxOptionItem, FxOptionTemplateRef } from './listbox.types';
+import { FxOptionTemplateRef } from './listbox.types';
+import { FxOptionItem } from '@flxg/ui';
 
 /**
  * One row of the option list: presentation only, state and keyboard live in `fx-option-list`.

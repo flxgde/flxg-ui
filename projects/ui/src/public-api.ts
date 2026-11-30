@@ -26,7 +26,14 @@ export { FxFormControl, provideFxValueAccessor } from './lib/form-control';
 export { injectId } from './lib/id';
 export { type FxNgControlState, injectNgControlState } from './lib/ng-control-state';
 export { getPath } from './lib/path';
-export { type FxCheckState, type FxFlatNode, type FxTreeNode } from './lib/tree';
+export { type FxOptionEntry, type FxOptionGroupItem, type FxOptionItem } from './lib/option-item';
+export {
+  type FxCheckState,
+  type FxFlatNode,
+  type FxTreeNode,
+  type FxTreeSelection,
+  type FxTreeSelectionMode,
+} from './lib/tree';
 export {
   type FxPlacement,
   type FxSeverity,

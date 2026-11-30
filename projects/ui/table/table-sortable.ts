@@ -2,7 +2,7 @@ import { Directive, computed, input } from '@angular/core';
 import { injectTable } from './table-api';
 import { fromInteractive } from './table-interactive';
 import { ariaSortOf } from './table-sort';
-import { TABLE_SORTABLE_CELL } from './table.styles';
+import { TABLE_SORTABLE_CELL } from '@flxg/ui/private';
 
 /**
  * Makes a header cell of a custom header (`fxTableHeader`) sort by `field` (PrimeNG: `pSortableColumn`): click,

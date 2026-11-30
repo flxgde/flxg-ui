@@ -1,2 +1,2 @@
-export * from './tree-select';
-export * from './tree-select.module';
+export { FxTreeSelect } from './tree-select';
+export { FX_TREE_SELECT, FxTreeSelectModule } from './tree-select.module';

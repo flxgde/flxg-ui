@@ -7,11 +7,11 @@ import {
   model,
   numberAttribute,
 } from '@angular/core';
-import { provideFxValueAccessor } from '@flxg/ui';
-import { isSelected, toggleValue } from '@flxg/ui/private';
+import { provideFxValueAccessor, FxOptionItem } from '@flxg/ui';
+import { isSelected, toggleValue, flattenEntries } from '@flxg/ui/private';
 import { FxCheckbox } from '@flxg/ui/checkbox';
 import { FxChip } from '@flxg/ui/chip';
-import { FxDropdownControl, FxOptionItem, FxOptionList, flattenEntries } from '@flxg/ui/listbox';
+import { FxDropdownControl, FxOptionList } from '@flxg/ui/listbox';
 import { FxSpinner } from '@flxg/ui/spinner';
 import { orderByOptions, summaryLabel } from './multiselect.utils';
 

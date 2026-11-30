@@ -15,17 +15,12 @@ const walk = (dir) =>
     return [path];
   });
 
-// Secondary entry points still use `export *` until step 2 of the plan; step 2 sets this to true (and deletes the flag).
-const ENFORCE_SECONDARY_BARRELS = false;
-
 const problems = [];
 
 // 1
 const barrels = walk(LIB).filter(
   (f) =>
-    (f.endsWith('/index.ts') || f.endsWith('/src/public-api.ts')) &&
-    !f.includes('/schematics/') &&
-    (ENFORCE_SECONDARY_BARRELS || f.endsWith('/src/public-api.ts') || f.includes('/private/')),
+    (f.endsWith('/index.ts') || f.endsWith('/src/public-api.ts')) && !f.includes('/schematics/'),
 );
 for (const file of barrels) {
   readFileSync(file, 'utf8')
@@ -52,11 +47,6 @@ if (problems.length) {
   console.error(`Public API check failed:\n${problems.map((p) => `  - ${p}`).join('\n')}`);
   process.exit(1);
 }
-const skipped = ENFORCE_SECONDARY_BARRELS
-  ? 0
-  : walk(LIB).filter(
-      (f) => f.endsWith('/index.ts') && !f.includes('/schematics/') && !f.includes('/private/'),
-    ).length;
 console.log(
-  `public API: ${barrels.length} barrels checked${skipped ? ` (${skipped} secondary barrels skipped until step 2)` : ''}, no export *, showcase free of @flxg/ui/private`,
+  `public API: ${barrels.length} barrels checked, no export *, showcase free of @flxg/ui/private`,
 );

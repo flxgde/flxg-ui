@@ -14,9 +14,10 @@ import {
   FxSize,
   injectFxConfig,
   provideFxValueAccessor,
+  FxOptionItem,
 } from '@flxg/ui';
-import { isSelected, toggleValue } from '@flxg/ui/private';
-import { FxOptionItem, FxOptionTemplate, buildEntries, flattenEntries } from '@flxg/ui/listbox';
+import { isSelected, toggleValue, buildEntries, flattenEntries } from '@flxg/ui/private';
+import { FxOptionTemplate } from '@flxg/ui/listbox';
 
 const BUTTON =
   'inline-flex cursor-pointer items-center justify-center gap-2 [text-transform:var(--fx-text-transform,inherit)] [letter-spacing:var(--fx-text-tracking,inherit)] border border-(--fx-control-border) bg-(--fx-control-bg) px-4 ' +

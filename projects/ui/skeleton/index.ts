@@ -1,1 +1,1 @@
-export * from './skeleton';
+export { FxSkeleton } from './skeleton';

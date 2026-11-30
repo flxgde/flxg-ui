@@ -1,1 +1,1 @@
-export * from './spinner';
+export { FxSpinner } from './spinner';

@@ -1,6 +1,7 @@
-export * from './timeline';
-export * from './timeline-content';
-export * from './timeline-marker';
-export * from './timeline-opposite';
-export * from './timeline.module';
-export * from './timeline.types';
+export { FxTimeline } from './timeline';
+export { FxTimelineContent } from './timeline-content';
+export { FxTimelineMarker } from './timeline-marker';
+export { FxTimelineOpposite } from './timeline-opposite';
+export { FX_TIMELINE, FxTimelineModule } from './timeline.module';
+export type { FxTimelineAlign, FxTimelineLayout, FxTimelineContext } from './timeline.types';
+export type { TimelineClasses, TimelineSide } from './timeline.styles';

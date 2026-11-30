@@ -232,7 +232,7 @@ message)` (dev-mode `console.warn`), `FX_FOCUSABLE` (tabbable selector), `fxForm
 (`a.b.c`), `FX_OPTION_ITEM_SIZE` + `fxItemSizeAttribute(fallback)` (row height input transform for option lists) and
 `FX_VIEWPORT_MARGIN` / `fxConnectedPositions` / `fxLeaveOverlay` (overlay placement and leave animation).
 
-**`FxDropdownTrigger`** (`@flxg/ui/listbox`) is the shared open / close logic of Select, MultiSelect and TreeSelect:
+**`FxDropdownTrigger`** (`@flxg/ui/private`) is the shared open / close logic of Select, MultiSelect and TreeSelect:
 a plain class created by the owner (composition, like `FxDropdown`), configured with `FxDropdownTriggerOptions`
 (trigger element, panel template, disabled, `markTouched`, `afterOpen`, `onClosed`). It opens on ArrowDown /
 ArrowUp / Enter / Space, marks the control touched on close and returns the focus to the trigger unless the user
@@ -251,7 +251,7 @@ stable.
 PrimeNG's `virtualScroll` + `virtualScrollItemSize` and renders with `cdk-virtual-scroll-viewport` (fixed item
 size). Keyboard navigation and the active item work on the **data index**, not on DOM elements (most rows are not
 rendered): a `ListKeyManager` over the item array, ids derived from the index for `aria-activedescendant`,
-`aria-setsize` / `aria-posinset` on rendered rows. `keepIndexInView()` (`@flxg/ui/scrolling`) scrolls only as far as
+`aria-setsize` / `aria-posinset` on rendered rows. `keepIndexInView()` (`@flxg/ui/private`) scrolls only as far as
 needed – the CDK's `scrollToIndex()` always aligns the row to the top. Lazy loading (table, M5) builds on the
 viewport's rendered range.
 
@@ -264,7 +264,7 @@ out of the core bundle.
 
 - **Entry points:** core `@flxg/ui` has the pure helpers (`option.ts`, `selection.ts`). `@flxg/ui/listbox` holds the
   building blocks (option list, `fx-option`, templates, `FxDropdown`, `FxOptionsControl`, `FxDropdownControl`) and the
-  Listbox. Select, MultiSelect and SelectButton sit on top. `@flxg/ui/scrolling` has `keepIndexInView()`.
+  Listbox. Select, MultiSelect and SelectButton sit on top. `keepIndexInView()` lives in `@flxg/ui/private`.
 - **Inheritance instead of copies:** `FxOptionsControl<T>` (options, accessors, groups, filter, templates, virtual scroll
   inputs, `entries`) → `FxDropdownControl<T>` (trigger + popup, open/close, focus) → `FxSelect` / `FxMultiSelect`.
   Listbox extends `FxOptionsControl`. `buildEntries()` turns `options` into flat or grouped, filtered entries once.
@@ -389,8 +389,8 @@ out of the core bundle.
 - **Range value is an object** `FxDateRange { start, end }` (`end` is `null` while picking, no value is `null`), not an array.
 - **First day of the week:** input `firstDayOfWeek`, then `FxConfig.firstDayOfWeek`, then `Intl.Locale#getWeekInfo`
   (fallback Monday); PrimeNG numbering (0 = Sunday).
-- **Popup:** `FxDatePicker` reuses `FxDropdown` from `@flxg/ui/listbox` (outside click, Escape, Tab) with
-  `matchWidth: false`; the host (input + buttons) is the overlay origin. Moving `FxDropdown` to a shared place is open.
+- **Popup:** `FxDatePicker` reuses `FxDropdown` from `@flxg/ui/private` (outside click, Escape, Tab) with
+  `matchWidth: false`; the host (input + buttons) is the overlay origin.
 - **Table date filter:** matching is by day (time ignored) for `Date`, ISO string (date-only = local day) and
   timestamp cells; a filter value of the wrong shape is no filter (not active, does not filter), see `dateFilterValue`.
 - **Signal Forms echo:** `[formField]` writes every changed value back through `writeValue`; the datepicker ignores

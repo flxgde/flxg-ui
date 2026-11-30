@@ -13,10 +13,14 @@ import {
   viewChild,
 } from '@angular/core';
 import { FxCheckState, FxFlatNode, FxTreeNode, getPath, injectFxConfig } from '@flxg/ui';
-import { checkStates, flattenTree } from '@flxg/ui/private';
+import {
+  checkStates,
+  flattenTree,
+  TABLE_ROW_SELECTABLE,
+  TABLE_ROW_SELECTED,
+  treeKeyAction,
+} from '@flxg/ui/private';
 import { FxSpinner } from '@flxg/ui/spinner';
-import { TABLE_ROW_SELECTABLE, TABLE_ROW_SELECTED } from '@flxg/ui/table';
-import { treeKeyAction } from '@flxg/ui/tree';
 import { FxTreeTableColumn } from './tree-table-column';
 import { FxTreeTableHeader } from './tree-table-header';
 import { FxTreeTableNodeEvent, FxTreeTableRow } from './tree-table-row';

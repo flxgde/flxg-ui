@@ -10,16 +10,10 @@ import {
   signal,
 } from '@angular/core';
 import { FxTreeNode, injectFxConfig } from '@flxg/ui';
-import {
-  FxTreeNodeEvent,
-  FxTreeNodeTemplate,
-  sameNode,
-  selectionList,
-  toggleSelection,
-  treeTemplateFor,
-} from '@flxg/ui/tree';
+import { FxTreeNodeEvent, FxTreeNodeTemplate } from '@flxg/ui/tree';
 import { FxOrgChartNode } from './organization-chart-node';
 import { FxOrgChartContext } from './organization-chart.context';
+import { sameNode, selectionList, toggleSelection, treeTemplateFor } from '@flxg/ui/private';
 
 /**
  * Organization chart: a top-down tree of cards with connector lines (PrimeNG `p-organization-chart`).

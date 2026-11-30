@@ -11,9 +11,13 @@ import {
   viewChild,
 } from '@angular/core';
 import { FxSize, injectId } from '@flxg/ui';
-import { FX_OVERLAY_PANEL } from '@flxg/ui/private';
-import { SELECT_CHEVRON, dropdownHostClasses, dropdownTriggerClasses } from './dropdown.styles';
-import { FxDropdownTrigger } from './dropdown-trigger';
+import {
+  FX_OVERLAY_PANEL,
+  SELECT_CHEVRON,
+  dropdownHostClasses,
+  dropdownTriggerClasses,
+  FxDropdownTrigger,
+} from '@flxg/ui/private';
 import { FxOptionList } from './option-list';
 import { FxOptionsControl } from './options-control';
 

@@ -1,5 +1,5 @@
-export * from './menu';
-export * from './menu-trigger';
-export * from './context-menu-trigger';
-export * from './menu.types';
-export * from './menu.module';
+export { FxMenu } from './menu';
+export { FxMenuTrigger } from './menu-trigger';
+export { FxContextMenuTrigger } from './context-menu-trigger';
+export type { FxMenuItemCommandEvent, FxMenuItem } from './menu.types';
+export { FX_MENU, FxMenuModule } from './menu.module';

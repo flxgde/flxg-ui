@@ -6,7 +6,7 @@ import {
   TABLE_ROOT,
   TABLE_SCROLL,
   TABLE_TEMPLATE_ROOT,
-} from '@flxg/ui/table';
+} from '@flxg/ui/private';
 
 /** The tree table shares root, cell, header and empty-state looks with the table. */
 const TREE_TABLE_HEADER = `${TABLE_CELL_PADDING} ${TABLE_HEADER_CELL} text-start`;

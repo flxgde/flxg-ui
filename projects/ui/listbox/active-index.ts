@@ -1,7 +1,6 @@
 import { Signal, WritableSignal, effect, untracked } from '@angular/core';
 import { ListKeyManager } from '@angular/cdk/a11y';
-import { fxEquals } from '@flxg/ui';
-import { FxOptionItem } from './listbox.types';
+import { fxEquals, FxOptionItem } from '@flxg/ui';
 
 /**
  * Where the option that was active at `previous` before `items` was rebuilt is now, or -1 when it is gone.

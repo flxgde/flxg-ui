@@ -132,3 +132,26 @@ layout", which always named `FxFormControl` and `injectId` as core API, and CONV
   declarations, only non-exported ones fail.
 - Step 1: `scripts/check-public-api.mjs` only enforces check 1 on `src/public-api.ts` and `private/index.ts` for now;
   the secondary barrels still have `export *` (~170 lines). Step 2 sets `ENFORCE_SECONDARY_BARRELS = true`.
+
+- Step 2 done (rule applied strictly: a symbol is public when it appears in a public d.ts, incl. `extends` chains and
+  protected members, because a public d.ts must neither reference `@flxg/ui/private` nor a non-exported declaration;
+  verified on `dist/ui/types` after the build). Consequences that differ from the plan text:
+  - **Table layer classes stay exported** (`FxTableSource` … `FxTableScroll`, plus `FxTableTemplate`, `FxTableEditing`,
+    `FxTableColumnOrder`, `FxEditCell`): `FxTable` extends the chain, so they are in its `.d.ts`. Unexporting or moving
+    them would only work by flattening the inheritance chain (a refactor, not part of this step).
+  - **Listbox keeps `FxDropdownControl`, `FxOptionsControl`, `FxOptionList`, `FxOption`** public (Select / MultiSelect /
+    Listbox extend or embed them). Moved to private: `buildEntries`, `flattenEntries`, `FxDropdown`, `FxDropdownTrigger`,
+    dropdown styles. The entry types `FxOptionItem`, `FxOptionGroupItem`, `FxOptionEntry` moved to the **core** (they are
+    in `FxSelect`'s protected members and private `buildEntries` needs them without importing `@flxg/ui/listbox`).
+  - `FxTreeSelection` / `FxTreeSelectionMode` moved to the core (private tree helpers need them), the tree entry point
+    re-exports them. `treeTemplateFor` is generic now (structural, no import of `@flxg/ui/tree`).
+  - `FxTemplateDialog`, `FxTemplateDialogHooks`, `FxTemplateDialogConfig` stay exported from `@flxg/ui/dialog`
+    ("internal helper", but `fx-drawer` uses it and it needs `FxDialogRef`, so it cannot move to private without a cycle).
+    Alternative: move `FxDialogRef` + the dialog helpers to private (`FxDialogRef` would then appear in public d.ts).
+  - The entry point `@flxg/ui/scrolling` (one function, `keepIndexInView`) is gone; it lives in `@flxg/ui/private`.
+    `@flxg/ui/checkbox` / `input` no longer export their style constants (private).
+  - Types that were already in public signatures but not exported are exported now (`FxDividerType`, `FxMessageVariant`,
+    `FxStepperContext`, `SliderThumb`, `FxDateToken`, `FxTabsContext`, …) – a leftover of the old `export *` barrels
+    that skipped some files. `SliderThumb` and `TimelineClasses` have unprefixed names; rename before 0.1.0?
+  - Core symbols: `FX_FIELD_CONTROL`, `FxField`, `isEmptyValue`, `FxNgControlState`, `injectNgControlState` – see the
+    report of the run (decision per symbol).

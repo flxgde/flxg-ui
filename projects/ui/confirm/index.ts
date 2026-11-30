@@ -1,2 +1,2 @@
-export * from './confirm.service';
-export * from './confirm.types';
+export { FxConfirm } from './confirm.service';
+export type { FxConfirmOptions } from './confirm.types';

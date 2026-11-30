@@ -1,4 +1,4 @@
-export * from './inplace';
-export * from './inplace-display';
-export * from './inplace-content';
-export * from './inplace.module';
+export { FxInplace } from './inplace';
+export { FxInplaceDisplay } from './inplace-display';
+export { FxInplaceContent } from './inplace-content';
+export { FX_INPLACE, FxInplaceModule } from './inplace.module';

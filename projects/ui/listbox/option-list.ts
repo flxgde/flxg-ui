@@ -22,19 +22,11 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
-import { injectFxConfig } from '@flxg/ui';
-import { FX_OPTION_ITEM_SIZE } from '@flxg/ui/private';
-import { keepIndexInView } from '@flxg/ui/scrolling';
+import { injectFxConfig, FxOptionEntry, FxOptionItem } from '@flxg/ui';
+import { FX_OPTION_ITEM_SIZE, keepIndexInView, flattenEntries } from '@flxg/ui/private';
 import { indexOfSelectedOrFirst, trackActiveItem } from './active-index';
 import { buildBlocks, buildRows } from './build-blocks';
-import { flattenEntries } from './build-entries';
-import {
-  FxOptionEntry,
-  FxOptionGroupTemplateRef,
-  FxOptionItem,
-  FxOptionRow,
-  FxOptionTemplateRef,
-} from './listbox.types';
+import { FxOptionGroupTemplateRef, FxOptionRow, FxOptionTemplateRef } from './listbox.types';
 import { FxOption } from './option';
 
 /**

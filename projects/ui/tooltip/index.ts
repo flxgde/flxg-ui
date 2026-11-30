@@ -1,1 +1,1 @@
-export * from './tooltip';
+export { FxTooltip } from './tooltip';

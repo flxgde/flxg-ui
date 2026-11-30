@@ -1,6 +1,5 @@
-import { fxEquals } from '@flxg/ui';
+import { fxEquals, FxOptionItem } from '@flxg/ui';
 import { fxFormat } from '@flxg/ui/private';
-import { FxOptionItem } from '@flxg/ui/listbox';
 
 /** Keeps the value in the order of the options; values without option go last. */
 export function orderByOptions(

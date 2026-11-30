@@ -1,10 +1,14 @@
 import { Directive, booleanAttribute, computed, input, model } from '@angular/core';
 import { fxEquals } from '@flxg/ui';
-import { isSelected, toggleValue } from '@flxg/ui/private';
+import {
+  isSelected,
+  toggleValue,
+  TABLE_ROW_SELECTABLE,
+  TABLE_ROW_SELECTED,
+} from '@flxg/ui/private';
 import { FxTableFilterDisplay } from './table-filter-display';
 import { fromInteractive, hasTextSelectionIn } from './table-interactive';
 import { FxSelectionMode } from './table.types';
-import { TABLE_ROW_SELECTABLE, TABLE_ROW_SELECTED } from './table.styles';
 
 /** Row selection of `FxTable`, derived from the `selection` value (no extra state). */
 @Directive()

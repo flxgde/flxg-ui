@@ -1,5 +1,4 @@
 import { Directive, TemplateRef, inject, input } from '@angular/core';
-import { FxTreeNode } from '@flxg/ui';
 import { FxTreeNodeContext } from './tree.types';
 
 /**
@@ -20,16 +19,4 @@ export class FxTreeNodeTemplate {
   static ngTemplateContextGuard(_dir: FxTreeNodeTemplate, ctx: unknown): ctx is FxTreeNodeContext {
     return !!ctx;
   }
-}
-
-/**
- * Template for `node`: the one whose `type` equals `node.type`, else the default template (no `type`).
- * Building block for flxg tree components.
- */
-export function treeTemplateFor(
-  templates: readonly FxTreeNodeTemplate[],
-  node: FxTreeNode,
-): TemplateRef<FxTreeNodeContext> | undefined {
-  const match = (type: string | undefined) => templates.find((t) => t.type() === type);
-  return (match(node.type) ?? match(undefined))?.template;
 }

@@ -1,27 +1,5 @@
 import { TemplateRef } from '@angular/core';
-
-/**
- * One option as the option list sees it, computed by the owning control from `options`, the
- * accessors and its value. `getLabel` makes it usable by the CDK `ListKeyManager` (typeahead).
- * Building block for select / multiselect, not part of the documented API.
- */
-export interface FxOptionItem {
-  option: unknown;
-  label: string;
-  value: unknown;
-  disabled: boolean;
-  selected: boolean;
-  getLabel(): string;
-}
-
-/** A group with its (filtered) options. */
-export interface FxOptionGroupItem {
-  group: unknown;
-  label: string;
-  items: FxOptionItem[];
-}
-
-export type FxOptionEntry = FxOptionItem | FxOptionGroupItem;
+import { FxOptionEntry, FxOptionGroupItem, FxOptionItem } from '@flxg/ui';
 
 export function isOptionGroup(entry: FxOptionEntry): entry is FxOptionGroupItem {
   return 'items' in entry;
@@ -52,6 +30,3 @@ export interface FxOptionGroupContext {
 
 export type FxOptionTemplateRef = TemplateRef<FxOptionContext>;
 export type FxOptionGroupTemplateRef = TemplateRef<FxOptionGroupContext>;
-
-/** Why a dropdown closed. */
-export type FxDropdownCloseReason = 'escape' | 'tab' | 'outside' | 'programmatic';

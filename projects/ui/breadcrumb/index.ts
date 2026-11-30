@@ -1,2 +1,2 @@
-export * from './breadcrumb';
-export * from './breadcrumb.types';
+export { FxBreadcrumb } from './breadcrumb';
+export type { FxBreadcrumbItem } from './breadcrumb.types';

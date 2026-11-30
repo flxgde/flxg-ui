@@ -16,13 +16,17 @@ import {
   viewChildren,
 } from '@angular/core';
 import { FxFlatNode, FxTreeNode, injectFxConfig, injectId } from '@flxg/ui';
-import { flattenTree } from '@flxg/ui/private';
+import {
+  createTreeKeyHandler,
+  flattenTree,
+  selectionState,
+  toggleSelection,
+  treeTemplateFor,
+} from '@flxg/ui/private';
 import { FxInput } from '@flxg/ui/input';
 import { FxSpinner } from '@flxg/ui/spinner';
 import { FxTreeNodeItem } from './tree-node';
-import { FxTreeNodeTemplate, treeTemplateFor } from './tree-node-template';
-import { FxTreeKeyAction, treeKeyAction, createTypeahead } from './tree-keys';
-import { selectionState, toggleSelection } from './tree-selection';
+import { FxTreeNodeTemplate } from './tree-node-template';
 import { warnMissingTreeName } from './tree-dev';
 import { TREE_FRAME } from './tree.styles';
 import { FxTreeNodeEvent, FxTreeSelection, FxTreeSelectionMode } from './tree.types';
@@ -92,7 +96,11 @@ export class FxTree {
   /** Expansion made while a filter is active; reset with every filter change, never persisted. */
   private readonly filterExpanded = signal<Record<string, boolean>>({});
   protected readonly activeKey = signal<string | null>(null);
-  private readonly typeahead = createTypeahead();
+  private readonly keys = createTreeKeyHandler({
+    expand: (rows, expanded) => this.setExpanded(rows, expanded),
+    choose: (row) => this.choose(row),
+    focus: (key) => this.focusKey(key),
+  });
 
   protected readonly filtering = computed(() => this.query().trim() !== '');
   protected readonly flat = computed(() =>
@@ -165,28 +173,9 @@ export class FxTree {
   }
 
   protected handleKeydown(event: KeyboardEvent): void {
-    if (event.ctrlKey || event.metaKey || event.altKey || event.target instanceof HTMLInputElement)
-      return;
-    const rows = this.flat();
-    const action = treeKeyAction(event.key, rows, this.tabKey(), this.dir.value === 'rtl');
-    if (action) {
-      event.preventDefault();
-      this.run(action, rows);
-    } else if (event.key.length === 1) {
-      const target = this.typeahead(event.key, rows, this.tabKey());
-      if (target) this.focusKey(target);
-    }
+    this.keys(event, this.flat(), this.tabKey(), this.dir.value === 'rtl');
   }
 
-  private run(action: FxTreeKeyAction, rows: FxFlatNode[]): void {
-    const byKey = (keys: string[]) => rows.filter((r) => keys.includes(r.key));
-    if (action.expand?.length) this.setExpanded(byKey(action.expand), true);
-    if (action.collapse) this.setExpanded(byKey([action.collapse]), false);
-    if (action.select) this.choose(byKey([action.select])[0]);
-    if (action.focus) this.focusKey(action.focus);
-  }
-
-  /** Writes the persistent model, or the temporary filter map while a filter is active. */
   protected setExpanded(rows: FxFlatNode[], expanded: boolean): void {
     const changed = rows.filter((r) => r.expandable && r.expanded !== expanded);
     if (!changed.length) return;

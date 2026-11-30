@@ -32,3 +32,9 @@ export interface FxFlatNode<T = any> {
 
 /** Check state of a tree node: `partial` when only some descendants are checked. */
 export type FxCheckState = 'checked' | 'partial' | 'unchecked';
+
+/** `single`: one node, `multiple`: several nodes, `checkbox`: checkboxes with parent / child propagation. */
+export type FxTreeSelectionMode = 'single' | 'multiple' | 'checkbox';
+
+/** Value of `selection`: a node (single) or an array of nodes (multiple / checkbox). */
+export type FxTreeSelection = FxTreeNode | FxTreeNode[] | null | undefined;

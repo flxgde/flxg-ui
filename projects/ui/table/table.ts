@@ -1,5 +1,6 @@
 import { getPath } from '@flxg/ui';
 import {
+  AnimationCallbackEvent,
   ChangeDetectionStrategy,
   Component,
   TemplateRef,
@@ -45,7 +46,7 @@ import { FX_TABLE_API } from './table-api';
 import { FxTableScroll } from './table-scroll';
 import { FxTablePaginator } from './table-paginator';
 import { FxTableSortIcon } from './table-sort-icon';
-import { TABLE_DETAIL_BODY, TABLE_DETAIL_ENTER, TABLE_HOST, TABLE_STYLES } from './table.styles';
+import { TABLE_DETAIL_BODY, TABLE_DETAIL_ENTER, TABLE_HOST, TABLE_STYLES } from '@flxg/ui/private';
 
 /**
  * Data table on top of the CDK table. Config mode renders `[value]` with `[columns]`; custom cells
@@ -96,7 +97,7 @@ import { TABLE_DETAIL_BODY, TABLE_DETAIL_ENTER, TABLE_HOST, TABLE_STYLES } from 
 })
 export class FxTable<T = unknown> extends FxTableScroll<T> {
   protected readonly styles = TABLE_STYLES;
-  protected readonly detailLeave = fxDetailLeave;
+  protected readonly detailLeave: (event: AnimationCallbackEvent) => void = fxDetailLeave;
   private readonly ready = signal(false);
   protected readonly detailBody = computed(() =>
     this.ready() ? `${TABLE_DETAIL_BODY} ${TABLE_DETAIL_ENTER}` : TABLE_DETAIL_BODY,

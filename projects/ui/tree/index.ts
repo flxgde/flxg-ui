@@ -1,12 +1,9 @@
-export * from './tree';
-export * from './tree.types';
-export * from './tree-node-template';
-export * from './tree.module';
-export { treeKeyAction, type FxTreeKeyAction } from './tree-keys';
-export {
-  displayedNodes,
-  sameNode,
-  selectedKeys,
-  selectionList,
-  toggleSelection,
-} from './tree-selection';
+export { FxTree } from './tree';
+export type {
+  FxTreeNodeContext,
+  FxTreeNodeEvent,
+  FxTreeSelection,
+  FxTreeSelectionMode,
+} from './tree.types';
+export { FxTreeNodeTemplate } from './tree-node-template';
+export { FX_TREE, FxTreeModule } from './tree.module';

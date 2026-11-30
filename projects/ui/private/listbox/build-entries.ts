@@ -1,13 +1,14 @@
 import {
   FxOptionConfig,
+  FxOptionEntry,
   FxOptionGroupConfig,
+  FxOptionItem,
   filterOptions,
   optionDisabled,
   optionLabel,
   optionValue,
 } from '@flxg/ui';
-import { groupChildren, groupLabel } from '@flxg/ui/private';
-import { FxOptionEntry, FxOptionItem, isOptionGroup } from './listbox.types';
+import { groupChildren, groupLabel } from '../option-group';
 
 export interface FxEntryConfig extends FxOptionConfig<unknown>, FxOptionGroupConfig {
   /** `options` are groups. */
@@ -48,5 +49,5 @@ export function buildEntries(options: readonly unknown[], config: FxEntryConfig)
 
 /** The options in display order (groups flattened). */
 export function flattenEntries(entries: readonly FxOptionEntry[]): FxOptionItem[] {
-  return entries.flatMap((entry) => (isOptionGroup(entry) ? entry.items : [entry]));
+  return entries.flatMap((entry) => ('items' in entry ? entry.items : [entry]));
 }

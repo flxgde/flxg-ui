@@ -1,3 +1,3 @@
-export * from './select';
-export * from './selected-template';
-export * from './select.module';
+export { FxSelect } from './select';
+export { type FxSelectedContext, FxSelectedTemplate } from './selected-template';
+export { FX_SELECT, FxSelectModule } from './select.module';

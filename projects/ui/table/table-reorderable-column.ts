@@ -16,7 +16,7 @@ import { createDragRef } from '@angular/cdk/drag-drop';
 import { Directionality } from '@angular/cdk/bidi';
 import { injectFxConfig } from '@flxg/ui';
 import { injectTable } from './table-api';
-import { TABLE_REORDERABLE_CELL } from './table.styles';
+import { TABLE_REORDERABLE_CELL } from '@flxg/ui/private';
 
 /**
  * Makes a header cell draggable for `reorderableColumns` (PrimeNG: `pReorderableColumn`). Drag the cell, or press

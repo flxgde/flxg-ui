@@ -1,3 +1,3 @@
-export * from './popover';
-export * from './popover-trigger';
-export * from './popover.module';
+export { FxPopover } from './popover';
+export { FxPopoverTrigger } from './popover-trigger';
+export { FX_POPOVER, FxPopoverModule } from './popover.module';
