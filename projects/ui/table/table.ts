@@ -166,16 +166,11 @@ export class FxTable<T = unknown> extends FxTableScroll<T> {
     return getPath(row, column.field);
   }
 
-  protected editorContext(row: unknown, column: FxTableColumn<T>): FxColumnEditorContext {
-    return this.ctx(row, column);
-  }
-
-  protected context(row: unknown, column: FxTableColumn<T>): FxTableCellContext {
-    return this.ctx(row, column);
-  }
-
-  /** `FxTableCellContext` and `FxColumnEditorContext` have the same shape. */
-  private ctx(row: unknown, column: FxTableColumn<T>): FxTableCellContext & FxColumnEditorContext {
+  /** Context of cell and editor templates (`FxTableCellContext` and `FxColumnEditorContext` have the same shape). */
+  protected cellContext(
+    row: unknown,
+    column: FxTableColumn<T>,
+  ): FxTableCellContext & FxColumnEditorContext {
     return { $implicit: row, value: this.cellValue(row, column), column: column as FxTableColumn };
   }
 }

@@ -178,9 +178,9 @@
               />
             }
           } @else if (edit.editing() && editorOf(column); as editor) {
-            <ng-container *ngTemplateOutlet="editor; context: editorContext(row, column)" />
+            <ng-container *ngTemplateOutlet="editor; context: cellContext(row, column)" />
           } @else if (templateOf(column); as template) {
-            <ng-container *ngTemplateOutlet="template; context: context(row, column)" />
+            <ng-container *ngTemplateOutlet="template; context: cellContext(row, column)" />
           } @else {
             {{ cellValue(row, column) }}
           }
