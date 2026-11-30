@@ -1,6 +1,19 @@
-import { ChangeDetectionStrategy, Component, DOCUMENT, inject, signal } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  DOCUMENT,
+  inject,
+  InjectionToken,
+  isDevMode,
+  signal,
+} from '@angular/core';
 import { FxInput } from '@flxgde/ui/input';
 import { buildVersion, DocsVersions, docsRoot, parseVersions, versionUrl } from './docs-versions';
+
+/** Whether to look for `versions.json`: off in dev mode (`npm start` has none), overridable in tests. */
+export const FETCH_DOCS_VERSIONS = new InjectionToken<boolean>('FETCH_DOCS_VERSIONS', {
+  factory: () => !isDevMode(),
+});
 
 /**
  * Switches between the docs of the released versions. Reads `versions.json` from the docs root and renders
@@ -23,11 +36,12 @@ import { buildVersion, DocsVersions, docsRoot, parseVersions, versionUrl } from 
   `,
 })
 export class VersionPicker {
-  private readonly baseUri = inject(DOCUMENT).baseURI;
+  private readonly document = inject(DOCUMENT);
+  private readonly baseUri = this.document.baseURI;
   protected readonly data = signal<DocsVersions | null>(null);
 
   constructor() {
-    void this.load();
+    if (inject(FETCH_DOCS_VERSIONS)) void this.load();
   }
 
   protected current(docs: DocsVersions): string {
@@ -37,7 +51,7 @@ export class VersionPicker {
   protected select(event: Event, docs: DocsVersions): void {
     const version = (event.target as HTMLSelectElement).value;
     // Every version is its own build, so switching is a full page load of that version's start page.
-    location.assign(versionUrl(docsRoot(this.baseUri), version, docs.latest));
+    this.document.location.assign(versionUrl(docsRoot(this.baseUri), version, docs.latest));
   }
 
   private async load(): Promise<void> {

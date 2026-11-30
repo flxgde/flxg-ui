@@ -28,7 +28,10 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     ? given
     : execFileSync('git', ['tag', '--list', 'v*'], { encoding: 'utf8' }).split('\n');
   const result = docsVersions(tags);
-  if (!result.latest) throw new Error('No release tag vX.Y.Z found, cannot build versions.json');
+  if (!result.latest) {
+    console.error('build-versions: no release tag vX.Y.Z found, cannot build versions.json');
+    process.exit(1);
+  }
   mkdirSync(dirname(file), { recursive: true });
   writeFileSync(file, `${JSON.stringify(result, null, 2)}\n`);
   console.log(`versions.json: latest ${result.latest}, ${result.versions.join(', ')}`);

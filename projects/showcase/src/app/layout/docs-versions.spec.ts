@@ -20,5 +20,7 @@ describe('docs versions', () => {
     expect(parseVersions({ latest: '0.2', versions: ['0.2', '0.1'] })?.versions).toHaveLength(2);
     expect(parseVersions({ latest: '0.2' })).toBeNull();
     expect(parseVersions(null)).toBeNull();
+    expect(parseVersions({ latest: '0.3', versions: ['0.2'] })).toBeNull();
+    expect(parseVersions({ latest: '0.2', versions: ['0.2', 'next'] })).toBeNull();
   });
 });

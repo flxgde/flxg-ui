@@ -6,6 +6,7 @@ export interface DocsVersions {
   versions: string[];
 }
 
+const MINOR = /^\d+\.\d+$/;
 const VERSION_DIR = /\/v(\d+\.\d+)\/$/;
 
 /** The version a build was made for (`/v0.1/` base href), or `null` for the root build (latest, or `npm start`). */
@@ -30,6 +31,8 @@ export function versionUrl(root: string, version: string, latest: string): strin
 /** Returns `null` for anything that is not a valid `versions.json`. */
 export function parseVersions(data: unknown): DocsVersions | null {
   const { latest, versions } = (data ?? {}) as Partial<DocsVersions>;
-  const valid = Array.isArray(versions) && versions.every((v) => typeof v === 'string');
-  return typeof latest === 'string' && valid && versions.length ? { latest, versions } : null;
+  const valid = Array.isArray(versions) && versions.every((v) => MINOR.test(String(v)));
+  return typeof latest === 'string' && valid && versions.includes(latest)
+    ? { latest, versions }
+    : null;
 }

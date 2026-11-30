@@ -110,8 +110,6 @@ jobs:
           pattern: docs-v*
           path: dist/docs
           merge-multiple: true
-      # - name: Deploy to the docs host
-      #   run: echo "TODO: rsync/scp/upload dist/docs/ to the host, e.g. rsync -az dist/docs/ \"$DOCS_TARGET\""
-      #   env:
-      #     DOCS_TARGET: ${{ secrets.DOCS_TARGET }}  # TODO(owner): name and create the secret(s)
+      # TODO(owner): add the upload step here. It needs the docs host, the transfer method (SSH/rsync, SFTP, S3, ...),
+      # the target directory and the credentials as GitHub secrets, all named by the owner (docs/RELEASING.md).
       - run: echo "deploy-docs is a placeholder, nothing deployed" && exit 1

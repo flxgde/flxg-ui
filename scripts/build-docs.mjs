@@ -1,7 +1,7 @@
 // Builds the showcase for one release tag into a deployable directory:
 //   <out>/vX.Y/...   the docs of that minor version (base href <prefix>vX.Y/)
 //   <out>/...        the same docs again at the root, when the tag is the latest release (base href <prefix>)
-//   <out>/versions.json
+//   <out>/versions.json   only when the tag is the latest release (a backport tag never touches the root)
 // Usage: node scripts/build-docs.mjs <tag> <out-dir>
 // Env:   DOCS_BASE_PATH  path the docs root is served at, default "/" (e.g. "/ui/" for https://host/ui/).
 // Needs the generated docs inputs (`npm run prebuild`: search index, llms files). Never deploys anything.
@@ -46,6 +46,8 @@ function build(baseHref, target) {
 rmSync(out, { recursive: true, force: true });
 mkdirSync(out, { recursive: true });
 build(`${prefix}v${version}/`, join(out, `v${version}`));
-if (version === latest) build(prefix, out);
-writeFileSync(join(out, 'versions.json'), `${JSON.stringify({ latest, versions }, null, 2)}\n`);
+if (version === latest) {
+  build(prefix, out);
+  writeFileSync(join(out, 'versions.json'), `${JSON.stringify({ latest, versions }, null, 2)}\n`);
+}
 console.log(`docs for v${version} (latest: ${latest}) in ${out}`);
