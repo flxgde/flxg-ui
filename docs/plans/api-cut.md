@@ -57,6 +57,31 @@ sources – pick what is reliable and fast):
   `check-theme-tokens.mjs`, `check-contrast.mjs` – check each, change only where it lists entry points.
 - Add check 1 + 3 of "Checks to add" now (check 2 in step 3).
 
+## Step 1b – Review fixes of step 1 (before step 2)
+
+Owner decisions 2026-11-30: `getPath` becomes **public** in the core (documented helper next to `optionLabel` /
+`optionValue`, same dot paths); `FX_DEFAULT_CONFIG` stays **not public**. Main session (per ARCHITECTURE "Package
+layout", which always named `FxFormControl` and `injectId` as core API, and CONVENTIONS "Form controls extend
+`FxFormControl<T>`"): the form-control base is **public**.
+
+- `getPath`: export from `projects/ui/src/public-api.ts`, delete `projects/ui/private/path.ts` (+ its spec moves back
+  or is merged into the core spec), private/table/tree-table import it from `@flxg/ui`.
+- Public core again: `FxFormControl`, `provideFxValueAccessor`, `injectId`. The core cannot import private, so the
+  files they need move back into `projects/ui/src/lib` (e.g. `field.ts` with `FX_FIELD_CONTROL` / `FxField` /
+  `isEmptyValue`, `ng-control-state.ts`, `id.ts`) – exported from the core **only** if they are in a public signature
+  (`FxFormControl` implements `FxField` → `FxField` is public as a type; `FX_FIELD_CONTROL` is what `fx-field` /
+  float label inject – public if a custom control must provide it, else unexported core). Private re-exports nothing
+  of it; other entry points import these from `@flxg/ui`.
+- Types in public signatures become public **types** of the core: `FxFlatNode` (`treeKeyAction` in `@flxg/ui/tree`),
+  `FxCheckState` (`FxTreeTableRow.checkState`). Move the type declarations to the core (private's `tree.ts` /
+  `tree-check.ts` import them from `@flxg/ui`).
+- Specs `dialog/inline-dialog.spec.ts`, `drawer/drawer.spec.ts`: read the close label via
+  `TestBed.inject(FX_CONFIG).labels.close` instead of a relative import from `../src/lib/config`.
+- `scripts/check-public-api.mjs`: check 1 regex also catches `export type * from` and `export*from`
+  (`/^\s*export(\s+type)?\s*\*/`); print how many barrels were skipped while `ENFORCE_SECONDARY_BARRELS` exists.
+- Docs paths that are wrong now (`ARCHITECTURE.md` ~181 `projects/ui/src/lib/form-control.ts`, ~28/34; CONVENTIONS
+  library layout) – fix the paths now, the full docs update stays in step 3.
+
 ## Step 2 – Secondary entry points: explicit barrels, internals to private
 
 - Every `projects/ui/<name>/index.ts`: explicit export list of the public API (rule above).
