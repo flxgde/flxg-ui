@@ -1,0 +1,96 @@
+# Public API cut before 0.1.0: implementation plan
+
+Status: planned. Written for `milestone-implementer`, one step per run. "How to work" of `docs/plans/M3.md`
+applies (steps in order, one commit per step, stop and report instead of guessing). Runs **before**
+`docs/plans/release-0.1.md` (its step 0 renames `@flxg/ui` → `@flxgde/ui`; this plan keeps the current name).
+
+## Decisions (owner, 2026-11-30)
+
+- **`@flxg/ui/private`** – like `@angular/cdk/private`: every building block that another entry point needs but that
+  is not documented API moves into a new secondary entry point `projects/ui/private` (`@flxg/ui/private`). It is
+  documented as "internal, no stability guarantee, do not import". Barrels export **explicitly** (no `export *`);
+  what nobody outside its entry point needs is no longer exported. The core `@flxg/ui` keeps only public API.
+- **Table template-mode directives are official API** (`FxSortable`, `FxTableSortIcon`, `FxSelectableRow`,
+  `FxTableCheckbox`, `FxTableHeaderCheckbox`, `FxCellEditor`, `FxCellInput`, `FxCellOutput`, `FxColumnEditor`,
+  `FxEditableCell`, `FxReorderableColumn`, `FxRowToggler`, `FxTableFilter`, …): they stay exported and get rows on
+  the table API page.
+
+## What is public (the rule)
+
+Public = what a consumer writes: component / directive classes and selectors, their `*Module` and `FX_*` import
+arrays, services they inject (`FxDialog`, `FxToast`, `FxConfirm`, …), `provideFxUi` and its config types, the
+documented helper functions (`fxEquals`, `optionLabel`, `optionValue`, `optionDisabled`, `filterOptions`, …) and
+**every type that appears in a public signature** (inputs, outputs, models, method parameters/returns, injected
+service APIs, template contexts). Everything else is internal.
+
+Baseline (analysis 2026-11-30 from `dist/ui/types/*.d.ts` + grep): 358 exports; core 59 (12 documented, 40 internal
+used by other entry points, 7 unused); `table` 97 (17 documented, 13 template directives used by demos, ~58 used by
+nobody outside the table); `listbox` 29 (3 documented, 12 internal used by Select/MultiSelect, 13 unused); `tree` 16
+(4 documented, 10 internal used by TreeSelect/TreeTable). The implementer re-derives the lists; do not trust these
+numbers blindly.
+
+**Checks to add** (in `npm run lint`, as `scripts/check-public-api.mjs`, run after the library build or on the
+sources – pick what is reliable and fast):
+
+1. no `export *` in any `projects/ui/**/index.ts` / `public-api.ts`;
+2. no public `.d.ts` of a non-private entry point references a non-exported declaration (the `FxSortClick` case:
+   a `declare interface X` without `export` used in an exported signature) – scan `dist/ui/types/flxg-ui*.d.ts`
+   except `flxg-ui-private.d.ts`, if run after the build; otherwise use the TypeScript compiler API;
+3. nothing in `projects/showcase` imports `@flxg/ui/private` (the showcase uses public API only, like a consumer).
+   Exceptions only with a comment in the check (e.g. none expected).
+
+## Step 1 – `@flxg/ui/private` with the core building blocks
+
+- Create the entry point `projects/ui/private` (`ng-package.json`, `index.ts`, mirror an existing secondary entry
+  point). Move the internal files of `projects/ui/src/lib` there (form control base + value accessor, `injectId`,
+  `injectNgControlState`, overlay/leave helpers and constants, focusable, format, dev-warn, id-fragment, path,
+  item-size, selection helpers, tree + tree-check helpers, status icon, severity vars, `injectFxConfig`?, …).
+  Decide per symbol with the rule above; when a public type needs an internal type, the type is public.
+- Dependency direction: `@flxg/ui/private` may import `@flxg/ui` (public core: config, types); the public core must
+  **not** import `@flxg/ui/private` (ng-packagr would get a cycle). If a public core function needs an internal
+  helper, the helper stays in the core but unexported, or both move – report the case.
+- Switch all imports in `projects/ui/**` (and specs) to `@flxg/ui/private` where needed. `projects/ui/src/public-api.ts`
+  exports explicitly.
+- `tsconfig` paths: check whether `@flxg/ui/*` already resolves new entry points (it does for the others – verify).
+- Scripts that enumerate entry points must skip `private`: `build-schematic-api.mjs`, `build-agent-docs.mjs`,
+  `check-migration-mapping.mjs`, `check-examples.mjs`, `showcase-sources.mjs`, `search-index-parse.mjs`,
+  `check-theme-tokens.mjs`, `check-contrast.mjs` – check each, change only where it lists entry points.
+- Add check 1 + 3 of "Checks to add" now (check 2 in step 3).
+
+## Step 2 – Secondary entry points: explicit barrels, internals to private
+
+- Every `projects/ui/<name>/index.ts`: explicit export list of the public API (rule above).
+- Internal building blocks that other entry points need move into `@flxg/ui/private` (subfolders per origin, e.g.
+  `private/listbox/`, `private/tree/`, `private/table/` – keep the file names): e.g. `FxDropdown`, `FxDropdownTrigger`,
+  `FxDropdownControl`, `FxOptionsControl`, `FxOptionList`, option builders (`buildEntries`, `flattenEntries`),
+  dropdown styles; tree key handling / selection helpers used by TreeSelect / TreeTable; table style constants used
+  by TreeTable. A public entry point then imports them from `@flxg/ui/private` (e.g. `FxListbox` from the private
+  option list). Keep public directives that users put into templates (`FxOptionTemplate`, `FxOptionGroupTemplate`,
+  `FxTreeNodeTemplate`) public, in their entry point.
+- Table: public = config/template components, the template-mode directives (owner decision), events, state, column,
+  context types and everything in their signatures (`FxSortMeta`, `FxFilterMatchMode`, …). The layer classes
+  (`FxTableSource` … `FxTableScroll`), filter field components, pure sort/filter/page functions and style constants
+  become unexported or private.
+- Unused exports (nobody outside the file/entry point) lose `export` from the barrel (the symbol may stay exported
+  from its file for specs).
+
+## Step 3 – Docs, API pages, check 2
+
+- Table API page (`projects/showcase/src/app/pages/table/*.api.ts`): rows for the template-mode directives (selector,
+  inputs/outputs), short "Template mode" section if missing.
+- `docs/ARCHITECTURE.md`: new section "Public API and `@flxg/ui/private`" (rule, direction, checks); remove the
+  "Building block, not part of the documented API" wording where the symbol is now private (the entry point says it).
+  `projects/ui/README.md`: one line that `@flxg/ui/private` is internal.
+- `docs/MIGRATION.md`: nothing should point at a now-private symbol – grep and fix.
+- `docs/CONVENTIONS.md` (new-component checklist): "export explicitly from `index.ts`; internals for other entry points
+  go to `@flxg/ui/private`".
+- Add check 2 of "Checks to add".
+- Re-run the export analysis and put the new numbers into "Result" below.
+
+## Result
+
+(filled in after step 3)
+
+## Open questions
+
+(Implementer: add questions here instead of guessing.)
