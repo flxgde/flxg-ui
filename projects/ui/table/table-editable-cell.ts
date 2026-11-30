@@ -11,8 +11,7 @@ import {
   input,
 } from '@angular/core';
 import { DOCUMENT } from '@angular/common';
-import { injectFxConfig } from '@flxg/ui';
-import { getPath } from '@flxg/ui/private';
+import { getPath, injectFxConfig } from '@flxg/ui';
 import { injectTable } from './table-api';
 import { FxEditCell } from './table-edit-cell';
 import { FxTableEditEvent } from './table-edit-event';

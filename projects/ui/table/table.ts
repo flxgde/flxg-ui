@@ -1,4 +1,4 @@
-import { getPath } from '@flxg/ui/private';
+import { getPath } from '@flxg/ui';
 import {
   ChangeDetectionStrategy,
   Component,

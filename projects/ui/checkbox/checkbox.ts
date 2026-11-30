@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, input, model } from '@angular/core';
-import { FxFormControl, injectId, provideFxValueAccessor } from '@flxg/ui/private';
+import { FxFormControl, injectId, provideFxValueAccessor } from '@flxg/ui';
 
 /**
  * Boolean checkbox built on a native `<input type="checkbox">` (keyboard + a11y for free).

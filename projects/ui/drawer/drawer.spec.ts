@@ -1,6 +1,6 @@
 import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { FX_DEFAULT_CONFIG } from '../src/lib/config';
+import { FX_CONFIG } from '@flxg/ui';
 import { FxSelect } from '@flxg/ui/select';
 import { FxDrawer } from './drawer';
 
@@ -79,7 +79,9 @@ describe('FxDrawer', () => {
   it('closes with the close button', async () => {
     const fixture = await mount();
     dialog()!
-      .querySelector<HTMLButtonElement>(`button[aria-label="${FX_DEFAULT_CONFIG.labels.close}"]`)!
+      .querySelector<HTMLButtonElement>(
+        `button[aria-label="${TestBed.inject(FX_CONFIG).labels.close}"]`,
+      )!
       .click();
     await fixture.whenStable();
     expect(fixture.componentInstance.open()).toBe(false);

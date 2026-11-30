@@ -19,14 +19,13 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
-import { FxPlacement } from '@flxg/ui';
+import { FxPlacement, injectId } from '@flxg/ui';
 import {
   FX_FOCUSABLE,
   FX_OVERLAY_PANEL,
   FX_VIEWPORT_MARGIN,
   fxConnectedPositions,
   fxLeaveOverlay,
-  injectId,
 } from '@flxg/ui/private';
 import { Subscription } from 'rxjs';
 

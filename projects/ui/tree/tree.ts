@@ -15,8 +15,8 @@ import {
   viewChild,
   viewChildren,
 } from '@angular/core';
-import { FxTreeNode, injectFxConfig } from '@flxg/ui';
-import { FxFlatNode, flattenTree, injectId } from '@flxg/ui/private';
+import { FxFlatNode, FxTreeNode, injectFxConfig, injectId } from '@flxg/ui';
+import { flattenTree } from '@flxg/ui/private';
 import { FxInput } from '@flxg/ui/input';
 import { FxSpinner } from '@flxg/ui/spinner';
 import { FxTreeNodeItem } from './tree-node';

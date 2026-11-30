@@ -120,6 +120,8 @@ layout", which always named `FxFormControl` and `injectId` as core API, and CONV
 
 (Implementer: add questions here instead of guessing.)
 
+- Step 1b done: `FX_FIELD_CONTROL`, `FxField`, `isEmptyValue`, `FxNgControlState` / `injectNgControlState` are public core exports because they sit in the signature or the providers of `FxFormControl` / `fx-field`. Owner may want to narrow them (e.g. `isEmptyValue`) in step 2; no d.ts of a public entry point references `@flxg/ui/private`.
+
 - Step 1: `getPath` exists twice. The public `optionLabel` / `fxEquals` need it and the public core must not import
   `@flxg/ui/private`, so `src/lib/path.ts` stays in the core (not exported) and `private/path.ts` is a 9-line copy for
   table / tree-table. Alternative: export `getPath` from the core. Kept the copy to keep the core API small.

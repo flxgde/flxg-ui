@@ -1,5 +1,5 @@
 import { Directive, computed, model, input } from '@angular/core';
-import { injectId } from '@flxg/ui/private';
+import { injectId } from '@flxg/ui';
 import { FxTableColumn } from './column';
 import { FxTableColumnOrder } from './table-column-reorder';
 import { isFilterActive } from './table-filter';

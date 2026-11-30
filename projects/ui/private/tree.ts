@@ -1,20 +1,6 @@
 import { isDevMode } from '@angular/core';
-import { FxTreeNode } from '@flxg/ui';
+import { type FxFlatNode, FxTreeNode } from '@flxg/ui';
 import { fxDevWarn } from './dev-warn';
-
-/** One visible row of a flattened tree. */
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-export interface FxFlatNode<T = any> {
-  node: FxTreeNode<T>;
-  key: string;
-  /** 1-based nesting level (`aria-level`). */
-  level: number;
-  parentKey: string | null;
-  posInSet: number;
-  setSize: number;
-  expandable: boolean;
-  expanded: boolean;
-}
 
 /** `node.key`, or the index path with a `#` prefix ("#0-2-1") so it cannot collide with app keys. */
 export function nodeKey(node: FxTreeNode, path: string): string {

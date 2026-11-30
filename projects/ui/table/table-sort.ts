@@ -1,4 +1,4 @@
-import { getPath } from '@flxg/ui/private';
+import { getPath } from '@flxg/ui';
 
 /** `1` = ascending, `-1` = descending. */
 export type FxSortOrder = 1 | -1;

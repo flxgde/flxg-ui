@@ -1,5 +1,5 @@
 import { Directive, computed, contentChild, model } from '@angular/core';
-import { getPath, injectId } from '@flxg/ui/private';
+import { getPath, injectId } from '@flxg/ui';
 import { FxRowExpansion } from './table-row-expansion';
 import { FxTableSelection } from './table-selection';
 

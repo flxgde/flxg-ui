@@ -8,7 +8,8 @@ import {
   input,
   model,
 } from '@angular/core';
-import { isSelected, provideFxValueAccessor } from '@flxg/ui/private';
+import { provideFxValueAccessor } from '@flxg/ui';
+import { isSelected } from '@flxg/ui/private';
 import { FxDropdownControl, FxOptionItem, FxOptionList, flattenEntries } from '@flxg/ui/listbox';
 import { FxSpinner } from '@flxg/ui/spinner';
 import { FxSelectedTemplate } from './selected-template';

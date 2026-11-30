@@ -9,8 +9,7 @@ import {
   input,
   signal,
 } from '@angular/core';
-import { FxSize, injectFxConfig } from '@flxg/ui';
-import { FX_FIELD_CONTROL, FxField, injectNgControlState } from '@flxg/ui/private';
+import { FX_FIELD_CONTROL, FxField, FxSize, injectFxConfig, injectNgControlState } from '@flxg/ui';
 import { INPUT_BASE, INPUT_SIZES, INPUT_TEXTAREA_SIZES } from './input.styles';
 
 /**

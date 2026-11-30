@@ -25,6 +25,7 @@ demo data included. The only exception are examples that demonstrate localizatio
 ```
 projects/ui/
   src/lib/            core: types, config, form-control, id   → @flxg/ui
+  private/            internal building blocks               → @flxg/ui/private (no stability guarantee)
   styles/theme.css    tokens + Tailwind mapping               → @flxg/ui/theme.css
   <component>/
     ng-package.json   { "lib": { "entryFile": "index.ts" } }

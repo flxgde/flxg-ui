@@ -1,6 +1,6 @@
 import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { FX_DEFAULT_CONFIG } from '../src/lib/config';
+import { FX_CONFIG } from '@flxg/ui';
 import { FxDialogContent } from './dialog-content';
 import { FxDialogFooter } from './dialog-footer';
 import { FxInlineDialog } from './inline-dialog';
@@ -37,7 +37,7 @@ describe('FxInlineDialog', () => {
   const dialog = () => document.querySelector<HTMLElement>('[role=dialog]');
   const closeButton = () =>
     dialog()!.querySelector<HTMLButtonElement>(
-      `button[aria-label="${FX_DEFAULT_CONFIG.labels.close}"]`,
+      `button[aria-label="${TestBed.inject(FX_CONFIG).labels.close}"]`,
     )!;
 
   it('opens with header and projected content, closes when visible is cleared and shows it again on reopen', async () => {

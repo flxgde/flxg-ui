@@ -15,3 +15,20 @@ export interface FxTreeNode<T = any> {
   type?: string;
   loading?: boolean;
 }
+
+/** One visible row of a flattened tree. */
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export interface FxFlatNode<T = any> {
+  node: FxTreeNode<T>;
+  key: string;
+  /** 1-based nesting level (`aria-level`). */
+  level: number;
+  parentKey: string | null;
+  posInSet: number;
+  setSize: number;
+  expandable: boolean;
+  expanded: boolean;
+}
+
+/** Check state of a tree node: `partial` when only some descendants are checked. */
+export type FxCheckState = 'checked' | 'partial' | 'unchecked';

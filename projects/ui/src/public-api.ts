@@ -21,7 +21,12 @@ export {
   optionLabel,
   optionValue,
 } from './lib/option';
-export { type FxTreeNode } from './lib/tree';
+export { FX_FIELD_CONTROL, type FxField, isEmptyValue } from './lib/field';
+export { FxFormControl, provideFxValueAccessor } from './lib/form-control';
+export { injectId } from './lib/id';
+export { type FxNgControlState, injectNgControlState } from './lib/ng-control-state';
+export { getPath } from './lib/path';
+export { type FxCheckState, type FxFlatNode, type FxTreeNode } from './lib/tree';
 export {
   type FxPlacement,
   type FxSeverity,

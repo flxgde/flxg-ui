@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, input, model } from '@angular/core';
-import { FxFormControl, injectId, provideFxValueAccessor } from '@flxg/ui/private';
+import { FxFormControl, injectId, provideFxValueAccessor } from '@flxg/ui';
 
 /**
  * On/off switch (`role="switch"`). Projected content becomes the label.

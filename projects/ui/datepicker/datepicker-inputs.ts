@@ -8,8 +8,8 @@ import {
   model,
   signal,
 } from '@angular/core';
-import { FxSize, injectFxConfig } from '@flxg/ui';
-import { FxFormControl, fxDevWarn, injectId } from '@flxg/ui/private';
+import { FxFormControl, FxSize, injectFxConfig, injectId } from '@flxg/ui';
+import { fxDevWarn } from '@flxg/ui/private';
 import { FxCalendarSelectionMode } from './calendar-selection';
 import { resolveDatePattern } from './date-pattern';
 import { FxDateRange } from './date-range';

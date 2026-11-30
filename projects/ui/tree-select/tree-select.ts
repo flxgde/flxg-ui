@@ -15,13 +15,15 @@ import {
   output,
   viewChild,
 } from '@angular/core';
-import { FxSize, FxTreeNode, injectFxConfig } from '@flxg/ui';
 import {
-  FX_OVERLAY_PANEL,
   FxFormControl,
+  FxSize,
+  FxTreeNode,
+  injectFxConfig,
   injectId,
   provideFxValueAccessor,
-} from '@flxg/ui/private';
+} from '@flxg/ui';
+import { FX_OVERLAY_PANEL } from '@flxg/ui/private';
 import { FxChip } from '@flxg/ui/chip';
 import {
   FxDropdownTrigger,
