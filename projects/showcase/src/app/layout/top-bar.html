@@ -21,7 +21,10 @@
 <div class="max-md:hidden md:w-72 lg:w-96"><sc-search-button /></div>
 <div class="md:hidden"><sc-search-button compact /></div>
 <div class="flex-1"></div>
-<sc-version-picker />
+<!-- Deferred: the picker pulls the input styles; only released docs builds show it. -->
+@defer (on idle) {
+  <sc-version-picker />
+}
 <button
   #themeButton
   type="button"
