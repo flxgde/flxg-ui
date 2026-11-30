@@ -1,8 +1,7 @@
 # Releasing @flxgde/ui
 
 Nothing here is automated beyond CI: the agents never publish, tag or push. CI (`.github/workflows/ci.yml`) builds,
-tests and publishes on a pushed tag `vX.Y.Z` (publishing via npm trusted publishing is set up in release plan step 3,
-see `docs/plans/release-0.1.md`).
+tests and publishes on a pushed tag `vX.Y.Z` via npm trusted publishing (OIDC, no token).
 
 ## One-time owner steps (outside the repo)
 
@@ -11,10 +10,19 @@ Do them in this order, because npm binds a trusted publisher to the repository n
 1. **Rename the GitHub repository** `flxgde/flxg-utils` to `flxgde/flxg-ui` (Settings, General). GitHub redirects the
    old URL. Then update the local remote:
    `git remote set-url origin git@github.com:flxgde/flxg-ui.git`
-2. **Configure the trusted publisher on npmjs.com** for `@flxgde/ui`: package settings, "Trusted publisher", GitHub
-   Actions, owner `flxgde`, repository `flxg-ui`, workflow file `ci.yml` (no environment). A package that does not
-   exist yet may need a first manual publish or a pending trusted publisher, as the current npm docs describe
-   (docs.npmjs.com, "Trusted publishers"). No `NPM_TOKEN` secret is needed afterwards.
+2. **Publish 0.1.0 manually once, then configure the trusted publisher.** npm has no "pending" trusted publisher: the
+   package must already exist on the registry before a trusted publisher can be added (npm docs, `npm trust`: "The
+   package you're configuring must already exist on the npm registry"). So the first release is a manual one:
+   `npm run build:ui && cd dist/ui && npm login && npm publish --access public` (scoped packages need
+   `--access public`; use a 2FA-protected account, no token has to be stored). Then, on npmjs.com, package settings,
+   "Trusted publisher", GitHub Actions: owner `flxgde`, repository `flxg-ui`, workflow file `ci.yml` (with extension,
+   case-sensitive, no environment) – or `npm trust github @flxgde/ui --file ci.yml --repo flxgde/flxg-ui
+--allow-publish`. npm does not validate the entry when saving; an entry that has not seen a successful publish
+   expires after 2 days, so do this right before the first tagged release (0.1.1 or later) and re-create it if it
+   expired. Every later version is published by CI via OIDC (npm >= 11.5.1, Node >= 22.14, `id-token: write`,
+   GitHub-hosted runner, provenance automatic for public repos). No `NPM_TOKEN` secret exists or is needed;
+   `repository.url` in `projects/ui/package.json` must match the GitHub repository (it does). Alternative to the
+   manual publish: skip it, tag `v0.1.0` and temporarily publish with a granular token – not recommended.
 3. **Name the docs host** (target and access) for the `deploy-docs` placeholder job added in release plan step 4.
 4. **Optional, not urgent: rename the local folder** `flxg-utils` to `flxg-ui` when no Claude session or dev server
    runs in it. Claude Code keys its project memory by the folder path, so copy

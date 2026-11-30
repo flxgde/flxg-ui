@@ -115,3 +115,8 @@ Per step: lint, test, build pass; docs updated (ROADMAP is the main session's). 
 - Main session (review of steps 0–1, 2026-11-30): ROADMAP renamed; `flxg` key renamed to `flxgde` (owner); copyright
   stays `flxgde` (owner); `rxjs` declared as peer (same range as `@angular/core`); source maps keep shipping like the
   Angular packages do; the `NPM_TOKEN` sentence in the root README is fixed in step 3.
+- Step 3: npm cannot configure a trusted publisher for a package that does not exist yet (no pending publisher), so
+  0.1.0 must be published manually once (see `docs/RELEASING.md`); CI then only publishes 0.1.1+. Alternative: tag
+  `v0.1.0` and publish it with a temporary granular token. Owner decides.
+- Step 3: the publish job uses Node 24 (bundled npm >= 11.5.1, checked in the job) while `build` stays on Node 22.
+  Not verifiable locally: the workflow itself (only YAML syntax was checked; actionlint is not installed).
