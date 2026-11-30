@@ -182,7 +182,7 @@ The docs are tuned for laptop widths; much of a big screen is wasted and phones 
 - [x] Browser check at phone, laptop and wide desktop widths (scripted sweep of all routes at 390 / 1280 / 1920 px
       via same-origin iframe; real window resize not possible with the Chrome tools)
 
-## Versioned docs (owner request 2026-11-26, plan later)
+## Versioned docs (owner request 2026-11-26) – built in CI (release plan step 4, 2026-11-30); deploy waits for the owner's docs host
 
 The showcase must serve the docs of every released version (v0.1, v0.2, …) side by side. Rough idea: one showcase
 build per release tag under `/vX.Y/`, the latest at `/`, plus a version picker; the agent docs already ship per
@@ -283,7 +283,8 @@ model, lenient filter, slim TreeTable, simple OrganizationChart).
 - [x] Scan the consumer app for actually used PrimeNG components/features and adjust the milestones
 - [x] Verify the Signal Forms `[formField]` integration (contract test + showcase example)
 - [ ] Precompiled CSS build for apps without Tailwind (optional)
-- [ ] First publish (`0.x`) as `@flxgde/ui` (owner 2026-11-29: scope `@flxgde` exists, see `@flxgde/gigamenu`;
+- [ ] First publish (`0.x`) as `@flxgde/ui` – repo side ready (`docs/plans/release-0.1.md` steps 0–4 done 2026-11-30,
+      owner steps in `docs/RELEASING.md`: manual 0.1.0 publish, then trusted publisher) (owner 2026-11-29: scope `@flxgde` exists, see `@flxgde/gigamenu`;
       rename planned in `docs/plans/release-0.1.md` step 0; project rename `flxg-utils` → `flxg-ui` in the same step – done 2026-11-30)
 - [ ] **Owner TODOs for the release** (2026-11-29, outside the repo – Claude cannot do them):
   - [ ] Rename the GitHub repository `flxgde/flxg-utils` → `flxgde/flxg-ui`, then
