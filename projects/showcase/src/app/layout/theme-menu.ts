@@ -22,6 +22,8 @@ import { ThemeMenuState } from './theme-menu-state';
 @Component({
   selector: 'sc-theme-menu',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  // Only the popover's overlay is visible; the host must not become an item of the top bar's flex row (gap).
+  host: { class: 'hidden' },
   imports: [FxButton, FxPopover, FxSelectButton, FxOptionTemplate, FxToggle],
   templateUrl: './theme-menu.html',
 })
