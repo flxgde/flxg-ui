@@ -38,7 +38,7 @@ Status of @flxg/ui. Tick items off when done (lint + tests + build + showcase pa
 14. **Full-project review (2026-11-29)** – code review (clean code) + browser review of the whole showcase. Bugs
     B1–B5 + test hygiene fixed (`docs/plans/review-fixes.md`: MultiSelect `aria-labelledby`, a leaving dialog/popover
     no longer swallows Escape, live tooltip text, injected `DOCUMENT`, showcase copy fallback). Follow-ups:
-    - **Public API cut before 0.1.0** (review C1) – planned (`docs/plans/api-cut.md`, owner 2026-11-30:
+    - **Public API cut before 0.1.0** (review C1) – steps 1, 1b, 2 done, step 3 running (`docs/plans/api-cut.md`, owner 2026-11-30:
       `@flxg/ui/private` + explicit barrels, table template directives official): `public-api.ts`, `listbox`, `table` (~45 exports), `tree` export
       internal building blocks – decide what stays public, document it.
     - ~~**Clean-code plan**~~ **done (2026-11-29)** (`docs/plans/clean-code.md`, 4 steps; owner decisions 2026-11-29: past-tense output names,
@@ -125,7 +125,8 @@ Plan: `docs/plans/M4.md`.
 
 - [x] Decide: `@angular/aria` or CDK as the base of the option list → CDK (see ARCHITECTURE.md)
 - [x] Core: option helpers (accessors, deep equality / `dataKey`, filtering), new labels
-- [x] `@flxg/ui/scrolling` (`keepIndexInView`) – shared virtual scroll helper, also for the table
+- [x] `keepIndexInView` – shared virtual scroll helper, also for the table (was `@flxg/ui/scrolling`, now in
+      `@flxg/ui/private` since the API cut)
 - [x] `@flxg/ui/listbox`: option list (keyboard on data, filter = the autocomplete, virtual scroll), Listbox, dropdown overlay
 - [x] Select, MultiSelect incl. option groups and removable chips (no standalone AutoComplete)
 - [x] SelectButton

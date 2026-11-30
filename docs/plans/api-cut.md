@@ -99,6 +99,19 @@ layout", which always named `FxFormControl` and `injectId` as core API, and CONV
 - Unused exports (nobody outside the file/entry point) lose `export` from the barrel (the symbol may stay exported
   from its file for specs).
 
+## Decisions after step 2 (owner, 2026-11-30)
+
+- **Bundle budget:** the showcase initial budget (`angular.json`, `maximumWarning` 500 kB) goes to **520 kB** with a
+  comment: since step 1b the public form-control base in the core pulls `@angular/forms` into the initial chunk via
+  `import { provideFxUi } from '@flxg/ui'` (+42 kB raw / +8 kB transfer, measured by the step 2 review).
+- **Base classes stay exported, marked internal:** the `FxTable` layer chain (`FxTableSource` … `FxTableScroll`),
+  `FxDropdownControl`, `FxOptionsControl`, `FxOptionList`, `FxOption`, `FxTemplateDialog` (+ hooks/config) stay
+  exported because public components extend or embed them. Their JSDoc says e.g. "Base class of `FxTable` – not for
+  direct use, may change in any release." ARCHITECTURE ("Public API") names this exception. Composition instead of
+  inheritance stays a ROADMAP TODO.
+- **Renames:** `SliderThumb` → `FxSliderThumb`, `TimelineClasses` → `FxTimelineClasses` (update MIGRATION / API pages
+  if they mention them).
+
 ## Step 3 – Docs, API pages, check 2
 
 - Table API page (`projects/showcase/src/app/pages/table/*.api.ts`): rows for the template-mode directives (selector,
@@ -109,7 +122,16 @@ layout", which always named `FxFormControl` and `injectId` as core API, and CONV
 - `docs/MIGRATION.md`: nothing should point at a now-private symbol – grep and fix.
 - `docs/CONVENTIONS.md` (new-component checklist): "export explicitly from `index.ts`; internals for other entry points
   go to `@flxg/ui/private`".
-- Add check 2 of "Checks to add".
+- Add check 2 of "Checks to add". It must flag the datepicker leak found in the step 2 review:
+  `dist/ui/types/flxg-ui-datepicker.d.ts` declares ~50 non-exported `declare const` (style strings) because
+  `datepicker.ts:54` exposes `protected readonly styles = styles` (a namespace import of `datepicker.styles.ts`) – fix
+  it (explicit type or only the needed class strings), then the check must pass.
+- Wording on exported symbols that still says "Building block, not part of the documented API" / "not exported":
+  `datepicker/datepicker-inputs.ts:20`, `table/table-edit-cell.ts:1`, `src/lib/field.ts:9`, the listbox classes
+  (`option.ts`, `options-control.ts`, `dropdown-control.ts`, `option-list.ts`) – use the base-class wording above or
+  describe them as public.
+- `tree/tree.ts`: restore the JSDoc lost in step 2 before `setExpanded` ("Writes the persistent model, or the
+  temporary filter map while a filter is active.").
 - Re-run the export analysis and put the new numbers into "Result" below.
 
 ## Result
