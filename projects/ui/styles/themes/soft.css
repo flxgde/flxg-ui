@@ -1,10 +1,10 @@
 /*
- * @flxg/ui theme preset "Soft": rounded, borderless, floating surfaces.
+ * @flxgde/ui theme preset "Soft": rounded, borderless, floating surfaces.
  *
  * Usage (after theme.css, which declares the layer order):
  *   @import 'tailwindcss';
- *   @import '@flxg/ui/theme.css';
- *   @import '@flxg/ui/themes/soft.css';
+ *   @import '@flxgde/ui/theme.css';
+ *   @import '@flxgde/ui/themes/soft.css';
  * Activate it with data-fx-theme="soft" on <html> or on any container (scoped like dark mode). Light and dark
  * follow the usual .dark / [data-theme='dark'] scopes: on the preset element itself, on an ancestor that has no
  * .light island between it and the preset element, or on an island inside the preset element.

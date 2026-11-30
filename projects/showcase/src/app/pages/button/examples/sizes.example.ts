@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { FxBadge } from '@flxg/ui/badge';
-import { FxButton } from '@flxg/ui/button';
+import { FxBadge } from '@flxgde/ui/badge';
+import { FxButton } from '@flxgde/ui/button';
 
 @Component({
   selector: 'sc-button-sizes-example',

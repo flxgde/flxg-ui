@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { FxTreeNode } from '@flxg/ui';
-import { FxTree, FxTreeNodeEvent } from '@flxg/ui/tree';
-import { FxButton } from '@flxg/ui/button';
+import { FxTreeNode } from '@flxgde/ui';
+import { FxTree, FxTreeNodeEvent } from '@flxgde/ui/tree';
+import { FxButton } from '@flxgde/ui/button';
 
 /** Distinct demo labels per level; the first child of each top-level folder can be expanded once more. */
 const LAZY_CHILDREN: Record<string, string[]> = {

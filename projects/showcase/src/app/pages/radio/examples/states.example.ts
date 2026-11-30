@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { FxRadio, FxRadioGroup } from '@flxg/ui/radio';
+import { FxRadio, FxRadioGroup } from '@flxgde/ui/radio';
 
 @Component({
   selector: 'sc-radio-states-example',

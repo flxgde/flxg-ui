@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { FxFloatLabel } from '@flxg/ui/field';
-import { FxMultiSelect } from '@flxg/ui/multiselect';
+import { FxFloatLabel } from '@flxgde/ui/field';
+import { FxMultiSelect } from '@flxgde/ui/multiselect';
 
 interface City {
   id: number;

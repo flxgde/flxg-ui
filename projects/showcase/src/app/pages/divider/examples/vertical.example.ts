@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { FxDivider } from '@flxg/ui/divider';
+import { FxDivider } from '@flxgde/ui/divider';
 
 @Component({
   selector: 'sc-divider-vertical-example',

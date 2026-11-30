@@ -1,4 +1,4 @@
-import { FxTreeNode } from '@flxg/ui';
+import { FxTreeNode } from '@flxgde/ui';
 
 /** Whether `a` and `b` are the same node: identity, else equal `key` (a re-fetched tree keeps its selection). */
 export function sameNode(a: FxTreeNode, b: FxTreeNode): boolean {

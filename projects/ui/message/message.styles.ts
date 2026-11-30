@@ -1,4 +1,4 @@
-import { FxSize } from '@flxg/ui';
+import { FxSize } from '@flxgde/ui';
 
 export type FxMessageVariant = 'subtle' | 'outlined' | 'simple';
 

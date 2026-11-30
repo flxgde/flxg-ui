@@ -19,8 +19,8 @@ import {
   input,
   numberAttribute,
 } from '@angular/core';
-import { FxPlacement } from '@flxg/ui';
-import { fxConnectedPositions, fxLeaveOverlay } from '@flxg/ui/private';
+import { FxPlacement } from '@flxgde/ui';
+import { fxConnectedPositions, fxLeaveOverlay } from '@flxgde/ui/private';
 import { FxTooltipPanel } from './tooltip-panel';
 
 const TOOLTIP_VARS = ['--fx-tooltip-bg', '--fx-tooltip-fg', '--fx-tooltip-max-width'];

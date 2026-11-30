@@ -1,7 +1,7 @@
 import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { FX_CONFIG } from '@flxg/ui';
-import { FxSelect } from '@flxg/ui/select';
+import { FX_CONFIG } from '@flxgde/ui';
+import { FxSelect } from '@flxgde/ui/select';
 import { FxDrawer } from './drawer';
 
 @Component({

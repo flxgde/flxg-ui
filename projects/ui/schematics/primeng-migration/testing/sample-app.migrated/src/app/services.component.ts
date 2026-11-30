@@ -1,7 +1,7 @@
 import { Component, Inject, inject } from '@angular/core';
 import { ConfirmationService, MessageService } from 'primeng/api';
 import { DialogService, DynamicDialogConfig } from 'primeng/dynamicdialog';
-import { FxDialogRef } from '@flxg/ui/dialog';
+import { FxDialogRef } from '@flxgde/ui/dialog';
 import { DialogComponent } from './dialog.component';
 
 // TODO(flxg-migration): `ConfirmationService` is not needed in `providers`: `FxConfirm` is `providedIn: 'root'`, remove the entry.

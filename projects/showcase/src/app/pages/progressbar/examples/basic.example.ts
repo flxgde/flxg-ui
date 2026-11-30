@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { FxButton } from '@flxg/ui/button';
-import { FxProgressbar } from '@flxg/ui/progressbar';
+import { FxButton } from '@flxgde/ui/button';
+import { FxProgressbar } from '@flxgde/ui/progressbar';
 
 @Component({
   selector: 'sc-progressbar-basic-example',

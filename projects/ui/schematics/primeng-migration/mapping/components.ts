@@ -1,8 +1,8 @@
 import type { SymbolMapping } from './types';
 
-/** Row helper: PrimeNG standalone class `name` from `primeng/<path>` → `target` of `@flxg/ui/<entry>`. */
+/** Row helper: PrimeNG standalone class `name` from `primeng/<path>` → `target` of `@flxgde/ui/<entry>`. */
 function cls(name: string, path: string, entry: string, target: string): SymbolMapping {
-  return { replace: name, from: `primeng/${path}`, to: `@flxg/ui/${entry}`, replaceWith: target };
+  return { replace: name, from: `primeng/${path}`, to: `@flxgde/ui/${entry}`, replaceWith: target };
 }
 
 /**

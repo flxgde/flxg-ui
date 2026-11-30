@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { FxListbox } from '@flxg/ui/listbox';
+import { FxListbox } from '@flxgde/ui/listbox';
 
 @Component({
   selector: 'sc-listbox-virtual-example',

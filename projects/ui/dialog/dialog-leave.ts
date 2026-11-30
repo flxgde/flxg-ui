@@ -1,7 +1,7 @@
 import { DialogConfig, DialogRef } from '@angular/cdk/dialog';
 import { OverlayKeyboardDispatcher } from '@angular/cdk/overlay';
 import { Injector } from '@angular/core';
-import { fxLeaveOverlay } from '@flxg/ui/private';
+import { fxLeaveOverlay } from '@flxgde/ui/private';
 
 /**
  * Lets a CDK dialog play its leave animation: `ref.close()` (also called by the CDK itself on Escape and backdrop

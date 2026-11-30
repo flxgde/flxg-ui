@@ -1,4 +1,4 @@
-import { getPath } from '@flxg/ui';
+import { getPath } from '@flxgde/ui';
 import {
   AnimationCallbackEvent,
   ChangeDetectionStrategy,
@@ -29,8 +29,8 @@ import {
   CdkRowDef,
   CdkTable,
 } from '@angular/cdk/table';
-import { FxCheckbox } from '@flxg/ui/checkbox';
-import { FxSkeleton } from '@flxg/ui/skeleton';
+import { FxCheckbox } from '@flxgde/ui/checkbox';
+import { FxSkeleton } from '@flxgde/ui/skeleton';
 import { fxDetailLeave } from './table-detail-leave';
 import { FxTableColumn } from './column';
 import { FxTableCell, FxTableCellContext } from './table-cell';
@@ -46,7 +46,12 @@ import { FX_TABLE_API } from './table-api';
 import { FxTableScroll } from './table-scroll';
 import { FxTablePaginator } from './table-paginator';
 import { FxTableSortIcon } from './table-sort-icon';
-import { TABLE_DETAIL_BODY, TABLE_DETAIL_ENTER, TABLE_HOST, TABLE_STYLES } from '@flxg/ui/private';
+import {
+  TABLE_DETAIL_BODY,
+  TABLE_DETAIL_ENTER,
+  TABLE_HOST,
+  TABLE_STYLES,
+} from '@flxgde/ui/private';
 
 /**
  * Data table on top of the CDK table. Config mode renders `[value]` with `[columns]`; custom cells
@@ -162,18 +167,15 @@ export class FxTable<T = unknown> extends FxTableScroll<T> {
   }
 
   protected editorContext(row: unknown, column: FxTableColumn<T>): FxColumnEditorContext {
-    return this.cellContext(row, column);
+    return this.ctx(row, column);
   }
 
   protected context(row: unknown, column: FxTableColumn<T>): FxTableCellContext {
-    return this.cellContext(row, column);
+    return this.ctx(row, column);
   }
 
   /** `FxTableCellContext` and `FxColumnEditorContext` have the same shape. */
-  private cellContext(
-    row: unknown,
-    column: FxTableColumn<T>,
-  ): FxTableCellContext & FxColumnEditorContext {
+  private ctx(row: unknown, column: FxTableColumn<T>): FxTableCellContext & FxColumnEditorContext {
     return { $implicit: row, value: this.cellValue(row, column), column: column as FxTableColumn };
   }
 }

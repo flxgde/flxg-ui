@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { FxMultiSelect } from '@flxg/ui/multiselect';
+import { FxMultiSelect } from '@flxgde/ui/multiselect';
 
 @Component({
   selector: 'sc-multiselect-virtual-example',

@@ -1,4 +1,4 @@
-import { fxEquals } from '@flxg/ui';
+import { fxEquals } from '@flxgde/ui';
 
 /** `value` (single) or one of its entries (multiple) equals `optionValue`. */
 export function isSelected(

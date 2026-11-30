@@ -9,8 +9,14 @@ import {
   input,
   signal,
 } from '@angular/core';
-import { FX_FIELD_CONTROL, FxField, FxSize, injectFxConfig, injectNgControlState } from '@flxg/ui';
-import { INPUT_BASE, INPUT_SIZES, INPUT_TEXTAREA_SIZES } from '@flxg/ui/private';
+import {
+  FX_FIELD_CONTROL,
+  FxField,
+  FxSize,
+  injectFxConfig,
+  injectNgControlState,
+} from '@flxgde/ui';
+import { INPUT_BASE, INPUT_SIZES, INPUT_TEXTAREA_SIZES } from '@flxgde/ui/private';
 
 /**
  * Styles native text inputs, textareas and selects. Works with `ngModel`, `formControl`,

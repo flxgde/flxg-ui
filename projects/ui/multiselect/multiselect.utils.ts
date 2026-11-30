@@ -1,5 +1,5 @@
-import { fxEquals, FxOptionItem } from '@flxg/ui';
-import { fxFormat } from '@flxg/ui/private';
+import { fxEquals, FxOptionItem } from '@flxgde/ui';
+import { fxFormat } from '@flxgde/ui/private';
 
 /** Keeps the value in the order of the options; values without option go last. */
 export function orderByOptions(

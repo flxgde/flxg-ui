@@ -12,15 +12,15 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
-import { FxCheckState, FxFlatNode, FxTreeNode, getPath, injectFxConfig } from '@flxg/ui';
+import { FxCheckState, FxFlatNode, FxTreeNode, getPath, injectFxConfig } from '@flxgde/ui';
 import {
   checkStates,
   flattenTree,
   TABLE_ROW_SELECTABLE,
   TABLE_ROW_SELECTED,
   treeKeyAction,
-} from '@flxg/ui/private';
-import { FxSpinner } from '@flxg/ui/spinner';
+} from '@flxgde/ui/private';
+import { FxSpinner } from '@flxgde/ui/spinner';
 import { FxTreeTableColumn } from './tree-table-column';
 import { FxTreeTableHeader } from './tree-table-header';
 import { FxTreeTableNodeEvent, FxTreeTableRow } from './tree-table-row';

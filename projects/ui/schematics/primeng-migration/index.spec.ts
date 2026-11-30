@@ -27,7 +27,7 @@ async function migrate(
 ): Promise<Map<string, string>> {
   const tree = new HostTree();
   for (const [path, content] of files) tree.create(path, content);
-  const runner = new SchematicTestRunner('@flxg/ui', collection);
+  const runner = new SchematicTestRunner('@flxgde/ui', collection);
   const result = await runner.runSchematic('primeng-migration', { path: '/', ...options }, tree);
   return new Map(result.files.map((path) => [path, result.readText(path)]));
 }

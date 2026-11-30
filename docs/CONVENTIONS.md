@@ -24,9 +24,9 @@ demo data included. The only exception are examples that demonstrate localizatio
 
 ```
 projects/ui/
-  src/lib/            core: types, config, form-control, id   → @flxg/ui
-  private/            internal building blocks               → @flxg/ui/private (no stability guarantee)
-  styles/theme.css    tokens + Tailwind mapping               → @flxg/ui/theme.css
+  src/lib/            core: types, config, form-control, id   → @flxgde/ui
+  private/            internal building blocks               → @flxgde/ui/private (no stability guarantee)
+  styles/theme.css    tokens + Tailwind mapping               → @flxgde/ui/theme.css
   <component>/
     ng-package.json   { "lib": { "entryFile": "index.ts" } }
     index.ts          public exports of the entry point
@@ -79,7 +79,7 @@ selector `sc-<page>-<name>-example`). The page renders it and the demo's code ta
 <sc-demo title="Basic" example="tabs/basic"><sc-tabs-basic-example /></sc-demo>
 ```
 
-- Self-contained: own data, only `@angular/*`, `@flxg/ui` (root: `injectFxConfig`, `provideFxUi`, types) and `@flxg/ui/*` imports (never `../../shared` or page files) –
+- Self-contained: own data, only `@angular/*`, `@flxgde/ui` (root: `injectFxConfig`, `provideFxUi`, types) and `@flxgde/ui/*` imports (never `../../shared` or page files) –
   copy, paste, runs. Duplicated data is fine.
 - Standalone, OnPush, **inline `template`** (the file must be complete; the "inline up to ~15 lines" rule does not
   apply), signals for state. The 150-line rule applies – shrink data or generate it with `Array.from`.
@@ -136,7 +136,7 @@ in page order; an `sc-api` lists its groups as indented sub-entries (`ScSection.
 
 1. Entry point folder in `projects/ui/<name>/` (see layout above) – no registration needed, ng-packagr finds it.
 2. Implementation following the rules above, JSDoc with example + CSS variables. Export explicitly from `index.ts` (no
-   `export *`); building blocks that other entry points need go to `@flxg/ui/private`, types in public signatures stay public.
+   `export *`); building blocks that other entry points need go to `@flxgde/ui/private`, types in public signatures stay public.
 3. Tests per `docs/TESTING.md` (only if there is logic).
 4. If the entry point has more than one template-facing declarable, add `<entry>.module.ts` with the readonly array
    `FX_<ENTRY>` and `Fx<Entry>Module` (only components, directives and pipes users put in templates; no internal

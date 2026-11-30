@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { FxButton } from '@flxg/ui/button';
-import { FxInputGroup, FxInputGroupAddon } from '@flxg/ui/field';
-import { FxInput } from '@flxg/ui/input';
+import { FxButton } from '@flxgde/ui/button';
+import { FxInputGroup, FxInputGroupAddon } from '@flxgde/ui/field';
+import { FxInput } from '@flxgde/ui/input';
 
 @Component({
   selector: 'sc-field-group-example',

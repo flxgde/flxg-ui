@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, input, model } from '@angular/core';
-import { FxFormControl, injectId, provideFxValueAccessor } from '@flxg/ui';
+import { FxFormControl, injectId, provideFxValueAccessor } from '@flxgde/ui';
 
 /**
  * Group of radio buttons; holds the value and the form binding. Uses native radios with a

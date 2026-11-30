@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { FxTable, FxTableColumn, FxTableState } from '@flxg/ui/table';
+import { FxTable, FxTableColumn, FxTableState } from '@flxgde/ui/table';
 
 interface Member {
   id: number;

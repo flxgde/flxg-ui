@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
-import { FxSlider } from '@flxg/ui/slider';
+import { FxSlider } from '@flxgde/ui/slider';
 
 @Component({
   selector: 'sc-slider-forms-example',

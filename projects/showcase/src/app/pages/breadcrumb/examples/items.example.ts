@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { FxBreadcrumb, FxBreadcrumbItem } from '@flxg/ui/breadcrumb';
+import { FxBreadcrumb, FxBreadcrumbItem } from '@flxgde/ui/breadcrumb';
 
 @Component({
   selector: 'sc-breadcrumb-items-example',

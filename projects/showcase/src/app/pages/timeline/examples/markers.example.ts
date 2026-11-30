@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { FxAvatar } from '@flxg/ui/avatar';
-import { FX_TIMELINE } from '@flxg/ui/timeline';
+import { FxAvatar } from '@flxgde/ui/avatar';
+import { FX_TIMELINE } from '@flxgde/ui/timeline';
 
 @Component({
   selector: 'sc-timeline-markers-example',

@@ -1,4 +1,4 @@
-import { FxSize } from '@flxg/ui';
+import { FxSize } from '@flxgde/ui';
 import { FxButtonVariant } from './button-variant';
 
 export const BUTTON_BASE =

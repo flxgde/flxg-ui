@@ -7,9 +7,9 @@ import {
   inject,
   input,
 } from '@angular/core';
-import { FxSeverity, FxSize, injectFxConfig } from '@flxg/ui';
-import { FX_SEVERITY_VARS } from '@flxg/ui/private';
-import { FxSpinner } from '@flxg/ui/spinner';
+import { FxSeverity, FxSize, injectFxConfig } from '@flxgde/ui';
+import { FX_SEVERITY_VARS } from '@flxgde/ui/private';
+import { FxSpinner } from '@flxgde/ui/spinner';
 import { FxButtonVariant } from './button-variant';
 import {
   BUTTON_BASE,

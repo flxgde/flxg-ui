@@ -55,7 +55,7 @@ function writeReport(tree: Tree, report: MigrationReport, files: string[]): void
   else tree.create(path, text);
 }
 
-/** Entry point of `ng generate @flxg/ui:primeng-migration`. */
+/** Entry point of `ng generate @flxgde/ui:primeng-migration`. */
 export function primengMigration(options: PrimengMigrationOptions): Rule {
   return async (tree, context) => {
     const compiler = await loadCompiler();

@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { FX_CHIP_LEAVE, FxChip } from '@flxg/ui/chip';
+import { FX_CHIP_LEAVE, FxChip } from '@flxgde/ui/chip';
 
 @Component({
   selector: 'sc-chip-removable-example',

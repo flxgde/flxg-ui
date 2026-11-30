@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
-import { FxInput } from '@flxg/ui/input';
+import { FxInput } from '@flxgde/ui/input';
 
 @Component({
   selector: 'sc-input-states-example',

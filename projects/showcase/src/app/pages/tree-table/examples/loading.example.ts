@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { FxTreeNode } from '@flxg/ui';
-import { FxTreeTable, FxTreeTableColumn, FxTreeTableNodeEvent } from '@flxg/ui/tree-table';
+import { FxTreeNode } from '@flxgde/ui';
+import { FxTreeTable, FxTreeTableColumn, FxTreeTableNodeEvent } from '@flxgde/ui/tree-table';
 
 @Component({
   selector: 'sc-tree-table-loading-example',

@@ -1,7 +1,7 @@
 import { NgTemplateOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { injectFxConfig } from '@flxg/ui';
+import { injectFxConfig } from '@flxgde/ui';
 import { FxBreadcrumbItem } from './breadcrumb.types';
 
 /**

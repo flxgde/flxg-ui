@@ -55,7 +55,7 @@ export async function migrateTheme(
     for (const { file, todos } of styles.files) report.add(file, { stylesheet: 1 }, todos);
     for (const note of styles.notes)
       report.warn(
-        `Theme import not added: ${note}. Add @import '@flxg/ui/theme.css' to your global stylesheet by hand.`,
+        `Theme import not added: ${note}. Add @import '@flxgde/ui/theme.css' to your global stylesheet by hand.`,
       );
   }
 }

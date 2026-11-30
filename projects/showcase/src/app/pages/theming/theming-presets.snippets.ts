@@ -3,9 +3,9 @@ import { ScCode } from '../../shared';
 export const THEMING_PRESETS_CODE = {
   activate: {
     css: `@import 'tailwindcss';
-@import '@flxg/ui/theme.css'; /* after tailwindcss, so the fx-base / fx-theme layers sit above Tailwind's */
-@import '@flxg/ui/themes/relief.css'; /* and/or soft.css, sharp.css */
-@source '../node_modules/@flxg/ui';
+@import '@flxgde/ui/theme.css'; /* after tailwindcss, so the fx-base / fx-theme layers sit above Tailwind's */
+@import '@flxgde/ui/themes/relief.css'; /* and/or soft.css, sharp.css */
+@source '../node_modules/@flxgde/ui';
 
 body {
   background: var(--fx-page-bg, var(--fx-bg)); /* the preset's page level */

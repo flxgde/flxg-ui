@@ -1,5 +1,5 @@
 import { AnimationCallbackEvent } from '@angular/core';
-import { fxLeave } from '@flxg/ui/private';
+import { fxLeave } from '@flxgde/ui/private';
 
 /**
  * `(animate.leave)` handler of an expansion detail row: drops the `id` right away (re-expanding during the leave

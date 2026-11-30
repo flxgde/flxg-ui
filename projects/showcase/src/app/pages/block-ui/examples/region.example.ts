@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { FxBlockUi } from '@flxg/ui/block-ui';
-import { FxButton } from '@flxg/ui/button';
-import { FxInput } from '@flxg/ui/input';
+import { FxBlockUi } from '@flxgde/ui/block-ui';
+import { FxButton } from '@flxgde/ui/button';
+import { FxInput } from '@flxgde/ui/input';
 
 @Component({
   selector: 'sc-block-ui-region-example',

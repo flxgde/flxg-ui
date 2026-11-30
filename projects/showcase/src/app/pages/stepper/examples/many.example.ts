@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { FxButton } from '@flxg/ui/button';
-import { FX_STEPPER } from '@flxg/ui/stepper';
+import { FxButton } from '@flxgde/ui/button';
+import { FX_STEPPER } from '@flxgde/ui/stepper';
 
 @Component({
   selector: 'sc-stepper-many-example',

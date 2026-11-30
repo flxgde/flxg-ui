@@ -1,6 +1,6 @@
 import { TemplateRef } from '@angular/core';
-import { FxTreeNode } from '@flxg/ui';
-import { FxTreeNodeContext } from '@flxg/ui/tree';
+import { FxTreeNode } from '@flxgde/ui';
+import { FxTreeNodeContext } from '@flxgde/ui/tree';
 
 /** What `fx-organization-chart` hands to its recursive nodes. Internal building block, not for direct use, may change in any release. */
 export interface FxOrgChartContext {

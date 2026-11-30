@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { FxInput } from '@flxg/ui/input';
-import { FX_INPLACE } from '@flxg/ui/inplace';
+import { FxInput } from '@flxgde/ui/input';
+import { FX_INPLACE } from '@flxgde/ui/inplace';
 
 @Component({
   selector: 'sc-inplace-input-example',

@@ -1,6 +1,6 @@
 // Checks the PrimeNG migration mapping (projects/ui/schematics/primeng-migration/mapping) against
 // the library sources and docs/MIGRATION.md. Part of `npm run lint`.
-//  1. every target symbol is exported by its @flxg/ui entry point,
+//  1. every target symbol is exported by its @flxgde/ui entry point,
 //  2. every target element / attribute is a selector of the library, renamed inputs / outputs exist,
 //  3. every `todo` id exists and every todo is used by a row,
 //  4. every PrimeNG module, element and attribute named in MIGRATION.md has a mapping row or TODO.
@@ -75,7 +75,7 @@ for (const entry of entries) {
 
 const tsconfig = ts.readConfigFile('tsconfig.json', ts.sys.readFile).config.compilerOptions;
 const options = { ...ts.convertCompilerOptionsFromJson(tsconfig, '.').options, noEmit: true };
-/** `src` is the core entry point `@flxg/ui` (`src/public-api.ts`). */
+/** `src` is the core entry point `@flxgde/ui` (`src/public-api.ts`). */
 const indexOf = (entry) => join(lib, entry, entry === 'src' ? 'public-api.ts' : 'index.ts');
 const program = ts.createProgram(
   entries.map(indexOf).filter((f) => ts.sys.fileExists(f)),
@@ -103,7 +103,7 @@ const need = (todo, where) => {
   usedTodos.add(todo);
   if (!todoIds.has(todo)) fail(`${where}: unknown todo "${todo}"`);
 };
-const entryOf = (to) => (to === '@flxg/ui' ? 'src' : to.replace('@flxg/ui/', ''));
+const entryOf = (to) => (to === '@flxgde/ui' ? 'src' : to.replace('@flxgde/ui/', ''));
 
 function checkSymbol(name, to, where) {
   if (!name) return;

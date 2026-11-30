@@ -2,7 +2,7 @@
   "$schema": "../../../node_modules/@angular-devkit/schematics/collection-schema.json",
   "schematics": {
     "primeng-migration": {
-      "description": "Migrates a PrimeNG project to @flxg/ui as far as possible and marks the rest with TODO comments.",
+      "description": "Migrates a PrimeNG project to @flxgde/ui as far as possible and marks the rest with TODO comments.",
       "factory": "./primeng-migration/index#primengMigration",
       "schema": "./primeng-migration/schema.json",
       "aliases": ["primeng"]

@@ -160,7 +160,7 @@ export function primaryPresetCss(label: string, theme: ThemePreset): string {
 }
 
 /**
- * Library theme presets (`data-fx-theme` on `<html>`). The CSS of each preset ships with `@flxg/ui` and is imported
+ * Library theme presets (`data-fx-theme` on `<html>`). The CSS of each preset ships with `@flxgde/ui` and is imported
  * in `styles.css`; selecting one whose CSS is not imported (yet) changes nothing. The first entry is the default.
  */
 export const THEME_PRESETS = ['Default', 'Relief', 'Soft', 'Sharp'] as const;
@@ -186,8 +186,8 @@ export function presetExportHeader(preset: ThemePreset): string {
   if (!attribute) return '';
   return [
     `/* Based on the "${preset}" preset. Needed in your stylesheet:`,
-    ` *   @import '@flxg/ui/theme.css';`,
-    ` *   @import '@flxg/ui/themes/${attribute}.css';`,
+    ` *   @import '@flxgde/ui/theme.css';`,
+    ` *   @import '@flxgde/ui/themes/${attribute}.css';`,
     ` * and data-fx-theme="${attribute}" on <html> (or on any container). */`,
   ].join('\n');
 }

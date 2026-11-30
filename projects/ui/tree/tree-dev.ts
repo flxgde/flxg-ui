@@ -1,4 +1,4 @@
-import { fxDevWarn } from '@flxg/ui/private';
+import { fxDevWarn } from '@flxgde/ui/private';
 
 /** Dev-mode warning for a tree without an accessible name. */
 export function warnMissingTreeName(label?: string, labelledby?: string): void {

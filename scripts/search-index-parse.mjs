@@ -145,7 +145,7 @@ export function nameTerms(name) {
   return [...new Set([name, ...terms])];
 }
 
-/** Rows of `docs/MIGRATION.md`: `{ prime: string[], fx: string, tokens: string[], cells: [primeNg, fx, notes] }` (`tokens`: all @flxg/ui names of the row, `fx` the first). */
+/** Rows of `docs/MIGRATION.md`: `{ prime: string[], fx: string, tokens: string[], cells: [primeNg, fx, notes] }` (`tokens`: all @flxgde/ui names of the row, `fx` the first). */
 export function parseMigration(markdown) {
   const primeNames = (cell) => {
     const found = [
@@ -191,7 +191,7 @@ const fxKey = (name) => norm(name.replace(/^fx-?/i, ''));
 
 /**
  * Migration rows that belong to a page. A row belongs to the pages whose `symbols` (`{ path: string[] }`, the
- * `symbols` of `<sc-page>`) contain the first @flxg/ui name of the row that is a symbol at all (kebab-case selector
+ * `symbols` of `<sc-page>`) contain the first @flxgde/ui name of the row that is a symbol at all (kebab-case selector
  * and class name compare equal: `fx-icon-field` / `FxIconField`). Rows with no such name (directives without a
  * symbol) fall back to the page with the longest key that prefixes the first name. `nav` is the full navigation
  * (see `parseNav`), `migration` the result of `parseMigration`.

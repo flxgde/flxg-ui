@@ -1,4 +1,4 @@
-import { INPUT_BASE, INPUT_SIZES } from '@flxg/ui/private';
+import { INPUT_BASE, INPUT_SIZES } from '@flxgde/ui/private';
 
 /**
  * Same look as `fxInput` (its base classes are reused), but a plain `<input>` inside the host instead of the

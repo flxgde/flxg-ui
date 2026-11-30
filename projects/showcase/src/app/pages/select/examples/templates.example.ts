@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { FxOptionTemplate } from '@flxg/ui/listbox';
-import { FxSelect, FxSelectedTemplate } from '@flxg/ui/select';
+import { FxOptionTemplate } from '@flxgde/ui/listbox';
+import { FxSelect, FxSelectedTemplate } from '@flxgde/ui/select';
 
 interface City {
   id: number;

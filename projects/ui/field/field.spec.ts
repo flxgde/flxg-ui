@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { FormsModule } from '@angular/forms';
-import { FxInput } from '@flxg/ui/input';
+import { FxInput } from '@flxgde/ui/input';
 import { FxFloatLabel } from './float-label';
 
 describe('FxFloatLabel', () => {

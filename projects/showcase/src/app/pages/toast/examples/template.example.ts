@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, TemplateRef, inject, viewChild } from '@angular/core';
-import { FxButton } from '@flxg/ui/button';
-import { FxToast, FxToastTemplateContext } from '@flxg/ui/toast';
+import { FxButton } from '@flxgde/ui/button';
+import { FxToast, FxToastTemplateContext } from '@flxgde/ui/toast';
 
 @Component({
   selector: 'sc-toast-template-example',

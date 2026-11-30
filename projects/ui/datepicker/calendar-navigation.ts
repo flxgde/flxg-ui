@@ -1,5 +1,5 @@
 import { FxCalendarLimits, decadeStart } from './calendar-model';
-import { FxLabels } from '@flxg/ui';
+import { FxLabels } from '@flxgde/ui';
 import { isAfter, isBefore } from './date-utils';
 
 export type FxCalendarView = 'day' | 'month' | 'year';

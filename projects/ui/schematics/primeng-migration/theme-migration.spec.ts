@@ -34,7 +34,7 @@ async function migrate(
 ): Promise<Map<string, string>> {
   const tree = new HostTree();
   for (const [path, content] of Object.entries(files)) tree.create(path, content);
-  const runner = new SchematicTestRunner('@flxg/ui', collection);
+  const runner = new SchematicTestRunner('@flxgde/ui', collection);
   logs.length = 0;
   runner.logger.subscribe((entry) => logs.push(entry.message));
   const result = await runner.runSchematic(
@@ -58,7 +58,7 @@ describe('primeng-migration: theme and providers', () => {
       base({ '/src/app/x.ts': "import { Foo } from 'primeng/unknown';\n" }),
     );
     const config = out.get('/src/app/app.config.ts')!;
-    expect(config).toContain("import { provideFxUi } from '@flxg/ui';");
+    expect(config).toContain("import { provideFxUi } from '@flxgde/ui';");
     expect(config).toContain('providePrimeNG({ theme: { preset: Aura } }), provideFxUi()');
     expect(config).toContain("import { providePrimeNG } from 'primeng/config';");
     expect(config).toContain('TODO(flxg-migration): Remove `providePrimeNG`');
@@ -77,20 +77,20 @@ describe('primeng-migration: theme and providers', () => {
     expect(config).not.toContain("import Aura from '@primeuix/themes/aura'");
   });
 
-  it('merges into an existing @flxg/ui import', async () => {
-    const config = `import { providePrimeNG } from 'primeng/config';\nimport { FxTag } from '@flxg/ui';\nexport const p = [providePrimeNG({})];\n`;
+  it('merges into an existing @flxgde/ui import', async () => {
+    const config = `import { providePrimeNG } from 'primeng/config';\nimport { FxTag } from '@flxgde/ui';\nexport const p = [providePrimeNG({})];\n`;
     const out = await migrate({ '/a.ts': config });
     expect(out.get('/a.ts')).toBe(
-      "import { FxTag, provideFxUi } from '@flxg/ui';\nexport const p = [provideFxUi()];\n",
+      "import { FxTag, provideFxUi } from '@flxgde/ui';\nexport const p = [provideFxUi()];\n",
     );
   });
 
   it('adds the theme import to the global stylesheet once', async () => {
     const out = await migrate(base());
     const styles = out.get('/src/styles.css')!;
-    expect(styles.match(/@flxg\/ui\/theme\.css/g)).toHaveLength(1);
+    expect(styles.match(/@flxgde\/ui\/theme\.css/g)).toHaveLength(1);
     expect(styles.indexOf("@import 'tailwindcss'")).toBeLessThan(styles.indexOf('theme.css'));
-    expect(styles).toContain("@source '../node_modules/@flxg/ui';");
+    expect(styles).toContain("@source '../node_modules/@flxgde/ui';");
     expect(styles).toContain('themes/relief.css');
   });
 
@@ -100,7 +100,7 @@ describe('primeng-migration: theme and providers', () => {
       '/src/app.scss': '@use "x";\nbody { margin: 0; }\n',
       '/src/a.ts': BUTTON,
     });
-    expect(out.get('/src/app.scss')).toMatch(/^@use "x";\n@import '@flxg\/ui\/theme\.css';/);
+    expect(out.get('/src/app.scss')).toMatch(/^@use "x";\n@import '@flxgde\/ui\/theme\.css';/);
   });
 
   it('is idempotent', async () => {
@@ -134,7 +134,7 @@ describe('primeng-migration: theme and providers', () => {
     };
 
     it('drops providePrimeNG next to an existing provideFxUi', async () => {
-      const src = `import { providePrimeNG } from 'primeng/config';\nimport { provideFxUi } from '@flxg/ui';\nexport const p = [\n  providePrimeNG({}),\n  provideFxUi(),\n];\n`;
+      const src = `import { providePrimeNG } from 'primeng/config';\nimport { provideFxUi } from '@flxgde/ui';\nexport const p = [\n  providePrimeNG({}),\n  provideFxUi(),\n];\n`;
       const out = await twice({ '/a.ts': src });
       const text = out.get('/a.ts')!;
       expect(text).not.toContain('primeng');
@@ -176,7 +176,7 @@ describe('primeng-migration: theme and providers', () => {
         '/src/styles.css': "@import 'tailwindcss'\nbody {}\n",
       });
       expect(out.get('/src/styles.css')).toMatch(
-        /^@import 'tailwindcss';\n@import '@flxg\/ui\/theme\.css';/,
+        /^@import 'tailwindcss';\n@import '@flxgde\/ui\/theme\.css';/,
       );
     });
 
@@ -206,7 +206,7 @@ describe('primeng-migration: theme and providers', () => {
       expect(text).toContain('importProvidersFrom(providePrimeNG({}))');
       expect(text).toContain("from 'primeng/config'");
       expect(text).not.toContain('provideFxUi()];');
-      expect(text).toContain('Add `provideFxUi()` (from `@flxg/ui`) to the providers by hand');
+      expect(text).toContain('Add `provideFxUi()` (from `@flxgde/ui`) to the providers by hand');
     });
 
     it('adds the theme import when only a template uses PrimeNG', async () => {
@@ -215,7 +215,7 @@ describe('primeng-migration: theme and providers', () => {
         '/src/styles.css': 'body {}\n',
         '/src/a.html': '<p-card>x</p-card>\n',
       });
-      expect(out.get('/src/styles.css')).toContain('@flxg/ui/theme.css');
+      expect(out.get('/src/styles.css')).toContain('@flxgde/ui/theme.css');
     });
   });
 });

@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { FxCalendar, FxDateRange } from '@flxg/ui/datepicker';
+import { FxCalendar, FxDateRange } from '@flxgde/ui/datepicker';
 
 @Component({
   selector: 'sc-datepicker-first-day-example',

@@ -1,4 +1,4 @@
-import { FX_OVERLAY_BACKDROP } from '@flxg/ui/private';
+import { FX_OVERLAY_BACKDROP } from '@flxgde/ui/private';
 import { FxDrawerPosition } from './drawer.types';
 
 const BASE =

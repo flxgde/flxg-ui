@@ -1,8 +1,8 @@
 @import 'tailwindcss';
-@import '@flxg/ui/theme.css';
-/* TODO(flxg-migration): optional preset: @import '@flxg/ui/themes/relief.css'; (or soft.css, sharp.css) */
-@source '../node_modules/@flxg/ui';
-@source not '../node_modules/@flxg/ui/resources';
+@import '@flxgde/ui/theme.css';
+/* TODO(flxg-migration): optional preset: @import '@flxgde/ui/themes/relief.css'; (or soft.css, sharp.css) */
+@source '../node_modules/@flxgde/ui';
+@source not '../node_modules/@flxgde/ui/resources';
 
 body {
   margin: 0;

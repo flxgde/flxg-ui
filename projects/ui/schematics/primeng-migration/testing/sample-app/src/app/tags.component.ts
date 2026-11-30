@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { FxTag } from '@flxg/ui/tag';
+import { FxTag } from '@flxgde/ui/tag';
 import type { MenuItem, TreeNode } from 'primeng/api';
 import { BreadcrumbModule } from 'primeng/breadcrumb';
 import { TagModule as PTag } from 'primeng/tag';

@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { injectFxConfig } from '@flxg/ui';
-import { FxCheckbox } from '@flxg/ui/checkbox';
+import { injectFxConfig } from '@flxgde/ui';
+import { FxCheckbox } from '@flxgde/ui/checkbox';
 import { injectTable } from './table-api';
 
 /**

@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { FxBadge } from '@flxg/ui/badge';
+import { FxBadge } from '@flxgde/ui/badge';
 
 @Component({
   selector: 'sc-tag-badge-example',

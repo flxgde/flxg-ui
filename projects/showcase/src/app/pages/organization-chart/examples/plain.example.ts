@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { FxTreeNode } from '@flxg/ui';
-import { FxOrganizationChart } from '@flxg/ui/organization-chart';
+import { FxTreeNode } from '@flxgde/ui';
+import { FxOrganizationChart } from '@flxgde/ui/organization-chart';
 
 @Component({
   selector: 'sc-organization-chart-plain-example',

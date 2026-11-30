@@ -33,7 +33,7 @@ export const FIELD_API: ApiRow[] = [
     type: "'over' | 'in' | 'on'",
     default: "'over'",
     description:
-      'Needs `fxInput` or an @flxg/ui form control inside and a `<label for>`. Works with inputs, selects and textareas.',
+      'Needs `fxInput` or an @flxgde/ui form control inside and a `<label for>`. Works with inputs, selects and textareas.',
   },
   {
     kind: 'template',

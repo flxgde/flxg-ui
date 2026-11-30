@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import { FxContextMenuTrigger, FxMenu, FxMenuItem, FxMenuItemCommandEvent } from '@flxg/ui/menu';
-import { FxToast } from '@flxg/ui/toast';
+import { FxContextMenuTrigger, FxMenu, FxMenuItem, FxMenuItemCommandEvent } from '@flxgde/ui/menu';
+import { FxToast } from '@flxgde/ui/toast';
 
 @Component({
   selector: 'sc-menu-context-example',

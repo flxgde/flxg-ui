@@ -8,7 +8,7 @@ const collection = resolve(__dirname, '../../../../tmp/schematics/collection.jso
 async function run(source: string): Promise<string> {
   const tree = new HostTree();
   tree.create('/s.ts', source);
-  const runner = new SchematicTestRunner('@flxg/ui', collection);
+  const runner = new SchematicTestRunner('@flxgde/ui', collection);
   const first = await runner.runSchematic('primeng-migration', { path: '/', report: false }, tree);
   const second = await runner.runSchematic(
     'primeng-migration',

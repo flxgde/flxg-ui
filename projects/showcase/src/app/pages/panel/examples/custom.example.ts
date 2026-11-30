@@ -1,7 +1,7 @@
 import { DatePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { FxButton } from '@flxg/ui/button';
-import { FX_PANEL } from '@flxg/ui/panel';
+import { FxButton } from '@flxgde/ui/button';
+import { FX_PANEL } from '@flxgde/ui/panel';
 
 @Component({
   selector: 'sc-panel-custom-example',

@@ -22,8 +22,8 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
-import { injectFxConfig, FxOptionEntry, FxOptionItem } from '@flxg/ui';
-import { FX_OPTION_ITEM_SIZE, keepIndexInView, flattenEntries } from '@flxg/ui/private';
+import { injectFxConfig, FxOptionEntry, FxOptionItem } from '@flxgde/ui';
+import { FX_OPTION_ITEM_SIZE, keepIndexInView, flattenEntries } from '@flxgde/ui/private';
 import { indexOfSelectedOrFirst, trackActiveItem } from './active-index';
 import { buildBlocks, buildRows } from './build-blocks';
 import { FxOptionGroupTemplateRef, FxOptionRow, FxOptionTemplateRef } from './listbox.types';

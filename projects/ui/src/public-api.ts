@@ -1,7 +1,7 @@
 /*
- * Public API of @flxg/ui (core). Components live in secondary entry points:
- * @flxg/ui/button, @flxg/ui/input, @flxg/ui/checkbox, …
- * Building blocks shared between entry points live in @flxg/ui/private (internal).
+ * Public API of @flxgde/ui (core). Components live in secondary entry points:
+ * @flxgde/ui/button, @flxgde/ui/input, @flxgde/ui/checkbox, …
+ * Building blocks shared between entry points live in @flxgde/ui/private (internal).
  */
 export {
   type FxConfig,

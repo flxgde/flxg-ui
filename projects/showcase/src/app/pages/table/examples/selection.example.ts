@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { FxButton } from '@flxg/ui/button';
-import { FxToggle } from '@flxg/ui/toggle';
-import { FxTable, FxTableCell, FxTableColumn, FxTableState } from '@flxg/ui/table';
+import { FxButton } from '@flxgde/ui/button';
+import { FxToggle } from '@flxgde/ui/toggle';
+import { FxTable, FxTableCell, FxTableColumn, FxTableState } from '@flxgde/ui/table';
 
 interface Member {
   id: number;

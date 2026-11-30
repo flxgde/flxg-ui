@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { FxInput } from '@flxg/ui/input';
+import { FxInput } from '@flxgde/ui/input';
 
 @Component({
   selector: 'sc-input-basic-example',

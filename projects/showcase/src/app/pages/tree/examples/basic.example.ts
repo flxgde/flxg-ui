@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
-import { FxTreeNode } from '@flxg/ui';
-import { FxTree, FxTreeSelection } from '@flxg/ui/tree';
+import { FxTreeNode } from '@flxgde/ui';
+import { FxTree, FxTreeSelection } from '@flxgde/ui/tree';
 
 @Component({
   selector: 'sc-tree-basic-example',

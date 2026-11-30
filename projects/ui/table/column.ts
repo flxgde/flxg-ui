@@ -1,4 +1,4 @@
-import { FxOptionAccessor } from '@flxg/ui';
+import { FxOptionAccessor } from '@flxgde/ui';
 import { FxFilterMatchMode, FxFilterType } from './table-filter';
 
 /**

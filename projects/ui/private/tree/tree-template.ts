@@ -1,9 +1,9 @@
 import { TemplateRef } from '@angular/core';
-import { FxTreeNode } from '@flxg/ui';
+import { FxTreeNode } from '@flxgde/ui';
 
 /**
  * Template for `node`: the one whose `type` equals `node.type`, else the default template (no `type`).
- * Works on the `fxTreeNode` template directives (structurally, so this file needs no import of `@flxg/ui/tree`).
+ * Works on the `fxTreeNode` template directives (structurally, so this file needs no import of `@flxgde/ui/tree`).
  */
 export function treeTemplateFor<C>(
   templates: readonly { type(): string | undefined; template: TemplateRef<C> }[],

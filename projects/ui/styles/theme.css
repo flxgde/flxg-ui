@@ -1,11 +1,11 @@
 /*
- * @flxg/ui theme
+ * @flxgde/ui theme
  *
  * Usage (in your global styles.css, after tailwind):
  *   @import 'tailwindcss';
- *   @import '@flxg/ui/theme.css';
- *   @source '../node_modules/@flxg/ui';
- *   @source not '../node_modules/@flxg/ui/resources';   (skips the markdown docs for agents)
+ *   @import '@flxgde/ui/theme.css';
+ *   @source '../node_modules/@flxgde/ui';
+ *   @source not '../node_modules/@flxgde/ui/resources';   (skips the markdown docs for agents)
  *
  * Every visual decision is a CSS custom property (--fx-*). Override them anywhere:
  *   :root { --fx-primary: oklch(0.6 0.2 150); }            global

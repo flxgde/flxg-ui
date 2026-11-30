@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
-import { FxButton } from '@flxg/ui/button';
-import { FxConfirm } from '@flxg/ui/confirm';
+import { FxButton } from '@flxgde/ui/button';
+import { FxConfirm } from '@flxgde/ui/confirm';
 
 @Component({
   selector: 'sc-dialog-confirm-example',

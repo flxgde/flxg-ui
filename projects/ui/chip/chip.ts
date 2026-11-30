@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, booleanAttribute, input, output } from '@angular/core';
-import { injectFxConfig } from '@flxg/ui';
+import { injectFxConfig } from '@flxgde/ui';
 
 /** Classes for `[animate.leave]` on a chip that the parent removes in `@for` / `@if`. */
 export const FX_CHIP_LEAVE = 'opacity-0 scale-90';

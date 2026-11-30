@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { FxToggle } from '@flxg/ui/toggle';
+import { FxToggle } from '@flxgde/ui/toggle';
 
 @Component({
   selector: 'sc-toggle-states-example',

@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { FxFloatLabel, FxIftaLabel } from '@flxg/ui/field';
-import { FxInput } from '@flxg/ui/input';
+import { FxFloatLabel, FxIftaLabel } from '@flxgde/ui/field';
+import { FxInput } from '@flxgde/ui/input';
 
 @Component({
   selector: 'sc-field-required-example',

@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, effect, input } from '@angular/core';
-import { FxOptionAccessor } from '@flxg/ui';
+import { FxOptionAccessor } from '@flxgde/ui';
 import { FxTableColumn } from './column';
 import { injectTable } from './table-api';
 import { FxTableColumnFilter } from './table-column-filter';

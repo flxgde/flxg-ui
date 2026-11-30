@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { FxProgressbar } from '@flxg/ui/progressbar';
+import { FxProgressbar } from '@flxgde/ui/progressbar';
 
 @Component({
   selector: 'sc-progressbar-indeterminate-example',

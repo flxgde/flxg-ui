@@ -1,14 +1,14 @@
 import { JsonPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
-import { FxButton } from '@flxg/ui/button';
-import { FxCheckbox } from '@flxg/ui/checkbox';
-import { FxDatePicker, FxDateRange } from '@flxg/ui/datepicker';
-import { FxInput } from '@flxg/ui/input';
-import { FxMultiSelect } from '@flxg/ui/multiselect';
-import { FxRadio, FxRadioGroup } from '@flxg/ui/radio';
-import { FxSelect } from '@flxg/ui/select';
-import { FxSlider, FxSliderValue } from '@flxg/ui/slider';
-import { FxToggle } from '@flxg/ui/toggle';
+import { FxButton } from '@flxgde/ui/button';
+import { FxCheckbox } from '@flxgde/ui/checkbox';
+import { FxDatePicker, FxDateRange } from '@flxgde/ui/datepicker';
+import { FxInput } from '@flxgde/ui/input';
+import { FxMultiSelect } from '@flxgde/ui/multiselect';
+import { FxRadio, FxRadioGroup } from '@flxgde/ui/radio';
+import { FxSelect } from '@flxgde/ui/select';
+import { FxSlider, FxSliderValue } from '@flxgde/ui/slider';
+import { FxToggle } from '@flxgde/ui/toggle';
 
 /** Plain signals with two-way binding – no forms module at all. */
 @Component({

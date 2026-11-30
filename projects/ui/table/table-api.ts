@@ -79,7 +79,7 @@ export const FX_TABLE_API = new InjectionToken<FxTableApi>('FX_TABLE_API');
 export function injectTable(): FxTableApi {
   const table = inject(FX_TABLE_API, { optional: true });
   if (!table) {
-    throw new Error('@flxg/ui: this building block must be used inside an <fx-table> template.');
+    throw new Error('@flxgde/ui: this building block must be used inside an <fx-table> template.');
   }
   return table;
 }

@@ -1,10 +1,10 @@
 import { Component } from '@angular/core';
-// TODO(flxg-migration): Replace `SelectItem` by `FxOptionItem` (`@flxg/ui/listbox`) or by plain objects with `optionLabel` / `optionValue`.
+// TODO(flxg-migration): Replace `SelectItem` by `FxOptionItem` (`@flxgde/ui/listbox`) or by plain objects with `optionLabel` / `optionValue`.
 import type { SelectItem } from 'primeng/api';
-import type { FxMenuItem } from '@flxg/ui/menu';
+import type { FxMenuItem } from '@flxgde/ui/menu';
 // TODO(flxg-migration): `TableModule` is re-exported with `export { ... }`, migrate it by hand (docs/MIGRATION.md).
 import { TableModule } from 'primeng/table';
-import { FxTag } from '@flxg/ui/tag';
+import { FxTag } from '@flxgde/ui/tag';
 
 export const deps = { TagModule: FxTag };
 export { TableModule };

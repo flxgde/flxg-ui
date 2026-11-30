@@ -1,4 +1,4 @@
-import { FxOptionGroupConfig, getPath } from '@flxg/ui';
+import { FxOptionGroupConfig, getPath } from '@flxgde/ui';
 
 /** Label of a group (`optionGroupLabel`, default `'label'`). */
 export function groupLabel(group: unknown, config: FxOptionGroupConfig): string {

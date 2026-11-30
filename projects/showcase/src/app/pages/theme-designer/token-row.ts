@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input, signal } from '@angular/core';
-import { FxButton } from '@flxg/ui/button';
-import { FxInput } from '@flxg/ui/input';
+import { FxButton } from '@flxgde/ui/button';
+import { FxInput } from '@flxgde/ui/input';
 import { contrastRatio, resolveColor, toHex } from './color-utils';
 import { ThemeScope } from './theme-css';
 import { ScThemeOverrides } from './theme-overrides';

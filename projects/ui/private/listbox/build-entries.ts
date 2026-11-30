@@ -7,7 +7,7 @@ import {
   optionDisabled,
   optionLabel,
   optionValue,
-} from '@flxg/ui';
+} from '@flxgde/ui';
 import { groupChildren, groupLabel } from '../option-group';
 
 export interface FxEntryConfig extends FxOptionConfig<unknown>, FxOptionGroupConfig {

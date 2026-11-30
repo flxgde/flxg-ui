@@ -1,4 +1,4 @@
-import { fxDevWarn, fxFormat } from '@flxg/ui/private';
+import { fxDevWarn, fxFormat } from '@flxgde/ui/private';
 import {
   DestroyRef,
   ElementRef,

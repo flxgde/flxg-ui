@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import { FxButton } from '@flxg/ui/button';
-import { FxMenu, FxMenuItem, FxMenuItemCommandEvent, FxMenuTrigger } from '@flxg/ui/menu';
-import { FxToast } from '@flxg/ui/toast';
+import { FxButton } from '@flxgde/ui/button';
+import { FxMenu, FxMenuItem, FxMenuItemCommandEvent, FxMenuTrigger } from '@flxgde/ui/menu';
+import { FxToast } from '@flxgde/ui/toast';
 
 @Component({
   selector: 'sc-menu-tiered-example',

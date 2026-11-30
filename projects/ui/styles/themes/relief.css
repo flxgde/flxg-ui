@@ -1,10 +1,10 @@
 /*
- * @flxg/ui theme preset "Relief": tactile, layered surfaces.
+ * @flxgde/ui theme preset "Relief": tactile, layered surfaces.
  *
  * Usage (after theme.css, which declares the layer order):
  *   @import 'tailwindcss';
- *   @import '@flxg/ui/theme.css';
- *   @import '@flxg/ui/themes/relief.css';
+ *   @import '@flxgde/ui/theme.css';
+ *   @import '@flxgde/ui/themes/relief.css';
  * Activate it with data-fx-theme="relief" on <html> or on any container (scoped like dark mode). Light and dark
  * follow the usual .dark / [data-theme='dark'] scopes: on the preset element itself, on an ancestor that has no
  * .light island between it and the preset element, or on an island inside the preset element.

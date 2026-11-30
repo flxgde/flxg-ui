@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { FxButton } from '@flxg/ui/button';
-import { FxTable, FxTableColumn } from '@flxg/ui/table';
+import { FxButton } from '@flxgde/ui/button';
+import { FxTable, FxTableColumn } from '@flxgde/ui/table';
 
 interface User {
   name: string;

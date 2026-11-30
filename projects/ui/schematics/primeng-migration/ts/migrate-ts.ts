@@ -63,7 +63,7 @@ export function migrateTs(source: string, options: TsMigrationOptions): TsMigrat
     if (!target) {
       noteDecl(
         spec.decl,
-        `\`${spec.imported}\` has no @flxg/ui mapping, migrate it by hand (docs/MIGRATION.md).`,
+        `\`${spec.imported}\` has no @flxgde/ui mapping, migrate it by hand (docs/MIGRATION.md).`,
       );
       continue;
     }

@@ -9,9 +9,9 @@ import {
   input,
   viewChild,
 } from '@angular/core';
-import { FxTreeNode, injectId } from '@flxg/ui';
-import { childPath, isExpandable, nodeKey } from '@flxg/ui/private';
-import { FxTreeNodeContext } from '@flxg/ui/tree';
+import { FxTreeNode, injectId } from '@flxgde/ui';
+import { childPath, isExpandable, nodeKey } from '@flxgde/ui/private';
+import { FxTreeNodeContext } from '@flxgde/ui/tree';
 import { FxOrgChartContext } from './organization-chart.context';
 import {
   ORG_CHART_CARD,

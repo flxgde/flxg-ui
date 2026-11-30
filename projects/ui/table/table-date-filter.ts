@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, input, model } from '@angular/core';
-import { injectId } from '@flxg/ui';
-import { FxDatePicker, FxDateRange } from '@flxg/ui/datepicker';
+import { injectId } from '@flxgde/ui';
+import { FxDatePicker, FxDateRange } from '@flxgde/ui/datepicker';
 import { FxTableColumn } from './column';
 import { dateFilterValue } from './table-date-match';
 

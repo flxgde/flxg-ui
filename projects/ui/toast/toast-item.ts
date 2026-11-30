@@ -1,7 +1,7 @@
 import { NgTemplateOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, input, output, signal } from '@angular/core';
-import { injectFxConfig } from '@flxg/ui';
-import { FX_SEVERITY_VARS, FxStatusIcon } from '@flxg/ui/private';
+import { injectFxConfig } from '@flxgde/ui';
+import { FX_SEVERITY_VARS, FxStatusIcon } from '@flxgde/ui/private';
 import { TOAST_ITEM } from './toast.styles';
 import { FxToastMessage, FxToastTemplateContext } from './toast.types';
 

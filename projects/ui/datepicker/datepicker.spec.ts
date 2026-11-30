@@ -2,8 +2,8 @@ import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { FormControl, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { FormField, form, required } from '@angular/forms/signals';
-import { provideFxUi } from '@flxg/ui';
-import { FxFloatLabel } from '@flxg/ui/field';
+import { provideFxUi } from '@flxgde/ui';
+import { FxFloatLabel } from '@flxgde/ui/field';
 import { FxDateRange } from './date-range';
 import { FxDatePicker } from './datepicker';
 

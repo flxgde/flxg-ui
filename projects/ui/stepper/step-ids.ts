@@ -1,4 +1,4 @@
-import { fxIdFragment } from '@flxg/ui/private';
+import { fxIdFragment } from '@flxgde/ui/private';
 import { FxStepValue } from './stepper.tokens';
 
 /** Id fragment of a step value (see `fxIdFragment`). */

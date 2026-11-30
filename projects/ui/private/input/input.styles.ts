@@ -1,4 +1,4 @@
-import { FxSize } from '@flxg/ui';
+import { FxSize } from '@flxgde/ui';
 
 /**
  * Base classes of a text field. Public so controls that cannot use the `fxInput` directive (e.g. the datepicker's

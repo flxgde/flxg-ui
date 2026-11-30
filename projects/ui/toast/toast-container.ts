@@ -6,7 +6,7 @@ import {
   computed,
   inject,
 } from '@angular/core';
-import { injectFxConfig } from '@flxg/ui';
+import { injectFxConfig } from '@flxgde/ui';
 import { FxToastStore } from './toast.store';
 import { FxToastItem } from './toast-item';
 import { TOAST_STACK } from './toast.styles';

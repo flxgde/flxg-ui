@@ -40,7 +40,7 @@ const ACCENT_TOKENS = [
 ];
 const RADIUS_TOKENS = Object.keys(radiusTokens(0));
 
-/** Showcase-only: demonstrates overriding @flxg/ui tokens at runtime. */
+/** Showcase-only: demonstrates overriding @flxgde/ui tokens at runtime. */
 @Injectable({ providedIn: 'root' })
 export class ThemeService {
   private readonly doc = inject(DOCUMENT);

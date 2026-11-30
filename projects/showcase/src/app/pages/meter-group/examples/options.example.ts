@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { FxMeterGroup, FxMeterItem } from '@flxg/ui/meter-group';
+import { FxMeterGroup, FxMeterItem } from '@flxgde/ui/meter-group';
 
 @Component({
   selector: 'sc-meter-group-options-example',

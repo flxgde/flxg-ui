@@ -1,13 +1,13 @@
 import { ScCode } from '../../shared';
 
-export const GETTING_STARTED_INSTALL: ScCode = { bash: `npm i @flxg/ui @angular/cdk` };
+export const GETTING_STARTED_INSTALL: ScCode = { bash: `npm i @flxgde/ui @angular/cdk` };
 
 export const GETTING_STARTED_STYLES: ScCode = {
   css: `@import 'tailwindcss';
-@import '@flxg/ui/theme.css';
-@import '@flxg/ui/themes/relief.css'; /* optional preset (soft.css, sharp.css); activate with <html data-fx-theme="relief"> */
-@source '../node_modules/@flxg/ui';
-@source not '../node_modules/@flxg/ui/resources';
+@import '@flxgde/ui/theme.css';
+@import '@flxgde/ui/themes/relief.css'; /* optional preset (soft.css, sharp.css); activate with <html data-fx-theme="relief"> */
+@source '../node_modules/@flxgde/ui';
+@source not '../node_modules/@flxgde/ui/resources';
 
 /* optional: your own tokens */
 :root {
@@ -19,7 +19,7 @@ export const GETTING_STARTED_STYLES: ScCode = {
 
 export const GETTING_STARTED_CONFIG: ScCode = {
   ts: `import { bootstrapApplication } from '@angular/platform-browser';
-import { provideFxUi } from '@flxg/ui';
+import { provideFxUi } from '@flxgde/ui';
 import { App } from './app/app';
 
 bootstrapApplication(App, {
@@ -37,8 +37,8 @@ bootstrapApplication(App, {
 
 export const GETTING_STARTED_USAGE: ScCode = {
   ts: `import { Component, signal } from '@angular/core';
-import { FxButton } from '@flxg/ui/button';
-import { FxCheckbox } from '@flxg/ui/checkbox';
+import { FxButton } from '@flxgde/ui/button';
+import { FxCheckbox } from '@flxgde/ui/checkbox';
 
 @Component({
   imports: [FxButton, FxCheckbox],

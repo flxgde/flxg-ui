@@ -177,7 +177,7 @@ export type FxConfigInput = Partial<Omit<FxConfig, 'labels' | 'toast'>> & {
 };
 
 /**
- * Global defaults for @flxg/ui. Optional – every component works without it.
+ * Global defaults for @flxgde/ui. Optional – every component works without it.
  *
  * ```ts
  * bootstrapApplication(App, { providers: [provideFxUi({ locale: 'de-DE', labels: { close: 'Schließen' } })] });

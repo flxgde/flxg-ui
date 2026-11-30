@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { FxSkeleton } from '@flxg/ui/skeleton';
+import { FxSkeleton } from '@flxgde/ui/skeleton';
 
 @Component({
   selector: 'sc-skeleton-rows-example',

@@ -12,9 +12,9 @@ import {
   untracked,
   viewChild,
 } from '@angular/core';
-import { injectId, isEmptyValue, provideFxValueAccessor } from '@flxg/ui';
-import { FX_OVERLAY_PANEL, FxDropdown, FxDropdownCloseReason } from '@flxg/ui/private';
-import { FxButton } from '@flxg/ui/button';
+import { injectId, isEmptyValue, provideFxValueAccessor } from '@flxgde/ui';
+import { FX_OVERLAY_PANEL, FxDropdown, FxDropdownCloseReason } from '@flxgde/ui/private';
+import { FxButton } from '@flxgde/ui/button';
 import { FxCalendar } from './calendar';
 import { FxDateRange } from './date-range';
 import { formatValue, parseValue, todayValue } from './date-text';

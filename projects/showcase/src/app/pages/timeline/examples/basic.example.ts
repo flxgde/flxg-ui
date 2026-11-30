@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { FX_TIMELINE } from '@flxg/ui/timeline';
+import { FX_TIMELINE } from '@flxgde/ui/timeline';
 
 @Component({
   selector: 'sc-timeline-basic-example',

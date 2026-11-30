@@ -1,6 +1,6 @@
 import { NgTemplateOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, Component, booleanAttribute, input, model } from '@angular/core';
-import { injectFxConfig, injectId } from '@flxg/ui';
+import { injectFxConfig, injectId } from '@flxgde/ui';
 
 /**
  * Container with a header, optionally collapsible.

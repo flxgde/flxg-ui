@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { injectFxConfig } from '@flxg/ui';
-import { FxDatePicker, FxDateRange } from '@flxg/ui/datepicker';
+import { injectFxConfig } from '@flxgde/ui';
+import { FxDatePicker, FxDateRange } from '@flxgde/ui/datepicker';
 
 @Component({
   selector: 'sc-datepicker-picker-range-example',

@@ -1,4 +1,4 @@
-import { FxCheckState, FxTreeNode, FxTreeSelection, FxTreeSelectionMode } from '@flxg/ui';
+import { FxCheckState, FxTreeNode, FxTreeSelection, FxTreeSelectionMode } from '@flxgde/ui';
 import { childPath, nodeKey } from '../tree';
 import { checkStates, toggleChecked, topCheckedNodes } from '../tree-check';
 

@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
-import { injectFxConfig } from '@flxg/ui';
-import { fxFormat } from '@flxg/ui/private';
-import { FxSelect } from '@flxg/ui/select';
+import { injectFxConfig } from '@flxgde/ui';
+import { fxFormat } from '@flxgde/ui/private';
+import { FxSelect } from '@flxgde/ui/select';
 import { clampFirst, formatReport, pageCount, pageWindow } from './table-page';
 import {
   PAGINATOR_BUTTON,

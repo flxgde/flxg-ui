@@ -6,7 +6,7 @@ import {
   inject,
   input,
 } from '@angular/core';
-import { injectId } from '@flxg/ui';
+import { injectId } from '@flxgde/ui';
 import { FxRadioGroup } from './radio-group';
 
 /** A single option inside `fx-radio-group`. Projected content becomes the label. */

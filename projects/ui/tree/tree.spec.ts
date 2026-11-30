@@ -1,6 +1,6 @@
 import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { FxTreeNode, FxTreeSelection, FxTreeSelectionMode } from '@flxg/ui';
+import { FxTreeNode, FxTreeSelection, FxTreeSelectionMode } from '@flxgde/ui';
 import { FxTree } from './tree';
 
 @Component({

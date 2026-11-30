@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
-import { FxButton } from '@flxg/ui/button';
+import { FxButton } from '@flxgde/ui/button';
 import { ScCodeBlock } from '../../shared/code-block';
 import { copyFeedback } from '../../shared/copy-feedback';
 import { presetExportHeader } from '../../theme-presets';

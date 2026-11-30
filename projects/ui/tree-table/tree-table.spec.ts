@@ -1,6 +1,6 @@
 import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { FxTreeNode } from '@flxg/ui';
+import { FxTreeNode } from '@flxgde/ui';
 import { FxTreeTable } from './tree-table';
 import { FxTreeTableColumn } from './tree-table-column';
 

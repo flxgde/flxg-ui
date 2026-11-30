@@ -7,7 +7,7 @@ const collection = resolve(__dirname, '../../../../tmp/schematics/collection.jso
 
 async function run(files: Record<string, string>, tree = new HostTree()) {
   for (const [path, content] of Object.entries(files)) tree.create(path, content);
-  const runner = new SchematicTestRunner('@flxg/ui', collection);
+  const runner = new SchematicTestRunner('@flxgde/ui', collection);
   const first = await runner.runSchematic('primeng-migration', { path: '/', report: false }, tree);
   const second = await runner.runSchematic(
     'primeng-migration',
@@ -21,10 +21,10 @@ async function run(files: Record<string, string>, tree = new HostTree()) {
 }
 
 describe('primeng-migration: TypeScript', () => {
-  it('rewrites a standalone component and merges into an existing @flxg/ui import', async () => {
+  it('rewrites a standalone component and merges into an existing @flxgde/ui import', async () => {
     const read = await run({
       '/a.ts': [
-        "import { FxTag } from '@flxg/ui/tag';",
+        "import { FxTag } from '@flxgde/ui/tag';",
         "import { TagModule } from 'primeng/tag';",
         "import { InputTextModule } from 'primeng/inputtext';",
         "import { TextareaModule } from 'primeng/textarea';",
@@ -33,8 +33,8 @@ describe('primeng-migration: TypeScript', () => {
       ].join('\n'),
     });
     const out = read('/a.ts');
-    expect(out).toContain("import { FxTag } from '@flxg/ui/tag';");
-    expect(out).toContain("import { FxInput } from '@flxg/ui/input';");
+    expect(out).toContain("import { FxTag } from '@flxgde/ui/tag';");
+    expect(out).toContain("import { FxInput } from '@flxgde/ui/input';");
     expect(out).toContain('imports: [FxTag, FxInput]');
     expect(out).not.toContain('primeng');
   });
@@ -50,7 +50,7 @@ describe('primeng-migration: TypeScript', () => {
       ].join('\n'),
     });
     const out = read('/m.ts');
-    expect(out).toContain("import { FxTableModule, FX_TABLE, FxTable } from '@flxg/ui/table';");
+    expect(out).toContain("import { FxTableModule, FX_TABLE, FxTable } from '@flxgde/ui/table';");
     expect(out).toContain('@NgModule({ imports: [FxTableModule], exports: [FxTableModule] })');
     expect(out).toContain('@Component({ imports: [FX_TABLE, FxTable] })');
   });
@@ -65,8 +65,8 @@ describe('primeng-migration: TypeScript', () => {
     });
     const out = read('/u.ts');
     expect(out).toContain("import { Ripple } from 'primeng/button';");
-    expect(out).toContain("import { FxButton } from '@flxg/ui/button';");
-    expect(out).toMatch(/\/\/ TODO\(flxg-migration\): `Ripple` has no @flxg\/ui mapping/);
+    expect(out).toContain("import { FxButton } from '@flxgde/ui/button';");
+    expect(out).toMatch(/\/\/ TODO\(flxg-migration\): `Ripple` has no @flxgde\/ui mapping/);
     expect(out).toContain('imports: [FxButton, Ripple]');
   });
 
@@ -82,7 +82,7 @@ describe('primeng-migration: TypeScript', () => {
     const out = read('/t.ts');
     expect(out).toMatch(/\/\/ TODO\(flxg-migration\): `ToastModule` removed from imports/);
     expect(out).toContain('imports: []');
-    expect(out).toContain("import { FxMenuItem } from '@flxg/ui/menu';");
+    expect(out).toContain("import { FxMenuItem } from '@flxgde/ui/menu';");
     expect(out).toContain('items: FxMenuItem[]');
   });
 
@@ -192,7 +192,7 @@ describe('primeng-migration: TypeScript', () => {
       const out = read('/i.ts');
       expect(out).toContain("import type { SelectItem } from 'primeng/api';");
       expect(out).toContain("import Foo from 'primeng/tag';");
-      expect(out).toContain("import { FxTag } from '@flxg/ui/tag';");
+      expect(out).toContain("import { FxTag } from '@flxgde/ui/tag';");
     });
 
     it('uses the file line endings for removed lines and TODOs', async () => {
@@ -231,7 +231,7 @@ describe('primeng-migration: TypeScript', () => {
     ].join('\n');
     const tree = new HostTree();
     tree.create('/a.ts', source);
-    const runner = new SchematicTestRunner('@flxg/ui', collection);
+    const runner = new SchematicTestRunner('@flxgde/ui', collection);
     const options = { path: '/', report: false };
     const first = runner.runSchematic('primeng-migration', options, tree);
     const text = (await first).readText('/a.ts');
@@ -263,7 +263,7 @@ describe('primeng-migration: TypeScript', () => {
     ].join('\n');
     const tree = new HostTree();
     tree.create('/a.ts', source);
-    const runner = new SchematicTestRunner('@flxg/ui', collection);
+    const runner = new SchematicTestRunner('@flxgde/ui', collection);
     const options = { path: '/', report: false };
     const first = await runner.runSchematic('primeng-migration', options, tree);
     const call = "    this.messages.add({ severity: 'success', summary: 's' });\n";
@@ -285,7 +285,7 @@ describe('primeng-migration: TypeScript', () => {
       '/m.ts',
       "import { ToastModule } from 'primeng/toast';\n@NgModule({ imports: [ToastModule], exports: [ToastModule] })\nexport class M {}\n",
     );
-    const runner = new SchematicTestRunner('@flxg/ui', collection);
+    const runner = new SchematicTestRunner('@flxgde/ui', collection);
     const out = await runner.runSchematic('primeng-migration', { path: '/', report: false }, tree);
     expect(out.readText('/m.ts').match(/`ToastModule` removed/g)).toHaveLength(1);
   });

@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, model } from '@angular/core';
-import { FxDrawer } from '@flxg/ui/drawer';
+import { FxDrawer } from '@flxgde/ui/drawer';
 import { SidebarContent } from './sidebar-content';
 
 /** Navigation drawer for phones, loaded lazily by `TopBar` to keep the drawer code out of the initial bundle. */

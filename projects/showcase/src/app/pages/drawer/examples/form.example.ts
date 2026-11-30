@@ -1,8 +1,8 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { FxButton } from '@flxg/ui/button';
-import { FxDrawer, FxDrawerFooter } from '@flxg/ui/drawer';
-import { FxInput } from '@flxg/ui/input';
-import { FxSelect } from '@flxg/ui/select';
+import { FxButton } from '@flxgde/ui/button';
+import { FxDrawer, FxDrawerFooter } from '@flxgde/ui/drawer';
+import { FxInput } from '@flxgde/ui/input';
+import { FxSelect } from '@flxgde/ui/select';
 
 @Component({
   selector: 'sc-drawer-form-example',

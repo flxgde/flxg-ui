@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { FxSelect } from '@flxg/ui/select';
+import { FxSelect } from '@flxgde/ui/select';
 
 @Component({
   selector: 'sc-select-states-example',

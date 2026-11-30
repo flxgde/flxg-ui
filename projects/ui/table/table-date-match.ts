@@ -1,4 +1,4 @@
-import { FxDateRange } from '@flxg/ui/datepicker';
+import { FxDateRange } from '@flxgde/ui/datepicker';
 
 const DATE_ONLY = /^(\d{4})-(\d{2})-(\d{2})$/;
 

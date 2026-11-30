@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
-import { injectFxConfig } from '@flxg/ui';
-import { FxDatePicker, FxDateRange } from '@flxg/ui/datepicker';
+import { injectFxConfig } from '@flxgde/ui';
+import { FxDatePicker, FxDateRange } from '@flxgde/ui/datepicker';
 
 @Component({
   selector: 'sc-datepicker-picker-forms-example',

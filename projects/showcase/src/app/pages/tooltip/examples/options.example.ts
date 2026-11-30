@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { FxButton } from '@flxg/ui/button';
-import { FxToggle } from '@flxg/ui/toggle';
-import { FxTooltip } from '@flxg/ui/tooltip';
+import { FxButton } from '@flxgde/ui/button';
+import { FxToggle } from '@flxgde/ui/toggle';
+import { FxTooltip } from '@flxgde/ui/tooltip';
 
 @Component({
   selector: 'sc-tooltip-options-example',

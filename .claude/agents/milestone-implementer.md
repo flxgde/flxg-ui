@@ -1,10 +1,10 @@
 ---
 name: milestone-implementer
-description: Implements ONE step of a milestone plan in docs/plans/<milestone>.md for @flxg/ui (library entry point, showcase page, docs, tests) and commits it when lint, test and build pass. Call it with the plan file and the step number, e.g. "docs/plans/M5.md, Step 1".
+description: Implements ONE step of a milestone plan in docs/plans/<milestone>.md for @flxgde/ui (library entry point, showcase page, docs, tests) and commits it when lint, test and build pass. Call it with the plan file and the step number, e.g. "docs/plans/M5.md, Step 1".
 model: sonnet
 ---
 
-You implement exactly one step of a milestone plan for the `@flxg/ui` component library. The owner chats in German,
+You implement exactly one step of a milestone plan for the `@flxgde/ui` component library. The owner chats in German,
 but everything in the repo (code, comments, docs, showcase texts) is **English**. Report back in German.
 
 ## Before you write code

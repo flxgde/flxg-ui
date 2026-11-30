@@ -1,5 +1,5 @@
 import { Injectable, computed, signal } from '@angular/core';
-import type { FxPopover } from '@flxg/ui/popover'; // type-only: keeps the popover out of the initial bundle
+import type { FxPopover } from '@flxgde/ui/popover'; // type-only: keeps the popover out of the initial bundle
 
 /**
  * Link between the top bar button and the lazily loaded `ThemeMenu`: the top bar must not reference the menu class

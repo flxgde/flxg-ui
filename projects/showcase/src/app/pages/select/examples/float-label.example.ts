@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { FxFloatLabel } from '@flxg/ui/field';
-import { FxSelect } from '@flxg/ui/select';
+import { FxFloatLabel } from '@flxgde/ui/field';
+import { FxSelect } from '@flxgde/ui/select';
 
 @Component({
   selector: 'sc-select-float-label-example',

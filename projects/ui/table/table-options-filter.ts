@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, input, model, signal } from '@angular/core';
-import { filterOptions, fxEquals, injectFxConfig, optionLabel, optionValue } from '@flxg/ui';
-import { FxCheckbox } from '@flxg/ui/checkbox';
-import { FxInput } from '@flxg/ui/input';
+import { filterOptions, fxEquals, injectFxConfig, optionLabel, optionValue } from '@flxgde/ui';
+import { FxCheckbox } from '@flxgde/ui/checkbox';
+import { FxInput } from '@flxgde/ui/input';
 import { FxTableColumn } from './column';
 import { OPTIONS_EMPTY, OPTIONS_LIST } from './table-options-filter.styles';
 

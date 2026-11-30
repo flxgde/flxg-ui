@@ -16,8 +16,8 @@
     "module": "preserve",
     "moduleResolution": "bundler",
     "paths": {
-      "@flxg/ui": ["./projects/ui/src/public-api.ts"],
-      "@flxg/ui/*": ["./projects/ui/*/index.ts"]
+      "@flxgde/ui": ["./projects/ui/src/public-api.ts"],
+      "@flxgde/ui/*": ["./projects/ui/*/index.ts"]
     }
   },
   "angularCompilerOptions": {

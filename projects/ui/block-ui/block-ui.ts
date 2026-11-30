@@ -16,7 +16,7 @@ import {
   untracked,
   viewChild,
 } from '@angular/core';
-import { FxSpinner } from '@flxg/ui/spinner';
+import { FxSpinner } from '@flxgde/ui/spinner';
 
 /**
  * Blocks a region (or the whole page) while something is in progress: the content becomes

@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { FxSpinner } from '@flxg/ui/spinner';
+import { FxSpinner } from '@flxgde/ui/spinner';
 
 @Component({
   selector: 'sc-spinner-sizes-example',

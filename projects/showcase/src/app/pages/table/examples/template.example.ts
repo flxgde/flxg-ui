@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { FxInput } from '@flxg/ui/input';
-import { FxTag } from '@flxg/ui/tag';
-import { FX_TABLE, FxTableState } from '@flxg/ui/table';
+import { FxInput } from '@flxgde/ui/input';
+import { FxTag } from '@flxgde/ui/tag';
+import { FX_TABLE, FxTableState } from '@flxgde/ui/table';
 
 interface Member {
   id: number;

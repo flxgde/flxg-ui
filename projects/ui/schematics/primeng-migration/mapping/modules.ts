@@ -9,7 +9,7 @@ function row(
   module: string | null = bundle,
   todo?: string,
 ): ModuleMapping {
-  return { replace, from: `primeng/${path}`, to: `@flxg/ui/${entry}`, bundle, module, todo };
+  return { replace, from: `primeng/${path}`, to: `@flxgde/ui/${entry}`, bundle, module, todo };
 }
 
 /** Source: docs/MIGRATION.md, "Imports" table; PrimeNG names checked against primeng@21.1.10 `types/`. */

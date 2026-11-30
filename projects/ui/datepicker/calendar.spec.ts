@@ -1,6 +1,6 @@
 import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { provideFxUi } from '@flxg/ui';
+import { provideFxUi } from '@flxgde/ui';
 import { FxCalendar } from './calendar';
 import { FxDateRange } from './date-range';
 

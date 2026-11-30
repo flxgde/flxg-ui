@@ -1,5 +1,5 @@
 import { FxOptionBlock, FxOptionRow, isOptionGroup } from './listbox.types';
-import { FxOptionEntry } from '@flxg/ui';
+import { FxOptionEntry } from '@flxgde/ui';
 
 /** Groups the entries into blocks: one per group, consecutive plain options share a block. */
 export function buildBlocks(entries: readonly FxOptionEntry[], listId: string): FxOptionBlock[] {

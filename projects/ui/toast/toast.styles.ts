@@ -1,4 +1,4 @@
-import { FxToastPosition } from '@flxg/ui';
+import { FxToastPosition } from '@flxgde/ui';
 
 export const TOAST_ITEM =
   'pointer-events-auto relative flex overflow-hidden w-full items-start gap-3 rounded-[var(--fx-toast-radius,var(--fx-radius-lg))] ' +

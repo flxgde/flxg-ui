@@ -1,10 +1,10 @@
-# flxg-utils – @flxg/ui
+# flxg-ui – @flxgde/ui
 
 Lightweight, signal-only Angular component library (Angular CDK + Tailwind CSS 4) replacing the now commercial
 PrimeNG in the owner's apps (which use PrimeNG 21 on Angular 21). Only the components those apps need are built.
-`projects/ui` is the library (`@flxg/ui`, one secondary entry point per component), `projects/showcase` is the
+`projects/ui` is the library (`@flxgde/ui`, one secondary entry point per component), `projects/showcase` is the
 docs/test app. The toolchain is pinned to **Angular 21** on purpose (consumer apps are still on 21); peer deps
-allow 21–22. Plan: migrate the apps from PrimeNG to @flxg/ui first, then upgrade everything to Angular 22.
+allow 21–22. Plan: migrate the apps from PrimeNG to @flxgde/ui first, then upgrade everything to Angular 22.
 
 ## Commands
 
@@ -24,7 +24,7 @@ npm run build      # library (dist/ui) + showcase
 - `docs/TESTING.md` – few meaningful behavior tests, never CSS classes; how to verify without a browser
 - `docs/ARCHITECTURE.md` – why things are the way they are; update when a decision changes
 - `docs/ROADMAP.md` – status, **next steps**, open questions and TODOs; tick off / add items when finishing work
-- `docs/MIGRATION.md` – PrimeNG → @flxg/ui mapping; add a row for every new component
+- `docs/MIGRATION.md` – PrimeNG → @flxgde/ui mapping; add a row for every new component
 
 ## Workflow
 

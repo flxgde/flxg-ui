@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { Router } from '@angular/router';
-import { FxConfirm } from '@flxg/ui/confirm';
+import { FxConfirm } from '@flxgde/ui/confirm';
 import { ScThemeOverrides } from './pages/theme-designer/theme-overrides';
 import { ThemeHandover } from './theme-handover';
 import { ThemeService } from './theme.service';

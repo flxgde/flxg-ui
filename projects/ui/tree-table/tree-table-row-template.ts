@@ -1,5 +1,5 @@
 import { Directive, TemplateRef, inject } from '@angular/core';
-import { FxTreeNode } from '@flxg/ui';
+import { FxTreeNode } from '@flxgde/ui';
 import { FxTreeTableRow } from './tree-table-row';
 
 /** Context of `ng-template[fxTreeTableRow]`. */

@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { FxButton } from '@flxg/ui/button';
-import { FxDrawer, FxDrawerPosition } from '@flxg/ui/drawer';
+import { FxButton } from '@flxgde/ui/button';
+import { FxDrawer, FxDrawerPosition } from '@flxgde/ui/drawer';
 
 @Component({
   selector: 'sc-drawer-positions-example',

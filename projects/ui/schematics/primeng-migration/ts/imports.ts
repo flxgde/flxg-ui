@@ -36,7 +36,7 @@ export function collectSpecs(sf: ts.SourceFile): PrimengSpec[] {
   return specs;
 }
 
-/** New names per `@flxg/ui` entry point; the first primeng declaration that needs one anchors the import. */
+/** New names per `@flxgde/ui` entry point; the first primeng declaration that needs one anchors the import. */
 export type Additions = Map<string, { anchor: ts.ImportDeclaration; names: Map<string, boolean> }>;
 
 export function addName(additions: Additions, spec: PrimengSpec, name: string): void {
@@ -59,7 +59,7 @@ function importText(
   return `import ${allTypes ? 'type ' : ''}{ ${list.join(', ')} } from ${quote}${entry}${quote}${semi}`;
 }
 
-/** Adds the names to an existing `@flxg/ui/<entry>` import, returns the names that still need a new import. */
+/** Adds the names to an existing `@flxgde/ui/<entry>` import, returns the names that still need a new import. */
 function mergeExisting(
   sf: ts.SourceFile,
   entry: string,

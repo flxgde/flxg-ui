@@ -6,12 +6,12 @@ import {
   viewChild,
 } from '@angular/core';
 import { Router } from '@angular/router';
-import { FxButton } from '@flxg/ui/button';
-import { FxConfirm } from '@flxg/ui/confirm';
-import { FxOptionTemplate } from '@flxg/ui/listbox';
-import { FxPopover } from '@flxg/ui/popover';
-import { FxSelectButton } from '@flxg/ui/select-button';
-import { FxToggle } from '@flxg/ui/toggle';
+import { FxButton } from '@flxgde/ui/button';
+import { FxConfirm } from '@flxgde/ui/confirm';
+import { FxOptionTemplate } from '@flxgde/ui/listbox';
+import { FxPopover } from '@flxgde/ui/popover';
+import { FxSelectButton } from '@flxgde/ui/select-button';
+import { FxToggle } from '@flxgde/ui/toggle';
 import { ScThemeOverrides } from '../pages/theme-designer/theme-overrides';
 import { ThemeHandover } from '../theme-handover';
 import { PRIMARY_PRESETS, THEME_PRESETS } from '../theme-presets';

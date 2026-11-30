@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
-import { FxSeverity, FxSize } from '@flxg/ui';
+import { FxSeverity, FxSize } from '@flxgde/ui';
 import { FxBadge } from './badge';
 
 /**

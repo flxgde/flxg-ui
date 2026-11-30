@@ -12,8 +12,8 @@ import {
   output,
   signal,
 } from '@angular/core';
-import { FxSeverity, FxSize, injectFxConfig } from '@flxg/ui';
-import { FX_SEVERITY_VARS, fxLeave, FxStatusIcon } from '@flxg/ui/private';
+import { FxSeverity, FxSize, injectFxConfig } from '@flxgde/ui';
+import { FX_SEVERITY_VARS, fxLeave, FxStatusIcon } from '@flxgde/ui/private';
 import { fxMoveFocusOut } from './message-focus';
 import {
   FxMessageVariant,

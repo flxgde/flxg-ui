@@ -15,7 +15,7 @@ import {
   signal,
   untracked,
 } from '@angular/core';
-import { injectFxConfig, injectId } from '@flxg/ui';
+import { injectFxConfig, injectId } from '@flxgde/ui';
 import { FxCalendarCells } from './calendar-cells';
 import { FxCalendarDayGrid } from './calendar-day-grid';
 import { buildMonthCells, buildYearCells } from './calendar-model';

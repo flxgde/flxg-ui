@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { FxIconField, FxInputIcon } from '@flxg/ui/field';
-import { FxInput } from '@flxg/ui/input';
+import { FxIconField, FxInputIcon } from '@flxgde/ui/field';
+import { FxInput } from '@flxgde/ui/input';
 
 @Component({
   selector: 'sc-field-icon-example',

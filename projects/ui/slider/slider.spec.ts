@@ -1,7 +1,7 @@
 import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
-import { FxSlider } from '@flxg/ui/slider';
+import { FxSlider } from '@flxgde/ui/slider';
 
 @Component({
   imports: [FxSlider, ReactiveFormsModule],

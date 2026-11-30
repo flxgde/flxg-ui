@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { FxBlockUi } from '@flxg/ui/block-ui';
-import { FxButton } from '@flxg/ui/button';
+import { FxBlockUi } from '@flxgde/ui/block-ui';
+import { FxButton } from '@flxgde/ui/button';
 
 @Component({
   selector: 'sc-block-ui-page-example',

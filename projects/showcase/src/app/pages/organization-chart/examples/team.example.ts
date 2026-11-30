@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
-import { FxTreeNode } from '@flxg/ui';
-import { FxAvatar } from '@flxg/ui/avatar';
-import { FX_ORGANIZATION_CHART } from '@flxg/ui/organization-chart';
+import { FxTreeNode } from '@flxgde/ui';
+import { FxAvatar } from '@flxgde/ui/avatar';
+import { FX_ORGANIZATION_CHART } from '@flxgde/ui/organization-chart';
 
 interface Person {
   name: string;

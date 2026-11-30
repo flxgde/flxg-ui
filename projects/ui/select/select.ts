@@ -8,10 +8,10 @@ import {
   input,
   model,
 } from '@angular/core';
-import { provideFxValueAccessor, FxOptionItem } from '@flxg/ui';
-import { isSelected, flattenEntries } from '@flxg/ui/private';
-import { FxDropdownControl, FxOptionList } from '@flxg/ui/listbox';
-import { FxSpinner } from '@flxg/ui/spinner';
+import { provideFxValueAccessor, FxOptionItem } from '@flxgde/ui';
+import { isSelected, flattenEntries } from '@flxgde/ui/private';
+import { FxDropdownControl, FxOptionList } from '@flxgde/ui/listbox';
+import { FxSpinner } from '@flxgde/ui/spinner';
 import { FxSelectedTemplate } from './selected-template';
 
 /**

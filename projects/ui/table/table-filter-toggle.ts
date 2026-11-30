@@ -8,8 +8,8 @@ import {
   inject,
   viewChild,
 } from '@angular/core';
-import { injectFxConfig } from '@flxg/ui';
-import { FxButton } from '@flxg/ui/button';
+import { injectFxConfig } from '@flxgde/ui';
+import { FxButton } from '@flxgde/ui/button';
 import { injectTable } from './table-api';
 import { countLabel } from './table-filter-label';
 import { FILTER_TOGGLE_BADGE } from './table-filter-panel.styles';

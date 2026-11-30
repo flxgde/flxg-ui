@@ -1,8 +1,8 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
-import { FxMessage } from '@flxg/ui/message';
-import { FxSelect } from '@flxg/ui/select';
-import { FxTable, FxTableColumn } from '@flxg/ui/table';
-import { FxTag } from '@flxg/ui/tag';
+import { FxMessage } from '@flxgde/ui/message';
+import { FxSelect } from '@flxgde/ui/select';
+import { FxTable, FxTableColumn } from '@flxgde/ui/table';
+import { FxTag } from '@flxgde/ui/tag';
 import { ThemeSample } from '../theming/theme-sample';
 import { themePresetAttribute } from '../../theme-presets';
 import { ThemeMode } from './theme-css';

@@ -1,6 +1,6 @@
 import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { FxSelect } from '@flxg/ui/select';
+import { FxSelect } from '@flxgde/ui/select';
 import { FxTable } from './table';
 import { FxCellEditor } from './table-cell-editor';
 import { FxCellInput } from './table-cell-input';

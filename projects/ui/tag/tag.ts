@@ -5,8 +5,8 @@ import {
   computed,
   input,
 } from '@angular/core';
-import { FxSeverity } from '@flxg/ui';
-import { FX_SEVERITY_VARS } from '@flxg/ui/private';
+import { FxSeverity } from '@flxgde/ui';
+import { FX_SEVERITY_VARS } from '@flxgde/ui/private';
 
 export type FxTagVariant = 'subtle' | 'solid' | 'outlined';
 

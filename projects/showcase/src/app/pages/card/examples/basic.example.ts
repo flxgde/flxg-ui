@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { FxButton } from '@flxg/ui/button';
-import { FX_CARD } from '@flxg/ui/card';
-import { FxTag } from '@flxg/ui/tag';
+import { FxButton } from '@flxgde/ui/button';
+import { FX_CARD } from '@flxgde/ui/card';
+import { FxTag } from '@flxgde/ui/tag';
 
 @Component({
   selector: 'sc-card-basic-example',

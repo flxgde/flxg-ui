@@ -10,14 +10,14 @@ import {
   input,
   viewChild,
 } from '@angular/core';
-import { FxSize, injectId } from '@flxg/ui';
+import { FxSize, injectId } from '@flxgde/ui';
 import {
   FX_OVERLAY_PANEL,
   SELECT_CHEVRON,
   dropdownHostClasses,
   dropdownTriggerClasses,
   FxDropdownTrigger,
-} from '@flxg/ui/private';
+} from '@flxgde/ui/private';
 import { FxOptionList } from './option-list';
 import { FxOptionsControl } from './options-control';
 

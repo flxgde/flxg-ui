@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { FormField, form, required } from '@angular/forms/signals';
-import { FxFloatLabel } from '@flxg/ui/field';
-import { FxInput } from '@flxg/ui/input';
+import { FxFloatLabel } from '@flxgde/ui/field';
+import { FxInput } from '@flxgde/ui/input';
 
 @Component({
   selector: 'sc-field-validation-example',

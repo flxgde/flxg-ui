@@ -2,15 +2,15 @@ import { JsonPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { FxButton } from '@flxg/ui/button';
-import { FxCheckbox } from '@flxg/ui/checkbox';
-import { FxDatePicker } from '@flxg/ui/datepicker';
-import { FxInput } from '@flxg/ui/input';
-import { FxMultiSelect } from '@flxg/ui/multiselect';
-import { FxRadio, FxRadioGroup } from '@flxg/ui/radio';
-import { FxSelect } from '@flxg/ui/select';
-import { FxSlider } from '@flxg/ui/slider';
-import { FxToggle } from '@flxg/ui/toggle';
+import { FxButton } from '@flxgde/ui/button';
+import { FxCheckbox } from '@flxgde/ui/checkbox';
+import { FxDatePicker } from '@flxgde/ui/datepicker';
+import { FxInput } from '@flxgde/ui/input';
+import { FxMultiSelect } from '@flxgde/ui/multiselect';
+import { FxRadio, FxRadioGroup } from '@flxgde/ui/radio';
+import { FxSelect } from '@flxgde/ui/select';
+import { FxSlider } from '@flxgde/ui/slider';
+import { FxToggle } from '@flxgde/ui/toggle';
 
 /** Reactive forms with validators, reset and disable. */
 @Component({

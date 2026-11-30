@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { FxMultiSelect } from '@flxg/ui/multiselect';
+import { FxMultiSelect } from '@flxgde/ui/multiselect';
 
 @Component({
   selector: 'sc-multiselect-required-example',

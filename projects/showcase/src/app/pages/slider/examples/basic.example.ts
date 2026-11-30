@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { FxSlider, FxSliderValue } from '@flxg/ui/slider';
+import { FxSlider, FxSliderValue } from '@flxgde/ui/slider';
 
 @Component({
   selector: 'sc-slider-basic-example',

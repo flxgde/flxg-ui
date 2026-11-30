@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
-import { injectFxConfig } from '@flxg/ui';
+import { injectFxConfig } from '@flxgde/ui';
 
 /**
  * Indeterminate loading indicator. Inherits the current text color; override with

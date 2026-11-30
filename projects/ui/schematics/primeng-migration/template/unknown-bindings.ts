@@ -71,7 +71,7 @@ const display = (b: Binding): string =>
   '`' + b.open + b.name + ({ '[': ']', '(': ')', '[(': ')]' }[b.open] ?? '') + '`';
 
 /**
- * The TODO for the bindings of a migrated element that @flxg/ui does not know (neither an input / output of
+ * The TODO for the bindings of a migrated element that @flxgde/ui does not know (neither an input / output of
  * the element, nor native, nor a directive, nor covered by a mapping row or the element's own TODO). `tag` is
  * the element name after migration; `present` the final attribute names on the element. `undefined` when
  * nothing is unknown or the element is not checked (attribute directives on native elements are not).
@@ -97,5 +97,5 @@ export function unknownBindingsNote(
   if (names.length === 0) return undefined;
   const many = names.length > 1;
   const list = many ? `${names.slice(0, -1).join(', ')} and ${names.at(-1)}` : names[0];
-  return `${list} ${many ? 'have' : 'has'} no @flxg/ui equivalent on \`<${tag}>\` – remove ${many ? 'them' : 'it'} or check docs/MIGRATION.md`;
+  return `${list} ${many ? 'have' : 'has'} no @flxgde/ui equivalent on \`<${tag}>\` – remove ${many ? 'them' : 'it'} or check docs/MIGRATION.md`;
 }

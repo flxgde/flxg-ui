@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { FxDatePicker, FxDateRange } from '@flxg/ui/datepicker';
-import { FxFloatLabel } from '@flxg/ui/field';
+import { FxDatePicker, FxDateRange } from '@flxgde/ui/datepicker';
+import { FxFloatLabel } from '@flxgde/ui/field';
 
 @Component({
   selector: 'sc-datepicker-picker-float-example',

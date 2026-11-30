@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, booleanAttribute, input, model } from '@angular/core';
-import { injectId } from '@flxg/ui';
-import { fxIdFragment } from '@flxg/ui/private';
+import { injectId } from '@flxgde/ui';
+import { fxIdFragment } from '@flxgde/ui/private';
 import { FX_TABS, FxTabValue, FxTabsContext } from './tabs.tokens';
 
 /**

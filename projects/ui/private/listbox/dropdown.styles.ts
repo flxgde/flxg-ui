@@ -1,8 +1,8 @@
-import { FxSize } from '@flxg/ui';
+import { FxSize } from '@flxgde/ui';
 
 /**
  * Same look as `fxInput` (copied here on purpose to keep `listbox` free of an `input` import; the datepicker, which
- * needs `fxInput`'s classes anyway, imports them from `@flxg/ui/input`, see ARCHITECTURE.md → Styling).
+ * needs `fxInput`'s classes anyway, imports them from `@flxgde/ui/input`, see ARCHITECTURE.md → Styling).
  */
 const SELECT_TRIGGER =
   'flex w-full min-w-0 cursor-pointer items-center gap-2 rounded-[var(--fx-input-radius,var(--fx-radius))] border border-(--fx-control-border) ' +

@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { FxButton } from '@flxg/ui/button';
+import { FxButton } from '@flxgde/ui/button';
 
 @Component({
   selector: 'sc-button-loading-example',

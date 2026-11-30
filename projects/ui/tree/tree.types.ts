@@ -1,6 +1,6 @@
-import { FxTreeNode } from '@flxg/ui';
+import { FxTreeNode } from '@flxgde/ui';
 
-export type { FxTreeSelection, FxTreeSelectionMode } from '@flxg/ui';
+export type { FxTreeSelection, FxTreeSelectionMode } from '@flxgde/ui';
 
 /** Payload of the expand / collapse / select / unselect outputs. */
 export interface FxTreeNodeEvent {

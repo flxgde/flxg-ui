@@ -1,5 +1,5 @@
 import { isDevMode } from '@angular/core';
-import { type FxFlatNode, FxTreeNode } from '@flxg/ui';
+import { type FxFlatNode, FxTreeNode } from '@flxgde/ui';
 import { fxDevWarn } from './dev-warn';
 
 /** `node.key`, or the index path with a `#` prefix ("#0-2-1") so it cannot collide with app keys. */

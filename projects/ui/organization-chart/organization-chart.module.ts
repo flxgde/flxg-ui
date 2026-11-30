@@ -1,10 +1,10 @@
 import { NgModule } from '@angular/core';
-import { FxTreeNodeTemplate } from '@flxg/ui/tree';
+import { FxTreeNodeTemplate } from '@flxgde/ui/tree';
 import { FxOrganizationChart } from './organization-chart';
 
 /**
  * All template-facing organization chart declarables as one standalone import
- * (the node template `fxTreeNode` comes from `@flxg/ui/tree`).
+ * (the node template `fxTreeNode` comes from `@flxgde/ui/tree`).
  *
  * @example
  * ```ts

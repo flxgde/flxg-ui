@@ -17,7 +17,7 @@ import { FX_FIELD_CONTROL, FxField, isEmptyValue } from './field';
 import { injectNgControlState } from './ng-control-state';
 
 /**
- * Base class for every @flxg/ui form control.
+ * Base class for every @flxgde/ui form control.
  *
  * - Signal API: `[(value)]`, `[disabled]`, `[invalid]`, `[required]`, `[(touched)]`.
  * - Forms: implements `ControlValueAccessor`; subclasses register it with

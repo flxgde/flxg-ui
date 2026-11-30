@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input, linkedSignal } from '@angular/core';
-import { FxSize } from '@flxg/ui';
+import { FxSize } from '@flxgde/ui';
 
 export type FxAvatarSize = FxSize | 'xl';
 

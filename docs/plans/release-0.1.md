@@ -102,4 +102,7 @@ Per step: lint, test, build pass; docs updated (ROADMAP is the main session's). 
 
 ## Open questions
 
-- (fill in while implementing)
+- Step 0: the `flxg` key in `projects/ui/package.json` (agent docs, mirrors Angular's `angular` key) was kept; rename
+  to `flxgde`? Consumers / tooling do not read it yet, so renaming later is cheap.
+- Step 0: `docs/ROADMAP.md` still contains 17 `@flxg/` mentions (not touched on purpose, main session updates it) –
+  rename them together with the ticks.

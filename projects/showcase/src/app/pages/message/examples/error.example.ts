@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { FxInput } from '@flxg/ui/input';
-import { FxMessage } from '@flxg/ui/message';
+import { FxInput } from '@flxgde/ui/input';
+import { FxMessage } from '@flxgde/ui/message';
 
 @Component({
   selector: 'sc-message-error-example',

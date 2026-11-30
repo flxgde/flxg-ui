@@ -10,8 +10,8 @@ import {
   untracked,
   viewChild,
 } from '@angular/core';
-import { injectFxConfig } from '@flxg/ui';
-import { FxButton } from '@flxg/ui/button';
+import { injectFxConfig } from '@flxgde/ui';
+import { FxButton } from '@flxgde/ui/button';
 import { injectTable } from './table-api';
 import { FxTableFilterField } from './table-filter-field';
 import { countLabel } from './table-filter-label';

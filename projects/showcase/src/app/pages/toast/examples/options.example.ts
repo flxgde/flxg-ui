@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import { FxButton } from '@flxg/ui/button';
-import { FxToast } from '@flxg/ui/toast';
+import { FxButton } from '@flxgde/ui/button';
+import { FxToast } from '@flxgde/ui/toast';
 
 @Component({
   selector: 'sc-toast-options-example',

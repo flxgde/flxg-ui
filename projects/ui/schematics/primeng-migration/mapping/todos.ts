@@ -71,7 +71,7 @@ export const todos: TodoPattern[] = [
   {
     id: 'datepicker-inline',
     element: 'p-datepicker',
-    text: 'Inline calendar: use `<fx-calendar>` (import `FxCalendar` from `@flxg/ui/datepicker`).',
+    text: 'Inline calendar: use `<fx-calendar>` (import `FxCalendar` from `@flxgde/ui/datepicker`).',
   },
   {
     id: 'datepicker-range',
@@ -146,10 +146,10 @@ export const todos: TodoPattern[] = [
   {
     id: 'menuitem-breadcrumb',
     element: 'p-breadcrumb',
-    text: 'Inside `<p-breadcrumb [model]>` use `FxBreadcrumbItem` (`@flxg/ui/breadcrumb`) instead of `FxMenuItem` (same fields plus `ariaLabel`).',
+    text: 'Inside `<p-breadcrumb [model]>` use `FxBreadcrumbItem` (`@flxgde/ui/breadcrumb`) instead of `FxMenuItem` (same fields plus `ariaLabel`).',
   },
   {
     id: 'selectitem',
-    text: 'Replace `SelectItem` by `FxOptionItem` (`@flxg/ui/listbox`) or by plain objects with `optionLabel` / `optionValue`.',
+    text: 'Replace `SelectItem` by `FxOptionItem` (`@flxgde/ui/listbox`) or by plain objects with `optionLabel` / `optionValue`.',
   },
 ];

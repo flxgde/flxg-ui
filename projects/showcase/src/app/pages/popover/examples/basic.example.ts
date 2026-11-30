@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { FxButton } from '@flxg/ui/button';
-import { FxPopover, FxPopoverTrigger } from '@flxg/ui/popover';
+import { FxButton } from '@flxgde/ui/button';
+import { FxPopover, FxPopoverTrigger } from '@flxgde/ui/popover';
 
 @Component({
   selector: 'sc-popover-basic-example',

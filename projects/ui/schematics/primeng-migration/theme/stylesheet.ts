@@ -9,7 +9,7 @@ export interface StylesheetResult {
 }
 
 const WORKSPACE_FILES = ['/angular.json', '/.angular.json'];
-const THEME = '@flxg/ui/theme.css';
+const THEME = '@flxgde/ui/theme.css';
 
 const under = (a: string, b: string): boolean => a === b || a.startsWith(b === '' ? '' : b + '/');
 const clean = (p: string): string => normalize('/' + p).replace(/^\/+|\/+$/g, '');
@@ -54,7 +54,7 @@ function globalStyles(
   return { found: [...new Set(found)], unsupported: [...new Set(unsupported)] };
 }
 
-/** Text to insert, and where, for a stylesheet that has no `@flxg/ui/theme.css` import yet. */
+/** Text to insert, and where, for a stylesheet that has no `@flxgde/ui/theme.css` import yet. */
 export function themeInsertion(
   source: string,
   file: string,
@@ -68,7 +68,7 @@ export function themeInsertion(
   const semicolon = tailwind && !/;[ \t]*(\r?\n)?$/.test(tailwind[0]);
   if (insertTodos)
     lines.push(
-      "/* TODO(flxg-migration): optional preset: @import '@flxg/ui/themes/relief.css'; (or soft.css, sharp.css) */",
+      "/* TODO(flxg-migration): optional preset: @import '@flxgde/ui/themes/relief.css'; (or soft.css, sharp.css) */",
     );
   if (tailwind) {
     const depth = dirname(normalize(file))
@@ -76,12 +76,12 @@ export function themeInsertion(
       .filter((part: string) => part && part !== '.').length;
     const root = depth ? Array(depth).fill('..').join('/') : '.';
     lines.push(
-      `@source '${root}/node_modules/@flxg/ui';`,
-      `@source not '${root}/node_modules/@flxg/ui/resources';`,
+      `@source '${root}/node_modules/@flxgde/ui';`,
+      `@source not '${root}/node_modules/@flxgde/ui/resources';`,
     );
   } else if (insertTodos) {
     lines.push(
-      "/* TODO(flxg-migration): @flxg/ui needs Tailwind CSS 4: add @import 'tailwindcss'; before the theme import and @source '<path>/node_modules/@flxg/ui'; (see the @flxg/ui README). */",
+      "/* TODO(flxg-migration): @flxgde/ui needs Tailwind CSS 4: add @import 'tailwindcss'; before the theme import and @source '<path>/node_modules/@flxgde/ui'; (see the @flxgde/ui README). */",
     );
   }
   const block = lines.join(eol) + eol;

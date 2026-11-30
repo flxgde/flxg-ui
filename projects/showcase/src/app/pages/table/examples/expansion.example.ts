@@ -1,7 +1,7 @@
 import { JsonPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { FxButton } from '@flxg/ui/button';
-import { FxRowExpansion, FxTable, FxTableColumn } from '@flxg/ui/table';
+import { FxButton } from '@flxgde/ui/button';
+import { FxRowExpansion, FxTable, FxTableColumn } from '@flxgde/ui/table';
 
 interface Member {
   id: number;

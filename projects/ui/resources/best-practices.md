@@ -1,16 +1,16 @@
-You are an expert in Angular and in building apps with `@flxg/ui`, a lightweight, signal-only component library
+You are an expert in Angular and in building apps with `@flxgde/ui`, a lightweight, signal-only component library
 built on Angular CDK and Tailwind CSS 4. It replaces PrimeNG. Follow these rules when you write code that uses it.
 
 ## Setup
 
-- Install `@flxg/ui` and `@angular/cdk`. The peer range is Angular 21–22; there are no other runtime dependencies.
+- Install `@flxgde/ui` and `@angular/cdk`. The peer range is Angular 21–22; there are no other runtime dependencies.
 - Tailwind generates the component classes, so register the package in the global stylesheet:
 
   ```css
   @import 'tailwindcss';
-  @import '@flxg/ui/theme.css';
-  @source '../node_modules/@flxg/ui';
-  @source not '../node_modules/@flxg/ui/resources';
+  @import '@flxgde/ui/theme.css';
+  @source '../node_modules/@flxgde/ui';
+  @source not '../node_modules/@flxgde/ui/resources';
   ```
 
   The `@source not` line keeps Tailwind from scanning the markdown docs in this package (their example code would
@@ -18,20 +18,20 @@ built on Angular CDK and Tailwind CSS 4. It replaces PrimeNG. Follow these rules
 
 - `provideFxUi()` is optional. Use it only for global defaults: `size`, `locale`, `firstDayOfWeek`, `labels`
   (built-in texts such as screen reader labels and the confirm buttons) and `toast` (`position`, `life`).
-- The router must be provided (`provideRouter`) when you use `@flxg/ui/breadcrumb`.
+- The router must be provided (`provideRouter`) when you use `@flxgde/ui/breadcrumb`.
 
 ## Imports
 
-- Every component is its own secondary entry point. Import from `@flxg/ui/<name>`, never from the root:
-  `import { FxButton } from '@flxg/ui/button';`.
-- The root `@flxg/ui` only holds shared core pieces, e.g. `provideFxUi`, `injectFxConfig`, `FxConfig`, `FxLabels`,
+- Every component is its own secondary entry point. Import from `@flxgde/ui/<name>`, never from the root:
+  `import { FxButton } from '@flxgde/ui/button';`.
+- The root `@flxgde/ui` only holds shared core pieces, e.g. `provideFxUi`, `injectFxConfig`, `FxConfig`, `FxLabels`,
   `FxFormControl` and shared types such as `FxSeverity`, `FxSize`, `FxPlacement`.
 - Standalone components: add the classes to `imports`. Entry points with several declarables (table, tabs, stepper,
   card, panel, dialog, drawer, menu, popover, radio, select, listbox, field, badge) ship a readonly array that holds
   all of them: `imports: [FX_TABS]`. Prefer it over listing every class.
 - NgModule-based apps import the matching module instead (`FxTabsModule`, `FxTableModule`, ...). Do not write your own
   NgModules for standalone code.
-- Entry points and their symbols are listed in `node_modules/@flxg/ui/resources/components/index.md`. Do not guess names.
+- Entry points and their symbols are listed in `node_modules/@flxgde/ui/resources/components/index.md`. Do not guess names.
 
 ## Components and signals
 
@@ -53,7 +53,7 @@ built on Angular CDK and Tailwind CSS 4. It replaces PrimeNG. Follow these rules
 - The error state of a control is `invalid` and `touched`. Untouched required fields are not shown as invalid.
 - Signal Forms: controls run through the `ControlValueAccessor` path; `[formField]` sets `invalid`, `required`,
   `touched` and `disabled` on them.
-- Use `[(ngModel)]` for the quickest migration from PrimeNG templates; see `node_modules/@flxg/ui/resources/guides/forms.md`.
+- Use `[(ngModel)]` for the quickest migration from PrimeNG templates; see `node_modules/@flxgde/ui/resources/guides/forms.md`.
 
 ## Overlays are services
 
@@ -89,12 +89,12 @@ built on Angular CDK and Tailwind CSS 4. It replaces PrimeNG. Follow these rules
   `:root` must be repeated for `.dark`.
 - Dark mode: add the class `dark` or the attribute `data-theme="dark"` to any ancestor, usually `<html>`.
 - Tailwind utilities for the tokens exist (`bg-fx-primary`, `text-fx-fg-muted`, `border-fx-border`, `rounded-fx`).
-- Details and the full token list: `node_modules/@flxg/ui/resources/guides/theming.md`.
+- Details and the full token list: `node_modules/@flxgde/ui/resources/guides/theming.md`.
 
 ### Theme presets
 
-- Optional presets `relief`, `soft` and `sharp` (light and dark each): `@import '@flxg/ui/themes/<name>.css';` after
-  `@import '@flxg/ui/theme.css';` (and after `@import 'tailwindcss'`), then set `data-fx-theme="<name>"` on `<html>`
+- Optional presets `relief`, `soft` and `sharp` (light and dark each): `@import '@flxgde/ui/themes/<name>.css';` after
+  `@import '@flxgde/ui/theme.css';` (and after `@import 'tailwindcss'`), then set `data-fx-theme="<name>"` on `<html>`
   or on a subtree. Without the attribute the default theme is unchanged. Dark mode works as usual.
 - Presets only set `--fx-*` variables in the `fx-theme` layer; override a preset token with unlayered CSS
   (`[data-fx-theme='relief'] { --fx-primary: … }`, repeat it for `.dark` if the dark value differs).
@@ -117,7 +117,7 @@ built on Angular CDK and Tailwind CSS 4. It replaces PrimeNG. Follow these rules
 
 ## Migrating from PrimeNG
 
-- Component pages in `node_modules/@flxg/ui/resources/components/` that have a PrimeNG counterpart end with a
+- Component pages in `node_modules/@flxgde/ui/resources/components/` that have a PrimeNG counterpart end with a
   "Migrating from PrimeNG" section; use it instead of guessing the new names.
 - Biggest differences:
   - Date range values are an object `FxDateRange { start, end }`, not an array.

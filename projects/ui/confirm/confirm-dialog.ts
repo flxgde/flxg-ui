@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import { injectFxConfig } from '@flxg/ui';
-import { FxButton } from '@flxg/ui/button';
-import { FxDialogFooter, FxDialogLayout, FxDialogRef, injectDialogData } from '@flxg/ui/dialog';
+import { injectFxConfig } from '@flxgde/ui';
+import { FxButton } from '@flxgde/ui/button';
+import { FxDialogFooter, FxDialogLayout, FxDialogRef, injectDialogData } from '@flxgde/ui/dialog';
 import { FxConfirmOptions } from './confirm.types';
 
 /** Dialog content used by `FxConfirm`. */

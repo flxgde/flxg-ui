@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { FxRadio, FxRadioGroup } from '@flxg/ui/radio';
+import { FxRadio, FxRadioGroup } from '@flxgde/ui/radio';
 
 interface Plan {
   id: number;

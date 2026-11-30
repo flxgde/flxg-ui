@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, booleanAttribute, input, model } from '@angular/core';
-import { injectId } from '@flxg/ui';
-import { fxDevWarn } from '@flxg/ui/private';
+import { injectId } from '@flxgde/ui';
+import { fxDevWarn } from '@flxgde/ui/private';
 import { stepIdFragment } from './step-ids';
 import { FX_STEPPER, FxStepListContext, FxStepValue, FxStepperContext } from './stepper.tokens';
 

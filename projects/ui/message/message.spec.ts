@@ -1,6 +1,6 @@
 import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { FxSeverity } from '@flxg/ui';
+import { FxSeverity } from '@flxgde/ui';
 import { FxMessage } from './message';
 
 describe('FxMessage', () => {

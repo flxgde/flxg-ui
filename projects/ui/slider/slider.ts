@@ -13,7 +13,7 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
-import { FxFormControl, injectFxConfig, injectId, provideFxValueAccessor } from '@flxg/ui';
+import { FxFormControl, injectFxConfig, injectId, provideFxValueAccessor } from '@flxgde/ui';
 import {
   coerceSliderValue,
   keyTarget,

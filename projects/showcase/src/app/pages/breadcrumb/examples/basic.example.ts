@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { FxBreadcrumb, FxBreadcrumbItem } from '@flxg/ui/breadcrumb';
+import { FxBreadcrumb, FxBreadcrumbItem } from '@flxgde/ui/breadcrumb';
 
 // The app needs provideRouter() because router items use RouterLink.
 @Component({

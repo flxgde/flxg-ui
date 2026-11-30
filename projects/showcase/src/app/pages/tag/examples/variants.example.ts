@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { FxTag } from '@flxg/ui/tag';
+import { FxTag } from '@flxgde/ui/tag';
 
 @Component({
   selector: 'sc-tag-variants-example',

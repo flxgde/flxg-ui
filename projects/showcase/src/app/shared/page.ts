@@ -7,7 +7,7 @@ import {
   inject,
   input,
 } from '@angular/core';
-import { FX_INPLACE } from '@flxg/ui/inplace';
+import { FX_INPLACE } from '@flxgde/ui/inplace';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { ScPageMarkdown } from './page-markdown';
 import { ScPageTab } from './page-tab';

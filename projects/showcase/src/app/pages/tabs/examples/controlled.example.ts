@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { FxButton } from '@flxg/ui/button';
-import { FX_TABS } from '@flxg/ui/tabs';
+import { FxButton } from '@flxgde/ui/button';
+import { FX_TABS } from '@flxgde/ui/tabs';
 
 @Component({
   selector: 'sc-tabs-controlled-example',

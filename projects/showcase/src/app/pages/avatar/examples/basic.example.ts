@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { FxAvatar } from '@flxg/ui/avatar';
+import { FxAvatar } from '@flxgde/ui/avatar';
 
 @Component({
   selector: 'sc-avatar-basic-example',

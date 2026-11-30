@@ -1,4 +1,4 @@
-import { injectFxConfig } from '@flxg/ui';
+import { injectFxConfig } from '@flxgde/ui';
 
 interface WeekInfoLocale {
   getWeekInfo?: () => { firstDay: number };

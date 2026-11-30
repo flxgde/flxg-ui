@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { FX_TABS } from '@flxg/ui/tabs';
+import { FX_TABS } from '@flxgde/ui/tabs';
 
 @Component({
   selector: 'sc-tabs-disabled-example',

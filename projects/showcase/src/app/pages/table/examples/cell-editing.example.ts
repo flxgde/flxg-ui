@@ -1,8 +1,8 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { FxInput } from '@flxg/ui/input';
-import { FxSelect } from '@flxg/ui/select';
-import { FX_TABLE, FxTableEditEvent } from '@flxg/ui/table';
+import { FxInput } from '@flxgde/ui/input';
+import { FxSelect } from '@flxgde/ui/select';
+import { FX_TABLE, FxTableEditEvent } from '@flxgde/ui/table';
 
 interface Person {
   id: number;

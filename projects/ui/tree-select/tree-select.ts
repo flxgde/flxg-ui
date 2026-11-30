@@ -24,7 +24,7 @@ import {
   provideFxValueAccessor,
   FxTreeSelection,
   FxTreeSelectionMode,
-} from '@flxg/ui';
+} from '@flxgde/ui';
 import {
   FX_OVERLAY_PANEL,
   FxDropdownTrigger,
@@ -33,10 +33,10 @@ import {
   dropdownTriggerClasses,
   displayedNodes,
   toggleSelection,
-} from '@flxg/ui/private';
-import { FxChip } from '@flxg/ui/chip';
-import { FxSpinner } from '@flxg/ui/spinner';
-import { FxTree, FxTreeNodeEvent, FxTreeNodeTemplate } from '@flxg/ui/tree';
+} from '@flxgde/ui/private';
+import { FxChip } from '@flxgde/ui/chip';
+import { FxSpinner } from '@flxgde/ui/spinner';
+import { FxTree, FxTreeNodeEvent, FxTreeNodeTemplate } from '@flxgde/ui/tree';
 
 /**
  * Dropdown that selects from a tree (`p-treeselect`): the value is the node (`single`) or the array of nodes

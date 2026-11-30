@@ -1,6 +1,6 @@
 import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
 import { provideRouter, withComponentInputBinding, withInMemoryScrolling } from '@angular/router';
-import { provideFxUi } from '@flxg/ui';
+import { provideFxUi } from '@flxgde/ui';
 import { routes } from './app.routes';
 
 export const appConfig: ApplicationConfig = {

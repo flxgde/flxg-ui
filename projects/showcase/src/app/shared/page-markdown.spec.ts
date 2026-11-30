@@ -6,7 +6,7 @@ import { SC_DOC } from './index';
 
 @Component({
   imports: [SC_DOC],
-  template: `<sc-page title="Test" importPath="@flxg/ui/button" symbols="FxButton" />`,
+  template: `<sc-page title="Test" importPath="@flxgde/ui/button" symbols="FxButton" />`,
 })
 class Host {}
 

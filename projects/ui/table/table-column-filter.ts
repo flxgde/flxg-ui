@@ -6,10 +6,10 @@ import {
   input,
   model,
 } from '@angular/core';
-import { injectFxConfig } from '@flxg/ui';
-import { fxFormat } from '@flxg/ui/private';
-import { FxButton } from '@flxg/ui/button';
-import { FxPopover, FxPopoverTrigger } from '@flxg/ui/popover';
+import { injectFxConfig } from '@flxgde/ui';
+import { fxFormat } from '@flxgde/ui/private';
+import { FxButton } from '@flxgde/ui/button';
+import { FxPopover, FxPopoverTrigger } from '@flxgde/ui/popover';
 import { FxTableColumn } from './column';
 import { FILTER_BODY, FILTER_BUTTON, FILTER_BUTTON_ACTIVE } from './table-column-filter.styles';
 import { FxTableFilterContext } from './table-filter-template';

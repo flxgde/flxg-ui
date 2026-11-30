@@ -1,6 +1,6 @@
-# PrimeNG to @flxg/ui migration report
+# PrimeNG to @flxgde/ui migration report
 
-Written by `ng g @flxg/ui:primeng-migration`. A later run overwrites this file; it is not read by the migration.
+Written by `ng g @flxgde/ui:primeng-migration`. A later run overwrites this file; it is not read by the migration.
 
 - Files scanned: 10
 - Files changed: 11
@@ -50,11 +50,11 @@ Find them in the code with `grep -rn "TODO(flxg-migration)" src`.
 | `src/app/app.html` | 70 | Range values are `FxDateRange { start, end }` instead of `[from, to]`. |
 | `src/app/app.html` | 72 | `(valueChange)` emits the whole value (`Date`, an `FxDateRange` with `selectionMode="range"` or `null`) and also fires when the value is cleared or typed: check the use of `$event`. `(valueChange)` also fires on programmatic writes (`writeValue`, the `ngModel` init, `reset()`, `setValue()`), the PrimeNG `onChange` only on user interaction. |
 | `src/app/app.html` | 79 | A filter template with a multiselect becomes `filter: 'options'` (column config) or `<fx-table-filter type="options" [options]>`. |
-| `src/app/app.html` | 80 | `display` has no @flxg/ui equivalent on `<fx-table-filter>` – remove it or check docs/MIGRATION.md |
+| `src/app/app.html` | 80 | `display` has no @flxgde/ui equivalent on `<fx-table-filter>` – remove it or check docs/MIGRATION.md |
 | `src/app/app.html` | 89 | `caption` of `p-table` is not a direct child of it; move it into the host and migrate it by hand (docs/MIGRATION.md). |
-| `src/app/app.ts` | 6 | Inside `<p-breadcrumb [model]>` use `FxBreadcrumbItem` (`@flxg/ui/breadcrumb`) instead of `FxMenuItem` (same fields plus `ariaLabel`). |
-| `src/app/app.ts` | 7 | Replace `SelectItem` by `FxOptionItem` (`@flxg/ui/listbox`) or by plain objects with `optionLabel` / `optionValue`. |
-| `src/app/app.ts` | 10 | `Ripple` has no @flxg/ui mapping, migrate it by hand (docs/MIGRATION.md). |
+| `src/app/app.ts` | 6 | Inside `<p-breadcrumb [model]>` use `FxBreadcrumbItem` (`@flxgde/ui/breadcrumb`) instead of `FxMenuItem` (same fields plus `ariaLabel`). |
+| `src/app/app.ts` | 7 | Replace `SelectItem` by `FxOptionItem` (`@flxgde/ui/listbox`) or by plain objects with `optionLabel` / `optionValue`. |
+| `src/app/app.ts` | 10 | `Ripple` has no @flxgde/ui mapping, migrate it by hand (docs/MIGRATION.md). |
 | `src/app/app.ts` | 13 | `ToastModule` removed from imports – no element needed, `provideFxUi()` is enough; remove `<p-toast>` from the template. |
 | `src/app/app.ts` | 23 | Replace `MessageService` by `inject(FxToast)` in a field or constructor: `private readonly toast = inject(FxToast)`; show toasts with `this.toast.success(summary, detail)`. |
 | `src/app/components.html` | 2 | `(valueChange)` emits the new boolean value itself, not `{ originalEvent, checked }`: where the handler read `$event.checked`, use `$event`. `(valueChange)` also fires on programmatic writes (`writeValue`, the `ngModel` init, `reset()`, `setValue()`), the PrimeNG `onChange` only on user interaction. |
@@ -79,19 +79,19 @@ Find them in the code with `grep -rn "TODO(flxg-migration)" src`.
 | `src/app/components.html` | 129 | `(columnReorder)` emits `{ previousIndex, currentIndex, columns }`, PrimeNG `(onColReorder)` emitted `{ dragIndex, dropIndex, columns }`: rename the properties you read (`dragIndex` -> `previousIndex`, `dropIndex` -> `currentIndex`). |
 | `src/app/components.html` | 134 | Set the column `field`: `<th [fxReorderableColumn]="col.field">` (PrimeNG `pReorderableColumn` has no value) inside a header that loops over the `columns` of the `fxTableHeader` context. |
 | `src/app/components.html` | 147 | A filter template with a multiselect becomes `filter: 'options'` (column config) or `<fx-table-filter type="options" [options]>`. |
-| `src/app/components.html` | 148 | `[showMenu]` has no @flxg/ui equivalent on `<fx-table-filter>` – remove it or check docs/MIGRATION.md |
+| `src/app/components.html` | 148 | `[showMenu]` has no @flxgde/ui equivalent on `<fx-table-filter>` – remove it or check docs/MIGRATION.md |
 | `src/app/components.html` | 151 | `(valueChange)` emits the new value itself, not `{ originalEvent, value }` (`itemValue` of p-multiselect is gone): replace `$event.value` by `$event`. `(valueChange)` also fires on programmatic writes (`writeValue`, the `ngModel` init, `reset()`, `setValue()`), the PrimeNG `onChange` only on user interaction. |
-| `src/app/components.html` | 162 | `dataKey` has no @flxg/ui equivalent on `<fx-tree-table>` – remove it or check docs/MIGRATION.md |
+| `src/app/components.html` | 162 | `dataKey` has no @flxgde/ui equivalent on `<fx-tree-table>` – remove it or check docs/MIGRATION.md |
 | `src/app/components.html` | 165 | `row.level` is 1-based (PrimeNG `rowNode.level` is 0-based): check the arithmetic that uses it. |
-| `src/app/components.html` | 174 | `appendTo` has no @flxg/ui equivalent on `<fx-datepicker>` – remove it or check docs/MIGRATION.md |
+| `src/app/components.html` | 174 | `appendTo` has no @flxgde/ui equivalent on `<fx-datepicker>` – remove it or check docs/MIGRATION.md |
 | `src/app/components.html` | 176 | Range values are `FxDateRange { start, end }` instead of `[from, to]`. |
-| `src/app/components.html` | 177 | Inline calendar: use `<fx-calendar>` (import `FxCalendar` from `@flxg/ui/datepicker`). |
+| `src/app/components.html` | 177 | Inline calendar: use `<fx-calendar>` (import `FxCalendar` from `@flxgde/ui/datepicker`). |
 | `src/app/components.html` | 185 | Replace `[style]="{ width }"` by `width` (or move the content into a component opened with `FxDialog`). |
-| `src/app/components.html` | 189 | `icon` and `(onHover)` have no @flxg/ui equivalent on `<fx-tag>` – remove them or check docs/MIGRATION.md |
+| `src/app/components.html` | 189 | `icon` and `(onHover)` have no @flxgde/ui equivalent on `<fx-tag>` – remove them or check docs/MIGRATION.md |
 | `src/app/dialog.component.ts` | 14 | `help` and `contrast` have no equivalent: use `secondary` or override a token. |
 | `src/app/dialog.component.ts` | 17 | This inline template contains `${}` substitutions and was not migrated; migrate it by hand (docs/MIGRATION.md). |
 | `src/app/dialog.component.ts` | 25 | This `templateUrl` points outside the migrated path or is not an .html file; migrate that template by hand (docs/MIGRATION.md). |
-| `src/app/edge-cases.component.ts` | 2 | Replace `SelectItem` by `FxOptionItem` (`@flxg/ui/listbox`) or by plain objects with `optionLabel` / `optionValue`. |
+| `src/app/edge-cases.component.ts` | 2 | Replace `SelectItem` by `FxOptionItem` (`@flxgde/ui/listbox`) or by plain objects with `optionLabel` / `optionValue`. |
 | `src/app/edge-cases.component.ts` | 5 | `TableModule` is re-exported with `export { ... }`, migrate it by hand (docs/MIGRATION.md). |
 | `src/app/edge-cases.component.ts` | 16 | `ToastModule` removed from imports – no element needed, `provideFxUi()` is enough; remove `<p-toast>` from the template. |
 | `src/app/edge-cases.component.ts` | 30 | `ToastModule` removed from imports – no element needed, `provideFxUi()` is enough; remove `<p-toast>` from the template. |
@@ -114,8 +114,8 @@ Find them in the code with `grep -rn "TODO(flxg-migration)" src`.
 | `src/app/services.component.ts` | 52 | Replace `MessageService` by `inject(FxToast)` in a field or constructor: `private readonly toast = inject(FxToast)`; show toasts with `this.toast.success(summary, detail)`. |
 | `src/app/services.component.ts` | 53 | Replace `MessageService.add({ severity, summary, detail })` by `this.toast.success(summary, detail)` (also `info`, `warn`, `error`); declare the field `private readonly toast = inject(FxToast)`, `inject()` throws in a method. |
 | `src/app/shared.module.ts` | 6 | `DynamicDialogModule` removed from imports – no element needed, `provideFxUi()` is enough; open dialogs with `FxDialog`. |
-| `src/app/tags.component.ts` | 3 | Inside `<p-breadcrumb [model]>` use `FxBreadcrumbItem` (`@flxg/ui/breadcrumb`) instead of `FxMenuItem` (same fields plus `ariaLabel`). |
-| `src/styles.css` | 3 | optional preset: @import '@flxg/ui/themes/relief.css'; (or soft.css, sharp.css) |
+| `src/app/tags.component.ts` | 3 | Inside `<p-breadcrumb [model]>` use `FxBreadcrumbItem` (`@flxgde/ui/breadcrumb`) instead of `FxMenuItem` (same fields plus `ariaLabel`). |
+| `src/styles.css` | 3 | optional preset: @import '@flxgde/ui/themes/relief.css'; (or soft.css, sharp.css) |
 
 ## Warnings
 

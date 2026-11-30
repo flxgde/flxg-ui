@@ -17,7 +17,7 @@ export interface ModuleMapping {
   replace: string;
   /** PrimeNG import path, e.g. `primeng/table`. */
   from: string;
-  /** Target entry point, e.g. `@flxg/ui/table`. */
+  /** Target entry point, e.g. `@flxgde/ui/table`. */
   to: string;
   /** `FX_TABLE` or the single standalone class for `imports: [...]`; `null` drops the import. */
   bundle: string | null;
@@ -97,7 +97,7 @@ export interface TodoPattern {
   text: string;
 }
 
-/** Template names of the inputs and outputs of one @flxg/ui element (generated, see `fx-api.generated.ts`). */
+/** Template names of the inputs and outputs of one @flxgde/ui element (generated, see `fx-api.generated.ts`). */
 export interface ElementApi {
   inputs: readonly string[];
   outputs: readonly string[];

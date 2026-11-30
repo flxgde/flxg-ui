@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
-import { injectFxConfig } from '@flxg/ui';
-import { FxInput } from '@flxg/ui/input';
+import { injectFxConfig } from '@flxgde/ui';
+import { FxInput } from '@flxgde/ui/input';
 
 /**
  * Hour and minute fields (24 h) of `fx-calendar` / `fx-datepicker`. Arrow keys step and wrap around.

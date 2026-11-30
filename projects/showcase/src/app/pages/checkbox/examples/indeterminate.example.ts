@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
-import { FxCheckbox } from '@flxg/ui/checkbox';
+import { FxCheckbox } from '@flxgde/ui/checkbox';
 
 @Component({
   selector: 'sc-checkbox-indeterminate-example',

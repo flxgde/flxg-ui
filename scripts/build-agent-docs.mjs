@@ -106,7 +106,7 @@ function tokenReference() {
   const dedent = (text) => text.replace(/^ {2}/gm, '').trim();
   return [
     '## Token reference',
-    'Every token with its default, from `@flxg/ui/theme.css` (light, then dark).',
+    'Every token with its default, from `@flxgde/ui/theme.css` (light, then dark).',
     fenced('css', dedent(blocks[1])),
     fenced('css', dedent(blocks[2])),
   ].join('\n\n');
@@ -121,7 +121,7 @@ function migrationMarkdown(rows) {
   const items = rows.map(({ cells: [prime, fx, notes] }) =>
     [
       `- **PrimeNG:** ${cleanCell(prime)}`,
-      `  **@flxg/ui:** ${fx}`,
+      `  **@flxgde/ui:** ${fx}`,
       notes && `  **Notes:** ${notes}`,
     ]
       .filter(Boolean)
@@ -224,7 +224,7 @@ const list = (rows, prefix, withImport) =>
     .join('\n');
 const groups = [...new Set(indexRows.components.map((r) => r.item.group))];
 const index = [
-  '# @flxg/ui components',
+  '# @flxgde/ui components',
   'One page per component with import path, examples, API and PrimeNG migration notes. Best practices: `../best-practices.md`.',
   ...groups.map((g) =>
     [
@@ -256,7 +256,7 @@ if (orphans.length) {
 const llmsList = (rows, folder) =>
   rows.map(({ item, summary }) => `- [${item.label}](llms/${folder}/${item.path}.md): ${summary}`);
 const llmsIndex = [
-  '# @flxg/ui',
+  '# @flxgde/ui',
   '> Lightweight, signal-only Angular component library (Angular CDK + Tailwind CSS 4), a replacement for PrimeNG. One secondary entry point per component.',
   '[Best practices](llms/best-practices.md): rules for using the library in an application.',
   ['## Components', ...llmsList(indexRows.components, 'components')].join('\n'),

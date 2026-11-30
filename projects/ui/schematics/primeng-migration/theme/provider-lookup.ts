@@ -1,7 +1,7 @@
 import * as ts from 'typescript';
 import type { Edit } from '../ts/edit';
 
-const FX = '@flxg/ui';
+const FX = '@flxgde/ui';
 
 export function importsOf(
   sf: ts.SourceFile,
@@ -48,7 +48,7 @@ export function optionKeys(call: ts.CallExpression): string[] {
   return arg.properties.map((p) => (p.name ? p.name.getText() : '…'));
 }
 
-/** `provideFxUi` import: merged into an existing `@flxg/ui` import, otherwise `fallback` places a new one. */
+/** `provideFxUi` import: merged into an existing `@flxgde/ui` import, otherwise `fallback` places a new one. */
 export function fxImport(sf: ts.SourceFile, edits: Edit[], fallback: (text: string) => void): void {
   const fx = importsOf(sf, (t) => t === FX).filter(
     (d) =>

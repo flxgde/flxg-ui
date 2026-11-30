@@ -1,6 +1,6 @@
 import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { FX_CONFIG } from '@flxg/ui';
+import { FX_CONFIG } from '@flxgde/ui';
 import { FxDialogContent } from './dialog-content';
 import { FxDialogFooter } from './dialog-footer';
 import { FxInlineDialog } from './inline-dialog';

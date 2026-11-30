@@ -1,5 +1,5 @@
 import { Directive, booleanAttribute, computed, input, signal } from '@angular/core';
-import { injectFxConfig } from '@flxg/ui';
+import { injectFxConfig } from '@flxgde/ui';
 import { FxTableColumn } from './column';
 import { defaultGlobalFields, isFilterActive, filterRows } from './table-filter';
 import { FxPageEvent } from './table-paginator';

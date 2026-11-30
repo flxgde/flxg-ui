@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { FxSelectButton } from '@flxg/ui/select-button';
+import { FxSelectButton } from '@flxgde/ui/select-button';
 
 @Component({
   selector: 'sc-select-button-single-example',

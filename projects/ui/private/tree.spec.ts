@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { FxTreeNode } from '@flxg/ui';
+import { FxTreeNode } from '@flxgde/ui';
 import { flattenTree, nodeKey } from './tree';
 import { checkStates, toggleChecked } from './tree-check';
 

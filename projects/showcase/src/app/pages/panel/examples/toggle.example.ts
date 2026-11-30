@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { FxPanel } from '@flxg/ui/panel';
+import { FxPanel } from '@flxgde/ui/panel';
 
 @Component({
   selector: 'sc-panel-toggle-example',

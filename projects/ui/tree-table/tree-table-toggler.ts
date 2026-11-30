@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
-import { injectFxConfig } from '@flxg/ui';
-import { FxCheckbox } from '@flxg/ui/checkbox';
-import { FxSpinner } from '@flxg/ui/spinner';
+import { injectFxConfig } from '@flxgde/ui';
+import { FxCheckbox } from '@flxgde/ui/checkbox';
+import { FxSpinner } from '@flxgde/ui/spinner';
 import { FxTreeTableRow } from './tree-table-row';
 import { TREE_TABLE_CHEVRON, TREE_TABLE_TOGGLE } from './tree-table.styles';
 

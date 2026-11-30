@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { FxMessage } from '@flxg/ui/message';
+import { FxMessage } from '@flxgde/ui/message';
 
 @Component({
   selector: 'sc-message-icon-example',

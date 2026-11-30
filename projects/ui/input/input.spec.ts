@@ -3,7 +3,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormControl, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { FormField, form } from '@angular/forms/signals';
 import { By } from '@angular/platform-browser';
-import { FX_FIELD_CONTROL } from '@flxg/ui';
+import { FX_FIELD_CONTROL } from '@flxgde/ui';
 import { FxInput } from './input';
 
 function fieldOf(fixture: ComponentFixture<unknown>, selector: string) {

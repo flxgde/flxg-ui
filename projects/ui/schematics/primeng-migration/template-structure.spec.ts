@@ -9,7 +9,7 @@ const collection = resolve(__dirname, '../../../../tmp/schematics/collection.jso
 async function migrate(files: Record<string, string>): Promise<(path: string) => string> {
   const tree = new HostTree();
   for (const [path, content] of Object.entries(files)) tree.create(path, content);
-  const runner = new SchematicTestRunner('@flxg/ui', collection);
+  const runner = new SchematicTestRunner('@flxgde/ui', collection);
   const first = await runner.runSchematic('primeng-migration', { path: '/', report: false }, tree);
   const second = await runner.runSchematic(
     'primeng-migration',

@@ -18,13 +18,13 @@ Upgrade the workspace to 22 once all consumers are on 22.
   `importHelpers: true` keeps the emitted helpers out of every file). Overlays, a11y (focus trap, key managers, live
   announcer), dialog, table, virtual scrolling and selection come from the CDK.
 - `@angular/router` is a (non-optional) peer dependency because `fx-breadcrumb` uses `RouterLink` and needs `provideRouter`
-  (decided: no `href` fallback). Apps without a router do not use `@flxg/ui/breadcrumb`. `fx-menu` also imports
+  (decided: no `href` fallback). Apps without a router do not use `@flxgde/ui/breadcrumb`. `fx-menu` also imports
   `RouterLink` but only needs the router when an item with `routerLink` is rendered.
 - No date, icon or utility libraries. Dates/numbers use native `Date` + `Intl`; icons are inline SVG or projected.
 
 ## Package layout: secondary entry points
 
-Each component is its own entry point (`@flxg/ui/button`, `@flxg/ui/checkbox`, …), the primary entry `@flxg/ui`
+Each component is its own entry point (`@flxgde/ui/button`, `@flxgde/ui/checkbox`, …), the primary entry `@flxgde/ui`
 holds the shared core (`types`, `config`, `FxFormControl`, `injectId`). Apps only bundle what they import and
 entry points can depend on each other (`button` → `spinner`).
 
@@ -34,10 +34,10 @@ imports and exports it, which eases the PrimeNG module migration. Internal build
 panel, `FxOptionList`) stay out. The injection tokens are named so they never clash with a bundle: `FX_TABLE_API` (table) and `FX_FIELD_CONTROL` (core
 field contract).
 
-In the workspace, `tsconfig.json` `paths` map `@flxg/ui/*` to the sources, so the showcase runs against
+In the workspace, `tsconfig.json` `paths` map `@flxgde/ui/*` to the sources, so the showcase runs against
 source code without building the library.
 
-## Public API and `@flxg/ui/private`
+## Public API and `@flxgde/ui/private`
 
 **Public** is what a consumer writes: component / directive classes and selectors, their `*Module` and `FX_*` import
 arrays, injected services (`FxDialog`, `FxToast`, …), `provideFxUi` and its config types, the documented helper
@@ -47,11 +47,11 @@ method parameters and returns, template contexts). The table's template-mode dir
 
 - **Explicit barrels.** Every `index.ts` / `public-api.ts` lists its exports by name, no `export *`. A symbol that
   nobody outside its file needs is not exported from the barrel (it may stay exported from its file for specs).
-- **`@flxg/ui/private`** (`projects/ui/private`, modelled on `@angular/cdk/private`) holds the building blocks that
+- **`@flxgde/ui/private`** (`projects/ui/private`, modelled on `@angular/cdk/private`) holds the building blocks that
   several entry points share (input and checkbox style constants, overlay / leave helpers, `FxDropdown`, `FxDropdownTrigger`,
   tree and table style helpers, `keepIndexInView`, …). No stability guarantee, not for apps; the showcase must not import it.
-- **Direction.** `@flxg/ui/private` may import `@flxg/ui` and other private files; the public core must not import
-  `@flxg/ui/private` (ng-packagr would see a cycle). Public entry points import private freely, but no public `.d.ts`
+- **Direction.** `@flxgde/ui/private` may import `@flxgde/ui` and other private files; the public core must not import
+  `@flxgde/ui/private` (ng-packagr would see a cycle). Public entry points import private freely, but no public `.d.ts`
   may reference it. A type that appears in a public signature therefore lives in the core or its public entry point.
 - **Exception: internal-use base classes stay exported.** Public components extend or embed them, so they appear in
   the `.d.ts`: the `FxTable` layer chain (`FxTableSource` … `FxTableScroll`), `FxDropdownControl`, `FxOptionsControl`,
@@ -59,20 +59,20 @@ method parameters and returns, template contexts). The table's template-mode dir
   `FxOrgChartContext` (appear in signatures of `FxTableEditing` / the organization chart). Their JSDoc says "not for
   direct use, may change in any release". Replacing inheritance by composition is a ROADMAP TODO.
 - **Checks** (`scripts/check-public-api.mjs`, part of `npm run lint`): (1) no `export *` in a barrel; (2) no public
-  `dist/ui/types/flxg-ui*.d.ts` (except `flxg-ui-private`) declares a symbol it does not export (an exposed namespace
-  import of a styles file leaks dozens of `declare const`) or imports `@flxg/ui/private` – it needs a library build, so
+  `dist/ui/types/flxgde-ui*.d.ts` (except `flxgde-ui-private`) declares a symbol it does not export (an exposed namespace
+  import of a styles file leaks dozens of `declare const`) or imports `@flxgde/ui/private` – it needs a library build, so
   lint skips it without `dist/ui/types` and `npm run build:ui` enforces it right after `ng build ui`; (3) nothing in
-  `projects/showcase` imports `@flxg/ui/private`.
+  `projects/showcase` imports `@flxgde/ui/private`.
 - **Bundle budget.** The public `FxFormControl` in the core pulls `@angular/forms` into the initial chunk of an app
-  that only imports `provideFxUi` from `@flxg/ui` (about +42 kB raw / +8 kB transfer), hence the 520 kB initial
+  that only imports `provideFxUi` from `@flxgde/ui` (about +42 kB raw / +8 kB transfer), hence the 520 kB initial
   warning budget of the showcase (`angular.json`).
 
 ## Styling & theming
 
 - Components are styled with Tailwind utilities in their templates / `*.styles.ts` files. The consumer's
-  Tailwind build generates the CSS: apps add `@source '../node_modules/@flxg/ui'`. Class strings must therefore
+  Tailwind build generates the CSS: apps add `@source '../node_modules/@flxgde/ui'`. Class strings must therefore
   be **literal** (no string concatenation of class fragments).
-- `projects/ui/styles/theme.css` (shipped as `@flxg/ui/theme.css`) defines every design token as a CSS variable
+- `projects/ui/styles/theme.css` (shipped as `@flxgde/ui/theme.css`) defines every design token as a CSS variable
   (`--fx-primary`, `--fx-bg`, `--fx-radius`, …) for light and dark (`.dark` / `[data-theme=dark]`).
 - An `@theme inline` block maps tokens to Tailwind utilities (`bg-fx-primary`, `rounded-fx`). `inline` makes
   Tailwind emit `var(--fx-…)` directly, so values resolve at the element and **scoped overrides work**.
@@ -93,7 +93,7 @@ method parameters and returns, template contexts). The table's template-mode dir
   Solid hover/active must keep 4.5:1 with the contrast text: they mix toward `--_fx-c-shade`, default `--fx-fg`
   (darker in light, lighter in dark). A severity whose contrast text is dark in light mode (warn) sets
   `--fx-<severity>-shade` to a light color, otherwise hover would darken it toward the text color (3.82 / 3.09).
-- Entry points share class constants through `@flxg/ui/private` (e.g. `INPUT_BASE` / `INPUT_SIZES`, used by input and
+- Entry points share class constants through `@flxgde/ui/private` (e.g. `INPUT_BASE` / `INPUT_SIZES`, used by input and
   datepicker) instead of copying strings; the constants are not public API. Copies stay where an
   import would add a dependency between unrelated entry points (the select trigger in `listbox` copies the input look).
 - Component-specific knobs follow `var(--fx-<component>-<prop>, <global token>)`, e.g. `--fx-button-radius`.
@@ -105,7 +105,7 @@ method parameters and returns, template contexts). The table's template-mode dir
 
 - `theme.css` declares `@layer fx-base, fx-theme;`. The defaults sit in `fx-base`; a preset file puts its
   `--fx-*` values in `fx-theme` under `[data-fx-theme='…']`, so it overrides the defaults and an app's unlayered
-  overrides still win. This order holds when `@import 'tailwindcss'` comes **before** `@flxg/ui/theme.css` (as in the
+  overrides still win. This order holds when `@import 'tailwindcss'` comes **before** `@flxgde/ui/theme.css` (as in the
   docs); in the other order our layers would sit below Tailwind's. Presets only set variables, never properties
   (the layers sit above Tailwind's utilities).
 - Components expose **hooks** whose defaults reproduce today's look exactly (verified with computed styles before /
@@ -124,7 +124,7 @@ method parameters and returns, template contexts). The table's template-mode dir
   fallback (`var(--fx-sunken-bg, var(--fx-bg-muted))`), so scoped overrides of the base colors keep working and
   the plain look keeps inheriting. A preset sets them literally. Only `--fx-ring-color` and `--fx-control-*` keep the
   declared-on-every-scope trade-off.
-- Preset files: `projects/ui/styles/themes/<name>.css`, exported as `@flxg/ui/themes/<name>.css` (assets glob and
+- Preset files: `projects/ui/styles/themes/<name>.css`, exported as `@flxgde/ui/themes/<name>.css` (assets glob and
   `exports` in `package.json`). Two blocks inside `@layer fx-theme`: light (`[data-fx-theme='x']` plus a `.light`
   island inside it) and dark (`:is(...)` of the preset element with `.dark`, with a dark ancestor, with a dark
   descendant island; the `:is()` has the highest branch specificity, so dark beats light on the same element).
@@ -166,8 +166,8 @@ method parameters and returns, template contexts). The table's template-mode dir
 - Preferred animated properties: `opacity`, `translate`/`scale`, colors, `box-shadow` and `grid-template-rows`.
   Existing exceptions: progressbar `width`, radio `border-width`, field label `transition-all`, and the indeterminate
   progressbar loop (`1.4s` keyframe animation, `motion-safe` only – a loop, not a transition).
-- Leave animations of overlays: CDK overlays are removed by code, so `fxLeave` / `fxLeaveOverlay` (`@flxg/ui`; building
-  blocks like `FxDropdown` from `@flxg/ui/private`) set `data-leaving` + `inert` on the pane and its content
+- Leave animations of overlays: CDK overlays are removed by code, so `fxLeave` / `fxLeaveOverlay` (`@flxgde/ui`; building
+  blocks like `FxDropdown` from `@flxgde/ui/private`) set `data-leaving` + `inert` on the pane and its content
   root and run the real close (dispose / detach) after `transitionend` or, at the latest, duration + delay + 50 ms;
   with a 0 ms duration (reduced motion) they close synchronously. Style the leave with `data-leaving:` variants next
   to the `starting:` ones. The CDK backdrop fade uses the tokens (`FX_OVERLAY_BACKDROP`, `!` because the CDK's own 400 ms
@@ -239,7 +239,7 @@ Checked against angular.dev/essentials/signal-forms (written for v22) and the `F
 
 ## Shared building blocks
 
-Behavior that several components need lives once in the core (`@flxg/ui`, `projects/ui/src/lib`) or, if internal, in `@flxg/ui/private` (`projects/ui/private`), not in a
+Behavior that several components need lives once in the core (`@flxgde/ui`, `projects/ui/src/lib`) or, if internal, in `@flxgde/ui/private` (`projects/ui/private`), not in a
 component entry point and not in separate packages. These blocks are internal (not documented for apps), so
 they can change freely. Planned after the app scan (2026-11-24):
 
@@ -256,12 +256,12 @@ they can change freely. Planned after the app scan (2026-11-24):
 
 Reusable visual pieces stay normal components that others import: Skeleton (table loading). The paginator is internal to the table (no entry point).
 
-Small helpers added by the clean-code plan (`projects/ui/private`, exported from `@flxg/ui/private`, internal, no stable API; `getPath` is public in `@flxg/ui`): `fxDevWarn(scope,
+Small helpers added by the clean-code plan (`projects/ui/private`, exported from `@flxgde/ui/private`, internal, no stable API; `getPath` is public in `@flxgde/ui`): `fxDevWarn(scope,
 message)` (dev-mode `console.warn`), `FX_FOCUSABLE` (tabbable selector), `fxFormat(template, values)` (`{0}` /
 `{name}` placeholders for labels), `fxIdFragment(value)` (injective id part for option ids), `FX_OPTION_ITEM_SIZE` + `fxItemSizeAttribute(fallback)` (row height input transform for option lists) and
 `FX_VIEWPORT_MARGIN` / `fxConnectedPositions` / `fxLeaveOverlay` (overlay placement and leave animation).
 
-**`FxDropdownTrigger`** (`@flxg/ui/private`) is the shared open / close logic of Select, MultiSelect and TreeSelect:
+**`FxDropdownTrigger`** (`@flxgde/ui/private`) is the shared open / close logic of Select, MultiSelect and TreeSelect:
 a plain class created by the owner (composition, like `FxDropdown`), configured with `FxDropdownTriggerOptions`
 (trigger element, panel template, disabled, `markTouched`, `afterOpen`, `onClosed`). It opens on ArrowDown /
 ArrowUp / Enter / Space, marks the control touched on close and returns the focus to the trigger unless the user
@@ -280,20 +280,20 @@ stable.
 PrimeNG's `virtualScroll` + `virtualScrollItemSize` and renders with `cdk-virtual-scroll-viewport` (fixed item
 size). Keyboard navigation and the active item work on the **data index**, not on DOM elements (most rows are not
 rendered): a `ListKeyManager` over the item array, ids derived from the index for `aria-activedescendant`,
-`aria-setsize` / `aria-posinset` on rendered rows. `keepIndexInView()` (`@flxg/ui/private`) scrolls only as far as
+`aria-setsize` / `aria-posinset` on rendered rows. `keepIndexInView()` (`@flxgde/ui/private`) scrolls only as far as
 needed – the CDK's `scrollToIndex()` always aligns the row to the top. Lazy loading (table, M5) builds on the
 viewport's rendered range.
 
 **Selection is derived from the value.** No `SelectionModel` from `cdk/collections`: the control's `value` model is
 the single source of truth, `isSelected` / `toggleValue` are pure helpers. Option helpers live in the core (no CDK
-import); the option list and the dropdown overlay live in `@flxg/ui/listbox`, so `cdk/a11y` and `cdk/overlay` stay
+import); the option list and the dropdown overlay live in `@flxgde/ui/listbox`, so `cdk/a11y` and `cdk/overlay` stay
 out of the core bundle.
 
 ## Selection controls (M4)
 
-- **Entry points:** core `@flxg/ui` has the pure helpers (`option.ts`, `selection.ts`). `@flxg/ui/listbox` holds the
+- **Entry points:** core `@flxgde/ui` has the pure helpers (`option.ts`, `selection.ts`). `@flxgde/ui/listbox` holds the
   building blocks (option list, `fx-option`, templates, `FxDropdown`, `FxOptionsControl`, `FxDropdownControl`) and the
-  Listbox. Select, MultiSelect and SelectButton sit on top. `keepIndexInView()` lives in `@flxg/ui/private`.
+  Listbox. Select, MultiSelect and SelectButton sit on top. `keepIndexInView()` lives in `@flxgde/ui/private`.
 - **Inheritance instead of copies:** `FxOptionsControl<T>` (options, accessors, groups, filter, templates, virtual scroll
   inputs, `entries`) → `FxDropdownControl<T>` (trigger + popup, open/close, focus) → `FxSelect` / `FxMultiSelect`.
   Listbox extends `FxOptionsControl`. `buildEntries()` turns `options` into flat or grouped, filtered entries once.
@@ -418,7 +418,7 @@ out of the core bundle.
 - **Range value is an object** `FxDateRange { start, end }` (`end` is `null` while picking, no value is `null`), not an array.
 - **First day of the week:** input `firstDayOfWeek`, then `FxConfig.firstDayOfWeek`, then `Intl.Locale#getWeekInfo`
   (fallback Monday); PrimeNG numbering (0 = Sunday).
-- **Popup:** `FxDatePicker` reuses `FxDropdown` from `@flxg/ui/private` (outside click, Escape, Tab) with
+- **Popup:** `FxDatePicker` reuses `FxDropdown` from `@flxgde/ui/private` (outside click, Escape, Tab) with
   `matchWidth: false`; the host (input + buttons) is the overlay origin.
 - **Table date filter:** matching is by day (time ignored) for `Date`, ISO string (date-only = local day) and
   timestamp cells; a filter value of the wrong shape is no filter (not active, does not filter), see `dateFilterValue`.
@@ -427,7 +427,7 @@ out of the core bundle.
 
 ## Bundle coupling of the table date filter
 
-`fx-table-filter-field` imports the date filter statically, so every table bundles `@flxg/ui/datepicker` (calendar,
+`fx-table-filter-field` imports the date filter statically, so every table bundles `@flxgde/ui/datepicker` (calendar,
 popup). Accepted for now (the library is tree-shaken per app, the apps use tables and datepickers together); a
 `@defer` of the date filter would be the fix if a table-only app complains.
 
@@ -447,7 +447,7 @@ complex cases (M4).
   The header id is pushed to the CDK container _and_ set directly, because the container's host binding already ran
   and zoneless apps may not trigger another change detection.
 - Template dialogs: `fx-inline-dialog` and `fx-drawer` open an `ng-template` through the internal helper
-  `FxTemplateDialog` (`@flxg/ui/dialog`), which keeps a `visible` model and a cdk `Dialog` in sync (one effect;
+  `FxTemplateDialog` (`@flxgde/ui/dialog`), which keeps a `visible` model and a cdk `Dialog` in sync (one effect;
   the CDK's `closed` writes `false` back). It always sets the CDK's `disableClose` and implements Escape /
   backdrop dismissal itself, because the CDK ties both to one flag. `FxDialogRef` is provided through the dialog
   injector, so `fx-dialog` works inside the template; projected `<ng-content>` inside the template renders normally.
@@ -504,7 +504,7 @@ a11y chunk into the initial bundle of every app that renders a single form contr
 
 ## Docs search (showcase only)
 
-The showcase search uses `@flxgde/gigamenu` as a **devDependency of the showcase only**; `@flxg/ui` neither imports
+The showcase search uses `@flxgde/gigamenu` as a **devDependency of the showcase only**; `@flxgde/ui` neither imports
 it nor depends on it. `scripts/build-search-index.mjs` generates `projects/showcase/public/search-index.json` on every
 `npm start` / `npm run build` (git-ignored). It holds pages, sections (demo / API titles) and API members, served to
 gigamenu by one provider (`registerProvider('docs', …)`): `search/search-rank.ts` ranks the hits (label match,
@@ -574,7 +574,7 @@ The page is skipped by the agent docs generator.
 
 ## Migration schematic
 
-`ng generate @flxg/ui:primeng-migration` (plan: `docs/plans/primeng-migration.md`, user docs: MIGRATION.md →
+`ng generate @flxgde/ui:primeng-migration` (plan: `docs/plans/primeng-migration.md`, user docs: MIGRATION.md →
 "Automatic migration") lives **inside** the package like the schematics of `@angular/cdk`: `projects/ui/schematics/`
 is no entry point (no `ng-package.json`), it is excluded from `tsconfig.lib.json` and from `ng test ui`, and nothing in
 library code may import it. It is compiled to CommonJS by `scripts/build-schematics.mjs` (part of `build:ui`) into

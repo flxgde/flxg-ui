@@ -1,5 +1,5 @@
 @import 'tailwindcss';
-/* In a consuming app: @import '@flxg/ui/theme.css'; @source '../node_modules/@flxg/ui'; */
+/* In a consuming app: @import '@flxgde/ui/theme.css'; @source '../node_modules/@flxgde/ui'; */
 @import '../../ui/styles/theme.css';
 @import '../../ui/styles/themes/relief.css';
 @import '../../ui/styles/themes/soft.css';
@@ -37,7 +37,7 @@ body {
   color: var(--shiki-dark) !important;
 }
 
-/* Docs search palette (gigamenu): follow the @flxg/ui theme tokens, so primary color, radius and dark mode apply. */
+/* Docs search palette (gigamenu): follow the @flxgde/ui theme tokens, so primary color, radius and dark mode apply. */
 gm-gigamenu {
   --gm-bg: var(--fx-overlay-bg);
   --gm-fg: var(--fx-fg);

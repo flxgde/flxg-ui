@@ -1,5 +1,5 @@
 import { Injectable, inject } from '@angular/core';
-import { FxDialog } from '@flxg/ui/dialog';
+import { FxDialog } from '@flxgde/ui/dialog';
 import { FxConfirmDialog } from './confirm-dialog';
 import { FxConfirmOptions } from './confirm.types';
 

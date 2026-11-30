@@ -1,9 +1,9 @@
 import { NgModule } from '@angular/core';
-import { FxTreeNodeTemplate } from '@flxg/ui/tree';
+import { FxTreeNodeTemplate } from '@flxgde/ui/tree';
 import { FxTreeSelect } from './tree-select';
 
 /**
- * All template-facing tree-select declarables as one standalone import (`fxTreeNode` is the template directive of `@flxg/ui/tree`).
+ * All template-facing tree-select declarables as one standalone import (`fxTreeNode` is the template directive of `@flxgde/ui/tree`).
  *
  * @example
  * ```ts

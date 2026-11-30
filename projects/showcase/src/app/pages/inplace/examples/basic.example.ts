@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { FX_INPLACE } from '@flxg/ui/inplace';
+import { FX_INPLACE } from '@flxgde/ui/inplace';
 
 @Component({
   selector: 'sc-inplace-basic-example',

@@ -1,6 +1,6 @@
 import { Directive, booleanAttribute, computed, contentChild, input, signal } from '@angular/core';
-import { FxFormControl, FxOptionAccessor, injectFxConfig } from '@flxg/ui';
-import { FX_OPTION_ITEM_SIZE, fxItemSizeAttribute, buildEntries } from '@flxg/ui/private';
+import { FxFormControl, FxOptionAccessor, injectFxConfig } from '@flxgde/ui';
+import { FX_OPTION_ITEM_SIZE, fxItemSizeAttribute, buildEntries } from '@flxgde/ui/private';
 import { FxOptionGroupTemplate } from './option-group-template';
 import { FxOptionTemplate } from './option-template';
 

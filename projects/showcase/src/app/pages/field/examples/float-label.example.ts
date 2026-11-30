@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { FxFloatLabel } from '@flxg/ui/field';
-import { FxInput } from '@flxg/ui/input';
+import { FxFloatLabel } from '@flxgde/ui/field';
+import { FxInput } from '@flxgde/ui/input';
 
 @Component({
   selector: 'sc-field-float-label-example',

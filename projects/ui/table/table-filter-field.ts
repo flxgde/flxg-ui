@@ -8,9 +8,9 @@ import {
   model,
   output,
 } from '@angular/core';
-import { injectFxConfig } from '@flxg/ui';
-import { FxInput } from '@flxg/ui/input';
-import { FxSelectButton } from '@flxg/ui/select-button';
+import { injectFxConfig } from '@flxgde/ui';
+import { FxInput } from '@flxgde/ui/input';
+import { FxSelectButton } from '@flxgde/ui/select-button';
 import { FxTableColumn } from './column';
 import { FxTableDateFilter } from './table-date-filter';
 import { FxTableFilterContext } from './table-filter-template';

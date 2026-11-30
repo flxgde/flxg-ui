@@ -1,10 +1,10 @@
 import { ChangeDetectionStrategy, Component, computed, contentChild, input } from '@angular/core';
-import { FX_FIELD_CONTROL } from '@flxg/ui';
+import { FX_FIELD_CONTROL } from '@flxgde/ui';
 import { FLOAT_LABEL_VARIANTS, FxFloatLabelVariant } from './field.styles';
 
 /**
  * Label that sits in the field and floats away once the field is focused or filled. Works with
- * `fxInput` (inputs, selects, textareas) and every @flxg/ui form control (they provide `FX_FIELD_CONTROL`).
+ * `fxInput` (inputs, selects, textareas) and every @flxgde/ui form control (they provide `FX_FIELD_CONTROL`).
  * The label turns red for invalid fields.
  *
  * ```html

@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { FxButton } from '@flxg/ui/button';
-import { FxCheckbox } from '@flxg/ui/checkbox';
-import { FxPopover, FxPopoverTrigger } from '@flxg/ui/popover';
+import { FxButton } from '@flxgde/ui/button';
+import { FxCheckbox } from '@flxgde/ui/checkbox';
+import { FxPopover, FxPopoverTrigger } from '@flxgde/ui/popover';
 
 @Component({
   selector: 'sc-popover-form-example',

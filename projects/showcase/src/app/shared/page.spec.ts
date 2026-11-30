@@ -81,7 +81,7 @@ describe('ScPage import line', () => {
   it('shows the bundle import and reveals all symbols on click', async () => {
     @Component({
       imports: [SC_DOC],
-      template: `<sc-page title="T" importPath="@flxg/ui/x" bundle="FX_X" symbols="FX_X, FxX, FxY"
+      template: `<sc-page title="T" importPath="@flxgde/ui/x" bundle="FX_X" symbols="FX_X, FxX, FxY"
         >x</sc-page
       >`,
     })
@@ -90,7 +90,9 @@ describe('ScPage import line', () => {
     const fixture = TestBed.createComponent(Host);
     await fixture.whenStable();
     const el: HTMLElement = fixture.nativeElement;
-    expect(el.querySelector('header')!.textContent).toContain("import { FX_X } from '@flxg/ui/x'");
+    expect(el.querySelector('header')!.textContent).toContain(
+      "import { FX_X } from '@flxgde/ui/x'",
+    );
     expect(el.querySelector('header')!.textContent).not.toContain('FxY');
 
     el.querySelector<HTMLButtonElement>('header fx-inplace button')!.click();
@@ -103,7 +105,7 @@ describe('ScPage import line', () => {
       imports: [SC_DOC],
       template: `<sc-page
         title="T"
-        importPath="@flxg/ui/a · @flxg/ui/b"
+        importPath="@flxgde/ui/a · @flxgde/ui/b"
         bundle="FX_A"
         symbols="FX_A, FxB"
         >x</sc-page
@@ -114,14 +116,17 @@ describe('ScPage import line', () => {
     const fixture = TestBed.createComponent(Host);
     await fixture.whenStable();
     expect(fixture.nativeElement.querySelector('header').textContent).toContain(
-      "import { FX_A } from '@flxg/ui/a';",
+      "import { FX_A } from '@flxgde/ui/a';",
     );
   });
 
   it('renders one import line per entry point of a multi-entry page', async () => {
     @Component({
       imports: [SC_DOC],
-      template: `<sc-page title="T" importPath="@flxg/ui/a · @flxg/ui/b" symbols="FxA, FxA2 · FxB"
+      template: `<sc-page
+        title="T"
+        importPath="@flxgde/ui/a · @flxgde/ui/b"
+        symbols="FxA, FxA2 · FxB"
         >x</sc-page
       >`,
     })
@@ -133,8 +138,8 @@ describe('ScPage import line', () => {
       (c as HTMLElement).textContent!.trim(),
     );
     expect(lines).toEqual([
-      "import { FxA, FxA2 } from '@flxg/ui/a';",
-      "import { FxB } from '@flxg/ui/b';",
+      "import { FxA, FxA2 } from '@flxgde/ui/a';",
+      "import { FxB } from '@flxgde/ui/b';",
     ]);
   });
 });

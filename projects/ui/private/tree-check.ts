@@ -1,4 +1,4 @@
-import { type FxCheckState, FxTreeNode } from '@flxg/ui';
+import { type FxCheckState, FxTreeNode } from '@flxgde/ui';
 import { childPath, nodeKey } from './tree';
 
 interface Entry {

@@ -1,7 +1,7 @@
 import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { FxTable } from './table';
-import { FxToggle } from '@flxg/ui/toggle';
+import { FxToggle } from '@flxgde/ui/toggle';
 import { FxTableCell } from './table-cell';
 import { FxTableColumn } from './column';
 import { FxSelectionMode } from './table.types';

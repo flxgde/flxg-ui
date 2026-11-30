@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
-import { FxSeverity, FxSize } from '@flxg/ui';
-import { FX_SEVERITY_VARS } from '@flxg/ui/private';
+import { FxSeverity, FxSize } from '@flxgde/ui';
+import { FX_SEVERITY_VARS } from '@flxgde/ui/private';
 
 const SIZES: Record<FxSize, string> = {
   sm: 'h-4 min-w-4 px-1 text-[0.625rem]',

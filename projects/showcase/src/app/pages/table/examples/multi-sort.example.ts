@@ -1,7 +1,7 @@
 import { JsonPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { FxCheckbox } from '@flxg/ui/checkbox';
-import { FxTable, FxTableColumn, FxTableState } from '@flxg/ui/table';
+import { FxCheckbox } from '@flxgde/ui/checkbox';
+import { FxTable, FxTableColumn, FxTableState } from '@flxgde/ui/table';
 
 interface User {
   name: string;

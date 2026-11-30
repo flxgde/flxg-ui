@@ -1,4 +1,4 @@
-import { FxSeverity } from '@flxg/ui';
+import { FxSeverity } from '@flxgde/ui';
 
 /**
  * Tailwind classes that expose a severity as private custom properties: `--_fx-c` (color for backgrounds, borders

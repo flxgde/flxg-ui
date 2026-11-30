@@ -35,8 +35,8 @@ Few, meaningful tests. A test must fail when behavior breaks – and only then.
 ```bash
 npm run build:ui && (cd dist/ui && npm pack --pack-destination <scratch>)
 # in a fresh Angular 21 app (ng new … + tailwindcss, @tailwindcss/postcss, @angular/cdk@21):
-npm i <scratch>/flxg-ui-<version>.tgz
-# styles.css: @import 'tailwindcss'; @import '@flxg/ui/theme.css'; @source '../node_modules/@flxg/ui';
+npm i <scratch>/flxgde-ui-<version>.tgz
+# styles.css: @import 'tailwindcss'; @import '@flxgde/ui/theme.css'; @source '../node_modules/@flxgde/ui';
 ng build   # use a few components incl. overlays; check the generated CSS contains the library classes
 ```
 

@@ -1,7 +1,7 @@
 {
   "$schema": "http://json-schema.org/schema",
   "$id": "FxUiPrimengMigration",
-  "title": "PrimeNG to @flxg/ui migration",
+  "title": "PrimeNG to @flxgde/ui migration",
   "type": "object",
   "properties": {
     "path": {

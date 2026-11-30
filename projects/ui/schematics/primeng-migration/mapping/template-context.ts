@@ -1,5 +1,5 @@
 /**
- * Context variables of PrimeNG template bodies and what they become in @flxg/ui. A variable is declared as
+ * Context variables of PrimeNG template bodies and what they become in @flxgde/ui. A variable is declared as
  * `let-name` (key `$implicit`) or `let-name="key"`. Source: docs/MIGRATION.md (tree table).
  */
 export interface ContextMapping {

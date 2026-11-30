@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { FxButton } from '@flxg/ui/button';
-import { FX_DIALOG } from '@flxg/ui/dialog';
-import { FxInput } from '@flxg/ui/input';
+import { FxButton } from '@flxgde/ui/button';
+import { FX_DIALOG } from '@flxgde/ui/dialog';
+import { FxInput } from '@flxgde/ui/input';
 
 @Component({
   selector: 'sc-dialog-inline-example',

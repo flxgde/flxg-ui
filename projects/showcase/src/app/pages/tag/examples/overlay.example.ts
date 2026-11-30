@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { FxAvatar } from '@flxg/ui/avatar';
-import { FxOverlayBadge } from '@flxg/ui/badge';
-import { FxButton } from '@flxg/ui/button';
+import { FxAvatar } from '@flxgde/ui/avatar';
+import { FxOverlayBadge } from '@flxgde/ui/badge';
+import { FxButton } from '@flxgde/ui/button';
 
 @Component({
   selector: 'sc-tag-overlay-example',

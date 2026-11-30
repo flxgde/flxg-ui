@@ -1,13 +1,13 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
-import { FxButton } from '@flxg/ui/button';
+import { FxButton } from '@flxgde/ui/button';
 import {
   FxDialog,
   FxDialogFooter,
   FxDialogLayout,
   FxDialogRef,
   injectDialogData,
-} from '@flxg/ui/dialog';
-import { FxInput } from '@flxg/ui/input';
+} from '@flxgde/ui/dialog';
+import { FxInput } from '@flxgde/ui/input';
 
 interface User {
   name: string;

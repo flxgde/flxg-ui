@@ -1,9 +1,9 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { FxButton } from '@flxg/ui/button';
-import { FxCheckbox } from '@flxg/ui/checkbox';
-import { FxInput } from '@flxg/ui/input';
-import { FxTag } from '@flxg/ui/tag';
-import { FxToggle } from '@flxg/ui/toggle';
+import { FxButton } from '@flxgde/ui/button';
+import { FxCheckbox } from '@flxgde/ui/checkbox';
+import { FxInput } from '@flxgde/ui/input';
+import { FxTag } from '@flxgde/ui/tag';
+import { FxToggle } from '@flxgde/ui/toggle';
 
 /** Showcase-only: a small set of components to demonstrate scoped token overrides. */
 @Component({

@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { FxChip } from '@flxg/ui/chip';
+import { FxChip } from '@flxgde/ui/chip';
 
 @Component({
   selector: 'sc-chip-basic-example',

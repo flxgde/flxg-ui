@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { FxOptionTemplate } from '@flxg/ui/listbox';
-import { FxSelectButton } from '@flxg/ui/select-button';
+import { FxOptionTemplate } from '@flxgde/ui/listbox';
+import { FxSelectButton } from '@flxgde/ui/select-button';
 
 @Component({
   selector: 'sc-select-button-multiple-example',

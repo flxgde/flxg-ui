@@ -2,7 +2,7 @@ import { LiveAnnouncer } from '@angular/cdk/a11y';
 import { OverlayRef, createGlobalPositionStrategy, createOverlayRef } from '@angular/cdk/overlay';
 import { ComponentPortal } from '@angular/cdk/portal';
 import { Injectable, Injector, inject } from '@angular/core';
-import { FxToastPosition, injectFxConfig } from '@flxg/ui';
+import { FxToastPosition, injectFxConfig } from '@flxgde/ui';
 import { FxToastContainer } from './toast-container';
 import { FxToastStore } from './toast.store';
 import { FxToastMessage, FxToastOptions } from './toast.types';

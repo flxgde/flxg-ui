@@ -1,35 +1,35 @@
-# @flxg/ui
+# @flxgde/ui
 
 Lightweight, signal-only Angular components built on Angular CDK and Tailwind CSS 4.
 
 - Angular 21 / 22, standalone, OnPush, zoneless-ready
 - Only peer dependency besides Angular: `@angular/cdk`
-- Every component is its own entry point (`@flxg/ui/button`, `@flxg/ui/checkbox`, …)
-- `@flxg/ui/private` is internal (shared building blocks, no stability guarantee) – do not import it
+- Every component is its own entry point (`@flxgde/ui/button`, `@flxgde/ui/checkbox`, …)
+- `@flxgde/ui/private` is internal (shared building blocks, no stability guarantee) – do not import it
 - Fully themeable through CSS custom properties (`--fx-*`), dark mode included
 - Form controls support `[(value)]`, `ngModel`, reactive forms and the Signal Forms contract
 
 ## Install
 
 ```bash
-npm i @flxg/ui @angular/cdk
+npm i @flxgde/ui @angular/cdk
 ```
 
 `styles.css`:
 
 ```css
 @import 'tailwindcss';
-@import '@flxg/ui/theme.css';
-@import '@flxg/ui/themes/relief.css'; /* optional preset: relief, soft, sharp */
-@source '../node_modules/@flxg/ui';
-@source not '../node_modules/@flxg/ui/resources';
+@import '@flxgde/ui/theme.css';
+@import '@flxgde/ui/themes/relief.css'; /* optional preset: relief, soft, sharp */
+@source '../node_modules/@flxgde/ui';
+@source not '../node_modules/@flxgde/ui/resources';
 ```
 
 ## Use
 
 ```ts
-import { FxButton } from '@flxg/ui/button';
-import { FxCheckbox } from '@flxg/ui/checkbox';
+import { FxButton } from '@flxgde/ui/button';
+import { FxCheckbox } from '@flxgde/ui/checkbox';
 
 @Component({
   imports: [FxButton, FxCheckbox],
@@ -46,7 +46,7 @@ export class Signup {
 ## Migrating from PrimeNG
 
 ```bash
-ng g @flxg/ui:primeng-migration --path src/app
+ng g @flxgde/ui:primeng-migration --path src/app
 ```
 
 Converts imports, templates, providers and the global theme import as far as possible and leaves

@@ -1,6 +1,6 @@
 import { Injectable, inject } from '@angular/core';
 import { Router } from '@angular/router';
-import { FxConfirm } from '@flxg/ui/confirm';
+import { FxConfirm } from '@flxgde/ui/confirm';
 import { ThemeOverrides } from './pages/theme-designer/theme-css';
 import { ScThemeOverrides } from './pages/theme-designer/theme-overrides';
 import { PRIMARY_PRESETS, accentTokens, presetAccent, radiusTokens } from './theme-presets';

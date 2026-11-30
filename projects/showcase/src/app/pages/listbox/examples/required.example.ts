@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
-import { FxListbox } from '@flxg/ui/listbox';
+import { FxListbox } from '@flxgde/ui/listbox';
 
 @Component({
   selector: 'sc-listbox-required-example',

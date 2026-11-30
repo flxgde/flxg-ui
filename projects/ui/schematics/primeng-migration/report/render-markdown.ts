@@ -10,9 +10,9 @@ const cell = (text: string): string => text.replace(/\|/g, '\\|').replace(/\r?\n
 /** The Markdown written to `flxg-migration-report.md`. `open` are all TODOs left in the migrated files. */
 export function renderReport(report: MigrationReport, open: Map<string, OpenTodo[]>): string {
   const lines = [
-    '# PrimeNG to @flxg/ui migration report',
+    '# PrimeNG to @flxgde/ui migration report',
     '',
-    'Written by `ng g @flxg/ui:primeng-migration`. A later run overwrites this file; it is not read by the migration.',
+    'Written by `ng g @flxgde/ui:primeng-migration`. A later run overwrites this file; it is not read by the migration.',
     '',
     `- Files scanned: ${report.scanned}`,
     `- Files changed: ${report.files.size}`,

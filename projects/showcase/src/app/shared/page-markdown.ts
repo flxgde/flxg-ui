@@ -1,6 +1,6 @@
 import { LiveAnnouncer } from '@angular/cdk/a11y';
 import { ChangeDetectionStrategy, Component, inject, input } from '@angular/core';
-import { FxButton } from '@flxg/ui/button';
+import { FxButton } from '@flxgde/ui/button';
 import { copyFeedback } from './copy-feedback';
 import { copyViaSelection } from './copy-via-selection';
 

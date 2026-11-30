@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import { FxButton } from '@flxg/ui/button';
-import { FxSelectButton } from '@flxg/ui/select-button';
-import { FX_TABS } from '@flxg/ui/tabs';
+import { FxButton } from '@flxgde/ui/button';
+import { FxSelectButton } from '@flxgde/ui/select-button';
+import { FX_TABS } from '@flxgde/ui/tabs';
 import { SC_DOC } from '../../shared';
 import { THEME_PRESETS } from '../../theme-presets';
 import { ThemeService } from '../../theme.service';

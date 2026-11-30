@@ -8,7 +8,7 @@ import {
   inject,
   input,
 } from '@angular/core';
-import { injectFxConfig, injectId } from '@flxg/ui';
+import { injectFxConfig, injectId } from '@flxgde/ui';
 import { FxDialogRef } from './dialog-ref';
 
 /**

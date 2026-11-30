@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { FxSlider } from '@flxg/ui/slider';
+import { FxSlider } from '@flxgde/ui/slider';
 
 @Component({
   selector: 'sc-slider-states-example',

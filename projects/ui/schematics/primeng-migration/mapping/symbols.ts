@@ -6,13 +6,13 @@ export const symbols: SymbolMapping[] = [
   {
     replace: 'MenuItem',
     from: 'primeng/api',
-    to: '@flxg/ui/menu',
+    to: '@flxgde/ui/menu',
     replaceWith: 'FxMenuItem',
     todo: 'menuitem-breadcrumb',
   },
   { replace: 'SelectItem', from: 'primeng/api', to: null, replaceWith: null, todo: 'selectitem' },
   // PrimeNG 21 has no `OrgChartNode`: `p-organization-chart` takes `TreeNode` too.
-  { replace: 'TreeNode', from: 'primeng/api', to: '@flxg/ui', replaceWith: 'FxTreeNode' },
+  { replace: 'TreeNode', from: 'primeng/api', to: '@flxgde/ui', replaceWith: 'FxTreeNode' },
   // Services stay in the code (decision 3: v1 only reports them with the target snippet).
   {
     replace: 'MessageService',
@@ -38,7 +38,7 @@ export const symbols: SymbolMapping[] = [
   {
     replace: 'DynamicDialogRef',
     from: 'primeng/dynamicdialog',
-    to: '@flxg/ui/dialog',
+    to: '@flxgde/ui/dialog',
     replaceWith: 'FxDialogRef',
     todo: 'dialog-ref',
   },

@@ -19,7 +19,7 @@ export interface ProviderResult {
   todos: number;
 }
 
-const BY_HAND = 'Add `provideFxUi()` (from `@flxg/ui`) to the providers by hand.';
+const BY_HAND = 'Add `provideFxUi()` (from `@flxgde/ui`) to the providers by hand.';
 
 /**
  * Adds `provideFxUi()` next to `providePrimeNG(...)`. `keep` (PrimeNG imports remain anywhere in the
@@ -83,7 +83,7 @@ export function providerEdits(source: string, keep: boolean, insertTodos: boolea
     if (keys.length)
       todo(
         todoAnchor(anchor),
-        `\`providePrimeNG({ ${keys.join(', ')} })\` became \`provideFxUi()\`; its options were dropped. Configure @flxg/ui via provideFxUi({ … }) and the theme CSS (docs/MIGRATION.md, theming).`,
+        `\`providePrimeNG({ ${keys.join(', ')} })\` became \`provideFxUi()\`; its options were dropped. Configure @flxgde/ui via provideFxUi({ … }) and the theme CSS (docs/MIGRATION.md, theming).`,
       );
   });
   for (const [array, decisions] of arrays)
@@ -94,7 +94,7 @@ export function providerEdits(source: string, keep: boolean, insertTodos: boolea
   for (const from of gone)
     todo(
       todoAnchor(anchor),
-      `The PrimeNG theme preset \`${from}\` is no longer used and its import was removed. Pick a @flxg/ui preset in the global stylesheet (\`@import '@flxg/ui/themes/relief.css'\`, soft or sharp; docs/MIGRATION.md, theming).`,
+      `The PrimeNG theme preset \`${from}\` is no longer used and its import was removed. Pick a @flxgde/ui preset in the global stylesheet (\`@import '@flxgde/ui/themes/relief.css'\`, soft or sharp; docs/MIGRATION.md, theming).`,
     );
 
   const replacement: string[] = [];

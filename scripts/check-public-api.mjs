@@ -1,11 +1,11 @@
 // Guards the public API cut (docs/plans/api-cut.md). Part of `npm run lint`.
 //  1. no `export *` in an entry point barrel (projects/ui/**/index.ts, projects/ui/src/public-api.ts),
-//  2. no public .d.ts (dist/ui/types/flxg-ui*.d.ts, not flxg-ui-private) declares a symbol it does not export (the
+//  2. no public .d.ts (dist/ui/types/flxgde-ui*.d.ts, not flxgde-ui-private) declares a symbol it does not export (the
 //     generated d.ts of an exported class references it, so a consumer sees a dangling name) or imports
-//     `@flxg/ui/private`. Needs a library build: skipped with a note when dist/ui/types is missing, required
+//     `@flxgde/ui/private`. Needs a library build: skipped with a note when dist/ui/types is missing, required
 //     (`--require-types`) by `npm run build:ui`, which runs it right after `ng build ui`. A stale dist can give
 //     stale results, rebuild first.
-//  3. nothing in projects/showcase imports `@flxg/ui/private` (the showcase uses the public API only, like an app).
+//  3. nothing in projects/showcase imports `@flxgde/ui/private` (the showcase uses the public API only, like an app).
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -41,10 +41,10 @@ for (const file of barrels) {
 let typeFiles = [];
 if (existsSync(TYPES)) {
   typeFiles = readdirSync(TYPES).filter(
-    (f) => /^flxg-ui(-.+)?\.d\.ts$/.test(f) && f !== 'flxg-ui-private.d.ts',
+    (f) => /^flxgde-ui(-.+)?\.d\.ts$/.test(f) && f !== 'flxgde-ui-private.d.ts',
   );
   if (!typeFiles.length && process.argv.includes('--require-types')) {
-    problems.push(`${TYPES} contains no flxg-ui*.d.ts files – run \`ng build ui\` first`);
+    problems.push(`${TYPES} contains no flxgde-ui*.d.ts files – run \`ng build ui\` first`);
   }
   for (const name of typeFiles) {
     const text = readFileSync(join(TYPES, name), 'utf8');
@@ -73,9 +73,9 @@ if (existsSync(TYPES)) {
         `${TYPES}/${name}: ${leaked.length} declaration(s) referenced but not exported (${shown}) – export the type or do not expose it in a public signature`,
       );
     }
-    if (/(?:from\s*|import\s*\(\s*)['"]@flxg\/ui\/private['"]/.test(text)) {
+    if (/(?:from\s*|import\s*\(\s*)['"]@flxgde\/ui\/private['"]/.test(text)) {
       problems.push(
-        `${TYPES}/${name}: references @flxg/ui/private – a consumer cannot resolve it as API`,
+        `${TYPES}/${name}: references @flxgde/ui/private – a consumer cannot resolve it as API`,
       );
     }
   }
@@ -90,8 +90,8 @@ for (const file of walk(SHOWCASE).filter((f) => /\.(ts|html|md)$/.test(f))) {
   readFileSync(file, 'utf8')
     .split('\n')
     .forEach((line, i) => {
-      if (line.includes('@flxg/ui/private')) {
-        problems.push(`${file}:${i + 1}: the showcase must not use @flxg/ui/private (internal)`);
+      if (line.includes('@flxgde/ui/private')) {
+        problems.push(`${file}:${i + 1}: the showcase must not use @flxgde/ui/private (internal)`);
       }
     });
 }
@@ -101,5 +101,5 @@ if (problems.length) {
   process.exit(1);
 }
 console.log(
-  `public API: ${barrels.length} barrels checked, no export *, ${typeFiles.length} public d.ts files checked, showcase free of @flxg/ui/private`,
+  `public API: ${barrels.length} barrels checked, no export *, ${typeFiles.length} public d.ts files checked, showcase free of @flxgde/ui/private`,
 );

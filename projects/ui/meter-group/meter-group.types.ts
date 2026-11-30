@@ -1,4 +1,4 @@
-import { FxSeverity } from '@flxg/ui';
+import { FxSeverity } from '@flxgde/ui';
 
 /** One segment of an `fx-meter-group`. */
 export interface FxMeterItem {

@@ -1,8 +1,8 @@
 import { JsonPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { FxInput } from '@flxg/ui/input';
-import { FxTag } from '@flxg/ui/tag';
-import { FxTable, FxTableCell, FxTableColumn, FxTableState } from '@flxg/ui/table';
+import { FxInput } from '@flxgde/ui/input';
+import { FxTag } from '@flxgde/ui/tag';
+import { FxTable, FxTableCell, FxTableColumn, FxTableState } from '@flxgde/ui/table';
 
 interface Member {
   id: number;

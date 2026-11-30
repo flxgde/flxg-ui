@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { FxButton } from '@flxg/ui/button';
-import { FxInput } from '@flxg/ui/input';
-import { FxTooltip } from '@flxg/ui/tooltip';
+import { FxButton } from '@flxgde/ui/button';
+import { FxInput } from '@flxgde/ui/input';
+import { FxTooltip } from '@flxgde/ui/tooltip';
 
 @Component({
   selector: 'sc-tooltip-icon-example',

@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { FxSelect } from '@flxg/ui/select';
+import { FxSelect } from '@flxgde/ui/select';
 import { FxTable } from './table';
 import { FxTableFilter } from './table-filter-button';
 import { FxTableFilterTemplate } from './table-filter-template';

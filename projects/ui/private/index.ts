@@ -1,5 +1,5 @@
 /*
- * @flxg/ui/private: building blocks that several entry points share. Internal, no stability guarantee,
+ * @flxgde/ui/private: building blocks that several entry points share. Internal, no stability guarantee,
  * do not import in apps. Exports are explicit; add a symbol only when another entry point needs it.
  */
 export { CHECKBOX_BOX, CHECKBOX_BOX_ON, CHECKBOX_GLYPH } from './checkbox/checkbox.styles';

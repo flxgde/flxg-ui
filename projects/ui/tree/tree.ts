@@ -15,16 +15,16 @@ import {
   viewChild,
   viewChildren,
 } from '@angular/core';
-import { FxFlatNode, FxTreeNode, injectFxConfig, injectId } from '@flxg/ui';
+import { FxFlatNode, FxTreeNode, injectFxConfig, injectId } from '@flxgde/ui';
 import {
   createTreeKeyHandler,
   flattenTree,
   selectionState,
   toggleSelection,
   treeTemplateFor,
-} from '@flxg/ui/private';
-import { FxInput } from '@flxg/ui/input';
-import { FxSpinner } from '@flxg/ui/spinner';
+} from '@flxgde/ui/private';
+import { FxInput } from '@flxgde/ui/input';
+import { FxSpinner } from '@flxgde/ui/spinner';
 import { FxTreeNodeItem } from './tree-node';
 import { FxTreeNodeTemplate } from './tree-node-template';
 import { warnMissingTreeName } from './tree-dev';

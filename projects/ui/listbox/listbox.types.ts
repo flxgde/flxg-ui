@@ -1,5 +1,5 @@
 import { TemplateRef } from '@angular/core';
-import { FxOptionEntry, FxOptionGroupItem, FxOptionItem } from '@flxg/ui';
+import { FxOptionEntry, FxOptionGroupItem, FxOptionItem } from '@flxgde/ui';
 
 export function isOptionGroup(entry: FxOptionEntry): entry is FxOptionGroupItem {
   return 'items' in entry;

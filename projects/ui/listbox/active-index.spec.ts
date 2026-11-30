@@ -1,5 +1,5 @@
 import { indexOfActive } from './active-index';
-import { FxOptionItem } from '@flxg/ui';
+import { FxOptionItem } from '@flxgde/ui';
 
 const items = (...values: unknown[]) => values.map((value) => ({ value }) as FxOptionItem);
 

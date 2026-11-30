@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input, output, signal } from '@angular/core';
-import { injectFxConfig } from '@flxg/ui';
+import { injectFxConfig } from '@flxgde/ui';
 import { buildDayCells } from './calendar-model';
 import * as styles from './calendar.styles';
 import { FxDateRange } from './date-range';

@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
-import { FxTreeNode } from '@flxg/ui';
-import { FxTreeTable, FxTreeTableColumn } from '@flxg/ui/tree-table';
+import { FxTreeNode } from '@flxgde/ui';
+import { FxTreeTable, FxTreeTableColumn } from '@flxgde/ui/tree-table';
 
 @Component({
   selector: 'sc-tree-table-checkbox-example',
