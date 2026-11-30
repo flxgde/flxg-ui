@@ -477,8 +477,10 @@ a11y chunk into the initial bundle of every app that renders a single form contr
 
 The showcase search uses `@flxgde/gigamenu` as a **devDependency of the showcase only**; `@flxg/ui` neither imports
 it nor depends on it. `scripts/build-search-index.mjs` generates `projects/showcase/public/search-index.json` on every
-`npm start` / `npm run build` (git-ignored). It holds pages, sections (demo / API titles) and API members, which are
-registered with gigamenu as commands. PrimeNG names from `docs/MIGRATION.md` are keywords ("p-table" finds Table).
+`npm start` / `npm run build` (git-ignored). It holds pages, sections (demo / API titles) and API members, served to
+gigamenu by one provider (`registerProvider('docs', …)`): `search/search-rank.ts` ranks the hits (label match,
+then page before section before API member, then index order) – gigamenu's own filter keeps registration order. An
+empty query shows the first index entries. PrimeNG names from `docs/MIGRATION.md` are keywords ("p-table" finds Table).
 Gigamenu is themed through its `--gm-*` variables, mapped to our `--fx-*` tokens.
 
 Known limitations:

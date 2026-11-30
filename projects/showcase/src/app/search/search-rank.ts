@@ -19,11 +19,12 @@ function labelQuality(label: string, words: string[]): number {
 
 /**
  * Filters the index by all query words (label, description, keywords) and ranks the hits: a better label match
- * first, then pages before sections before API members, then index order. Pure so it can be tested.
+ * first, then pages before sections before API members, then index order. An empty query returns the whole index
+ * in order (the palette shows its first entries). Pure so it can be tested.
  */
 export function rankSearch(entries: readonly SearchEntry[], query: string): SearchEntry[] {
   const words = query.toLowerCase().trim().split(/\s+/).filter(Boolean);
-  if (words.length === 0) return [];
+  if (words.length === 0) return [...entries]; // empty query: the index in its own order (pages first)
   const ranked: { entry: SearchEntry; quality: number; index: number }[] = [];
   entries.forEach((entry, index) => {
     const text = [entry.label, entry.description, ...entry.keywords].join(' ').toLowerCase();

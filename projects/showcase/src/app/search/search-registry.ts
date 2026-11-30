@@ -23,7 +23,7 @@ export class SearchRegistry {
         commandTag: 'API',
         pageBadge: '#',
         commandBadge: '{}',
-        noResults: 'Type to search – no match for an empty or unknown term',
+        noResults: 'No matching component, section or API member',
       },
     });
   }
@@ -59,7 +59,7 @@ export class SearchRegistry {
               );
             },
           })),
-      { minQueryLength: 1, debounceMs: 0 },
+      { minQueryLength: 0, debounceMs: 0 },
     );
   }
 }

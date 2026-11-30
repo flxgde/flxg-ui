@@ -27,6 +27,6 @@ describe('rankSearch', () => {
       'Button › Sizes',
       'Button > disabled',
     ]);
-    expect(rankSearch(index, '  ')).toEqual([]);
+    expect(rankSearch(index, '  ')).toEqual(index); // empty query: index order, like before the ranking
   });
 });
