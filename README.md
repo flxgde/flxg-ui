@@ -29,4 +29,5 @@ npm run build    # library + showcase
 npm run build:ui && cd dist/ui && npm publish --access public
 ```
 
-or push a `v*` tag – CI publishes (`NPM_TOKEN` secret required).
+or push a `v*` tag – CI publishes (`NPM_TOKEN` secret required). `npm run build:ui` ends with
+`scripts/check-package.mjs`, which checks the tarball contents (`npm pack --dry-run` in `dist/ui`).

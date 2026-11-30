@@ -1,8 +1,17 @@
 {
   "name": "@flxgde/ui",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "Lightweight, signal-only Angular UI components built on Angular CDK and Tailwind CSS 4.",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/flxgde/flxg-ui.git",
+    "directory": "projects/ui"
+  },
+  "homepage": "https://github.com/flxgde/flxg-ui#readme",
+  "bugs": {
+    "url": "https://github.com/flxgde/flxg-ui/issues"
+  },
   "keywords": [
     "angular",
     "components",

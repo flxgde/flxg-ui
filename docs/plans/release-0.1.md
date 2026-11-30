@@ -106,3 +106,9 @@ Per step: lint, test, build pass; docs updated (ROADMAP is the main session's). 
   to `flxgde`? Consumers / tooling do not read it yet, so renaming later is cheap.
 - Step 0: `docs/ROADMAP.md` still contains 17 `@flxg/` mentions (not touched on purpose, main session updates it) –
   rename them together with the ticks.
+- Step 1: `LICENSE` is copied into `dist/ui` by a `node -e copyFileSync` step in `build:ui` (ng-packagr refuses assets
+  from outside the project root, so an `ng-package.json` asset entry does not work); the root `LICENSE` stays the
+  single source. Copyright line: `Copyright (c) 2026 flxgde`, change if the owner wants a real name.
+- Step 1: `projects/ui/README.md` links only the GitHub repo for docs until the docs host is known (step 4).
+- Step 1: `check-package.mjs` also requires `CHANGELOG.md` automatically as soon as `projects/ui/CHANGELOG.md`
+  exists (step 2 needs no script change, but the CHANGELOG must then be in the ng-package assets).

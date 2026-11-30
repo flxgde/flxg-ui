@@ -15,7 +15,7 @@ Lightweight, signal-only Angular components built on Angular CDK and Tailwind CS
 npm i @flxgde/ui @angular/cdk
 ```
 
-`styles.css`:
+Add the theme to your global stylesheet (Tailwind CSS 4 is required, it generates the component classes):
 
 ```css
 @import 'tailwindcss';
@@ -23,6 +23,15 @@ npm i @flxgde/ui @angular/cdk
 @import '@flxgde/ui/themes/relief.css'; /* optional preset: relief, soft, sharp */
 @source '../node_modules/@flxgde/ui';
 @source not '../node_modules/@flxgde/ui/resources';
+```
+
+The `@source` paths are relative to the stylesheet (here `src/styles.css`). Dark mode: add the class `dark` or
+`data-theme="dark"` to an ancestor such as `<html>`.
+
+`provideFxUi()` is optional and only sets global defaults (`size`, `locale`, `firstDayOfWeek`, `labels`, `toast`):
+
+```ts
+bootstrapApplication(App, { providers: [provideFxUi({ locale: 'de-DE' })] });
 ```
 
 ## Use
@@ -43,20 +52,11 @@ export class Signup {
 }
 ```
 
-## Migrating from PrimeNG
-
-```bash
-ng g @flxgde/ui:primeng-migration --path src/app
-```
-
-Converts imports, templates, providers and the global theme import as far as possible and leaves
-`TODO(flxg-migration)` comments (find them with `grep -rn "TODO(flxg-migration)" src`) plus a
-`flxg-migration-report.md` for the rest. Re-runs are safe, both libraries can coexist. Mapping and details:
-`resources/guides/migration.md`.
-
 ## Components
 
-button · input · checkbox · radio · toggle · tag · badge · spinner · card · panel · toast · dialog · confirm · tooltip · popover · menu
+Form controls, selection, overlays, table, trees, navigation and layout, display: 43 entry points, one per
+component. The full list with API and examples is in `resources/components/index.md` inside the package, or in the
+[repository](https://github.com/flxgde/flxg-ui).
 
 ## Theming
 
@@ -72,6 +72,17 @@ button · input · checkbox · radio · toggle · tag · badge · spinner · car
 
 Overrides work globally, per subtree and per instance (`style="--fx-button-radius: 999px"`).
 
+## Migrating from PrimeNG
+
+```bash
+ng g @flxgde/ui:primeng-migration --path src/app
+```
+
+Converts imports, templates, providers and the global theme import as far as possible and leaves
+`TODO(flxg-migration)` comments (find them with `grep -rn "TODO(flxg-migration)" src`) plus a
+`flxg-migration-report.md` for the rest. Re-runs are safe, both libraries can coexist. Mapping and details:
+`resources/guides/migration.md`.
+
 ## For AI agents
 
 The package ships markdown docs for coding agents, announced in `package.json` under the `flxg` key (same shape as
@@ -79,6 +90,15 @@ Angular's `angular` key): `resources/best-practices.md` (rules for using the lib
 (one file per component with API, examples and PrimeNG migration notes, start with `index.md`) plus
 `resources/guides/` (getting started, theming, forms, automatic PrimeNG migration).
 
+## Compatibility
+
+Angular 21 and 22 (peer dependencies `@angular/core`, `@angular/common`, `@angular/forms`, `@angular/router`,
+`@angular/cdk`). No other runtime dependencies. `@flxgde/ui/private` is internal and has no stability guarantee.
+
+## Links
+
+- Source, issues and docs: https://github.com/flxgde/flxg-ui
+
 ## License
 
-MIT
+MIT, see `LICENSE`.

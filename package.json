@@ -8,7 +8,7 @@
     "start": "ng serve showcase",
     "prebuild": "npm run search-index && npm run agent-docs && node scripts/check-contrast.mjs",
     "build": "npm run build:ui && ng build showcase",
-    "build:ui": "ng build ui && node scripts/check-public-api.mjs --require-types && node scripts/build-schematics.mjs && node scripts/build-agent-docs.mjs",
+    "build:ui": "ng build ui && node scripts/check-public-api.mjs --require-types && node -e \"require('fs').copyFileSync('LICENSE','dist/ui/LICENSE')\" && node scripts/build-schematics.mjs && node scripts/build-agent-docs.mjs && node scripts/check-package.mjs",
     "agent-docs": "node scripts/build-agent-docs.mjs",
     "watch:ui": "ng build ui --watch --configuration development",
     "test": "ng test ui --watch=false && ng test showcase --watch=false && npm run test:schematics",
