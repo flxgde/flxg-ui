@@ -7,6 +7,7 @@
   "assets": [
     { "input": "styles", "glob": "**/*.css", "output": "styles" },
     { "input": "resources", "glob": "**/*.md", "output": "resources" },
-    "README.md"
+    "README.md",
+    "CHANGELOG.md"
   ]
 }
