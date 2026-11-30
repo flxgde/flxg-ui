@@ -26,7 +26,7 @@ Do them in this order, because npm binds a trusted publisher to the repository n
    manual publish: skip it, tag `v0.1.0` and temporarily publish with a granular token – not recommended (owner
    2026-11-30: manual first publish). Pushing the tag `v0.1.0` afterwards is fine: CI skips a version that is already
    on npm.
-3. **Name the docs host** (target and access) for the `deploy-docs` placeholder job added in release plan step 4.
+3. **Name the docs host** (target and access) for the `deploy-docs` placeholder job in `ci.yml`: transfer method, target directory, secrets, and the sub path if any (`DOCS_BASE_PATH`). CI already builds the docs per tag (artifact `docs-vX.Y`, tree `vX.Y/` plus root files and `versions.json` for the latest release); only the upload is missing. Try the build locally with `npm run prebuild && node scripts/build-docs.mjs v0.1.0 /tmp/docs-site`.
 4. **Optional, not urgent: rename the local folder** `flxg-utils` to `flxg-ui` when no Claude session or dev server
    runs in it. Claude Code keys its project memory by the folder path, so copy
    `~/.claude/projects/-home-flxg-flxgde-flxg-utils/` to `~/.claude/projects/-home-flxg-flxgde-flxg-ui/` first.

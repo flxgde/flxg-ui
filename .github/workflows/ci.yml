@@ -69,3 +69,49 @@ jobs:
       - if: env.SKIP_PUBLISH != '1'
         run: npm publish --access public --provenance --tag "$NPM_TAG"
         working-directory: dist/ui
+
+  # Versioned docs: one showcase build per release tag under /vX.Y/ (the latest release also at the root), plus
+  # versions.json for the version picker. Prereleases get no docs. The artifact is what the deploy job ships.
+  docs:
+    if: startsWith(github.ref, 'refs/tags/v') && !contains(github.ref_name, '-')
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # all tags: versions.json is generated from them
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run prebuild # search index, llms files
+      - run: node scripts/build-docs.mjs "$GITHUB_REF_NAME" dist/docs
+        env:
+          DOCS_BASE_PATH: / # set to e.g. /ui/ when the docs live in a sub path of the host
+      - name: Artifact name
+        run: echo "DOCS_ARTIFACT=docs-$(echo "$GITHUB_REF_NAME" | sed -E 's/^(v[0-9]+\.[0-9]+).*/\1/')" >> "$GITHUB_ENV"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ env.DOCS_ARTIFACT }}
+          path: dist/docs
+
+  # TODO(owner): placeholder, disabled on purpose. Fill in once the docs host and its access are named (see
+  # docs/RELEASING.md, "Docs host"). Do not invent secrets here: add them in Settings, Secrets and variables first.
+  # The artifact `docs-vX.Y` holds the complete tree to merge into the host's web root (vX.Y/, and the root files
+  # plus versions.json when this tag is the latest release): copy without deleting other versions' directories.
+  deploy-docs:
+    if: false
+    needs: docs
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: docs-v*
+          path: dist/docs
+          merge-multiple: true
+      # - name: Deploy to the docs host
+      #   run: echo "TODO: rsync/scp/upload dist/docs/ to the host, e.g. rsync -az dist/docs/ \"$DOCS_TARGET\""
+      #   env:
+      #     DOCS_TARGET: ${{ secrets.DOCS_TARGET }}  # TODO(owner): name and create the secret(s)
+      - run: echo "deploy-docs is a placeholder, nothing deployed" && exit 1

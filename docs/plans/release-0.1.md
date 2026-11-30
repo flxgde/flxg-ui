@@ -1,6 +1,6 @@
 # Release 0.1.0: implementation plan
 
-Status: steps 0–3 done (2026-11-30), step 4 open. Written for `milestone-implementer`, one step per run, steps in order. Read
+Status: steps 0–4 done (2026-11-30). Written for `milestone-implementer`, one step per run, steps in order. Read
 `CLAUDE.md`, `docs/CONVENTIONS.md`, `docs/ARCHITECTURE.md` and the ROADMAP sections "Versioned docs" and "Open TODOs".
 
 Goal: everything is ready so that the owner only has to do the account steps (trusted publisher, docs host) and push the tag `v0.1.0`. Nothing is published or pushed by the agents.
@@ -122,3 +122,7 @@ Per step: lint, test, build pass; docs updated (ROADMAP is the main session's). 
   Not verifiable locally: the workflow itself (only YAML syntax was checked; actionlint is not installed).
 - Owner 2026-11-30: 0.1.0 is published manually once (then trusted publisher); both CI jobs run on Node 24. CI skips
   a version that is already on npm, so pushing `v0.1.0` after the manual publish does not fail.
+- Step 4: implemented as `scripts/build-docs.mjs <tag> <out>` (builds `vX.Y/`, and the root when the tag is the latest, plus `versions.json` from `scripts/build-versions.mjs`), CI jobs `docs` (tags without a prerelease suffix, artifact `docs-vX.Y`) and `deploy-docs` (`if: false` placeholder). The showcase already used relative URLs only, so only `--base-href` was needed; the picker is `sc-version-picker` (hidden when `versions.json` is missing). Every build also gets a `404.html` copy of `index.html` for deep links on static hosts.
+- Step 4, owner must provide for the deploy: host and access method (SSH/rsync, SFTP, S3, ...), target directory and the secret(s) in GitHub. The host must (a) serve `index.html` of the matching `vX.Y/` (or of the root) for unknown paths, or use the `404.html` fallback, (b) merge each artifact into the web root without deleting other versions' directories. If the docs live in a sub path of the host, set `DOCS_BASE_PATH` (e.g. `/ui/`) in the `docs` job.
+- Step 4: a patch release (`v0.1.1`) rebuilds `v0.1/`; an older minor is never rebuilt, so it keeps the `versions.json` of its time (the picker reads the root `versions.json`, which the latest build always refreshes). A tag that is not the highest minor (backport) does not touch the root.
+- Step 4: not verifiable locally: the workflow itself (YAML syntax only), the deploy, real host fallback behaviour.

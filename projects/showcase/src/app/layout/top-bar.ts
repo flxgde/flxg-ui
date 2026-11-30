@@ -7,6 +7,7 @@ import { SearchButton } from '../search/search-button';
 import { MobileDrawer } from './mobile-drawer';
 import { ThemeMenu } from './theme-menu';
 import { ThemeMenuState } from './theme-menu-state';
+import { VersionPicker } from './version-picker';
 
 /**
  * Sticky top bar on all widths: navigation button (phones), logo, search and the Theme menu. The drawer and the
@@ -16,7 +17,7 @@ import { ThemeMenuState } from './theme-menu-state';
 @Component({
   selector: 'sc-top-bar',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterLink, SearchButton, MobileDrawer, ThemeMenu],
+  imports: [RouterLink, SearchButton, MobileDrawer, ThemeMenu, VersionPicker],
   host: {
     class:
       'sticky top-0 z-10 flex h-14 shrink-0 items-center gap-3 border-b border-fx-border bg-fx-bg-muted px-4 md:px-5',
