@@ -112,3 +112,6 @@ Per step: lint, test, build pass; docs updated (ROADMAP is the main session's). 
 - Step 1: `projects/ui/README.md` links only the GitHub repo for docs until the docs host is known (step 4).
 - Step 1: `check-package.mjs` also requires `CHANGELOG.md` automatically as soon as `projects/ui/CHANGELOG.md`
   exists (step 2 needs no script change, but the CHANGELOG must then be in the ng-package assets).
+- Main session (review of steps 0–1, 2026-11-30): ROADMAP renamed; `flxg` key renamed to `flxgde` (owner); copyright
+  stays `flxgde` (owner); `rxjs` declared as peer (same range as `@angular/core`); source maps keep shipping like the
+  Angular packages do; the `NPM_TOKEN` sentence in the root README is fixed in step 3.

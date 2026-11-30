@@ -544,7 +544,7 @@ Decisions behind the responsive docs (details in `docs/CONVENTIONS.md` → Showc
 
 ## Agent docs
 
-The npm package ships markdown for AI agents, announced in `projects/ui/package.json` under the `flxg` key
+The npm package ships markdown for AI agents, announced in `projects/ui/package.json` under the `flxgde` key
 (`bestPractices`, `docs`; modelled on Angular's `angular` key). `projects/ui/resources/best-practices.md` is hand-written
 and copied by the ng-package `assets`. Component and guide pages are generated at build time from the showcase into
 `dist/ui/resources/` and not committed, see `docs/plans/agent-docs.md`; hand-written guides in

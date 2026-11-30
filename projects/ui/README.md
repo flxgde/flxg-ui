@@ -31,12 +31,17 @@ The `@source` paths are relative to the stylesheet (here `src/styles.css`). Dark
 `provideFxUi()` is optional and only sets global defaults (`size`, `locale`, `firstDayOfWeek`, `labels`, `toast`):
 
 ```ts
+import { bootstrapApplication } from '@angular/platform-browser';
+import { provideFxUi } from '@flxgde/ui';
+import { App } from './app/app';
+
 bootstrapApplication(App, { providers: [provideFxUi({ locale: 'de-DE' })] });
 ```
 
 ## Use
 
 ```ts
+import { Component, signal } from '@angular/core';
 import { FxButton } from '@flxgde/ui/button';
 import { FxCheckbox } from '@flxgde/ui/checkbox';
 
@@ -54,7 +59,7 @@ export class Signup {
 
 ## Components
 
-Form controls, selection, overlays, table, trees, navigation and layout, display: 43 entry points, one per
+Form controls, selection, overlays, table, trees, navigation and layout, display: 42 component entry points, one per
 component. The full list with API and examples is in `resources/components/index.md` inside the package, or in the
 [repository](https://github.com/flxgde/flxg-ui).
 
@@ -85,7 +90,7 @@ Converts imports, templates, providers and the global theme import as far as pos
 
 ## For AI agents
 
-The package ships markdown docs for coding agents, announced in `package.json` under the `flxg` key (same shape as
+The package ships markdown docs for coding agents, announced in `package.json` under the `flxgde` key (same shape as
 Angular's `angular` key): `resources/best-practices.md` (rules for using the library) and `resources/components/`
 (one file per component with API, examples and PrimeNG migration notes, start with `index.md`) plus
 `resources/guides/` (getting started, theming, forms, automatic PrimeNG migration).

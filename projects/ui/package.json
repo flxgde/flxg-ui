@@ -20,7 +20,7 @@
     "tailwind",
     "signals"
   ],
-  "flxg": {
+  "flxgde": {
     "bestPractices": {
       "format": "markdown",
       "path": "./resources/best-practices.md"
@@ -35,7 +35,8 @@
     "@angular/common": ">=21.0.0 <23.0.0",
     "@angular/core": ">=21.0.0 <23.0.0",
     "@angular/forms": ">=21.0.0 <23.0.0",
-    "@angular/router": ">=21.0.0 <23.0.0"
+    "@angular/router": ">=21.0.0 <23.0.0",
+    "rxjs": "^6.5.3 || ^7.4.0"
   },
   "dependencies": {
     "tslib": "^2.3.0"

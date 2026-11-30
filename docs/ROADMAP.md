@@ -284,21 +284,21 @@ model, lenient filter, slim TreeTable, simple OrganizationChart).
 - [x] Verify the Signal Forms `[formField]` integration (contract test + showcase example)
 - [ ] Precompiled CSS build for apps without Tailwind (optional)
 - [ ] First publish (`0.x`) as `@flxgde/ui` (owner 2026-11-29: scope `@flxgde` exists, see `@flxgde/gigamenu`;
-      rename planned in `docs/plans/release-0.1.md` step 0; project rename `flxg-ui` → `flxg-ui` in the same step)
+      rename planned in `docs/plans/release-0.1.md` step 0; project rename `flxg-utils` → `flxg-ui` in the same step – done 2026-11-30)
 - [ ] **Owner TODOs for the release** (2026-11-29, outside the repo – Claude cannot do them):
-  - [ ] Rename the GitHub repository `flxgde/flxg-ui` → `flxgde/flxg-ui`, then
+  - [ ] Rename the GitHub repository `flxgde/flxg-utils` → `flxgde/flxg-ui`, then
         `git remote set-url origin git@github.com:flxgde/flxg-ui.git` (before the trusted publisher, npm binds it to
         the repository name)
   - [ ] Configure the npm trusted publisher for `@flxgde/ui` on npmjs.com (repo `flxgde/flxg-ui`, workflow file
         `ci.yml`) once release step 3 is merged
   - [ ] Name the docs host (target + access) for the `deploy-docs` placeholder job (release step 4)
-  - [ ] Decide: rename the `flxg` key in `package.json` (agent docs) to `flxgde`? Default: keep `flxg`
+  - [x] Decide: rename the `flxg` key in `package.json` (agent docs) to `flxgde`? – owner 2026-11-30: yes, renamed
   - [ ] Press Alt+ArrowLeft on a focused reorderable table header in real Chrome (http://localhost:4300/table, demo
         "Column reorder"): does it move the column or trigger the browser's Back? (the tools cannot send browser
         shortcuts)
-  - [ ] Push the commits on `main`, later the tag `v0.1.0`
+  - [ ] Push the commits on `main` (pushed 2026-11-30 up to 5fe6064), later the tag `v0.1.0`
   - Optional, no hurry (owner 2026-11-29): rename the local folder to `flxg-ui` (copy the Claude memory from
-    `~/.claude/projects/-home-flxg-flxgde-flxg-ui/` if needed)
+    `~/.claude/projects/-home-flxg-flxgde-flxg-utils/` to `-home-flxg-flxgde-flxg-ui/` if needed)
 - [x] Visual check of the remaining showcase pages in a browser – M0–M2 pages checked 2026-11-27 (Relief, light +
       dark, 390 / 1920 px): nothing blocking; fixes chosen by the owner in `docs/plans/m0-m2-fixes.md`. Not checked:
       Default / Soft / Sharp presets on those pages, reduced motion.
