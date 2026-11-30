@@ -16,7 +16,11 @@ import { TOAST_STACK } from './toast.styles';
   selector: 'fx-toast-container',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [FxToastItem],
-  host: { '[class]': 'classes()', '(document:keydown.escape)': 'dismissNewest($event)' },
+  host: {
+    '[class]': 'classes()',
+    '(document:keydown.escape)': 'dismissNewest($event)',
+    '(focusin)': 'rememberOrigin($event)',
+  },
   template: `
     @for (message of store.messages(); track message.id) {
       <div
@@ -40,6 +44,8 @@ export class FxToastContainer {
 
   private readonly document = inject(DOCUMENT);
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
+  /** Where the focus came from when it entered the stack; it goes back there when the last focused toast closes. */
+  private origin: HTMLElement | null = null;
 
   protected readonly classes = computed(
     () =>
@@ -61,7 +67,12 @@ export class FxToastContainer {
     this.close(id);
   }
 
-  /** Dismisses a toast. If it held focus, focus moves to the next remaining toast (else it is left alone). */
+  protected rememberOrigin(event: FocusEvent): void {
+    const from = event.relatedTarget;
+    if (from instanceof HTMLElement && !this.host.contains(from)) this.origin = from;
+  }
+
+  /** Dismisses a toast. If it held focus, focus moves to the next remaining toast, else back to where it came from. */
   protected close(id: number): void {
     const item = this.host.querySelector(`[data-toast-id="${id}"]`);
     const hadFocus = !!item?.contains(this.document.activeElement);
@@ -69,7 +80,12 @@ export class FxToastContainer {
     const index = list.findIndex((m) => m.id === id);
     const nextId = (list[index + 1] ?? list[index - 1])?.id;
     this.store.dismiss(id);
-    if (!hadFocus || nextId === undefined) return;
+    if (!hadFocus) return;
+    if (nextId === undefined) {
+      if (this.origin?.isConnected) this.origin.focus();
+      this.origin = null;
+      return;
+    }
     this.host
       .querySelector<HTMLElement>(
         `[data-toast-id="${nextId}"] :is(button, [tabindex]:not([tabindex="-1"]))`,

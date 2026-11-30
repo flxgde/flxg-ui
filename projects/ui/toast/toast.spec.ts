@@ -122,4 +122,19 @@ describe('FxToast', () => {
     expect(toast.messages().map((m) => m.summary)).toEqual(['Second']);
     expect(document.activeElement).toBe(buttons[1]);
   });
+
+  it('returns focus to where it came from when the last focused toast closes', () => {
+    const toast = TestBed.inject(FxToast);
+    const opener = document.body.appendChild(document.createElement('button'));
+    opener.focus();
+    toast.info('Only', undefined, { life: 0 });
+    TestBed.tick();
+    document.querySelector<HTMLButtonElement>('fx-toast-item button')!.focus();
+
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
+    TestBed.tick();
+    expect(toast.messages()).toEqual([]);
+    expect(document.activeElement).toBe(opener);
+    opener.remove();
+  });
 });

@@ -49,7 +49,10 @@ Status of @flxg/ui. Tick items off when done (lint + tests + build + showcase pa
     - ~~**Unverified bugs** B6–B9~~ done (2026-11-29, `docs/plans/review-bugs-b6-b9.md`: B6 not reproducible, B7 +
       B9 fixed, B8 fixed by the clean-code plan): lazy table may load twice on init (`table-source.ts`), option list keeps the active
       index when options change, virtual-scroll item size NaN, slider division by zero.
-    - **Browser:** cell editor changes column widths / row height (`/table`); ~35 pages only checked for overflow at
+    - ~~**Browser:**~~ full showcase review done (2026-11-30, two batches, light/dark, 375/1280/1920 emulated);
+      fixes in `docs/plans/browser-review-fixes.md` (dropdown panel width, z-index isolation, visible live announcer,
+      selectionLimit, time field arrows, filter panel wheel, cell editor layout, drawer click after Escape,
+      `aria-required`, toast focus return, search ranking, demo overflow). Originally: ~35 pages only checked for overflow at
       375 px (no laptop/wide, dark mode only on a few pages); datepicker close after Enter unclear.
 
 ## M0 – Workspace ✅

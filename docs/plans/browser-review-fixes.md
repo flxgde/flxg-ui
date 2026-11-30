@@ -1,6 +1,6 @@
 # Browser review fixes (full showcase review 2026-11-29, batches A + B): implementation plan
 
-Status: planned. Written for `milestone-implementer`, one step per run. "How to work" of `docs/plans/M3.md`
+Status: done (2026-11-30) – step 1 29ae6fd + 3b9170e, step 2 8be8d09 + 0c8fa64, toast focus (owner decision). Written for `milestone-implementer`, one step per run. "How to work" of `docs/plans/M3.md`
 applies (steps in order, one commit per step, tests per TESTING.md – behavior, never CSS classes; CSS-only fixes get
 no test but a browser check; stop and report instead of guessing).
 
@@ -82,7 +82,8 @@ the browser; the "likely cause" is from reading the code and must be confirmed b
 - Menu: arrow keys reach disabled items – WAI-ARIA APG keeps disabled menu items focusable; intended (tabs skip them,
   also per APG).
 - Toast close button is the last tab stop (overlay at the end of the DOM) – standard overlay behavior.
-- Toast: Escape on a focused toast leaves focus on `body` – open question for the owner (where should it go?).
+- ~~Toast: Escape on a focused toast leaves focus on `body`~~ – owner decision 2026-11-30: focus moves to the next
+  toast, else back to the element it came from (`FxToastContainer` remembers the `focusin` origin). Done.
 - Select highlights the first match when filtering, MultiSelect/Listbox a selected one – existing behavior.
 - Table "State storage" and "Lazy" share a sessionStorage key – not true: keys are `showcase-table-state-storage` and
   `showcase-table-lazy` (checked in the examples).
