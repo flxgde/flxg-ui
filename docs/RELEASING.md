@@ -17,12 +17,15 @@ Do them in this order, because npm binds a trusted publisher to the repository n
    `--access public`; use a 2FA-protected account, no token has to be stored). Then, on npmjs.com, package settings,
    "Trusted publisher", GitHub Actions: owner `flxgde`, repository `flxg-ui`, workflow file `ci.yml` (with extension,
    case-sensitive, no environment) – or `npm trust github @flxgde/ui --file ci.yml --repo flxgde/flxg-ui
---allow-publish`. npm does not validate the entry when saving; an entry that has not seen a successful publish
-   expires after 2 days, so do this right before the first tagged release (0.1.1 or later) and re-create it if it
+--allow-publish` (needs npm >= 11.15.0 and 2FA). npm does not validate the entry when saving; an entry that has not
+   seen a successful publish expires after 2 days (docs.npmjs.com/trusted-publishers, "Trusted publisher
+   configuration expiry"; GitHub changelog 2026-10-02), so do this right before the first tagged release (0.1.1 or later) and re-create it if it
    expired. Every later version is published by CI via OIDC (npm >= 11.5.1, Node >= 22.14, `id-token: write`,
    GitHub-hosted runner, provenance automatic for public repos). No `NPM_TOKEN` secret exists or is needed;
    `repository.url` in `projects/ui/package.json` must match the GitHub repository (it does). Alternative to the
-   manual publish: skip it, tag `v0.1.0` and temporarily publish with a granular token – not recommended.
+   manual publish: skip it, tag `v0.1.0` and temporarily publish with a granular token – not recommended (owner
+   2026-11-30: manual first publish). Pushing the tag `v0.1.0` afterwards is fine: CI skips a version that is already
+   on npm.
 3. **Name the docs host** (target and access) for the `deploy-docs` placeholder job added in release plan step 4.
 4. **Optional, not urgent: rename the local folder** `flxg-utils` to `flxg-ui` when no Claude session or dev server
    runs in it. Claude Code keys its project memory by the folder path, so copy
@@ -34,11 +37,11 @@ Do them in this order, because npm binds a trusted publisher to the repository n
    check `scripts/check-package.mjs`).
 2. Bump `version` in `projects/ui/package.json` (semver; prerelease such as `0.2.0-next.1` publishes with the npm
    tag `next`).
-3. Add an entry at the top of `projects/ui/CHANGELOG.md` in the existing style: `## X.Y.Z`, then Features,
+3. Add an entry at the top of `projects/ui/CHANGELOG.md` in the existing style: `## X.Y.Z (YYYY-MM-DD)`, then Features,
    Bug Fixes and Breaking Changes as needed, short, no commit list. It ships in the package.
 4. Commit: `git commit -am "chore(release): X.Y.Z"`.
 5. Tag and push: `git tag vX.Y.Z && git push origin main vX.Y.Z`. The tag must equal the version in
-   `projects/ui/package.json`; CI fails otherwise (release plan step 3).
+   `projects/ui/package.json`; CI fails otherwise, and skips the publish when that version is already on npm.
 6. Watch the CI run. After it publishes, check https://www.npmjs.com/package/@flxgde/ui (version, provenance badge,
    README) and install it once in a scratch project.
 

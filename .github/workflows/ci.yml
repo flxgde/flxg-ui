@@ -6,6 +6,10 @@ on:
     tags: ['v*']
   pull_request:
 
+# Least privilege: jobs only read the repository unless they ask for more (publish adds id-token).
+permissions:
+  contents: read
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -13,7 +17,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 24
           cache: npm
       - run: npm ci
       - run: npm run lint
@@ -33,7 +37,8 @@ jobs:
       contents: read
       id-token: write
     steps:
-      # Trusted publishing needs npm >= 11.5.1 and Node >= 22.14; Node 24 ships a new enough npm.
+      # Trusted publishing needs npm >= 11.5.1 and Node >= 22.14 (docs.npmjs.com/trusted-publishers); the step below
+      # fails if the npm bundled with Node 24 is older.
       # No registry-url: it would write an .npmrc that expects NODE_AUTH_TOKEN.
       - uses: actions/setup-node@v4
         with:
@@ -56,5 +61,11 @@ jobs:
             *-*) echo "NPM_TAG=next" >> "$GITHUB_ENV" ;;
             *) echo "NPM_TAG=latest" >> "$GITHUB_ENV" ;;
           esac
-      - run: npm publish --access public --provenance --tag "$NPM_TAG"
+          # A version that is already on npm (0.1.0 is published manually once) is skipped, not failed.
+          published="$(npm view "@flxgde/ui@$pkg_version" version 2>/dev/null || true)"
+          if [ "$published" = "$pkg_version" ]; then
+            echo "@flxgde/ui@$pkg_version is already published, skipping"; echo "SKIP_PUBLISH=1" >> "$GITHUB_ENV"
+          fi
+      - if: env.SKIP_PUBLISH != '1'
+        run: npm publish --access public --provenance --tag "$NPM_TAG"
         working-directory: dist/ui

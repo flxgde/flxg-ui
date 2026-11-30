@@ -1,6 +1,6 @@
 # Release 0.1.0: implementation plan
 
-Status: planned 2026-11-27, not started. Written for `milestone-implementer`, one step per run, steps in order. Read
+Status: steps 0–3 done (2026-11-30), step 4 open. Written for `milestone-implementer`, one step per run, steps in order. Read
 `CLAUDE.md`, `docs/CONVENTIONS.md`, `docs/ARCHITECTURE.md` and the ROADMAP sections "Versioned docs" and "Open TODOs".
 
 Goal: everything is ready so that the owner only has to do the account steps (trusted publisher, docs host) and push the tag `v0.1.0`. Nothing is published or pushed by the agents.
@@ -120,3 +120,5 @@ Per step: lint, test, build pass; docs updated (ROADMAP is the main session's). 
   `v0.1.0` and publish it with a temporary granular token. Owner decides.
 - Step 3: the publish job uses Node 24 (bundled npm >= 11.5.1, checked in the job) while `build` stays on Node 22.
   Not verifiable locally: the workflow itself (only YAML syntax was checked; actionlint is not installed).
+- Owner 2026-11-30: 0.1.0 is published manually once (then trusted publisher); both CI jobs run on Node 24. CI skips
+  a version that is already on npm, so pushing `v0.1.0` after the manual publish does not fail.
