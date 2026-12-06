@@ -80,4 +80,28 @@ describe('FxPopover', () => {
     expect(next.defaultPrevented).toBe(false);
     style.remove();
   });
+
+  it('an outside click does not take focus away from the clicked control', async () => {
+    @Component({
+      imports: [FxPopover, FxPopoverTrigger],
+      template: `
+        <button id="trigger" [fxPopoverTrigger]="pop">Open</button>
+        <input id="outside" />
+        <fx-popover #pop aria-label="Filter"><input id="inner" /></fx-popover>
+      `,
+    })
+    class Host {}
+    const fixture = TestBed.createComponent(Host);
+    await fixture.whenStable();
+    const trigger: HTMLButtonElement = fixture.nativeElement.querySelector('#trigger');
+    trigger.click();
+    await fixture.whenStable();
+    const outside: HTMLInputElement = fixture.nativeElement.querySelector('#outside');
+    // the browser focuses on mousedown, the CDK reports the outside pointer event on click
+    outside.focus();
+    outside.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+    await fixture.whenStable();
+    expect(trigger.getAttribute('aria-expanded')).toBe('false');
+    expect(document.activeElement).toBe(outside);
+  });
 });

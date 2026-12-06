@@ -88,8 +88,8 @@ export class FxPopover {
     );
   }
 
-  /** Closes the popover; focus goes back to the trigger. */
-  close(): void {
+  /** Closes the popover; focus goes back to the trigger (not after an outside click, which focuses elsewhere). */
+  close(restoreFocus = true): void {
     if (!this.isOpen()) return;
     const ref = this.overlayRef;
     // Unsubscribed before the leave: the overlay stays attached while it leaves, and the CDK sends keys only to the
@@ -97,7 +97,7 @@ export class FxPopover {
     this.subscriptions?.forEach((subscription) => subscription.unsubscribe());
     this.subscriptions = undefined;
     this.isOpen.set(false);
-    this.origin?.focus();
+    if (restoreFocus) this.origin?.focus();
     this.closed.emit();
     if (ref) fxLeaveOverlay(ref, () => ref.detach());
   }
@@ -117,7 +117,7 @@ export class FxPopover {
         this.close();
       }),
       ref.outsidePointerEvents().subscribe((e) => {
-        if (!origin.contains(e.target as Node)) this.close();
+        if (!origin.contains(e.target as Node)) this.close(false);
       }),
     ];
     this.overlayRef = ref;

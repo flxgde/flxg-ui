@@ -156,3 +156,4 @@ Parallel worktrees (CLAUDE.md): steps 1 + 3 have disjoint files, so do 2 + 4 and
   fix; the first commit lacked it). Checked on the next real tag only. `publish` and `docs` need `build`, so a tag off main publishes nothing.
 - Step 4, finding 19: "does not exist" is thrown when 0 files were found and the path has no file or directory
   content; an existing but empty directory throws too (the virtual tree has no empty directories).
+- Step 5: both findings reproduced with a failing test first. Slider: the 150-line limit forced the thumb choice into `slider.math.ts` (`dragStartThumb`, `undecidedThumb`, `UNDECIDED`). A press on a shared-value thumb focuses the pressed thumb; the dragged one is chosen on the first move.

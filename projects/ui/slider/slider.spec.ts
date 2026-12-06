@@ -89,4 +89,29 @@ describe('FxSlider', () => {
     press(lower, 'ArrowRight');
     expect(ctrl.value).toEqual([10, 89]);
   });
+
+  it('range thumbs on the same value move in the direction of the drag', async () => {
+    const { fixture, thumbs } = await setup();
+    const { ctrl } = fixture.componentInstance;
+    const slider: HTMLElement = fixture.nativeElement.querySelector('#range');
+    // jsdom has no layout: a 100px track from x=0 maps clientX to the value 0..100
+    slider.querySelector('div')!.getBoundingClientRect = () =>
+      ({ left: 0, top: 0, width: 100, height: 8 }) as DOMRect;
+    slider.setPointerCapture = () => undefined;
+    const pointer = (type: string, clientX: number) =>
+      new MouseEvent(type, { bubbles: true, cancelable: true, clientX, button: 0 });
+    const drag = async (to: number) => {
+      ctrl.setValue([50, 50]);
+      await fixture.whenStable();
+      thumbs('range')[1].dispatchEvent(pointer('pointerdown', 50));
+      slider.dispatchEvent(pointer('pointermove', to));
+      slider.dispatchEvent(pointer('pointerup', to));
+      await fixture.whenStable();
+    };
+
+    await drag(40);
+    expect(ctrl.value).toEqual([40, 50]);
+    await drag(60);
+    expect(ctrl.value).toEqual([50, 60]);
+  });
 });
