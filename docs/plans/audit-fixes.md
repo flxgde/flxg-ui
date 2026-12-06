@@ -1,6 +1,6 @@
 # Audit fixes (repo audit 2026-12-06): implementation plan
 
-Status: steps 1 and 3 done (2026-12-06). Source: full-repo audit of 2026-12-06 (findings numbered 1–20 there; numbers kept below).
+Status: steps 1–4 done (2026-12-06). Source: full-repo audit of 2026-12-06 (findings numbered 1–20 there; numbers kept below).
 Owner order (2026-12-06): first the "should fix" findings (steps 1–4), then the "must fix" ones (steps 5–7).
 Finding 20 (pass-through wrappers) and the numeric collator are not part of this plan.
 
