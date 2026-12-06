@@ -114,6 +114,11 @@ describe('primeng-migration: theme and providers', () => {
       "/* x\n   y */\n@forward 'a';\n@use 'b';\n.c { d: e }\n",
       "@use 'b';\n",
     ],
+    [
+      'a ; and ( inside a string',
+      "@use 'a;(b';\n@use 'c'; // note\nbody {}\n",
+      "@use 'c'; // note\n",
+    ],
   ])('puts the import after @use / @forward behind %s', async (_name, scss, lastRule) => {
     const out = await migrate({
       '/angular.json': WORKSPACE(['src/app.scss']),

@@ -12,7 +12,7 @@ const PREFIX = 'TODO(flxg-migration): ';
  * site quote is swapped for another quote character, `${` becomes `$ {`.
  */
 export function escapeTodo(text: string, site: TemplateSite): string {
-  const safe = text.replace(/--/g, '- -');
+  const safe = text.replace(/-(?=-)/g, '- ');
   if (site.quote === 'file') return safe;
   const swapped = safe
     .replace(/\\/g, '/')

@@ -2,6 +2,7 @@ import { HostTree } from '@angular-devkit/schematics';
 import { SchematicTestRunner } from '@angular-devkit/schematics/testing';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { escapeTodo } from './template/todo-comment';
 
 const collection = resolve(__dirname, '../../../../tmp/schematics/collection.json');
 
@@ -218,5 +219,11 @@ describe('primeng-migration: templates', () => {
     expect(read('/dist/a.html')).toBe('<p-tag />');
     expect(read('/.angular/a.html')).toBe('<p-tag />');
     expect(read('/libs/dist/a.html')).toBe('<fx-tag />');
+  });
+});
+
+describe('escapeTodo', () => {
+  it('never leaves -- in an HTML comment, also for three dashes', () => {
+    expect(escapeTodo('a --->b', { quote: 'file' })).not.toContain('--');
   });
 });

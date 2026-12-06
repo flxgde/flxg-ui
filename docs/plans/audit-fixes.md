@@ -162,3 +162,6 @@ Parallel worktrees (CLAUDE.md): steps 1 + 3 have disjoint files, so do 2 + 4 and
   files and report regenerated. Backslashes in a TODO text are replaced by `/` as well (not in the plan). Finding 4: the
   leading-block scan lives in the new `theme/leading-rules.ts` (`stylesheet.ts` would exceed 150 lines). Finding 5: no
   test; the next release (after merging) fixes the tarball.
+- Step 7 review fixes: `afterLeadingRules` is one regex now (handles `;` / `(` inside strings and keeps a trailing
+  `//` comment on its rule); `escapeTodo` also breaks `--->`. The golden idempotence test cannot catch finding 3 (an
+  `escapes` template is skipped either way); `template-migration.spec.ts` covers it.
