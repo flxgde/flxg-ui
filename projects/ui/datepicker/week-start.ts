@@ -10,17 +10,10 @@ interface WeekInfoLocale {
  * Falls back to Monday when `Intl` has no week info (older Firefox).
  */
 export function localeFirstDayOfWeek(locale?: string): number {
-  try {
-    const tag = locale ?? new Intl.DateTimeFormat().resolvedOptions().locale;
-    const info = new Intl.Locale(tag) as unknown as WeekInfoLocale;
-    const firstDay = (info.getWeekInfo?.() ?? info.weekInfo)?.firstDay;
-    if (typeof firstDay === 'number') {
-      return firstDay % 7; // ISO: 7 = Sunday
-    }
-  } catch {
-    // invalid locale tag: use the fallback
-  }
-  return 1;
+  const tag = locale ?? new Intl.DateTimeFormat().resolvedOptions().locale;
+  const info = new Intl.Locale(tag) as unknown as WeekInfoLocale;
+  const firstDay = (info.getWeekInfo?.() ?? info.weekInfo)?.firstDay;
+  return typeof firstDay === 'number' ? firstDay % 7 : 1; // ISO: 7 = Sunday
 }
 
 /** Input override, then `FxConfig.firstDayOfWeek`, then the locale. */

@@ -25,13 +25,24 @@ export function formatDate(date: Date, tokens: readonly FxDateToken[]): string {
     .join('');
 }
 
+/** Removes the pattern's own leading / trailing literal (`hu-HU`: `2024. 03. 15.`, `bg-BG`: `15.03.2024 г.`). */
+function stripLiterals(text: string, tokens: readonly FxDateToken[]): string {
+  const first = tokens[0];
+  const last = tokens[tokens.length - 1];
+  const prefix = first?.type === 'literal' ? first.text.trim() : '';
+  const suffix = last?.type === 'literal' ? last.text.trim() : '';
+  if (prefix && text.startsWith(prefix)) text = text.slice(prefix.length).trim();
+  if (suffix && text.endsWith(suffix)) text = text.slice(0, -suffix.length).trim();
+  return text;
+}
+
 /**
  * Parses typed text with the token order. Day, month, hour and minute take 1 or 2 digits, a year 2 digits
- * (read as 20xx) or 4; any non-digit sequence separates the numbers (surrounding whitespace is ignored,
- * other leading or trailing separators are rejected). Returns `null` for impossible dates.
+ * (read as 20xx) or 4; any non-digit sequence separates the numbers (surrounding whitespace and the pattern's own
+ * leading / trailing literal are ignored, other leading or trailing separators are rejected). Returns `null` for impossible dates.
  */
 export function parseDate(text: string, tokens: readonly FxDateToken[]): Date | null {
-  text = text.trim();
+  text = stripLiterals(text.trim(), tokens);
   if (/\p{L}/u.test(text) || !/^\d(.*\d)?$/s.test(text)) {
     return null;
   }
@@ -62,8 +73,8 @@ export function parseDate(text: string, tokens: readonly FxDateToken[]): Date | 
   ) {
     return null;
   }
-  const result = new Date(2000, month - 1, day, hour, minute);
-  result.setFullYear(year);
+  const result = new Date(year, month - 1, day, hour, minute);
+  if (year < 100) result.setFullYear(year, month - 1, day); // `Date` maps years 0–99 to 19xx
   // A time inside a DST gap rolls forward; treat it as invalid.
   return result.getHours() === hour && result.getMinutes() === minute ? result : null;
 }

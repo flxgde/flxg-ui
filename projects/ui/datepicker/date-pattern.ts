@@ -67,12 +67,7 @@ function localePattern(locale: string | undefined, showTime: boolean): FxDateTok
     year: 'numeric',
     ...(showTime ? { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' as const } : {}),
   };
-  let formatter: Intl.DateTimeFormat;
-  try {
-    formatter = new Intl.DateTimeFormat(locale, options);
-  } catch {
-    formatter = new Intl.DateTimeFormat(undefined, options); // invalid locale tag
-  }
+  const formatter = new Intl.DateTimeFormat(locale, options);
   const tokens: FxDateToken[] = [];
   for (const part of formatter.formatToParts(new Date(2000, 0, 1, 0, 0))) {
     switch (part.type) {
