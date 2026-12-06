@@ -1,5 +1,32 @@
 # Changelog
 
+## 0.1.2 (2026-12-06)
+
+Fixes from a full repo audit.
+
+### Bug Fixes
+
+- **popover:** an outside click no longer pulls focus back to the trigger.
+- **slider:** range thumbs on the same value can be dragged in both directions again.
+- **table:** a changed `stateKey` restores the state stored under the new key instead of overwriting it; a stored
+  `first` is aligned to a page start; the active filter count matches the filtered rows; paging no longer re-sorts
+  and re-filters all rows; select all is fast with thousands of rows.
+- **table:** the date filter only reads ISO strings (`2026-02-01`, `2026-02-01T10:00`); locale strings such as
+  `01.02.2026`, space-separated date times and impossible days no longer match.
+- **multiselect, listbox, select-button:** fast selection checks for large option lists; a non-array value no longer
+  throws.
+- **datepicker:** typed dates work in locales with literal text around the date (`hu-HU`, `bg-BG`), and valid times
+  on DST change days are accepted; `aria-required` follows `Validators.required` (also radio group).
+- **config:** an invalid `locale` (`de_DE`) falls back to the browser locale with a dev-mode warning instead of
+  crashing calendars and filters.
+- **primeng-migration:** inline templates with TODOs migrate on re-runs; the theme import lands after `@use` /
+  `@forward`; no duplicate import next to an existing `import type`; a missing `--path` is an error.
+- **package:** the published tarball no longer contains the nested development `package.json` files.
+
+### Notes
+
+- `FxTableState.filters` must be replaced, not mutated in place: the table re-filters only when the reference changes.
+
 ## 0.1.1 (2026-12-06)
 
 No changes to the library. First release published by CI via npm trusted publishing (with provenance), to verify

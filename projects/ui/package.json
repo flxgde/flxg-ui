@@ -1,6 +1,6 @@
 {
   "name": "@flxgde/ui",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Lightweight, signal-only Angular UI components built on Angular CDK and Tailwind CSS 4.",
   "license": "MIT",
   "repository": {
