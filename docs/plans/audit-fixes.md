@@ -160,3 +160,12 @@ Parallel worktrees (CLAUDE.md): steps 1 + 3 have disjoint files, so do 2 + 4 and
 - Step 5 review fixes: an undecided drag is decided on the snapped value (a first move within one step picked the
   wrong thumb and blocked the other direction – also seen in the browser check) and focus follows the picked thumb.
   An outside click on a non-focusable area leaves focus on `body` (same as `FxDropdown`).
+- Step 7, findings 3 and 4: both reproduced with a failing test first. Finding 3: the golden idempotence run did not
+  fail (nothing left to migrate), so the test appends a `<p-tag>` to a migrated template with a quoted TODO and expects
+  the second run to migrate it (it was skipped as 'escapes'). The sample app also got an `app-quoted` component, golden
+  files and report regenerated. Backslashes in a TODO text are replaced by `/` as well (not in the plan). Finding 4: the
+  leading-block scan lives in the new `theme/leading-rules.ts` (`stylesheet.ts` would exceed 150 lines). Finding 5: no
+  test; the next release (after merging) fixes the tarball.
+- Step 7 review fixes: `afterLeadingRules` is one regex now (handles `;` / `(` inside strings and keeps a trailing
+  `//` comment on its rule); `escapeTodo` also breaks `--->`. The golden idempotence test cannot catch finding 3 (an
+  `escapes` template is skipped either way); `template-migration.spec.ts` covers it.

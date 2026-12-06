@@ -6,15 +6,19 @@ export interface TemplateSite {
 
 const PREFIX = 'TODO(flxg-migration): ';
 
-/** Escapes the TODO text for the host: HTML comment safe, and valid inside a TS string. */
+/**
+ * Makes the TODO text safe for the host: HTML comment safe, and valid inside a TS string without any
+ * escape sequence (a backslash would make the template `migratable: false` on the next run). The
+ * site quote is swapped for another quote character, `${` becomes `$ {`.
+ */
 export function escapeTodo(text: string, site: TemplateSite): string {
-  const safe = text.replace(/--/g, '- -');
+  const safe = text.replace(/-(?=-)/g, '- ');
   if (site.quote === 'file') return safe;
-  const escaped = safe
-    .replace(/\\/g, '\\\\')
+  const swapped = safe
+    .replace(/\\/g, '/')
     .split(site.quote)
-    .join('\\' + site.quote);
-  return site.quote === '`' ? escaped.replace(/\$\{/g, '\\${') : escaped;
+    .join(site.quote === "'" ? '"' : "'");
+  return site.quote === '`' ? swapped.replace(/\$\{/g, '$ {') : swapped;
 }
 
 /** TODO bodies of the comments that directly precede `pos` (idempotency). */

@@ -14,6 +14,9 @@ export class Inline {}
 @Component({ selector: 'app-oneline', imports: [TagModule], template: '<p-tag severity="help" />' })
 export class OneLine {}
 
+@Component({ selector: 'app-quoted', imports: [TagModule], template: `<p-tag severity="help" />` })
+export class Quoted {}
+
 @Component({
   selector: 'app-substitution',
   imports: [TagModule],

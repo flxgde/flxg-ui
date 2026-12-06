@@ -60,6 +60,13 @@ describe('primeng-migration', () => {
     expect(actual).toEqual(readDir(golden));
   });
 
+  it('is idempotent on the migrated sample app (TODOs in inline templates do not block a second run)', async () => {
+    const golden = readDir(join(testing, 'sample-app.migrated'));
+    const second = await migrate(golden);
+    for (const [path, content] of golden)
+      if (path !== REPORT) expect(second.get(path), path).toBe(content);
+  });
+
   describe('report', () => {
     const files = new Map([
       [

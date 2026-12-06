@@ -2,6 +2,7 @@ import { HostTree } from '@angular-devkit/schematics';
 import { SchematicTestRunner } from '@angular-devkit/schematics/testing';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { escapeTodo } from './template/todo-comment';
 
 const collection = resolve(__dirname, '../../../../tmp/schematics/collection.json');
 
@@ -111,6 +112,18 @@ describe('primeng-migration: templates', () => {
     expect(out).not.toMatch(/[^\\]`[^\n]*-->/);
   });
 
+  it('still migrates an inline template after an earlier run wrote a quoted TODO into it', async () => {
+    const run1 = await run({
+      '/a.ts': '@Component({ template: `<p-tag severity="help" />` })\nclass A {}\n',
+    });
+    const first = run1('/a.ts');
+    expect(first).toContain('TODO(flxg-migration)');
+    const edited = first.replace('<fx-tag', '<p-tag value="x" /><fx-tag');
+    const out = (await run({ '/a.ts': edited }))('/a.ts');
+    expect(out).toContain('<fx-tag value="x" />');
+    expect(out).not.toContain('<p-tag');
+  });
+
   it('keeps CRLF line endings of a template', async () => {
     const out = await html('<p-tag severity="help" />\r\n<p-card></p-card>\r\n');
     expect(out).not.toMatch(/[^\r]\n/);
@@ -206,5 +219,11 @@ describe('primeng-migration: templates', () => {
     expect(read('/dist/a.html')).toBe('<p-tag />');
     expect(read('/.angular/a.html')).toBe('<p-tag />');
     expect(read('/libs/dist/a.html')).toBe('<fx-tag />');
+  });
+});
+
+describe('escapeTodo', () => {
+  it('never leaves -- in an HTML comment, also for three dashes', () => {
+    expect(escapeTodo('a --->b', { quote: 'file' })).not.toContain('--');
   });
 });

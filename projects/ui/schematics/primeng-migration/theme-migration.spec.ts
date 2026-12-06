@@ -103,6 +103,35 @@ describe('primeng-migration: theme and providers', () => {
     expect(out.get('/src/app.scss')).toMatch(/^@use "x";\n@import '@flxgde\/ui\/theme\.css';/);
   });
 
+  it.each([
+    [
+      'a leading comment and a blank line',
+      "// Global styles\n\n@use 'sass:math';\nbody { margin: 0; }\n",
+      "@use 'sass:math';\n",
+    ],
+    [
+      '@forward and a block comment',
+      "/* x\n   y */\n@forward 'a';\n@use 'b';\n.c { d: e }\n",
+      "@use 'b';\n",
+    ],
+    [
+      'a ; and ( inside a string',
+      "@use 'a;(b';\n@use 'c'; // note\nbody {}\n",
+      "@use 'c'; // note\n",
+    ],
+  ])('puts the import after @use / @forward behind %s', async (_name, scss, lastRule) => {
+    const out = await migrate({
+      '/angular.json': WORKSPACE(['src/app.scss']),
+      '/src/app.scss': scss,
+      '/src/a.ts': BUTTON,
+    });
+    const text = out.get('/src/app.scss')!;
+    expect(text.indexOf('@flxgde/ui/theme.css')).toBeGreaterThanOrEqual(
+      text.indexOf(lastRule) + lastRule.length,
+    );
+    expect(text.indexOf('@import')).toBeGreaterThan(text.indexOf(lastRule));
+  });
+
   it('is idempotent', async () => {
     const files = base({ '/src/app/x.ts': BUTTON });
     const once = await migrate(files);
