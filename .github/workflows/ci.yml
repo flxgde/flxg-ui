@@ -15,6 +15,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+      # Publishing needs build: a v* tag on a commit that is not on main must not reach npm.
+      - name: Tag must be on main
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          git fetch --unshallow --no-tags origin main
+          git merge-base --is-ancestor "$GITHUB_SHA" FETCH_HEAD
       - uses: actions/setup-node@v7
         with:
           node-version: 24
