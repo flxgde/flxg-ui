@@ -76,6 +76,13 @@ describe('table date filter', () => {
     matchMode,
   });
 
+  it('accepts only ISO strings as dates', () => {
+    expect(toDate('01.02.2026')).toBeNull();
+    expect(toDate('2026-02-01T10:00:00')).not.toBeNull();
+    expect(toDate('2026-02-30T10:00:00')).toBeNull();
+    expect(matchesFilter('01.02.2026', new Date(2026, 1, 1), { filter: 'date' })).toBe(false);
+  });
+
   it('matches by day: dateIs, dateBefore, dateAfter, between with an open end; Date, ISO and timestamp cells', () => {
     const jan20 = new Date(2026, 0, 20, 12);
     expect(matchesFilter(rows[0].joined, new Date(2026, 0, 10), column())).toBe(true);

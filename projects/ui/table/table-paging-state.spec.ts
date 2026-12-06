@@ -54,4 +54,12 @@ describe('FxTable paging state', () => {
     expect(t.host.state()?.first).toBeUndefined();
     expect(t.names()).toEqual(['a']);
   });
+
+  it('aligns a stored first to a page start', async () => {
+    const t = await mount();
+    t.host.rows.set(Array.from({ length: 30 }, (_, i) => ({ name: `n${i}` })));
+    t.host.state.set({ first: 5, rows: 10 });
+    await t.stable();
+    expect(t.names()[0]).toBe('n0');
+  });
 });

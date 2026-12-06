@@ -34,6 +34,8 @@ export function isFilterActive(
     return dateFilterValue(value, mode as FxDateMatchMode) !== null;
   }
   if (value === null || value === undefined) return false;
+  // a non-array options filter filters nothing (see `matchesFilter`), so it is not active either
+  if (mode === 'in' && !Array.isArray(value)) return false;
   if (typeof value === 'string') return value.trim() !== '';
   if (isRangeShaped(value)) return !!(value.start || value.end);
   return !(Array.isArray(value) && value.length === 0);

@@ -134,4 +134,9 @@ Parallel worktrees (CLAUDE.md): steps 1 + 3 have disjoint files, so do 2 + 4 and
 
 ## Open questions
 
-(none yet)
+- Step 1, finding 16: the write-back half is not reproducible. The paginator already emits from the clamped `first()`,
+  and sort / filter reset to page 0, so a stale `state.first` (40 after shrinking) never reaches an emitted state. Only
+  the alignment (`first: 5`, `rows: 10`) was a real bug; fixed in `clampFirst`, the test covers it.
+- Step 1, finding 7: no timing test (as planned); the existing sort / filter / paging specs pass unchanged.
+- Step 1, finding 15: the count now runs over `filterable()` (same set as the pipeline); `panelColumns` still lists only
+  columns with a `filter` control in the panel.
