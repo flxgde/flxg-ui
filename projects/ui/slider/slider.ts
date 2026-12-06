@@ -15,14 +15,16 @@ import {
 } from '@angular/core';
 import { FxFormControl, injectFxConfig, injectId, provideFxValueAccessor } from '@flxgde/ui';
 import {
+  UNDECIDED,
   coerceSliderValue,
+  dragStartThumb,
   keyTarget,
   limitThumb,
-  nearestThumb,
   normalizeValues,
   pointerRatio,
   snap,
   stepAttribute,
+  undecidedThumb,
 } from './slider.math';
 import { sliderStyles } from './slider.styles';
 import { buildThumbs, fillRange } from './slider.thumbs';
@@ -120,9 +122,7 @@ export class FxSlider extends FxFormControl<FxSliderValue> {
   }
 
   protected onKeydown(event: KeyboardEvent, index: number): void {
-    if (this.isDisabled() || event.altKey || event.ctrlKey || event.metaKey) {
-      return;
-    }
+    if (this.isDisabled() || event.altKey || event.ctrlKey || event.metaKey) return;
     const flip = this.horizontal() && this.dir.value === 'rtl';
     const target = keyTarget(
       event.key,
@@ -132,9 +132,7 @@ export class FxSlider extends FxFormControl<FxSliderValue> {
       this.hi(),
       flip,
     );
-    if (target === null) {
-      return;
-    }
+    if (target === null) return;
     event.preventDefault();
     this.animate.set(true);
     if (this.setThumb(index, target)) {
@@ -147,20 +145,24 @@ export class FxSlider extends FxFormControl<FxSliderValue> {
     if (this.isDisabled() || event.button !== 0 || raw === null) return;
     event.preventDefault();
     this.animate.set(false);
-    const onThumb = (event.target as HTMLElement)
+    const pressed = (event.target as HTMLElement)
       .closest('[data-thumb]')
       ?.getAttribute('data-thumb');
-    this.dragging = onThumb != null ? Number(onThumb) : nearestThumb(raw, this.values());
+    this.dragging = dragStartThumb(pressed, raw, this.values());
     (event.currentTarget as HTMLElement).setPointerCapture(event.pointerId);
-    this.host.querySelector<HTMLElement>(`[data-thumb="${this.dragging}"]`)?.focus();
-    if (onThumb == null) {
-      this.setThumb(this.dragging, raw);
-    }
+    this.host.querySelector<HTMLElement>(`[data-thumb="${pressed ?? this.dragging}"]`)?.focus();
+    if (pressed == null) this.setThumb(this.dragging, raw);
   }
 
   protected onPointerMove(event: PointerEvent): void {
     const raw = this.valueAt(event);
-    if (this.dragging != null && raw !== null) this.setThumb(this.dragging, raw);
+    if (this.dragging == null || raw === null) return;
+    if (this.dragging === UNDECIDED) {
+      const at = snap(raw, this.lo(), this.hi(), this.step());
+      this.dragging = undecidedThumb(this.dragging, at, this.values()[0]);
+      this.host.querySelector<HTMLElement>(`[data-thumb="${this.dragging}"]`)?.focus();
+    }
+    if (this.dragging !== UNDECIDED) this.setThumb(this.dragging, raw);
   }
 
   protected onPointerEnd(): void {

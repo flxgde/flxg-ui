@@ -76,6 +76,21 @@ export function limitThumb(next: number, index: number, values: number[]): numbe
   return index === 0 ? Math.min(next, values[1]) : Math.max(next, values[0]);
 }
 
+/** Marks a drag that started on a range whose thumbs share one value: the first move picks the thumb. */
+export const UNDECIDED = -1;
+
+/** Thumb dragged after a pointerdown; `onThumb` is the `data-thumb` of the pressed thumb, if any. */
+export function dragStartThumb(onThumb: string | null | undefined, raw: number, values: number[]) {
+  if (onThumb == null) return nearestThumb(raw, values);
+  return values[0] === values[1] ? UNDECIDED : Number(onThumb);
+}
+
+/** Resolves an undecided drag once the snapped pointer value left the shared value `at`; other drags stay. */
+export function undecidedThumb(dragging: number, value: number, at: number): number {
+  if (dragging !== UNDECIDED) return dragging;
+  return value === at ? UNDECIDED : value < at ? 0 : 1;
+}
+
 /** Position of the pointer along the track from 0 (min) to 1 (max); `null` for a track without size. */
 export function pointerRatio(
   event: PointerEvent,
