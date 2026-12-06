@@ -1,5 +1,6 @@
 import * as ts from 'typescript';
 import { eolOf, todoBlock, todoEdit, type Edit } from './edit';
+import { reuseTypeOnly } from './type-only-imports';
 import { lookupTarget, targetEntry, type Target } from './lookup';
 
 export interface PrimengSpec {
@@ -66,6 +67,8 @@ function mergeExisting(
   names: Map<string, boolean>,
   edits: Edit[],
 ): Map<string, boolean> {
+  names = reuseTypeOnly(sf, entry, names, edits);
+  if (names.size === 0) return names;
   const existing = sf.statements.filter(ts.isImportDeclaration).find((decl) => {
     const bindings = decl.importClause?.namedBindings;
     return (

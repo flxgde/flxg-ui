@@ -40,6 +40,12 @@ describe('primeng-migration', () => {
     expect(await migrate(files)).toEqual(files);
   });
 
+  it('fails for a --path that does not exist', async () => {
+    const files = new Map([['/src/a.ts', "export const a = 'x';\n"]]);
+    await expect(migrate(files, { path: 'src/typo' })).rejects.toThrow('"src/typo" does not exist');
+    await expect(migrate(files, { path: 'src' })).resolves.toBeDefined();
+  });
+
   it('matches the golden files of the sample app', async () => {
     const actual = await migrate(readDir(join(testing, 'sample-app')));
     const golden = join(testing, 'sample-app.migrated');

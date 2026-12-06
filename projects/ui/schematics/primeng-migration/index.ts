@@ -60,6 +60,15 @@ export function primengMigration(options: PrimengMigrationOptions): Rule {
   return async (tree, context) => {
     const compiler = await loadCompiler();
     const files = collectFiles(tree, options.path);
+    if (
+      files.length === 0 &&
+      options.path &&
+      !tree.exists(options.path) &&
+      !tree.getDir(options.path).subfiles.length &&
+      !tree.getDir(options.path).subdirs.length
+    ) {
+      throw new SchematicsException(`"${options.path}" does not exist`);
+    }
     const report = new MigrationReport();
     report.scanned = files.length;
     const apply = (file: string, result: TsMigrationResult): void => {

@@ -147,3 +147,10 @@ Parallel worktrees (CLAUDE.md): steps 1 + 3 have disjoint files, so do 2 + 4 and
   is stripped too (constructed case only); years 0–99 keep their pre-existing 19xx leap-year check; the radio group
   `aria-required` fix has no own test. Finding 13 test sets `TZ=Europe/Berlin` at runtime (works in the Node test runner).
   Finding 11: `radio-group.ts` fixed as well as the datepicker.
+- Step 4, finding 17: reproduced (test fails without the fix). Logic lives in the new `ts/type-only-imports.ts`
+  (`imports.ts` hit the 150-line limit). A type-only use of the name keeps `import type`; a value use removes the
+  `type` keyword of that declaration. Inline `type FxTag` specifiers in a value import are not handled.
+- Step 4, finding 18: not testable locally. One step "Tag must be on main" in the `build` job (checkout now with
+  `fetch-depth: 0`, runs only on `v*` tag refs). `publish` and `docs` need `build`, so a tag off main publishes nothing.
+- Step 4, finding 19: "does not exist" is thrown when 0 files were found and the path has no file or directory
+  content; an existing but empty directory still succeeds.

@@ -195,6 +195,20 @@ describe('primeng-migration: TypeScript', () => {
       expect(out).toContain("import { FxTag } from '@flxgde/ui/tag';");
     });
 
+    it('reuses a type-only import of the target entry instead of importing the name twice', async () => {
+      const read = await run({
+        '/t.ts': [
+          "import type { FxTag } from '@flxgde/ui/tag';",
+          "import { TagModule } from 'primeng/tag';",
+          'export const a: FxTag | undefined = undefined;',
+          '@Component({ imports: [TagModule] })',
+          'class T {}',
+        ].join('\n'),
+      });
+      const out = read('/t.ts');
+      expect(out.match(/^import.*FxTag.*/gm)).toEqual(["import { FxTag } from '@flxgde/ui/tag';"]);
+    });
+
     it('uses the file line endings for removed lines and TODOs', async () => {
       const read = await run({
         '/e.ts': [
