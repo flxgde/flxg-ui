@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, booleanAttribute, input, model } from '@angular/core';
 import { injectId, provideFxValueAccessor, FxOptionItem } from '@flxgde/ui';
-import { isSelected, toggleValue } from '@flxgde/ui/private';
+import { isSelected, selectedLookup, toggleValue } from '@flxgde/ui/private';
 import { FxOptionList } from './option-list';
 import { FxOptionsControl } from './options-control';
 
@@ -59,8 +59,11 @@ export class FxListbox extends FxOptionsControl<unknown> {
   /** Checkbox in front of each option (with `multiple`). */
   readonly checkbox = input(false, { transform: booleanAttribute });
 
-  protected isSelectedValue(optionValue: unknown): boolean {
-    return isSelected(this.value(), optionValue, this.multiple(), this.dataKey());
+  protected selectionTest(): (optionValue: unknown) => boolean {
+    const value = this.value();
+    if (!this.multiple())
+      return (optionValue) => isSelected(value, optionValue, false, this.dataKey());
+    return selectedLookup(Array.isArray(value) ? value : [], this.dataKey());
   }
 
   protected select(item: FxOptionItem): void {
