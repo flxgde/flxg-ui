@@ -1,6 +1,11 @@
 # Changelog
 
-## 0.1.0 (unreleased)
+## 0.1.1 (2026-12-06)
+
+No changes to the library. First release published by CI via npm trusted publishing (with provenance), to verify
+the release pipeline.
+
+## 0.1.0 (2026-12-06)
 
 First release. An overview of what the package contains.
 
