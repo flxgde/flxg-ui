@@ -157,3 +157,6 @@ Parallel worktrees (CLAUDE.md): steps 1 + 3 have disjoint files, so do 2 + 4 and
 - Step 4, finding 19: "does not exist" is thrown when 0 files were found and the path has no file or directory
   content; an existing but empty directory throws too (the virtual tree has no empty directories).
 - Step 5: both findings reproduced with a failing test first. Slider: the 150-line limit forced the thumb choice into `slider.math.ts` (`dragStartThumb`, `undecidedThumb`, `UNDECIDED`). A press on a shared-value thumb focuses the pressed thumb; the dragged one is chosen on the first move.
+- Step 5 review fixes: an undecided drag is decided on the snapped value (a first move within one step picked the
+  wrong thumb and blocked the other direction – also seen in the browser check) and focus follows the picked thumb.
+  An outside click on a non-focusable area leaves focus on `body` (same as `FxDropdown`).

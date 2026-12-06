@@ -122,9 +122,7 @@ export class FxSlider extends FxFormControl<FxSliderValue> {
   }
 
   protected onKeydown(event: KeyboardEvent, index: number): void {
-    if (this.isDisabled() || event.altKey || event.ctrlKey || event.metaKey) {
-      return;
-    }
+    if (this.isDisabled() || event.altKey || event.ctrlKey || event.metaKey) return;
     const flip = this.horizontal() && this.dir.value === 'rtl';
     const target = keyTarget(
       event.key,
@@ -134,9 +132,7 @@ export class FxSlider extends FxFormControl<FxSliderValue> {
       this.hi(),
       flip,
     );
-    if (target === null) {
-      return;
-    }
+    if (target === null) return;
     event.preventDefault();
     this.animate.set(true);
     if (this.setThumb(index, target)) {
@@ -161,7 +157,11 @@ export class FxSlider extends FxFormControl<FxSliderValue> {
   protected onPointerMove(event: PointerEvent): void {
     const raw = this.valueAt(event);
     if (this.dragging == null || raw === null) return;
-    this.dragging = undecidedThumb(this.dragging, raw, this.values()[0]);
+    if (this.dragging === UNDECIDED) {
+      const at = snap(raw, this.lo(), this.hi(), this.step());
+      this.dragging = undecidedThumb(this.dragging, at, this.values()[0]);
+      this.host.querySelector<HTMLElement>(`[data-thumb="${this.dragging}"]`)?.focus();
+    }
     if (this.dragging !== UNDECIDED) this.setThumb(this.dragging, raw);
   }
 

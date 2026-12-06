@@ -85,10 +85,10 @@ export function dragStartThumb(onThumb: string | null | undefined, raw: number, 
   return values[0] === values[1] ? UNDECIDED : Number(onThumb);
 }
 
-/** Resolves an undecided drag once the pointer left the shared value `at`; other drags stay as they are. */
-export function undecidedThumb(dragging: number, raw: number, at: number): number {
+/** Resolves an undecided drag once the snapped pointer value left the shared value `at`; other drags stay. */
+export function undecidedThumb(dragging: number, value: number, at: number): number {
   if (dragging !== UNDECIDED) return dragging;
-  return raw === at ? UNDECIDED : raw < at ? 0 : 1;
+  return value === at ? UNDECIDED : value < at ? 0 : 1;
 }
 
 /** Position of the pointer along the track from 0 (min) to 1 (max); `null` for a track without size. */

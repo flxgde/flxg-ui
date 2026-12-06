@@ -30,8 +30,8 @@ import {
 import { Subscription } from 'rxjs';
 
 /**
- * Floating panel with arbitrary content, opened by `[fxPopoverTrigger]`. Closes on Escape and
- * outside click and returns focus to the trigger.
+ * Floating panel with arbitrary content, opened by `[fxPopoverTrigger]`. Closes on Escape (focus returns to the
+ * trigger) and on outside click (focus stays where the user clicked).
  *
  * ```html
  * <button fxButton [fxPopoverTrigger]="filter">Filter</button>

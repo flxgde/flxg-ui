@@ -100,18 +100,21 @@ describe('FxSlider', () => {
     slider.setPointerCapture = () => undefined;
     const pointer = (type: string, clientX: number) =>
       new MouseEvent(type, { bubbles: true, cancelable: true, clientX, button: 0 });
-    const drag = async (to: number) => {
+    // the first move stays within one step of the shared value: the drag is decided only once the value changes
+    const drag = async (wobble: number, to: number) => {
       ctrl.setValue([50, 50]);
       await fixture.whenStable();
       thumbs('range')[1].dispatchEvent(pointer('pointerdown', 50));
+      slider.dispatchEvent(pointer('pointermove', wobble));
       slider.dispatchEvent(pointer('pointermove', to));
       slider.dispatchEvent(pointer('pointerup', to));
       await fixture.whenStable();
     };
 
-    await drag(40);
+    await drag(50.4, 40);
     expect(ctrl.value).toEqual([40, 50]);
-    await drag(60);
+    expect(document.activeElement).toBe(thumbs('range')[0]);
+    await drag(49.6, 60);
     expect(ctrl.value).toEqual([50, 60]);
   });
 });
