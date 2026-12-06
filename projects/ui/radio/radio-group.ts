@@ -22,7 +22,7 @@ import { FxFormControl, injectId, provideFxValueAccessor } from '@flxgde/ui';
     '[class.flex-col]': 'orientation() === "vertical"',
     '[class.flex-wrap]': 'orientation() === "horizontal"',
     '[attr.aria-invalid]': 'errorState() || null',
-    '[attr.aria-required]': 'required() || null',
+    '[attr.aria-required]': 'isRequired() || null',
     '[attr.aria-disabled]': 'isDisabled() || null',
   },
   template: `<ng-content />`,

@@ -1,6 +1,6 @@
 import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { FormControl, FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { FormControl, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { FormField, form, required } from '@angular/forms/signals';
 import { provideFxUi } from '@flxgde/ui';
 import { FxFloatLabel } from '@flxgde/ui/field';
@@ -215,6 +215,19 @@ describe('FxDatePicker', () => {
     t.button().click();
     await t.stable();
     expect(label().hasAttribute('data-active')).toBe(true);
+  });
+
+  it('sets aria-required from Validators.required on the form control', async () => {
+    @Component({
+      imports: [FxDatePicker, ReactiveFormsModule],
+      template: `<fx-datepicker [formControl]="control" />`,
+    })
+    class FormHost {
+      control = new FormControl<Date | null>(null, Validators.required);
+    }
+    const fixture = TestBed.createComponent(FormHost);
+    await fixture.whenStable();
+    expect(fixture.nativeElement.querySelector('input').getAttribute('aria-required')).toBe('true');
   });
 
   it('works with reactive forms', async () => {

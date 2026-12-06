@@ -28,6 +28,31 @@ describe('date format and parse', () => {
     }
   });
 
+  it('judges a time against the typed year, not against the year 2000', () => {
+    // 26 Mar 2024 02:30 exists in Europe/Berlin; 26 Mar 2000 02:30 was inside the DST gap.
+    const env = (globalThis as unknown as { process: { env: Record<string, string | undefined> } })
+      .process.env;
+    const zone = env['TZ'];
+    env['TZ'] = 'Europe/Berlin';
+    try {
+      const tokens = resolveDatePattern({ locale: 'de-DE', showTime: true });
+      expect(parseDate('26.03.2024 02:30', tokens)).toEqual(new Date(2024, 2, 26, 2, 30));
+      expect(parseDate('31.03.2024 02:30', tokens)).toBeNull(); // really in the gap
+    } finally {
+      if (zone === undefined) delete env['TZ'];
+      else env['TZ'] = zone;
+    }
+  });
+
+  it('parses locale formats with a literal prefix or suffix', () => {
+    const hu = resolveDatePattern({ locale: 'hu-HU' });
+    expect(parseDate(formatDate(new Date(2024, 2, 15), hu), hu)).toEqual(new Date(2024, 2, 15));
+    expect(parseDate('2024. 03. 16.', hu)).toEqual(new Date(2024, 2, 16));
+    const bg = resolveDatePattern({ locale: 'bg-BG' });
+    expect(parseDate(formatDate(new Date(2024, 2, 15), bg), bg)).toEqual(new Date(2024, 2, 15));
+    expect(parseDate('16.03.2024', bg)).toEqual(new Date(2024, 2, 16));
+  });
+
   it('is lenient about digits and separators', () => {
     const tokens = resolveDatePattern({ locale: 'de-DE' });
     expect(parseDate('1.2.26', tokens)).toEqual(new Date(2026, 1, 1));

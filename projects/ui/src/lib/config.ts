@@ -4,6 +4,7 @@ import {
   inject,
   makeEnvironmentProviders,
 } from '@angular/core';
+import { validLocale } from './locale';
 import { FxSize, FxToastConfig } from './types';
 
 /** User-facing texts used inside components (screen reader labels, default buttons …). */
@@ -187,6 +188,7 @@ export function provideFxUi(config: FxConfigInput = {}): EnvironmentProviders {
   const merged: FxConfig = {
     ...FX_DEFAULT_CONFIG,
     ...config,
+    locale: validLocale(config.locale),
     labels: { ...FX_DEFAULT_CONFIG.labels, ...config.labels },
     toast: { ...FX_DEFAULT_CONFIG.toast, ...config.toast },
   };
