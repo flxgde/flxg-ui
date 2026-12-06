@@ -25,7 +25,7 @@ export {
   fxConnectedPositions,
 } from './overlay';
 export { keepIndexInView } from './scrolling/keep-index-in-view';
-export { isSelected, selectedLookup, toggleValue } from './selection';
+export { indexLookup, isSelected, selectedLookup, toggleValue } from './selection';
 export { FX_SEVERITY_VARS } from './severity-vars';
 export { FxStatusIcon } from './status-icon';
 export {

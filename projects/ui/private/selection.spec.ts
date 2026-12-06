@@ -20,5 +20,6 @@ describe('selection', () => {
     expect(deep({ a: [2] })).toBe(false);
     expect(deep('y')).toBe(false);
     expect(selectedLookup(null)(1)).toBe(false);
+    expect(selectedLookup(5)(5)).toBe(false); // no array: nothing selected, no throw
   });
 });
