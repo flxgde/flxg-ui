@@ -1,7 +1,7 @@
 import { Directive, booleanAttribute, computed, input, model } from '@angular/core';
-import { fxEquals } from '@flxgde/ui';
 import {
   isSelected,
+  selectedLookup,
   toggleValue,
   TABLE_ROW_SELECTABLE,
   TABLE_ROW_SELECTED,
@@ -48,7 +48,8 @@ export abstract class FxTableSelection<T> extends FxTableFilterDisplay<T> {
   /** State of the select-all checkbox: over all rows of the filtered result, not just the page. */
   protected readonly allState = computed(() => {
     const rows = this.sorted();
-    const count = rows.filter((row) => this.isRowSelected(row)).length;
+    const selected = this.selectedTest();
+    const count = rows.filter(selected).length;
     return {
       checked: rows.length > 0 && count === rows.length,
       indeterminate: count > 0 && count < rows.length,
@@ -65,8 +66,17 @@ export abstract class FxTableSelection<T> extends FxTableFilterDisplay<T> {
     return this.rowClickable() ? TABLE_ROW_SELECTABLE : '';
   }
 
+  /** Membership test over the current selection, built once per selection change. */
+  private readonly selectedTest = computed((): ((row: unknown) => boolean) => {
+    const selection = this.selection();
+    if (this.selectionMode() === 'multiple') {
+      return selectedLookup(Array.isArray(selection) ? selection : [], this.dataKey());
+    }
+    return (row) => isSelected(selection, row, false, this.dataKey());
+  });
+
   protected isRowSelected(row: unknown): boolean {
-    return isSelected(this.selection(), row, this.selectionMode() === 'multiple', this.dataKey());
+    return this.selectedTest()(row);
   }
 
   protected toggleRow(row: unknown): void {
@@ -81,12 +91,12 @@ export abstract class FxTableSelection<T> extends FxTableFilterDisplay<T> {
 
   /** Selects every row of the filtered result, or deselects them when all are selected (other rows stay). */
   protected toggleAll(): void {
-    const key = this.dataKey();
     const current: unknown[] = Array.isArray(this.selection()) ? this.selection() : [];
     const rows = this.sorted();
+    const inRows = selectedLookup(rows, this.dataKey());
     this.selection.set(
       this.allState().checked
-        ? current.filter((item) => !rows.some((row) => fxEquals(item, row, key)))
+        ? current.filter((item) => !inRows(item))
         : [...current, ...rows.filter((row) => !this.isRowSelected(row))],
     );
   }

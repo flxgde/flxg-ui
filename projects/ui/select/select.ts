@@ -49,8 +49,9 @@ export class FxSelect extends FxDropdownControl<unknown> {
     () => this.showClear() && !!this.selectedItem() && !this.isDisabled(),
   );
 
-  protected isSelectedValue(optionValue: unknown): boolean {
-    return isSelected(this.value(), optionValue, false, this.dataKey());
+  protected selectionTest(): (optionValue: unknown) => boolean {
+    const value = this.value();
+    return (optionValue) => isSelected(value, optionValue, false, this.dataKey());
   }
 
   protected select(item: FxOptionItem): void {

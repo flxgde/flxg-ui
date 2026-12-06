@@ -46,7 +46,8 @@ export abstract class FxOptionsControl<T> extends FxFormControl<T> {
   /** What the option list shows (filtered). */
   protected readonly entries = computed(() => this.entriesFor(this.query()));
 
-  protected abstract isSelectedValue(optionValue: unknown): boolean;
+  /** Test for "is this option value selected"; built once per entries computation. */
+  protected abstract selectionTest(): (optionValue: unknown) => boolean;
 
   /** Everything not selected yet is disabled (selection limit). */
   protected disableUnselected(): boolean {
@@ -64,7 +65,7 @@ export abstract class FxOptionsControl<T> extends FxFormControl<T> {
       filterBy: this.filterBy(),
       query,
       locale: this.config.locale,
-      isSelected: (v) => this.isSelectedValue(v),
+      isSelected: this.selectionTest(),
       disableUnselected: this.disableUnselected(),
     });
   }

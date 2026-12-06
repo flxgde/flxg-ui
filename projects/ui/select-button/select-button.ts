@@ -16,7 +16,13 @@ import {
   provideFxValueAccessor,
   FxOptionItem,
 } from '@flxgde/ui';
-import { isSelected, toggleValue, buildEntries, flattenEntries } from '@flxgde/ui/private';
+import {
+  isSelected,
+  selectedLookup,
+  toggleValue,
+  buildEntries,
+  flattenEntries,
+} from '@flxgde/ui/private';
 import { FxOptionTemplate } from '@flxgde/ui/listbox';
 
 const BUTTON =
@@ -104,7 +110,12 @@ export class FxSelectButton extends FxFormControl<unknown> {
         optionLabel: this.optionLabel() as FxOptionAccessor<unknown, string> | undefined,
         optionValue: this.optionValue() as FxOptionAccessor<unknown, unknown> | undefined,
         optionDisabled: this.optionDisabled() as FxOptionAccessor<unknown, boolean> | undefined,
-        isSelected: (v) => isSelected(this.value(), v, this.multiple(), this.dataKey()),
+        isSelected: this.multiple()
+          ? selectedLookup(
+              Array.isArray(this.value()) ? (this.value() as unknown[]) : [],
+              this.dataKey(),
+            )
+          : (v) => isSelected(this.value(), v, false, this.dataKey()),
       }),
     ),
   );

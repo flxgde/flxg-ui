@@ -8,7 +8,7 @@ import {
   numberAttribute,
 } from '@angular/core';
 import { provideFxValueAccessor, FxOptionItem } from '@flxgde/ui';
-import { isSelected, toggleValue, flattenEntries } from '@flxgde/ui/private';
+import { selectedLookup, toggleValue, flattenEntries } from '@flxgde/ui/private';
 import { FxCheckbox } from '@flxgde/ui/checkbox';
 import { FxChip } from '@flxgde/ui/chip';
 import { FxDropdownControl, FxOptionList } from '@flxgde/ui/listbox';
@@ -76,8 +76,8 @@ export class FxMultiSelect extends FxDropdownControl<unknown[]> {
     () => !this.allChecked() && this.toggleable().some((item) => item.selected),
   );
 
-  protected isSelectedValue(optionValue: unknown): boolean {
-    return isSelected(this.value(), optionValue, true, this.dataKey());
+  protected selectionTest(): (optionValue: unknown) => boolean {
+    return selectedLookup(this.value(), this.dataKey());
   }
 
   protected override disableUnselected(): boolean {
@@ -92,13 +92,14 @@ export class FxMultiSelect extends FxDropdownControl<unknown[]> {
   /** Toggles an option; the value stays in the order of the options. */
   protected select(item: FxOptionItem): void {
     // The rendered `disabled` state lags behind fast input: check the limit here, removing stays allowed.
-    if (this.disableUnselected() && !this.isSelectedValue(item.value)) return;
+    if (this.disableUnselected() && !this.selectionTest()(item.value)) return;
     this.setValue(toggleValue(this.value(), item.value, this.dataKey()));
   }
 
   protected toggleAll(checked: boolean): void {
     const ids = this.toggleable().map((item) => item.value);
-    const rest = this.value().filter((v) => !isSelected(ids, v, true, this.dataKey()));
+    const inIds = selectedLookup(ids, this.dataKey());
+    const rest = this.value().filter((v) => !inIds(v));
     this.setValue(checked ? [...rest, ...ids] : rest);
   }
 
