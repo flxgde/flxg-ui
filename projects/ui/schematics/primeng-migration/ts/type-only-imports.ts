@@ -3,7 +3,8 @@ import type { Edit } from './edit';
 
 /**
  * A name already imported with `import type { … } from '<entry>'` is not added again: a value use drops the
- * `type` keyword of that declaration, a type-only use keeps it.
+ * `type` keyword of that declaration and marks every other name inline (`import { FxTag, type FxTagVariant }`, valid
+ * under `verbatimModuleSyntax`), a type-only use keeps it.
  */
 export function reuseTypeOnly(
   sf: ts.SourceFile,
@@ -25,6 +26,10 @@ export function reuseTypeOnly(
         length: bindings.getStart() - clause.getStart(),
         text: '',
       });
+      for (const el of bindings.elements) {
+        if (rest.get(el.name.text) !== false)
+          edits.push({ pos: el.getStart(), length: 0, text: 'type ' });
+      }
     }
     for (const el of held) rest.delete(el.name.text);
   }

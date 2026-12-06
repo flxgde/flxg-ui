@@ -149,8 +149,10 @@ Parallel worktrees (CLAUDE.md): steps 1 + 3 have disjoint files, so do 2 + 4 and
   Finding 11: `radio-group.ts` fixed as well as the datepicker.
 - Step 4, finding 17: reproduced (test fails without the fix). Logic lives in the new `ts/type-only-imports.ts`
   (`imports.ts` hit the 150-line limit). A type-only use of the name keeps `import type`; a value use removes the
-  `type` keyword of that declaration. Inline `type FxTag` specifiers in a value import are not handled.
-- Step 4, finding 18: not testable locally. One step "Tag must be on main" in the `build` job (checkout now with
-  `fetch-depth: 0`, runs only on `v*` tag refs). `publish` and `docs` need `build`, so a tag off main publishes nothing.
+  `type` keyword of that declaration and marks the other names inline (`type FxTagVariant`, review fix for
+  `verbatimModuleSyntax`). Inline `type FxTag` specifiers in a value import are not handled.
+- Step 4, finding 18: not testable locally. One step "Tag must be on main" in the `build` job, only on `v*` tag refs:
+  `git fetch --unshallow --no-tags origin main` + `merge-base --is-ancestor` against `FETCH_HEAD` (added in the review
+  fix; the first commit lacked it). Checked on the next real tag only. `publish` and `docs` need `build`, so a tag off main publishes nothing.
 - Step 4, finding 19: "does not exist" is thrown when 0 files were found and the path has no file or directory
-  content; an existing but empty directory still succeeds.
+  content; an existing but empty directory throws too (the virtual tree has no empty directories).
