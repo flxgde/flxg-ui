@@ -1,5 +1,6 @@
 import type { Tree } from '@angular-devkit/schematics';
 import { dirname, normalize, workspaces } from '@angular-devkit/core';
+import { afterLeadingRules } from './leading-rules';
 
 export interface StylesheetResult {
   /** Stylesheets that received the import, with the number of TODO comments written into each. */
@@ -95,8 +96,9 @@ export function themeInsertion(
     const end = tailwind.index + tailwind[0].length;
     return { pos: end, text: (tailwind[1] ? '' : eol) + block };
   }
-  const head = /^(?:[ \t]*(?:@charset[^;]*;|@use[^;]*;)[ \t]*\r?\n)*/.exec(source)![0];
-  return { pos: head.length, text: block };
+  const pos = afterLeadingRules(source);
+  const lineEnd = pos === 0 || /\n$/.test(source.slice(0, pos));
+  return { pos, text: (lineEnd ? '' : eol) + block };
 }
 
 /** Adds the theme import to the global stylesheets of the matching projects (once per file). */

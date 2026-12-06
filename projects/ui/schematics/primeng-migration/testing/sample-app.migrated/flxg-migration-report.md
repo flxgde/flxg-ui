@@ -4,9 +4,9 @@ Written by `ng g @flxgde/ui:primeng-migration`. A later run overwrites this file
 
 - Files scanned: 10
 - Files changed: 11
-- Rewrites: 370
-- TODOs added by this run: 85
-- TODOs open in the migrated files: 85
+- Rewrites: 372
+- TODOs added by this run: 86
+- TODOs open in the migrated files: 86
 - Warnings: 2
 
 ## Changed files
@@ -18,7 +18,7 @@ Written by `ng g @flxgde/ui:primeng-migration`. A later run overwrites this file
 | `src/app/app.ts` | 7 | 6 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 5 |
 | `src/app/components.component.ts` | 40 | 38 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `src/app/components.html` | 0 | 0 | 0 | 109 | 20 | 9 | 18 | 2 | 20 | 2 | 0 | 0 | 31 |
-| `src/app/dialog.component.ts` | 1 | 3 | 0 | 4 | 0 | 0 | 0 | 2 | 0 | 0 | 0 | 0 | 3 |
+| `src/app/dialog.component.ts` | 1 | 4 | 0 | 5 | 0 | 0 | 0 | 2 | 0 | 0 | 0 | 0 | 4 |
 | `src/app/edge-cases.component.ts` | 3 | 3 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 4 |
 | `src/app/services.component.ts` | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 18 |
 | `src/app/shared.module.ts` | 4 | 6 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
@@ -89,8 +89,9 @@ Find them in the code with `grep -rn "TODO(flxg-migration)" src`.
 | `src/app/components.html` | 185 | Replace `[style]="{ width }"` by `width` (or move the content into a component opened with `FxDialog`). |
 | `src/app/components.html` | 189 | `icon` and `(onHover)` have no @flxgde/ui equivalent on `<fx-tag>` – remove them or check docs/MIGRATION.md |
 | `src/app/dialog.component.ts` | 14 | `help` and `contrast` have no equivalent: use `secondary` or override a token. |
-| `src/app/dialog.component.ts` | 17 | This inline template contains `${}` substitutions and was not migrated; migrate it by hand (docs/MIGRATION.md). |
-| `src/app/dialog.component.ts` | 25 | This `templateUrl` points outside the migrated path or is not an .html file; migrate that template by hand (docs/MIGRATION.md). |
+| `src/app/dialog.component.ts` | 17 | 'help' and 'contrast' have no equivalent: use 'secondary' or override a token. |
+| `src/app/dialog.component.ts` | 20 | This inline template contains `${}` substitutions and was not migrated; migrate it by hand (docs/MIGRATION.md). |
+| `src/app/dialog.component.ts` | 28 | This `templateUrl` points outside the migrated path or is not an .html file; migrate that template by hand (docs/MIGRATION.md). |
 | `src/app/edge-cases.component.ts` | 2 | Replace `SelectItem` by `FxOptionItem` (`@flxgde/ui/listbox`) or by plain objects with `optionLabel` / `optionValue`. |
 | `src/app/edge-cases.component.ts` | 5 | `TableModule` is re-exported with `export { ... }`, migrate it by hand (docs/MIGRATION.md). |
 | `src/app/edge-cases.component.ts` | 16 | `ToastModule` removed from imports – no element needed, `provideFxUi()` is enough; remove `<p-toast>` from the template. |

@@ -156,3 +156,9 @@ Parallel worktrees (CLAUDE.md): steps 1 + 3 have disjoint files, so do 2 + 4 and
   fix; the first commit lacked it). Checked on the next real tag only. `publish` and `docs` need `build`, so a tag off main publishes nothing.
 - Step 4, finding 19: "does not exist" is thrown when 0 files were found and the path has no file or directory
   content; an existing but empty directory throws too (the virtual tree has no empty directories).
+- Step 7, findings 3 and 4: both reproduced with a failing test first. Finding 3: the golden idempotence run did not
+  fail (nothing left to migrate), so the test appends a `<p-tag>` to a migrated template with a quoted TODO and expects
+  the second run to migrate it (it was skipped as 'escapes'). The sample app also got an `app-quoted` component, golden
+  files and report regenerated. Backslashes in a TODO text are replaced by `/` as well (not in the plan). Finding 4: the
+  leading-block scan lives in the new `theme/leading-rules.ts` (`stylesheet.ts` would exceed 150 lines). Finding 5: no
+  test; the next release (after merging) fixes the tarball.
