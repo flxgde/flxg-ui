@@ -21,7 +21,8 @@ Do them in this order, because npm binds a trusted publisher to the repository n
    seen a successful publish expires after 2 days (docs.npmjs.com/trusted-publishers, "Trusted publisher
    configuration expiry"; GitHub changelog 2026-10-02), so do this right before the first tagged release (0.1.1 or later) and re-create it if it
    expired. Every later version is published by CI via OIDC (npm >= 11.5.1, Node >= 22.14, `id-token: write`,
-   GitHub-hosted runner, provenance automatic for public repos). No `NPM_TOKEN` secret exists or is needed;
+   GitHub-hosted runner, provenance automatic for public repos). The repository must be **public**: npm rejects a
+   publish with provenance from a private repository (E422, seen with 0.1.1 on 2026-12-06; the repo is public since). No `NPM_TOKEN` secret exists or is needed;
    `repository.url` in `projects/ui/package.json` must match the GitHub repository (it does). Alternative to the
    manual publish: skip it, tag `v0.1.0` and temporarily publish with a granular token – not recommended (owner
    2026-11-30: manual first publish). Pushing the tag `v0.1.0` afterwards is fine: CI skips a version that is already

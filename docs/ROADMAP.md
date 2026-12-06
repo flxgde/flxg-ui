@@ -189,7 +189,7 @@ build per release tag under `/vX.Y/`, the latest at `/`, plus a version picker; 
 version inside the npm package. Plan before the first publish (`docs/plans/versioned-docs.md`).
 
 - [ ] Plan: hosting (GitHub Pages / own host), build per tag in CI, version picker, search index per version
-- [ ] Implement with the first `0.x` publish
+- [ ] Deploy: waits for the owner's docs host (later, owner 2026-12-06); CI builds the docs per tag already
 
 ## Motion – transitions for all components (owner request 2026-11-26) ✅
 
@@ -283,21 +283,22 @@ model, lenient filter, slim TreeTable, simple OrganizationChart).
 - [x] Scan the consumer app for actually used PrimeNG components/features and adjust the milestones
 - [x] Verify the Signal Forms `[formField]` integration (contract test + showcase example)
 - [ ] Precompiled CSS build for apps without Tailwind (optional)
-- [ ] First publish (`0.x`) as `@flxgde/ui` – repo side ready (`docs/plans/release-0.1.md` steps 0–4 done 2026-11-30,
+- [x] First publish (`0.x`) as `@flxgde/ui` – **done 2026-12-06**: 0.1.0 published manually, 0.1.1 by CI via trusted
+      publishing with provenance (repo made public, provenance needs a public repo) – repo side ready (`docs/plans/release-0.1.md` steps 0–4 done 2026-11-30,
       owner steps in `docs/RELEASING.md`: manual 0.1.0 publish, then trusted publisher) (owner 2026-11-29: scope `@flxgde` exists, see `@flxgde/gigamenu`;
       rename planned in `docs/plans/release-0.1.md` step 0; project rename `flxg-utils` → `flxg-ui` in the same step – done 2026-11-30)
 - [ ] **Owner TODOs for the release** (2026-11-29, outside the repo – Claude cannot do them):
-  - [ ] Rename the GitHub repository `flxgde/flxg-utils` → `flxgde/flxg-ui`, then
+  - [x] Rename the GitHub repository `flxgde/flxg-utils` → `flxgde/flxg-ui`, then
         `git remote set-url origin git@github.com:flxgde/flxg-ui.git` (before the trusted publisher, npm binds it to
         the repository name)
-  - [ ] Configure the npm trusted publisher for `@flxgde/ui` on npmjs.com (repo `flxgde/flxg-ui`, workflow file
+  - [x] Configure the npm trusted publisher for `@flxgde/ui` on npmjs.com (repo `flxgde/flxg-ui`, workflow file
         `ci.yml`) once release step 3 is merged
   - [ ] Name the docs host (target + access) for the `deploy-docs` placeholder job (release step 4)
   - [x] Decide: rename the `flxg` key in `package.json` (agent docs) to `flxgde`? – owner 2026-11-30: yes, renamed
   - [ ] Press Alt+ArrowLeft on a focused reorderable table header in real Chrome (http://localhost:4300/table, demo
         "Column reorder"): does it move the column or trigger the browser's Back? (the tools cannot send browser
         shortcuts)
-  - [ ] Push the commits on `main` (pushed 2026-11-30 up to 5fe6064), later the tag `v0.1.0`
+  - [x] Push the commits on `main` and the tags `v0.1.0`, `v0.1.1` (2026-12-06)
   - Optional, no hurry (owner 2026-11-29): rename the local folder to `flxg-ui` (copy the Claude memory from
     `~/.claude/projects/-home-flxg-flxgde-flxg-utils/` to `-home-flxg-flxgde-flxg-ui/` if needed)
 - [x] Visual check of the remaining showcase pages in a browser – M0–M2 pages checked 2026-11-27 (Relief, light +
