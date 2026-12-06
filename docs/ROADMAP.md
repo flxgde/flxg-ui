@@ -56,6 +56,8 @@ Status of @flxgde/ui. Tick items off when done (lint + tests + build + showcase 
       selectionLimit, time field arrows, filter panel wheel, cell editor layout, drawer click after Escape,
       `aria-required`, toast focus return, search ranking, demo overflow). Originally: ~35 pages only checked for overflow at
       375 px (no laptop/wide, dark mode only on a few pages); datepicker close after Enter unclear.
+15. **Repo audit (2026-12-06)** – 19 findings, fixed in `docs/plans/audit-fixes.md` (owner order: "should fix"
+    steps 1–4 first, then "must fix" steps 5–7). In progress.
 
 ## M0 – Workspace ✅
 
