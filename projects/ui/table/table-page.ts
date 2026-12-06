@@ -9,7 +9,7 @@ export function pageCount(total: number, rows: number): number {
 export function clampFirst(first: number, total: number, rows: number | undefined): number {
   if (!rows) return 0;
   const last = (pageCount(total, rows) - 1) * rows;
-  return Math.min(Math.max(0, first), last);
+  return Math.min(Math.max(0, Math.floor(first / rows) * rows), last);
 }
 
 /** The (0-based) page numbers shown as buttons: a window of `size` pages around `current`. */

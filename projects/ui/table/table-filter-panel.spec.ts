@@ -82,6 +82,16 @@ async function mount(display: 'menu' | 'panel' = 'panel', open = false) {
   };
 }
 
+@Component({
+  imports: [FxTable],
+  template: `<fx-table [value]="rows" [columns]="columns" [state]="state" filterDisplay="panel" />`,
+})
+class NoControlHost {
+  readonly rows = [{ name: 'Ada' }, { name: 'Bob' }];
+  readonly columns: FxTableColumn<{ name: string }>[] = [{ field: 'name', header: 'Name' }];
+  readonly state: FxTableState = { filters: { name: 'Bob' } };
+}
+
 describe('FxTable filter panel', () => {
   it('lists the configured filters, filters live and counts results and active filters', async () => {
     const t = await mount();
@@ -195,5 +205,14 @@ describe('FxTable filter panel', () => {
   it('renders no panel in menu mode even when filterPanelOpen is true', async () => {
     const t = await mount('menu', true);
     expect(t.panel()).toBeNull();
+  });
+
+  it('counts a programmatic filter on a column without a filter control', async () => {
+    const fixture = TestBed.createComponent(NoControlHost);
+    await fixture.whenStable();
+    const root: HTMLElement = fixture.nativeElement;
+    expect(root.querySelectorAll('tbody tr').length).toBe(1);
+    const toggle = root.querySelector('fx-table-filter-toggle button')!;
+    expect(toggle.getAttribute('aria-label')).toBe('Filters, 1 active filter');
   });
 });

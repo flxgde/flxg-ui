@@ -1,5 +1,7 @@
 import { FxDateRange } from '@flxgde/ui/datepicker';
 
+/** Strings that count as ISO dates; anything else (`01.02.2026`) is locale-dependent in `new Date` and no date. */
+const ISO_START = /^\d{4}-\d{2}-\d{2}([T ]|$)/;
 const DATE_ONLY = /^(\d{4})-(\d{2})-(\d{2})$/;
 
 /**
@@ -21,8 +23,10 @@ export function toDate(value: unknown): Date | null {
       if (date.getFullYear() !== year || date.getMonth() !== month || date.getDate() !== day) {
         return null;
       }
-    } else {
+    } else if (ISO_START.test(value.trim())) {
       date = new Date(value);
+    } else {
+      return null;
     }
   } else {
     return null;

@@ -52,7 +52,15 @@ export abstract class FxTableData<T> extends FxTableSource<T> {
       ? (this.reportTemplate() ?? this.config.labels.paginatorReport)
       : undefined,
   );
-  protected readonly sortMeta = computed(() => sortMetaOf(this.state(), this.sortMode()));
+  // `equal`: a page click rewrites `state`, but must not re-filter and re-sort every row
+  protected readonly sortMeta = computed(() => sortMetaOf(this.state(), this.sortMode()), {
+    equal: (a, b) =>
+      a.length === b.length && a.every((m, i) => m.field === b[i].field && m.order === b[i].order),
+  });
+  private readonly filterState = computed(
+    () => ({ filters: this.state()?.filters, globalFilter: this.state()?.globalFilter }),
+    { equal: (a, b) => a.filters === b.filters && a.globalFilter === b.globalFilter },
+  );
   private readonly collator = computed(() => new Intl.Collator(this.config.locale));
   /** Columns registered by `fx-table-filter` (template mode); they only carry the filter definition. */
   private readonly filterColumns = signal<readonly FxTableColumn<T>[]>([]);
@@ -63,7 +71,7 @@ export abstract class FxTableData<T> extends FxTableSource<T> {
   });
   private readonly filtered = computed(() => {
     if (this.lazy()) return this.value();
-    const { filters, globalFilter } = this.state() ?? {};
+    const { filters, globalFilter } = this.filterState();
     const fields = this.globalFilterFields() ?? defaultGlobalFields(this.columns());
     return filterRows(
       this.value(),
