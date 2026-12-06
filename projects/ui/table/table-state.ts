@@ -11,7 +11,8 @@ export interface FxTableState {
   rows?: number;
   /**
    * Active column filters by column `field`; empty values are removed. Values restored from `stateStorage` are
-   * raw JSON (a `Date` comes back as an ISO string), so custom `filterFn`s must accept that.
+   * raw JSON (a `Date` comes back as an ISO string), so custom `filterFn`s must accept that. Replace the object to
+   * change filters, do not mutate it: the table re-filters only when the reference changes.
    */
   filters?: Record<string, unknown>;
   /** Text of the global filter, see `FxTable.globalFilterFields`. */

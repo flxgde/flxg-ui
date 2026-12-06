@@ -1,8 +1,7 @@
 import { FxDateRange } from '@flxgde/ui/datepicker';
 
-/** Strings that count as ISO dates; anything else (`01.02.2026`) is locale-dependent in `new Date` and no date. */
-const ISO_START = /^\d{4}-\d{2}-\d{2}([T ]|$)/;
-const DATE_ONLY = /^(\d{4})-(\d{2})-(\d{2})$/;
+/** ISO date with an optional time part; anything else (`01.02.2026`) is locale-dependent in `new Date` and no date. */
+const ISO = /^(\d{4})-(\d{2})-(\d{2})(T.*)?$/;
 
 /**
  * A `Date`, ISO string or timestamp as a `Date`; anything else (and an invalid date) gives `null`.
@@ -15,19 +14,15 @@ export function toDate(value: unknown): Date | null {
   } else if (typeof value === 'number') {
     date = new Date(value);
   } else if (typeof value === 'string') {
-    const parts = DATE_ONLY.exec(value.trim());
-    if (parts) {
-      const [year, month, day] = [+parts[1], +parts[2] - 1, +parts[3]];
-      date = new Date(year, month, day);
-      // `new Date(2026, 1, 30)` rolls over to March: an impossible day is no date
-      if (date.getFullYear() !== year || date.getMonth() !== month || date.getDate() !== day) {
-        return null;
-      }
-    } else if (ISO_START.test(value.trim())) {
-      date = new Date(value);
-    } else {
+    const parts = ISO.exec(value.trim());
+    if (!parts) return null;
+    const [year, month, day] = [+parts[1], +parts[2] - 1, +parts[3]];
+    const local = new Date(year, month, day);
+    // `new Date(2026, 1, 30)` rolls over to March: an impossible day is no date
+    if (local.getFullYear() !== year || local.getMonth() !== month || local.getDate() !== day) {
       return null;
     }
+    date = parts[4] ? new Date(value.trim()) : local;
   } else {
     return null;
   }

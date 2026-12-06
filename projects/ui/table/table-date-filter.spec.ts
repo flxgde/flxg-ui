@@ -79,6 +79,7 @@ describe('table date filter', () => {
   it('accepts only ISO strings as dates', () => {
     expect(toDate('01.02.2026')).toBeNull();
     expect(toDate('2026-02-01T10:00:00')).not.toBeNull();
+    expect(toDate('2026-02-30T10:00:00')).toBeNull();
     expect(matchesFilter('01.02.2026', new Date(2026, 1, 1), { filter: 'date' })).toBe(false);
   });
 

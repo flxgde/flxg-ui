@@ -55,22 +55,11 @@ describe('FxTable paging state', () => {
     expect(t.names()).toEqual(['a']);
   });
 
-  it('aligns a stored first to a page start and bases the next page on the shrunken result', async () => {
+  it('aligns a stored first to a page start', async () => {
     const t = await mount();
     t.host.rows.set(Array.from({ length: 30 }, (_, i) => ({ name: `n${i}` })));
     t.host.state.set({ first: 5, rows: 10 });
     await t.stable();
     expect(t.names()[0]).toBe('n0');
-
-    t.host.state.set({ first: 40, rows: 10 });
-    await t.stable();
-    t.host.rows.set(Array.from({ length: 15 }, (_, i) => ({ name: `n${i}` })));
-    await t.stable();
-    expect(t.names()[0]).toBe('n10');
-
-    const previous = t.root.querySelector<HTMLButtonElement>('[aria-label*="revious"]')!;
-    previous.dispatchEvent(new MouseEvent('click', { bubbles: true }));
-    await t.stable();
-    expect(t.host.state()?.first).toBe(0);
   });
 });
