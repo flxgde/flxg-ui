@@ -98,7 +98,10 @@ export interface FxLabels {
 export interface FxConfig {
   /** Default size for controls that do not set `size` explicitly. */
   size: FxSize;
-  /** BCP 47 locale for number / date formatting. Defaults to the browser locale. */
+  /**
+   * BCP 47 locale for number / date formatting. Defaults to the browser locale. `provideFxUi` replaces an invalid
+   * tag (`de_DE`) with the browser locale and warns in dev mode.
+   */
   locale: string | undefined;
   /** First day of the week for calendars, `0` = Sunday … `6` = Saturday. Default: from the locale (`Intl`). */
   firstDayOfWeek: number | undefined;
@@ -167,6 +170,7 @@ export const FX_DEFAULT_CONFIG: FxConfig = {
   toast: { position: 'top-right', life: 8000 },
 };
 
+/** Provide it with `provideFxUi`, not directly: only that validates the locale. */
 export const FX_CONFIG = new InjectionToken<FxConfig>('FX_CONFIG', {
   providedIn: 'root',
   factory: () => FX_DEFAULT_CONFIG,

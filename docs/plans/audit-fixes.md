@@ -136,6 +136,8 @@ Parallel worktrees (CLAUDE.md): steps 1 + 3 have disjoint files, so do 2 + 4 and
 
 - Step 3 (findings 10–13): all four reproduced with a failing test first. Deviations: `provideFxUi` cannot import
   `fxDevWarn` (`@flxgde/ui/private` imports `@flxgde/ui`, circular), so it warns with `isDevMode()` + `console.warn`
-  itself. Besides the two `Intl.DateTimeFormat` fallbacks, the `try/catch` in `week-start.ts` was removed too (its only
-  purpose was the invalid tag). Finding 13 test sets `TZ=Europe/Berlin` at runtime (works in the Node test runner).
+  itself. Both local fallbacks (`date-pattern.ts`, `week-start.ts`) were removed. A direct `FX_CONFIG` provider skips the
+  check (documented on the token). Review remarks not fixed: a digit inside a literal affix of a custom `dateFormat`
+  is stripped too (constructed case only); years 0–99 keep their pre-existing 19xx leap-year check; the radio group
+  `aria-required` fix has no own test. Finding 13 test sets `TZ=Europe/Berlin` at runtime (works in the Node test runner).
   Finding 11: `radio-group.ts` fixed as well as the datepicker.
