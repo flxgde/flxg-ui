@@ -134,6 +134,8 @@ Parallel worktrees (CLAUDE.md): steps 1 + 3 have disjoint files, so do 2 + 4 and
 
 ## Open questions
 
+- Step 6, finding 6: a new `stateKey` without a stored state keeps the current state (and stores it under the new key)
+  instead of resetting – simplest and needs no default state; reset it yourself if the key switch means another dataset.
 - Step 1, finding 16: the write-back half is not reproducible. The paginator already emits from the clamped `first()`,
   and sort / filter reset to page 0, so a stale `state.first` (40 after shrinking) never reaches an emitted state. Only
   the alignment (`first: 5`, `rows: 10`) was a real bug; fixed in `clampFirst`, the test covers it.

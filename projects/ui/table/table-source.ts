@@ -62,7 +62,11 @@ export abstract class FxTableSource<T> implements OnInit {
    * as ISO strings.
    */
   readonly stateStorage = input<FxTableStateStorage>();
-  /** Storage key of `stateStorage`; required when `stateStorage` is set. */
+  /**
+   * Storage key of `stateStorage`; required when `stateStorage` is set. Changing it restores the state stored
+   * under the new key (one `lazyLoad` in lazy mode); without a stored state the current state is kept and
+   * stored under the new key. The old key's entry stays untouched.
+   */
   readonly stateKey = input<string>();
 
   /** `state.rows` wins over the `rows` input; `undefined` = no paging. */
@@ -81,6 +85,7 @@ export abstract class FxTableSource<T> implements OnInit {
     { equal: (a, b) => JSON.stringify(a) === JSON.stringify(b) },
   );
   private storage?: Storage;
+  private lastKey?: string;
 
   constructor() {
     effect(() => {
@@ -98,7 +103,14 @@ export abstract class FxTableSource<T> implements OnInit {
     effect(() => {
       const state = this.state();
       const key = this.stateKey();
-      if (state && key && this.storage) untracked(() => writeTableState(this.storage, key, state));
+      if (!key || !this.storage) return;
+      untracked(() => {
+        const changed = this.lastKey !== undefined && key !== this.lastKey;
+        this.lastKey = key;
+        const stored = changed ? readTableState(this.storage, key) : undefined;
+        if (stored) this.apply(stored);
+        else if (state) writeTableState(this.storage, key, state);
+      });
     });
   }
 
@@ -112,9 +124,12 @@ export abstract class FxTableSource<T> implements OnInit {
     }
     this.storage = tableStorage(kind);
     const stored = readTableState(this.storage, key);
-    if (stored) {
-      this.state.set(stored);
-      if (stored.rows) this.rows.set(stored.rows);
-    }
+    this.lastKey = key;
+    if (stored) this.apply(stored);
+  }
+
+  private apply(stored: FxTableState): void {
+    this.state.set(stored);
+    if (stored.rows) this.rows.set(stored.rows);
   }
 }
